@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "name": "anchors_modern_reference",
+  "description": "Orientation anchors for the Central Suez Canal Sector. MODERN REFERENCE ONLY - approximate present-day locations (about +/-2 km) of well-known places, for map orientation. NOT evidence of 1973 conditions or positions. To be refined against OSM/imagery in QGIS (see docs/HISTORICAL_SOURCES.md DATA-002).",
+  "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ismailia",
+        "role": "northern anchor of sector",
+        "evidence_class": "Modern reference only",
+        "precision": "approximate, ~2 km",
+        "source": "well-known modern geography; refine against OSM (DATA-002)"
+      },
+      "geometry": { "type": "Point", "coordinates": [32.27, 30.6] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Deversoir",
+        "role": "southern-central anchor; west bank near north end of Great Bitter Lake",
+        "evidence_class": "Modern reference only",
+        "precision": "approximate, ~2 km",
+        "source": "well-known modern geography; refine against OSM (DATA-002)"
+      },
+      "geometry": { "type": "Point", "coordinates": [32.33, 30.42] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Great Bitter Lake (centre)",
+        "role": "southern anchor of sector",
+        "evidence_class": "Modern reference only",
+        "precision": "approximate lake centre, ~3 km",
+        "source": "well-known modern geography; refine against OSM (DATA-002)"
+      },
+      "geometry": { "type": "Point", "coordinates": [32.38, 30.33] }
+    }
+  ]
+}

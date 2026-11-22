@@ -10,8 +10,8 @@
 - Playable boundary polygon: **not yet drawn — to be digitised in QGIS in Sprint 2 and reviewed before locking.**
 - Canal axis, east/west banks, key locations: to be marked in QGIS (Sprint 2), sourced per `HISTORICAL_SOURCES.md`. Operational-map content (SRC-001/SRC-002) is overview-level only and must not be used to derive exact placements.
 
-## Coordinate conventions (planned)
-- GIS CRS: EPSG:32636 (WGS 84 / UTM zone 36N), confirmed in Sprint 2.
+## Coordinate conventions
+- GIS CRS: **EPSG:32636 (WGS 84 / UTM zone 36N) — confirmed in Sprint 2**; set as project CRS in `research/qgis/october-73.qgs`. Relative paths are used in the project file.
 - Game units: 1 unit = 1 meter (finalised in Sprint 6).
 
 ## Out of scope for MVP
