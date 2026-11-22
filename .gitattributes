@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+# Binary assets (add `filter=lfs diff=lfs merge=lfs -text` only after approving Git LFS use)
+*.glb binary
+*.gltf text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.mp3 binary
+*.wav binary
+*.pdf binary
+*.blend binary
+*.qgz binary

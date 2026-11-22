@@ -1,0 +1,42 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Large raw GIS / imagery data (keep out of Git history; record metadata in research/source-metadata)
+*.tif
+*.tiff
+*.hgt
+*.jp2
+*.sid
+*.ecw
+research/satellite/**
+!research/satellite/.gitkeep
+research/**/raw/
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# QGIS autosaves/backups
+*.qgz~
+*.qgs~
+*.qgd
+*.aux.xml
+
+# Blender backups
+*.blend1
+*.blend2
