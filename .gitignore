@@ -31,6 +31,15 @@ research/**/raw/
 *.tar
 *.gz
 
+# Downloaded reference maps — redistribution requires permission (USMA DHC);
+# keep out of Git, record metadata in research/source-metadata
+research/historical-maps/*.jpg
+research/historical-maps/*.jpeg
+research/historical-maps/*.png
+research/historical-photos/*.jpg
+research/historical-photos/*.jpeg
+research/historical-photos/*.png
+
 # QGIS autosaves/backups
 *.qgz~
 *.qgs~
