@@ -10,7 +10,7 @@ Recorded on 2026-11-22 at environment setup. Do not upgrade mid-sprint. Exact de
 | Git | 2.56.1.windows.1 |
 | Git LFS | 3.8.1 |
 | VS Code | installed (`code` on PATH) |
-| QGIS LTR | not yet installed/detected — required for Sprint 1 |
+| QGIS LTR | 3.44.15 "Solothurn" — verified in Help > About on 2026-11-22 |
 | Blender | not yet installed/detected — required by Sprint 8–10 |
 
 ## Packages

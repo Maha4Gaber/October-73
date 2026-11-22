@@ -2,7 +2,7 @@
 
 Historically grounded educational first-person exploration of the Central Suez Canal Sector (October 1973 War, Egyptian-side perspective). Browser-based; no backend.
 
-Status: environment setup complete; Sprint 1 (research and evidence baseline) not started.
+Status: Sprint 1 (research and evidence baseline) complete — report in `docs/sprint-reports/SPRINT-01.md`, awaiting user approval. Sprint 2 (GIS foundation) is next.
 
 ## Requirements
 - Node.js >= 22.12 (LTS) and npm
