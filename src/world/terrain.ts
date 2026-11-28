@@ -11,6 +11,27 @@ export type TerrainGrid = {
   noData?: number
 }
 
+export function sampleTerrainHeight(heights: Float32Array, grid: TerrainGrid, column: number, row: number): number | null {
+  const { width, height, noData } = grid
+  if (!Number.isFinite(column) || !Number.isFinite(row) || column < 0 || column > width - 1 || row < 0 || row > height - 1) return null
+  const col = Math.min(Math.floor(column), width - 2)
+  const r = Math.min(Math.floor(row), height - 2)
+  const fx = column - col
+  const fz = row - r
+  const nw = heights[r * width + col]
+  const ne = heights[r * width + col + 1]
+  const sw = heights[(r + 1) * width + col]
+  const se = heights[(r + 1) * width + col + 1]
+  const first = fx + fz <= 1 ? nw : ne
+  const second = fx + fz <= 1 ? ne : sw
+  const third = fx + fz <= 1 ? sw : se
+  if (first === noData || second === noData || third === noData ||
+      !Number.isFinite(first) || !Number.isFinite(second) || !Number.isFinite(third)) return null
+  return fx + fz <= 1
+    ? nw * (1 - fx - fz) + ne * fx + sw * fz
+    : ne * (1 - fz) + sw * (1 - fx) + se * (fx + fz - 1)
+}
+
 export function decodeHeights(buffer: ArrayBuffer, width: number, height = width): Float32Array {
   const expectedBytes = width * height * 4
   if (!Number.isInteger(width) || width < 2 || !Number.isInteger(height) || height < 2 || buffer.byteLength !== expectedBytes) {

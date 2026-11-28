@@ -1,3 +1,4 @@
+import { sampleTerrainHeight } from './terrain'
 import type { TerrainGrid } from './terrain'
 
 export type TerrainOrigin = { easting: number; northing: number }
@@ -31,7 +32,7 @@ export function buildDrapedLinePositions(
   origin: TerrainOrigin,
   exaggeration: number,
 ): Float32Array {
-  const { width, height, spacingX, spacingZ, noData } = grid
+  const { width, height, spacingX, spacingZ } = grid
   if (!Number.isInteger(width) || width < 2 || !Number.isInteger(height) || height < 2 ||
       heights.length !== width * height || !Number.isFinite(spacingX) || spacingX <= 0 ||
       !Number.isFinite(spacingZ) || spacingZ <= 0 || !Number.isFinite(origin.easting) ||
@@ -48,20 +49,8 @@ export function buildDrapedLinePositions(
     const z = origin.northing - point[1]
     const column = (x + halfWidth) / spacingX
     const row = (z + halfDepth) / spacingZ
-    if (column < 0 || column > width - 1 || row < 0 || row > height - 1) return null
-    const col = Math.min(Math.floor(column), width - 2)
-    const r = Math.min(Math.floor(row), height - 2)
-    const fx = column - col
-    const fz = row - r
-    const nw = heights[r * width + col]
-    const ne = heights[r * width + col + 1]
-    const sw = heights[(r + 1) * width + col]
-    const se = heights[(r + 1) * width + col + 1]
-    const triangle = fx + fz <= 1 ? [nw, ne, sw] : [ne, sw, se]
-    if (triangle.some((value) => value === noData || !Number.isFinite(value))) return null
-    const elevation = fx + fz <= 1
-      ? nw * (1 - fx - fz) + ne * fx + sw * fz
-      : ne * (1 - fz) + sw * (1 - fx) + se * (fx + fz - 1)
+    const elevation = sampleTerrainHeight(heights, grid, column, row)
+    if (elevation === null) return null
     return [x, elevation * exaggeration + lift, z]
   }
 
