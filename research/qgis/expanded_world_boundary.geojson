@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "name": "expanded_world_boundary",
+  "description": "Planning boundary for the expanded game world, formed by the union of the four existing rectangular imagery-search AOIs. It includes surrounding land and water and is not an administrative or historical boundary.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Expanded game world - AOI union",
+        "status": "User-selected planning extent; detailed playable areas and terrain data pending",
+        "source": "Union of research/satellite/aoi_01 through aoi_04",
+        "coordinate_system": "WGS 84 longitude and latitude"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [32.45, 27.3],
+            [35.1, 27.3],
+            [35.1, 31.55],
+            [31.7, 31.55],
+            [31.7, 29.45],
+            [32.45, 29.45],
+            [32.45, 27.3]
+          ]
+        ]
+      }
+    }
+  ]
+}

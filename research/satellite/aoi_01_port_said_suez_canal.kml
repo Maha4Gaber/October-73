@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>AOI 01 — Port Said and Suez Canal</name>
+    <Placemark>
+      <name>Port Said, canal, Ismailia, Great Bitter Lake, and Suez</name>
+      <description>Broad rectangular imagery-search area. Approximate research AOI only; not a historical boundary, shoreline, survey, or playable boundary. Includes overlap with adjacent Sinai and Gulf of Suez search areas.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              31.70,29.45,0 33.20,29.45,0 33.20,31.55,0 31.70,31.55,0 31.70,29.45,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>

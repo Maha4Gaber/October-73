@@ -1,0 +1,106 @@
+{
+  "type": "FeatureCollection",
+  "name": "canal_bank_guides_schematic",
+  "description": "Schematic east/west guide lines offset 156.5 m from selected modern OpenStreetMap canal centerline segments, using the Suez Canal Authority's general 313 m water-surface width as a nominal reference. These are not actual, surveyed, or historical bank edges. Lake Timsah and Great Bitter Lake reaches are excluded.",
+  "attribution": "Centerline: © OpenStreetMap contributors, ODbL 1.0. Width reference: Suez Canal Authority FAQ.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "East guide - north approach (schematic)",
+        "side": "East",
+        "reach": "North of Lake Timsah",
+        "status": "Schematic only; not a verified bank edge",
+        "nominal_offset_m": 156.5,
+        "basis": "Half of SCA FAQ general 313 m water-surface width; locally offset from modern OSM centerline",
+        "source_url": "https://www.suezcanal.gov.eg/English/Pages/FAQ.aspx",
+        "centerline_source_url": "https://www.openstreetmap.org/relation/7719838",
+        "caveat": "Modern reference only. Width varies; do not use as surveyed, historical, or lake-shore geometry."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [32.3244007, 30.6158241],
+          [32.3165592, 30.6014581],
+          [32.3134744, 30.5956509]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "West guide - north approach (schematic)",
+        "side": "West",
+        "reach": "North of Lake Timsah",
+        "status": "Schematic only; not a verified bank edge",
+        "nominal_offset_m": 156.5,
+        "basis": "Half of SCA FAQ general 313 m water-surface width; locally offset from modern OSM centerline",
+        "source_url": "https://www.suezcanal.gov.eg/English/Pages/FAQ.aspx",
+        "centerline_source_url": "https://www.openstreetmap.org/relation/7719838",
+        "caveat": "Modern reference only. Width varies; do not use as surveyed, historical, or lake-shore geometry."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [32.3214445, 30.6170221],
+          [32.3135958, 30.6026429],
+          [32.3105038, 30.5968225]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "East guide - south reach (schematic)",
+        "side": "East",
+        "reach": "South of Lake Timsah, stopping before Great Bitter Lake",
+        "status": "Schematic only; not a verified bank edge",
+        "nominal_offset_m": 156.5,
+        "basis": "Half of SCA FAQ general 313 m water-surface width; locally offset from modern OSM centerline",
+        "source_url": "https://www.suezcanal.gov.eg/English/Pages/FAQ.aspx",
+        "centerline_source_url": "https://www.openstreetmap.org/relation/7719838",
+        "caveat": "Modern reference only. Width varies; do not use as surveyed, historical, or lake-shore geometry."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [32.3141304, 30.5457287],
+          [32.3294241, 30.5272694],
+          [32.3405378, 30.5065557],
+          [32.3452729, 30.4848558],
+          [32.3565849, 30.471685],
+          [32.3584408, 30.4585073],
+          [32.3586151, 30.4544344],
+          [32.3594296, 30.4353693]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "West guide - south reach (schematic)",
+        "side": "West",
+        "reach": "South of Lake Timsah, stopping before Great Bitter Lake",
+        "status": "Schematic only; not a verified bank edge",
+        "nominal_offset_m": 156.5,
+        "basis": "Half of SCA FAQ general 313 m water-surface width; locally offset from modern OSM centerline",
+        "source_url": "https://www.suezcanal.gov.eg/English/Pages/FAQ.aspx",
+        "centerline_source_url": "https://www.openstreetmap.org/relation/7719838",
+        "caveat": "Modern reference only. Width varies; do not use as surveyed, historical, or lake-shore geometry."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [32.3114714, 30.5440933],
+          [32.3265873, 30.5258486],
+          [32.3374022, 30.5056919],
+          [32.3422007, 30.4837008],
+          [32.3534457, 30.470608],
+          [32.3551812, 30.4582855],
+          [32.3553503, 30.4543308],
+          [32.3561736, 30.4350635]
+        ]
+      }
+    }
+  ]
+}

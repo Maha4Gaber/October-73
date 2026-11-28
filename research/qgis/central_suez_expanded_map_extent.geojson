@@ -1,0 +1,43 @@
+{
+  "type": "FeatureCollection",
+  "name": "central_suez_expanded_map_extent",
+  "description": "Provisional outer map footprint extending from north of Ismailia to the southern Great Bitter Lake area, nominally 20 km on each side of a simplified modern OpenStreetMap canal axis. This is a broader visual/environment extent; the existing central_suez_sector_boundary remains the inner/core area. Not a locked playable boundary, survey, historical shoreline, or evidence of 1973 conditions.",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Expanded Central Suez map footprint (outer, provisional)",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional outer map extent; not all intended to be playable",
+        "corridor_width_each_side_km": 20,
+        "source": "OpenStreetMap relation 7719838; selected Suez Canal ways 5038117 and 925360882",
+        "source_url": "https://www.openstreetmap.org/relation/7719838",
+        "retrieved": "2026-11-23",
+        "construction_note": "Approximate local-metric envelope from simplified modern centerline nodes; not a geodesically exact buffer. The edge is not a surveyed lake shoreline.",
+        "map_use": "Outer environment/background footprint. Keep central_suez_sector_boundary as the inner/core area."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [32.5299636, 30.5946317],
+            [32.5267805, 30.5721421],
+            [32.5427028, 30.5409353],
+            [32.5613693, 30.4700822],
+            [32.5823763, 30.4291425],
+            [32.6783875, 30.3661164],
+            [32.4257131, 30.0798856],
+            [32.2443191, 30.1989609],
+            [32.1635351, 30.3563972],
+            [32.1447708, 30.4276213],
+            [32.0988213, 30.5176799],
+            [32.1158816, 30.6382145],
+            [32.4265294, 30.6055362],
+            [32.5299636, 30.5946317]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>AOI 04 — Southern Gulf of Suez</name>
+    <Placemark>
+      <name>Southern Gulf of Suez and western Sinai broad imagery-search area</name>
+      <description>Broad rectangular imagery-search area extending south from Suez along the Gulf of Suez and overlapping western South Sinai. Approximate research AOI only; not an administrative boundary, historical boundary, shoreline, or playable boundary.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              31.90,27.00,0 34.05,27.00,0 34.05,29.80,0 31.90,29.80,0 31.90,27.00,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>

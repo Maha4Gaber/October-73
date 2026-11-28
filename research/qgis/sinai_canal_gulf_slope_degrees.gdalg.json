@@ -1,0 +1,5 @@
+{
+  "type":"gdal_streamed_alg",
+  "command_line":"gdal raster slope --input sinai_canal_gulf_dem_utm36n.vrt --gradient-alg ZevenbergenThorne --no-edges --output-format stream --output streamed_dataset",
+  "gdal_version":"3130300"
+}

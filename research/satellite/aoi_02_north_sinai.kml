@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>AOI 02 — North Sinai</name>
+    <Placemark>
+      <name>North Sinai broad imagery-search area</name>
+      <description>Broad rectangular imagery-search area intended to cover North Sinai, including the Mediterranean coast and eastern border region. Approximate research AOI only; not an administrative boundary, historical boundary, or playable boundary.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              32.20,29.55,0 35.10,29.55,0 35.10,31.55,0 32.20,31.55,0 32.20,29.55,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>

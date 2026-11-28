@@ -24,12 +24,17 @@ Thumbs.db
 *.ecw
 research/satellite/**
 !research/satellite/.gitkeep
+!research/satellite/*.kml
+!research/satellite/DATA_COVERAGE_PLAN.md
 research/**/raw/
 *.zip
 *.rar
 *.7z
 *.tar
 *.gz
+research/qgis/expanded_dem_tiles/*.download
+public/assets/terrain/regional_detail.f32
+public/assets/terrain/regional_detail.f32.tmp
 
 # Downloaded reference maps — redistribution requires permission (USMA DHC);
 # keep out of Git, record metadata in research/source-metadata

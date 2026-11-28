@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>AOI 03 — South Sinai</name>
+    <Placemark>
+      <name>South Sinai broad imagery-search area</name>
+      <description>Broad rectangular imagery-search area intended to cover South Sinai and the southern peninsula, including the Ras Mohammed vicinity. Approximate research AOI only; not an administrative boundary, historical boundary, or playable boundary.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              32.45,27.30,0 35.10,27.30,0 35.10,29.80,0 32.45,29.80,0 32.45,27.30,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>

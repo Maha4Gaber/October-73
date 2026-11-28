@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "name": "suez_canal_axis_modern",
+  "description": "Selected modern OpenStreetMap Suez Canal centerline from north of Ismailia to the northern Great Bitter Lake. Modern-reference orientation only; not evidence of the 1973 canal alignment or conditions.",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Suez Canal axis (modern reference)",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "source": "OpenStreetMap relation 7719838; selected Suez Canal ways 5038117 and 925360882",
+        "source_url": "https://www.openstreetmap.org/relation/7719838",
+        "retrieved": "2026-11-23"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [32.3229226, 30.6164231],
+          [32.3150775, 30.6020505],
+          [32.3119891, 30.5962367],
+          [32.3089951, 30.5896524],
+          [32.3048392, 30.5809316],
+          [32.3037758, 30.5709361],
+          [32.3051554, 30.5602506],
+          [32.3128009, 30.544911],
+          [32.3280057, 30.526559],
+          [32.33897, 30.5061238],
+          [32.3437368, 30.4842783],
+          [32.3550153, 30.4711465],
+          [32.356811, 30.4583964],
+          [32.3569827, 30.4543826],
+          [32.3578016, 30.4352164],
+          [32.3624522, 30.4132397]
+        ]
+      }
+    }
+  ]
+}

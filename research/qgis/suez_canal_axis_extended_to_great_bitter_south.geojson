@@ -1,0 +1,57 @@
+{
+  "type": "FeatureCollection",
+  "name": "suez_canal_axis_extended_to_great_bitter_south",
+  "description": "Selected modern OpenStreetMap Suez Canal centerline from north of Ismailia through Great Bitter Lake to the canal exit south of the lake. Modern-reference orientation only; not evidence of the 1973 canal alignment or conditions.",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Suez Canal axis - extended map reference",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "source": "OpenStreetMap relation 7719838; selected Suez Canal ways 5038117 and 925360882",
+        "source_url": "https://www.openstreetmap.org/relation/7719838",
+        "retrieved": "2026-11-23",
+        "southern_endpoint_note": "OSM canal centerline node just south of the Great Bitter Lake relation extent; approximate map endpoint, not a surveyed shoreline."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [32.3229226, 30.6164231],
+          [32.3150775, 30.6020505],
+          [32.3119891, 30.5962367],
+          [32.3089951, 30.5896524],
+          [32.3048392, 30.5809316],
+          [32.3037758, 30.5709361],
+          [32.3051554, 30.5602506],
+          [32.3128009, 30.544911],
+          [32.3280057, 30.526559],
+          [32.33897, 30.5061238],
+          [32.3437368, 30.4842783],
+          [32.3550153, 30.4711465],
+          [32.356811, 30.4583964],
+          [32.3569827, 30.4543826],
+          [32.3578016, 30.4352164],
+          [32.3624522, 30.4132397],
+          [32.3650127, 30.4019029],
+          [32.3713067, 30.3644766],
+          [32.3720005, 30.3623826],
+          [32.372923, 30.3606314],
+          [32.3743195, 30.3588558],
+          [32.4133477, 30.3140517],
+          [32.4399232, 30.2848264],
+          [32.4428107, 30.2826557],
+          [32.4682996, 30.2733559],
+          [32.4872741, 30.2675242],
+          [32.5064789, 30.2616627],
+          [32.5276208, 30.2540814],
+          [32.5291657, 30.2532288],
+          [32.5345945, 30.2482797],
+          [32.5386552, 30.2428987],
+          [32.5520503, 30.223001]
+        ]
+      }
+    }
+  ]
+}

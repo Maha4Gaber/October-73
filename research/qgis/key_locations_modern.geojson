@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "name": "key_locations_modern",
+  "description": "Provisional modern-reference points for orientation. These points are not evidence of 1973 conditions, unit positions, or event locations.",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0; Deversoir vicinity coordinate cited from Wikipedia under CC BY-SA 4.0",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ismailia",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "location_basis": "OSM city node 768595872",
+        "precision": "Representative city point; not a boundary or historical position",
+        "source_url": "https://www.openstreetmap.org/node/768595872"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [32.2770825, 30.6043775]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Deversoir vicinity (Abu Sultan Air Base)",
+        "evidence_class": "Modern reference only",
+        "status": "Approximate; verify before locking",
+        "location_basis": "Published coordinates for Abu Sultan Air Base, formerly RAF Deversoir",
+        "precision": "Representative point for the airbase vicinity only; not the exact Deversoir settlement, crossing, or any 1973 event",
+        "source_url": "https://en.wikipedia.org/wiki/Abu_Sultan_Air_Base"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [32.33528, 30.42278]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Great Bitter Lake (north-shore reference)",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "location_basis": "OSM node 33708261 on lake relation 1410016",
+        "precision": "OSM north-shore reference point; not a surveyed historical shoreline or water extent",
+        "source_url": "https://www.openstreetmap.org/node/33708261"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [32.3624522, 30.4132397]
+      }
+    }
+  ]
+}

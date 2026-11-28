@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "name": "central_suez_sector_boundary",
+  "description": "Provisional modern-reference corridor extending nominally 10 km on each side of the selected OpenStreetMap Suez Canal centerline, from north of Ismailia to the northern Great Bitter Lake. This is an editable study-area draft, not a locked playable boundary or evidence of 1973 conditions.",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Central Suez Canal sector",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional - review before locking",
+        "corridor_width_each_side_km": 10,
+        "source": "OpenStreetMap relation 7719838; selected Suez Canal ways 5038117 and 925360882",
+        "source_url": "https://www.openstreetmap.org/relation/7719838",
+        "retrieved": "2026-11-23",
+        "construction_note": "Approximate local-metric corridor from selected modern canal centerline nodes; not a geodesically exact buffer or a survey boundary."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [32.4265294, 30.6055362],
+            [32.4198743, 30.5585164],
+            [32.4403256, 30.518433],
+            [32.4591827, 30.4758729],
+            [32.4661486, 30.423474],
+            [32.2587558, 30.4030054],
+            [32.2547827, 30.4328923],
+            [32.247148, 30.4501236],
+            [32.2057275, 30.5313056],
+            [32.2193158, 30.62731],
+            [32.4265294, 30.6055362]
+          ]
+        ]
+      }
+    }
+  ]
+}

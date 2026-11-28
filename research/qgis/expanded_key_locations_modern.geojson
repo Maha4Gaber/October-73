@@ -1,0 +1,170 @@
+{
+  "type": "FeatureCollection",
+  "name": "expanded_key_locations_modern",
+  "description": "Modern representative locations for regional orientation only, not historical positions or evidence of conditions in 1973. Original core points remain separate.",
+  "attribution": "(c) OpenStreetMap contributors, ODbL 1.0; https://www.openstreetmap.org/copyright",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Port Said",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "location_basis": "OSM place node",
+        "source_url": "https://www.openstreetmap.org/node/27564975",
+        "retrieved": "2026-11-27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.305505,
+          31.263235
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Suez",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "location_basis": "OSM place node",
+        "source_url": "https://www.openstreetmap.org/node/27564966",
+        "retrieved": "2026-11-27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.537086,
+          29.974498
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "El Arish",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "location_basis": "Nominatim representative point for OSM administrative area; not a surveyed city center",
+        "source_url": "https://www.openstreetmap.org/way/1219433628",
+        "retrieved": "2026-11-27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.7983521,
+          31.123641
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "El Tor",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "location_basis": "OSM place node",
+        "source_url": "https://www.openstreetmap.org/node/768582192",
+        "retrieved": "2026-11-27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.623611,
+          28.241667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sharm El Sheikh",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "location_basis": "OSM place node",
+        "source_url": "https://www.openstreetmap.org/node/428339450",
+        "retrieved": "2026-11-27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.295447,
+          27.8644422
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dahab",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "location_basis": "OSM place node",
+        "source_url": "https://www.openstreetmap.org/node/27043265",
+        "retrieved": "2026-11-27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.5145652,
+          28.4963633
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nuweiba",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "location_basis": "OSM place node",
+        "source_url": "https://www.openstreetmap.org/node/768799947",
+        "retrieved": "2026-11-27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.661667,
+          29.035
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Taba",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "location_basis": "OSM place node",
+        "source_url": "https://www.openstreetmap.org/node/768798152",
+        "retrieved": "2026-11-27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.892366,
+          29.492821
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ras Sudr",
+        "evidence_class": "Modern reference only",
+        "status": "Provisional",
+        "location_basis": "Nominatim representative point for OSM administrative area; not a surveyed city center",
+        "source_url": "https://www.openstreetmap.org/way/167142347",
+        "retrieved": "2026-11-27"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32.7406507,
+          29.6009708
+        ]
+      }
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 # OCTOBER 73 — Master Plan (repository summary)
 
-Authoritative source: `Master_Plan.pdf` (24 weekly sprints, 504 planned hours; also lists a Sprint 25 release/handoff). This file is a working summary; if they differ, the PDF wins until this file is updated by an approved change.
+Authoritative source: `Master_Plan.pdf` (24 weekly sprints, 504 planned hours; also lists a Sprint 25 release/handoff). This file is a working summary; approved changes recorded here supersede the corresponding original PDF decisions.
 
 ## Locked decisions
 - Historical focus: October 1973 War, Egyptian-side educational perspective; the player is an Egyptian soldier.
-- World: Central Suez Canal Sector — Ismailia, Great Bitter Lake, Deversoir. One large world partitioned into regions and historically staged experiences.
+- World: the user requested a geographically shaped extent covering Sinai, the Suez Canal, the Gulf of Suez and both shores. This replaces the earlier selection of the four search rectangles as the world boundary. Central Suez — Ismailia, Great Bitter Lake, and Deversoir — remains the original core. The new boundary, detailed playable areas and expanded data remain to be prepared.
 - Visual target: high-fidelity realism, achievable for a solo developer.
 - Order: research/geography → terrain/environment → structures/props → exploration → narrative → optional simple gameplay → optimization/release.
 - Stack: React + TypeScript + Vite + Three.js + React Three Fiber + Drei; QGIS (geospatial); Blender (3D).
