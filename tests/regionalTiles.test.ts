@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { loadRegionalTile, nearbyRegionalTiles, regionalTileAt, regionalTileKey } from '../src/world/regionalTiles'
+import { isCoarseAtDistance, loadRegionalTile, nearbyRegionalTiles, regionalFlyHeight, regionalTileAt, regionalTileKey } from '../src/world/regionalTiles'
 import { overviewGrid } from '../src/world/worldGrid'
 
 afterEach(() => vi.unstubAllGlobals())
@@ -27,5 +27,22 @@ describe('regional terrain tiles', () => {
     fetchMock.mockResolvedValue(new Response(new ArrayBuffer(1), { status: 200 }))
     await expect(loadRegionalTile({ row: 0, column: 0 }, new AbortController().signal)).rejects.toThrow('byte-range support')
     await expect(loadRegionalTile({ row: -1, column: 0 }, new AbortController().signal)).rejects.toThrow('tile ID')
+  })
+
+  it('switches distance detail with hysteresis and keeps detail when terrain height is unknown', () => {
+    expect(isCoarseAtDistance(false, 119999)).toBe(false)
+    expect(isCoarseAtDistance(false, 120000)).toBe(true)
+    expect(isCoarseAtDistance(true, 90001)).toBe(true)
+    expect(isCoarseAtDistance(true, 90000)).toBe(false)
+    expect(isCoarseAtDistance(true, null)).toBe(false)
+    expect(() => isCoarseAtDistance(false, NaN)).toThrow('Invalid regional detail distance')
+
+    const heights = new Float32Array(overviewGrid.width * overviewGrid.height).fill(100)
+    expect(regionalFlyHeight(0, 100000, 0, heights, 10)).toBe(99000)
+    expect(regionalFlyHeight(0, 500, 0, heights, 10)).toBe(0)
+    expect(regionalFlyHeight(1e9, 100000, 0, heights, 10)).toBeNull()
+    heights[444 * overviewGrid.width + 256] = -9999
+    expect(regionalFlyHeight(0, 100000, 0, heights, 10)).toBeNull()
+    expect(() => regionalFlyHeight(0, 100000, 0, new Float32Array(1), 10)).toThrow('Invalid regional camera or overview data')
   })
 })

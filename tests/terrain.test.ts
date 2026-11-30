@@ -53,4 +53,21 @@ describe('terrain heightmap', () => {
     expect(() => buildTerrainGeometry(new Float32Array(6).fill(-9999), grid, 1)).toThrow('no valid triangles')
     expect(() => decodeHeights(buffer, 2, 2)).toThrow()
   })
+
+  it('matches Three.js normals for irregular terrain with missing and replaced cells', () => {
+    const grid = { width: 4, height: 3, spacingX: 75, spacingZ: 120, noData: -9999 }
+    const heights = new Float32Array([3, 5, 2, 1, 4, -9999, 6, 8, 3, 1, 10, 4])
+    const actual = buildTerrainGeometry(heights, grid, 10, new Set([2]))
+    const reference = actual.clone()
+    reference.computeVertexNormals()
+    const a = actual.getAttribute('normal')
+    const b = reference.getAttribute('normal')
+    for (let i = 0; i < a.count; i++) {
+      expect(a.getX(i)).toBeCloseTo(b.getX(i), 6)
+      expect(a.getY(i)).toBeCloseTo(b.getY(i), 6)
+      expect(a.getZ(i)).toBeCloseTo(b.getZ(i), 6)
+    }
+    actual.dispose()
+    reference.dispose()
+  })
 })

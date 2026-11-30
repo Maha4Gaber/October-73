@@ -3,7 +3,7 @@
 ## 1. Summary
 - Goal: create an inspectable central-sector greybox and technical structure for expansion.
 - Actual hours: not recorded.
-- Status: closed as partial on 2026-11-28 with user approval, accepting the documented performance, memory and scope limitations. Approval to start Sprint 07 has not been given.
+- Status: closed as partial on 2026-11-28 with user approval, accepting the documented performance, memory and scope limitations. The user subsequently approved starting Sprint 07.
 
 ## 2. Work status
 | Task | Status | Evidence | Notes |
@@ -76,4 +76,4 @@
 
 ## 10. Recommendation
 - Sprint 06 closed as partial with user approval and the limitations above.
-- Starting Sprint 07 still requires separate user approval. Proposed first task after approval: review water/terrain refinement scope and source limitations before implementing it.
+- The user subsequently approved starting Sprint 07. Its first task is reviewing terrain resolution, performance and source limitations.

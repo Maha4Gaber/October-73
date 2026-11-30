@@ -60,11 +60,39 @@ describe('terrain detail integration', () => {
     missing.geometry.dispose()
   })
 
+  it.each([
+    { side: 'north', missing: [3, 4], neighbor: [3, 4], point: (t: number) => [t, 0] },
+    { side: 'east', missing: [5, 6], neighbor: [4, 5], point: (t: number) => [100, t] },
+    { side: 'south', missing: [6, 5], neighbor: [5, 4], point: (t: number) => [t, 100] },
+    { side: 'west', missing: [4, 3], neighbor: [4, 3], point: (t: number) => [0, t] },
+  ])('meets a surviving coarse triangle on the $side NoData edge', ({ missing, neighbor, point }) => {
+    const coarseGrid = { width: 9, height: 9, spacingX: 100, spacingZ: 100, noData: -9999 }
+    const coarse = new Float32Array(81)
+    coarse[missing[0] * 9 + missing[1]] = -9999
+    const largerDetail = { width: 25, height: 25, spacingX: 25, spacingZ: 25, noData: -9999 }
+    const patch = buildTerrainDetail(coarse, coarseGrid, origin, new Float32Array(625).fill(20), largerDetail, origin, 1)
+    expect(patch.replacedCells.has(4 * 8 + 4)).toBe(true)
+    expect(patch.replacedCells.has(neighbor[0] * 8 + neighbor[1])).toBe(false)
+    const positions = patch.geometry.getAttribute('position')
+    for (const distance of [0, 25, 50, 75, 100]) {
+      const [x, z] = point(distance)
+      let found = false
+      for (let i = 0; i < positions.count; i++) {
+        if (positions.getX(i) === x && positions.getZ(i) === z) {
+          expect(positions.getY(i)).toBe(0)
+          found = true
+        }
+      }
+      expect(found).toBe(true)
+    }
+    patch.geometry.dispose()
+  })
+
   it('matches Three.js normals for uneven terrain with missing samples', () => {
     const coarse = Float32Array.from({ length: 49 }, (_, i) => (i * 13) % 17)
     coarse[2 * 7 + 2] = -9999
     const fine = Float32Array.from({ length: 81 }, (_, i) => (i * 7) % 23)
-    fine[4 * 9 + 4] = -9999
+    fine[6 * 9 + 6] = -9999
     const patch = buildTerrainDetail(coarse, overview, origin, fine, detail, origin, 3, true)
     expect(patch.missingSamples).toBeGreaterThan(0)
     expectThreeNormals(patch.geometry)
@@ -108,6 +136,34 @@ describe('terrain detail integration', () => {
     expect(heightAt(regional.patches[1], 100, 0)).toBe(20)
     expect(heightAt(regional.patches[1], 50, 0)).toBe(20)
     disposeUnusedRegionalDetails(regional, null)
+  })
+
+  it('retains the NoData boundary blend when regional neighbors change', () => {
+    const coarseGrid = { width: 13, height: 13, spacingX: 100, spacingZ: 100, noData: -9999 }
+    const tileGrid = { width: 17, height: 17, spacingX: 25, spacingZ: 25, noData: -9999 }
+    const heights = new Float32Array(169)
+    heights[7 * 13 + 6] = -9999
+    const west: RegionalTile = { id: { row: 0, column: 0 }, heights: new Float32Array(289).fill(20), grid: tileGrid, origin: { easting: origin.easting - 200, northing: origin.northing } }
+    const east: RegionalTile = { id: { row: 0, column: 1 }, heights: new Float32Array(289).fill(20), grid: tileGrid, origin: { easting: origin.easting + 200, northing: origin.northing } }
+    const initial = buildRegionalDetails([west], heights, coarseGrid, origin, 1, null)
+    const changed = buildRegionalDetails([west, east], heights, coarseGrid, origin, 1, initial)
+    const rebuilt = buildRegionalDetails([west, east], heights, coarseGrid, origin, 1, null)
+    expect(changed.error).toBeNull()
+    const positions = changed.patches[0].geometry.getAttribute('position')
+    const vertex = (x: number, z: number) => {
+      for (let i = 0; i < positions.count; i++) {
+        if (positions.getX(i) === x && positions.getZ(i) === z) return positions.getY(i)
+      }
+      throw new Error('Expected terrain vertex not found.')
+    }
+    expect(vertex(-100, 25)).toBe(0)
+    expect(vertex(-200, 25)).toBe(20)
+    expect(Array.from(positions.array)).toEqual(Array.from(rebuilt.patches[0].geometry.getAttribute('position').array))
+    expect(Array.from(changed.patches[0].geometry.getAttribute('normal').array))
+      .toEqual(Array.from(rebuilt.patches[0].geometry.getAttribute('normal').array))
+    disposeUnusedRegionalDetails(initial, changed)
+    disposeUnusedRegionalDetails(changed, null)
+    disposeUnusedRegionalDetails(rebuilt, null)
   })
 
   it('blends around a missing diagonal without gaps on the adjoining seam', () => {

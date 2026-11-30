@@ -52,6 +52,16 @@ export const overviewChunks = Array.from({ length: rows * columns }, (_, index) 
   }
 })
 
+export function overviewChunkAt(x: number, z: number): string | null {
+  if (!Number.isFinite(x) || !Number.isFinite(z)) throw new Error('Invalid overview chunk position.')
+  const first = overviewChunks[0].bounds
+  const last = overviewChunks[overviewChunks.length - 1].bounds
+  if (x < first.minX || x > last.maxX || z < first.minZ || z > last.maxZ) return null
+  const column = Math.min(columns - 1, Math.floor((x - first.minX) / (chunkColumns * overviewGrid.spacingX)))
+  const row = Math.min(rows - 1, Math.floor((z - first.minZ) / (chunkRows * overviewGrid.spacingZ)))
+  return chunkId(row, column)
+}
+
 export function buildChunkBoundaryPositions(heights: Float32Array, exaggeration: number): Float32Array {
   const { width, height, spacingX, spacingZ, noData } = overviewGrid
   if (heights.length !== width * height || !Number.isFinite(exaggeration) || exaggeration <= 0) {

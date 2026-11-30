@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildChunkBoundaryPositions, overviewChunks, overviewGrid, utmToWorld, worldOrigin, worldToUtm } from '../src/world/worldGrid'
+import { buildChunkBoundaryPositions, overviewChunkAt, overviewChunks, overviewGrid, utmToWorld, worldOrigin, worldToUtm } from '../src/world/worldGrid'
 import { regionExtentOutline, regionManifest } from '../src/world/regionManifest'
 import { buildDrapedLinePositions } from '../src/world/terrainLines'
 
@@ -37,6 +37,17 @@ describe('overview chunk grid', () => {
     expect(complete.length - clipped.length).toBe(12)
     expect([...clipped].every(Number.isFinite)).toBe(true)
     expect(() => buildChunkBoundaryPositions(new Float32Array(1), 1)).toThrow()
+  })
+
+  it('identifies the chunk at shared and outer boundaries without clamping outside points', () => {
+    const first = overviewChunks[0].bounds
+    const last = overviewChunks[15].bounds
+    expect(overviewChunkAt(first.minX, first.minZ)).toBe('overview-0-0')
+    expect(overviewChunkAt(first.maxX, first.maxZ)).toBe('overview-1-1')
+    expect(overviewChunkAt(last.maxX, last.maxZ)).toBe('overview-3-3')
+    expect(overviewChunkAt(first.minX - 1, first.minZ)).toBeNull()
+    expect(overviewChunkAt(last.maxX, last.maxZ + 1)).toBeNull()
+    expect(() => overviewChunkAt(NaN, 0)).toThrow('position')
   })
 
   it('places the central preview extent inside the overview in UTM sample-center coordinates', () => {

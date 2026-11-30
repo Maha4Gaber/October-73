@@ -1,5 +1,5 @@
 <!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
-<qgis saveUser="mganter" version="3.44.15-Solothurn" saveUserFull="Maha Gaber Anter Ali | Ejada Systems" saveDateTime="2026-11-27T22:48:00" projectname="October 73 — Central Suez Canal Sector">
+<qgis saveUser="mganter" version="3.44.15-Solothurn" saveUserFull="Maha Gaber Anter Ali | Ejada Systems" saveDateTime="2026-11-29T11:27:24" projectname="October 73 — Central Suez Canal Sector">
   <homePath path=""/>
   <title>October 73 — Central Suez Canal Sector</title>
   <transaction mode="Disabled"/>
@@ -130,12 +130,12 @@
         <Option/>
       </customproperties>
     </layer-tree-layer>
-    <layer-tree-layer providerKey="gdal" name="sinai_canal_gulf_aspect_degrees" legend_exp="" source="./sinai_canal_gulf_aspect_degrees.vrt" checked="Qt::Checked" expanded="0" legend_split_behavior="0" id="sinai_canal_gulf_aspect_degrees_e35deac1_4a79_4f80_b2ca_9a5d41566b97" patch_size="-1,-1">
+    <layer-tree-layer providerKey="gdal" name="sinai_canal_gulf_hillshade" legend_exp="" source="./sinai_canal_gulf_hillshade.vrt" checked="Qt::Unchecked" expanded="0" legend_split_behavior="0" id="sinai_canal_gulf_hillshade_15dda4e1_d96f_45a6_9cdb_2bc55a638c24" patch_size="-1,-1">
       <customproperties>
         <Option/>
       </customproperties>
     </layer-tree-layer>
-    <layer-tree-layer providerKey="gdal" name="sinai_canal_gulf_hillshade" legend_exp="" source="./sinai_canal_gulf_hillshade.vrt" checked="Qt::Checked" expanded="0" legend_split_behavior="0" id="sinai_canal_gulf_hillshade_15dda4e1_d96f_45a6_9cdb_2bc55a638c24" patch_size="-1,-1">
+    <layer-tree-layer providerKey="gdal" name="sinai_canal_gulf_aspect_degrees" legend_exp="" source="./sinai_canal_gulf_aspect_degrees.vrt" checked="Qt::Checked" expanded="0" legend_split_behavior="0" id="sinai_canal_gulf_aspect_degrees_e35deac1_4a79_4f80_b2ca_9a5d41566b97" patch_size="-1,-1">
       <customproperties>
         <Option/>
       </customproperties>
@@ -185,12 +185,12 @@
         <Option/>
       </customproperties>
     </layer-tree-layer>
-    <layer-tree-layer providerKey="ogr" name="central_suez_sector_boundary" legend_exp="" source="./central_suez_sector_boundary.geojson" checked="Qt::Unchecked" expanded="1" legend_split_behavior="0" id="central_suez_sector_boundary_eecb6382_927c_41a1_ae78_cdaba5e2ae36" patch_size="-1,-1">
+    <layer-tree-layer providerKey="ogr" name="central_suez_sector_boundary" legend_exp="" source="./central_suez_sector_boundary.geojson" checked="Qt::Checked" expanded="1" legend_split_behavior="0" id="central_suez_sector_boundary_eecb6382_927c_41a1_ae78_cdaba5e2ae36" patch_size="-1,-1">
       <customproperties>
         <Option/>
       </customproperties>
     </layer-tree-layer>
-    <layer-tree-layer providerKey="gdal" name="central_suez_hillshade" legend_exp="" source="./central_suez_hillshade.tif" checked="Qt::Unchecked" expanded="0" legend_split_behavior="0" id="central_suez_hillshade_ab74e5f5_81eb_4110_afea_a5c51e5814ec" patch_size="-1,-1">
+    <layer-tree-layer providerKey="gdal" name="central_suez_hillshade" legend_exp="" source="./central_suez_hillshade.tif" checked="Qt::Checked" expanded="0" legend_split_behavior="0" id="central_suez_hillshade_ab74e5f5_81eb_4110_afea_a5c51e5814ec" patch_size="-1,-1">
       <customproperties>
         <Option/>
       </customproperties>
@@ -276,10 +276,10 @@
   <mapcanvas name="theMapCanvas" annotationsVisible="1">
     <units>meters</units>
     <extent>
-      <xmin>243803.76844494894612581</xmin>
-      <ymin>3084938.97275822982192039</ymin>
-      <xmax>484463.76844494894612581</xmax>
-      <ymax>3310163.97275822982192039</ymax>
+      <xmin>542379.00617529836017638</xmin>
+      <ymin>2911816.12526544742286205</ymin>
+      <xmax>895653.08117529831361026</xmax>
+      <ymax>3522969.36026545148342848</ymax>
     </extent>
     <rotation>0</rotation>
     <destinationsrs>
@@ -395,14 +395,14 @@
         <legendlayerfile layerid="expanded_key_locations_modern_9c33a544_bdc0_4120_8319_ea05976781d8" isInOverview="0" visible="1"/>
       </filegroup>
     </legendlayer>
+    <legendlayer name="sinai_canal_gulf_hillshade" showFeatureCount="0" checked="Qt::Unchecked" open="false" drawingOrder="-1">
+      <filegroup open="false" hidden="false">
+        <legendlayerfile layerid="sinai_canal_gulf_hillshade_15dda4e1_d96f_45a6_9cdb_2bc55a638c24" isInOverview="0" visible="0"/>
+      </filegroup>
+    </legendlayer>
     <legendlayer name="sinai_canal_gulf_aspect_degrees" showFeatureCount="0" checked="Qt::Checked" open="false" drawingOrder="-1">
       <filegroup open="false" hidden="false">
         <legendlayerfile layerid="sinai_canal_gulf_aspect_degrees_e35deac1_4a79_4f80_b2ca_9a5d41566b97" isInOverview="0" visible="1"/>
-      </filegroup>
-    </legendlayer>
-    <legendlayer name="sinai_canal_gulf_hillshade" showFeatureCount="0" checked="Qt::Checked" open="false" drawingOrder="-1">
-      <filegroup open="false" hidden="false">
-        <legendlayerfile layerid="sinai_canal_gulf_hillshade_15dda4e1_d96f_45a6_9cdb_2bc55a638c24" isInOverview="0" visible="1"/>
       </filegroup>
     </legendlayer>
     <legendlayer name="sinai_canal_gulf_slope_degrees" showFeatureCount="0" checked="Qt::Checked" open="false" drawingOrder="-1">
@@ -450,14 +450,14 @@
         <legendlayerfile layerid="central_suez_expanded_map_extent_49feff62_d70b_4b38_a939_858b5762757a" isInOverview="0" visible="1"/>
       </filegroup>
     </legendlayer>
-    <legendlayer name="central_suez_sector_boundary" showFeatureCount="0" checked="Qt::Unchecked" open="true" drawingOrder="-1">
+    <legendlayer name="central_suez_sector_boundary" showFeatureCount="0" checked="Qt::Checked" open="true" drawingOrder="-1">
       <filegroup open="true" hidden="false">
-        <legendlayerfile layerid="central_suez_sector_boundary_eecb6382_927c_41a1_ae78_cdaba5e2ae36" isInOverview="0" visible="0"/>
+        <legendlayerfile layerid="central_suez_sector_boundary_eecb6382_927c_41a1_ae78_cdaba5e2ae36" isInOverview="0" visible="1"/>
       </filegroup>
     </legendlayer>
-    <legendlayer name="central_suez_hillshade" showFeatureCount="0" checked="Qt::Unchecked" open="false" drawingOrder="-1">
+    <legendlayer name="central_suez_hillshade" showFeatureCount="0" checked="Qt::Checked" open="false" drawingOrder="-1">
       <filegroup open="false" hidden="false">
-        <legendlayerfile layerid="central_suez_hillshade_ab74e5f5_81eb_4110_afea_a5c51e5814ec" isInOverview="0" visible="0"/>
+        <legendlayerfile layerid="central_suez_hillshade_ab74e5f5_81eb_4110_afea_a5c51e5814ec" isInOverview="0" visible="1"/>
       </filegroup>
     </legendlayer>
     <legendlayer name="central_suez_dem_utm36n" showFeatureCount="0" checked="Qt::Checked" open="false" drawingOrder="-1">
@@ -11964,7 +11964,7 @@ def my_form_open(dialog, layer, feature):
   <Sensors/>
   <ProjectViewSettings UseProjectScales="0" rotation="0">
     <Scales/>
-    <DefaultViewExtent ymin="3084938.97275822982192039" ymax="3310163.97275822982192039" xmax="523913.1384790011215955" xmin="204354.39841089674155228">
+    <DefaultViewExtent ymin="2911816.12526544742286205" ymax="3522969.36026545148342848" xmax="1152581.05147893354296684" xmin="285451.03587166324723512">
       <spatialrefsys nativeFormat="Wkt">
         <wkt>PROJCRS["WGS 84 / UTM zone 36N",BASEGEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],MEMBER["World Geodetic System 1984 (G2296)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4326]],CONVERSION["UTM zone 36N",METHOD["Transverse Mercator",ID["EPSG",9807]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",33,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["Scale factor at natural origin",0.9996,SCALEUNIT["unity",1],ID["EPSG",8805]],PARAMETER["False easting",500000,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["(E)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["(N)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Navigation and medium accuracy spatial referencing."],AREA["Between 30°E and 36°E, northern hemisphere between equator and 84°N, onshore and offshore. Belarus. Cyprus. Egypt. Ethiopia. Finland. Israel. Jordan. Kenya. Lebanon. Moldova. Norway. Palestine. Russian Federation. Saudi Arabia. Sudan. Syria. Türkiye (Turkey). Uganda. Ukraine."],BBOX[0,30,84,36]],ID["EPSG",32636]]</wkt>
         <proj4>+proj=utm +zone=36 +datum=WGS84 +units=m +no_defs</proj4>
@@ -12029,7 +12029,7 @@ def my_form_open(dialog, layer, feature):
       </spatialrefsys>
     </CoordinateCustomCrs>
   </ProjectDisplaySettings>
-  <ProjectGpsSettings destinationLayerName="suez_canal_full_modern_reference" autoAddTrackVertices="0" autoCommitFeatures="0" destinationFollowsActiveLayer="1" destinationLayerSource="D:/react three/october-73/research/qgis/suez_canal_full_modern_reference.geojson" destinationLayer="suez_canal_full_modern_reference_7b0a5598_496b_4f62_9093_36b83e195a7b" destinationLayerProvider="ogr">
+  <ProjectGpsSettings autoAddTrackVertices="0" autoCommitFeatures="0" destinationFollowsActiveLayer="1" destinationLayer="">
     <timeStampFields/>
   </ProjectGpsSettings>
 </qgis>

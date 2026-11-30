@@ -1,58 +1,12 @@
 import { BufferAttribute, BufferGeometry } from 'three'
-import { sampleTerrainHeight } from './terrain'
+import { computeTerrainNormals, sampleTerrainHeight } from './terrain'
 import type { TerrainGrid } from './terrain'
 import type { TerrainOrigin } from './terrainLines'
 import type { RegionalTile } from './regionalTiles'
 
 type TileNeighbors = { north: boolean; east: boolean; south: boolean; west: boolean; northWest: boolean; northEast: boolean; southWest: boolean; southEast: boolean }
-type RegionalSamples = { base: Float64Array; fine: Float64Array; x: Float64Array; z: Float64Array; halfX: number; halfZ: number; blendWidth: number }
+type RegionalSamples = { base: Float64Array; fine: Float64Array; x: Float64Array; z: Float64Array; overviewWeight?: Float64Array; halfX: number; halfZ: number; blendWidth: number }
 type TerrainDetailPatch = { geometry: BufferGeometry; replacedCells: Set<number>; missingSamples: number; neighborKey?: string; regionalSamples?: RegionalSamples; baseNormals?: Float32Array }
-
-function computeDetailNormals(geometry: BufferGeometry): Float32Array {
-  const positions = geometry.getAttribute('position')
-  const indices = geometry.getIndex()
-  if (!(positions instanceof BufferAttribute) || !(positions.array instanceof Float32Array) ||
-      !indices || !(indices.array instanceof Uint32Array)) {
-    throw new Error('Invalid terrain detail geometry.')
-  }
-  const p = positions.array
-  const index = indices.array
-  const normals = new Float32Array(p.length)
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i] * 3
-    const b = index[i + 1] * 3
-    const c = index[i + 2] * 3
-    const cbx = p[c] - p[b]
-    const cby = p[c + 1] - p[b + 1]
-    const cbz = p[c + 2] - p[b + 2]
-    const abx = p[a] - p[b]
-    const aby = p[a + 1] - p[b + 1]
-    const abz = p[a + 2] - p[b + 2]
-    const x = cby * abz - cbz * aby
-    const y = cbz * abx - cbx * abz
-    const z = cbx * aby - cby * abx
-    normals[a] += x
-    normals[a + 1] += y
-    normals[a + 2] += z
-    normals[b] += x
-    normals[b + 1] += y
-    normals[b + 2] += z
-    normals[c] += x
-    normals[c + 1] += y
-    normals[c + 2] += z
-  }
-  for (let i = 0; i < normals.length; i += 3) {
-    const x = normals[i]
-    const y = normals[i + 1]
-    const z = normals[i + 2]
-    const scale = 1 / (Math.sqrt(x * x + y * y + z * z) || 1)
-    normals[i] = x * scale
-    normals[i + 1] = y * scale
-    normals[i + 2] = z * scale
-  }
-  geometry.setAttribute('normal', new BufferAttribute(normals, 3))
-  return normals
-}
 
 function regionalWeight(x: number, z: number, halfX: number, halfZ: number, blendWidth: number, neighbors: TileNeighbors): number {
   const west = x + halfX
@@ -81,16 +35,19 @@ function reblendRegionalPatch(patch: TerrainDetailPatch, neighbors: TileNeighbor
     for (let i = 0; i < positions.count; i++) {
       if (samples.x[i] + samples.halfX >= samples.blendWidth && samples.halfX - samples.x[i] >= samples.blendWidth &&
           samples.z[i] + samples.halfZ >= samples.blendWidth && samples.halfZ - samples.z[i] >= samples.blendWidth) {
-        if (!Number.isFinite(samples.fine[i])) missingSamples++
+        if ((samples.overviewWeight?.[i] ?? 1) > 0 && !Number.isFinite(samples.fine[i])) missingSamples++
         continue
       }
-      const weight = regionalWeight(samples.x[i], samples.z[i], samples.halfX, samples.halfZ, samples.blendWidth, neighbors)
+      const weight = Math.min(
+        regionalWeight(samples.x[i], samples.z[i], samples.halfX, samples.halfZ, samples.blendWidth, neighbors),
+        samples.overviewWeight?.[i] ?? 1,
+      )
       const fine = samples.fine[i]
       if (weight > 0 && !Number.isFinite(fine)) missingSamples++
       positions.setY(i, (Number.isFinite(fine) ? samples.base[i] + (fine - samples.base[i]) * weight : samples.base[i]) * exaggeration)
     }
     positions.needsUpdate = true
-    const baseNormals = computeDetailNormals(geometry)
+    const baseNormals = computeTerrainNormals(geometry)
     return { ...patch, geometry, missingSamples, baseNormals }
   } catch (reason: unknown) {
     geometry.dispose()
@@ -273,6 +230,60 @@ export function disposeUnusedRegionalDetails(previous: RegionalDetails | null, n
   }
 }
 
+type OverviewEdge = { col1: number; row1: number; col2: number; row2: number }
+
+function overviewBoundaryBins(
+  heights: Float32Array, grid: TerrainGrid, minCol: number, maxCol: number, minRow: number, maxRow: number, blendWidth: number,
+): Map<number, OverviewEdge[]> {
+  const bins = new Map<number, OverviewEdge[]>()
+  const marginX = Math.ceil(blendWidth / grid.spacingX)
+  const marginZ = Math.ceil(blendWidth / grid.spacingZ)
+  const valid = (row: number, col: number) => row >= 0 && row < grid.height && col >= 0 && col < grid.width &&
+    Number.isFinite(heights[row * grid.width + col]) && heights[row * grid.width + col] !== grid.noData
+  const cellValid = (row: number, col: number) => row >= 0 && row < grid.height - 1 && col >= 0 && col < grid.width - 1 &&
+    valid(row, col) && valid(row, col + 1) && valid(row + 1, col) && valid(row + 1, col + 1)
+  const add = (edge: OverviewEdge) => {
+    const firstCol = Math.max(minCol, Math.floor(Math.min(edge.col1, edge.col2) - blendWidth / grid.spacingX))
+    const lastCol = Math.min(maxCol + 1, Math.floor(Math.max(edge.col1, edge.col2) + blendWidth / grid.spacingX))
+    const firstRow = Math.max(minRow, Math.floor(Math.min(edge.row1, edge.row2) - blendWidth / grid.spacingZ))
+    const lastRow = Math.min(maxRow + 1, Math.floor(Math.max(edge.row1, edge.row2) + blendWidth / grid.spacingZ))
+    for (let row = firstRow; row <= lastRow; row++) {
+      for (let col = firstCol; col <= lastCol; col++) {
+        const key = row * grid.width + col
+        const edges = bins.get(key) ?? []
+        edges.push(edge)
+        bins.set(key, edges)
+      }
+    }
+  }
+  for (let row = Math.max(0, minRow - marginZ); row <= Math.min(grid.height - 2, maxRow + marginZ); row++) {
+    for (let col = Math.max(0, minCol - marginX); col <= Math.min(grid.width - 2, maxCol + marginX); col++) {
+      if (!cellValid(row, col)) continue
+      if (row > 0 && !cellValid(row - 1, col) && valid(row - 1, col + 1))
+        add({ col1: col, row1: row, col2: col + 1, row2: row })
+      if (row < grid.height - 2 && !cellValid(row + 1, col) && valid(row + 2, col))
+        add({ col1: col, row1: row + 1, col2: col + 1, row2: row + 1 })
+      if (col > 0 && !cellValid(row, col - 1) && valid(row + 1, col - 1))
+        add({ col1: col, row1: row, col2: col, row2: row + 1 })
+      if (col < grid.width - 2 && !cellValid(row, col + 1) && valid(row, col + 2))
+        add({ col1: col + 1, row1: row, col2: col + 1, row2: row + 1 })
+    }
+  }
+  return bins
+}
+
+function overviewBoundaryWeight(col: number, row: number, grid: TerrainGrid, blendWidth: number, bins: Map<number, OverviewEdge[]>): number {
+  const edges = bins.get(Math.floor(row) * grid.width + Math.floor(col))
+  if (!edges) return 1
+  let distance = blendWidth
+  for (const edge of edges) {
+    const closestCol = Math.max(edge.col1, Math.min(edge.col2, col))
+    const closestRow = Math.max(edge.row1, Math.min(edge.row2, row))
+    distance = Math.min(distance, Math.hypot((col - closestCol) * grid.spacingX, (row - closestRow) * grid.spacingZ))
+  }
+  return distance / blendWidth
+}
+
 export function buildTerrainDetail(
   overviewHeights: Float32Array,
   overview: TerrainGrid,
@@ -318,10 +329,12 @@ export function buildTerrainDetail(
   const cellsZ = maxRow - minRow + 1
   const vertexWidth = cellsX * divisionsX + 1
   const maxVertices = vertexWidth * (cellsZ * divisionsZ + 1)
+  const overviewEdges = overviewBoundaryBins(overviewHeights, overview, minCol, maxCol, minRow, maxRow, blendWidth)
   const positions = new Float32Array(maxVertices * 3)
   const regionalSamples: RegionalSamples | undefined = neighbors ? {
     base: new Float64Array(maxVertices), fine: new Float64Array(maxVertices),
     x: new Float64Array(maxVertices), z: new Float64Array(maxVertices),
+    overviewWeight: overviewEdges.size ? new Float64Array(maxVertices) : undefined,
     halfX: detailHalfX, halfZ: detailHalfZ, blendWidth,
   } : undefined
   const uvs = new Float32Array(maxVertices * 2)
@@ -362,9 +375,10 @@ export function buildTerrainDetail(
             : ne * (1 - fz) + sw * (1 - fx) + se * (fx + fz - 1)
           const localX = x - centerX
           const localZ = z - centerZ
-          const weight = neighbors
+          const overviewWeight = overviewBoundaryWeight(gridCol, gridRow, overview, blendWidth, overviewEdges)
+          const weight = Math.min(overviewWeight, neighbors
             ? regionalWeight(localX, localZ, detailHalfX, detailHalfZ, blendWidth, neighbors)
-            : Math.max(0, Math.min(1, Math.min(detailHalfX - Math.abs(localX), detailHalfZ - Math.abs(localZ)) / blendWidth))
+            : Math.max(0, Math.min(1, Math.min(detailHalfX - Math.abs(localX), detailHalfZ - Math.abs(localZ)) / blendWidth)))
           const fine = weight > 0 || neighbors
             ? (neighbors ? sampleRegionalHeight : sampleTerrainHeight)(detailHeights, detail, (localX + detailHalfX) / detail.spacingX, (localZ + detailHalfZ) / detail.spacingZ)
             : null
@@ -379,6 +393,7 @@ export function buildTerrainDetail(
             regionalSamples.fine[index] = fine ?? NaN
             regionalSamples.x[index] = localX
             regionalSamples.z[index] = localZ
+            if (regionalSamples.overviewWeight) regionalSamples.overviewWeight[index] = overviewWeight
           }
           vertices[key] = index
           cellVertices[cellOffset] = index
@@ -411,6 +426,6 @@ export function buildTerrainDetail(
   geometry.setAttribute('position', new BufferAttribute(positions.subarray(0, vertexCount * 3), 3))
   geometry.setAttribute('uv', new BufferAttribute(uvs.subarray(0, vertexCount * 2), 2))
   geometry.setIndex(new BufferAttribute(indices.subarray(0, indexCount), 1))
-  const baseNormals = computeDetailNormals(geometry)
+  const baseNormals = computeTerrainNormals(geometry)
   return { geometry, replacedCells, missingSamples, regionalSamples, baseNormals: neighbors ? baseNormals : undefined }
 }

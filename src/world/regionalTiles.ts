@@ -1,4 +1,4 @@
-import { decodeHeights } from './terrain'
+import { decodeHeights, sampleTerrainHeight } from './terrain'
 import type { TerrainGrid } from './terrain'
 import type { TerrainOrigin } from './terrainLines'
 import { overviewGrid, worldOrigin } from './worldGrid'
@@ -15,6 +15,23 @@ const archiveBytes = columns * rows * tileBytes
 
 export type RegionalTileId = { row: number; column: number }
 export type RegionalTile = { id: RegionalTileId; heights: Float32Array; grid: TerrainGrid; origin: TerrainOrigin }
+
+export function isCoarseAtDistance(previous: boolean, distance: number | null): boolean {
+  if (distance === null) return false
+  if (!Number.isFinite(distance) || distance < 0) throw new Error('Invalid regional detail distance.')
+  return previous ? distance > 90000 : distance >= 120000
+}
+
+export function regionalFlyHeight(x: number, y: number, z: number, heights: Float32Array, exaggeration: number): number | null {
+  if (![x, y, z, exaggeration].every(Number.isFinite) || exaggeration <= 0 ||
+      heights.length !== overviewGrid.width * overviewGrid.height) {
+    throw new Error('Invalid regional camera or overview data.')
+  }
+  const column = x / overviewGrid.spacingX + (overviewGrid.width - 1) / 2
+  const row = z / overviewGrid.spacingZ + (overviewGrid.height - 1) / 2
+  const ground = sampleTerrainHeight(heights, overviewGrid, column, row)
+  return ground === null ? null : Math.max(0, y - ground * exaggeration)
+}
 
 export function regionalTileAt(x: number, z: number): RegionalTileId {
   const halfX = (overviewGrid.width - 1) * overviewGrid.spacingX / 2

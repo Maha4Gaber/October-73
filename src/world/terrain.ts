@@ -1,4 +1,4 @@
-import { BufferGeometry, Float32BufferAttribute, Uint32BufferAttribute } from 'three'
+import { BufferAttribute, BufferGeometry, Float32BufferAttribute, Uint32BufferAttribute } from 'three'
 
 export const terrainGridSize = 257
 export const terrainSpacingMetres = 57.246382419094786
@@ -9,6 +9,52 @@ export type TerrainGrid = {
   spacingX: number
   spacingZ: number
   noData?: number
+}
+
+export function computeTerrainNormals(geometry: BufferGeometry): Float32Array {
+  const positions = geometry.getAttribute('position')
+  const indices = geometry.getIndex()
+  if (!(positions instanceof BufferAttribute) || !(positions.array instanceof Float32Array) ||
+      !indices || !(indices.array instanceof Uint32Array)) {
+    throw new Error('Invalid terrain geometry for normals.')
+  }
+  const p = positions.array
+  const index = indices.array
+  const normals = new Float32Array(p.length)
+  for (let i = 0; i < index.length; i += 3) {
+    const a = index[i] * 3
+    const b = index[i + 1] * 3
+    const c = index[i + 2] * 3
+    const cbx = p[c] - p[b]
+    const cby = p[c + 1] - p[b + 1]
+    const cbz = p[c + 2] - p[b + 2]
+    const abx = p[a] - p[b]
+    const aby = p[a + 1] - p[b + 1]
+    const abz = p[a + 2] - p[b + 2]
+    const x = cby * abz - cbz * aby
+    const y = cbz * abx - cbx * abz
+    const z = cbx * aby - cby * abx
+    normals[a] += x
+    normals[a + 1] += y
+    normals[a + 2] += z
+    normals[b] += x
+    normals[b + 1] += y
+    normals[b + 2] += z
+    normals[c] += x
+    normals[c + 1] += y
+    normals[c + 2] += z
+  }
+  for (let i = 0; i < normals.length; i += 3) {
+    const x = normals[i]
+    const y = normals[i + 1]
+    const z = normals[i + 2]
+    const scale = 1 / (Math.sqrt(x * x + y * y + z * z) || 1)
+    normals[i] = x * scale
+    normals[i + 1] = y * scale
+    normals[i + 2] = z * scale
+  }
+  geometry.setAttribute('normal', new BufferAttribute(normals, 3))
+  return normals
 }
 
 export function sampleTerrainHeight(heights: Float32Array, grid: TerrainGrid, column: number, row: number): number | null {
@@ -109,6 +155,6 @@ export function buildTerrainGeometry(
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
   geometry.setAttribute('uv', new Float32BufferAttribute(uvs, 2))
   geometry.setIndex(new Uint32BufferAttribute(indices.subarray(0, offset), 1))
-  geometry.computeVertexNormals()
+  computeTerrainNormals(geometry)
   return geometry
 }
