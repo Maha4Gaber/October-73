@@ -1,6 +1,7 @@
 import { sampleTerrainHeight } from './terrain'
 import type { TerrainGrid } from './terrain'
 import type { TerrainOrigin } from './terrainLines'
+import { SCENE01_FAYID_ANCHOR } from './sceneSiteAnchors'
 
 export type Landmark = { name: string; easting: number; northing: number; source: string; blockout?: boolean }
 export type LandmarkPosition = { landmark: Landmark; position: [number, number, number] }
@@ -17,6 +18,7 @@ export const modernLandmarks: Landmark[] = [
   { name: 'Ras Sudr', easting: 474886.85, northing: 3274599.1, source: 'https://www.openstreetmap.org/way/167142347' },
   { name: 'Ismailia', easting: 430701.75, northing: 3385980.94, source: 'https://www.openstreetmap.org/node/768595872', blockout: true },
   { name: 'Abu Sultan Air Base vicinity', easting: 436162.09, northing: 3365821.83, source: 'https://en.wikipedia.org/wiki/Abu_Sultan_Air_Base', blockout: true },
+  { name: SCENE01_FAYID_ANCHOR.name, easting: SCENE01_FAYID_ANCHOR.easting, northing: SCENE01_FAYID_ANCHOR.northing, source: SCENE01_FAYID_ANCHOR.source },
   { name: 'Great Bitter Lake north shore', easting: 438765.73, northing: 3364749.57, source: 'https://www.openstreetmap.org/node/33708261', blockout: true },
 ]
 

@@ -1,6 +1,7 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useEffect, useState } from 'react'
+import { Scene01TheWait } from '../game/chapters/chapter01/scenes/scene01-the-wait/Scene01TheWait'
 import { TerrainPrototype } from '../world/TerrainPrototype'
 
 // Environment smoke test only: confirms React + R3F + Drei render. Not part of the game world.
@@ -13,12 +14,18 @@ export function App() {
   }, [])
 
   if (hash === '#terrain') return <TerrainPrototype />
+  if (hash === '#scene-01') return <Scene01TheWait />
 
   return (
     <>
-      <a href="#terrain" style={{ position: 'absolute', top: 12, left: 12, zIndex: 1, color: 'white', background: '#132037', padding: 10 }}>
-        Terrain prototype
-      </a>
+      <nav style={{ position: 'absolute', top: 12, left: 12, zIndex: 1, display: 'flex', gap: 8 }}>
+        <a href="#terrain" style={{ color: 'white', background: '#132037', padding: 10 }}>
+          Terrain prototype
+        </a>
+        <a href="#scene-01" style={{ color: 'white', background: '#132037', padding: 10 }}>
+          SC01 graybox
+        </a>
+      </nav>
       <Canvas camera={{ position: [6, 5, 8], fov: 50 }}>
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 10, 5]} intensity={1.2} />

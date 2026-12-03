@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scene 01 recording</title>
+    <style>
+      body {
+        max-width: 720px;
+        margin: 48px auto;
+        padding: 24px;
+        color: #e2e8f0;
+        background: #0f172a;
+        font: 16px system-ui, sans-serif;
+      }
+
+      button {
+        margin: 12px 8px 12px 0;
+        padding: 12px 18px;
+        color: white;
+        background: #123b70;
+        border: 1px solid #94a3b8;
+        border-radius: 6px;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Scene 01 recording</h1>
+    <p>Start recording and select only the October 73 browser tab in the sharing dialog.</p>
+    <button id="start" type="button">Start tab recording</button>
+    <button id="stop" type="button" disabled>Stop and save video</button>
+    <p id="status">Ready</p>
+    <script>
+      const startButton = document.querySelector('#start')
+      const stopButton = document.querySelector('#stop')
+      const status = document.querySelector('#status')
+      let stream
+      let recorder
+      let chunks = []
+
+      startButton.addEventListener('click', async () => {
+        try {
+          stream = await navigator.mediaDevices.getDisplayMedia({
+            video: { displaySurface: 'browser' },
+            audio: false,
+          })
+          chunks = []
+          recorder = new MediaRecorder(stream, { mimeType: 'video/webm' })
+          recorder.addEventListener('dataavailable', (event) => {
+            if (event.data.size) chunks.push(event.data)
+          })
+          recorder.addEventListener('stop', () => {
+            const blob = new Blob(chunks, { type: 'video/webm' })
+            const url = URL.createObjectURL(blob)
+            const download = document.createElement('a')
+            download.href = url
+            download.download = 'scene-01-full-walkthrough.webm'
+            download.click()
+            window.setTimeout(() => URL.revokeObjectURL(url), 10000)
+            stream.getTracks().forEach((track) => track.stop())
+            status.textContent = `Video saved (${(blob.size / 1024 / 1024).toFixed(1)} MB).`
+            startButton.disabled = false
+            stopButton.disabled = true
+          }, { once: true })
+          recorder.start(1000)
+          startButton.disabled = true
+          stopButton.disabled = false
+          status.textContent = 'Recording the selected browser tab.'
+        } catch (error) {
+          status.textContent = `Recording could not start: ${error.message}`
+          startButton.disabled = false
+          stopButton.disabled = true
+        }
+      })
+
+      stopButton.addEventListener('click', () => {
+        if (recorder?.state === 'recording') {
+          status.textContent = 'Finishing video...'
+          recorder.stop()
+        }
+      })
+    </script>
+  </body>
+</html>

@@ -25,10 +25,12 @@ import { loadRegionalTile, nearbyRegionalTiles, regionalTileKey } from './region
 import type { RegionalTile, RegionalTileId } from './regionalTiles'
 import { landmarkPositions, modernLandmarks } from './landmarks'
 import type { LandmarkPosition } from './landmarks'
+import { SCENE01_FAYID_ANCHOR } from './sceneSiteAnchors'
 
 type CameraRequest = { revision: number } & (
   | { mode: 'north' | 'perspective' | 'central' }
   | { mode: 'landmark'; position: [number, number, number] }
+  | { mode: 'scene-site'; position: [number, number, number] }
 )
 
 type TerrainReadout = { elevation: number | null; chunk: string | null; easting: number; northing: number }
@@ -78,6 +80,10 @@ function CameraView({
       const [x, y, z] = request.position
       orbit.target.set(x, y, z)
       camera.position.set(x + (full ? 12000 : 3000), y + (full ? 20000 : 3000), z + (full ? 23200 : 6000))
+    } else if (request.mode === 'scene-site' && full) {
+      const [x, y, z] = request.position
+      orbit.target.set(x, y, z)
+      camera.position.set(x + 260, y + 280, z + 340)
     } else if (request.mode === 'central' && full) {
       const { x, z } = utmToWorld(regionManifest.central.origin.easting, regionManifest.central.origin.northing)
       orbit.target.set(x - 4000, 0, z + 3200)
@@ -391,6 +397,24 @@ export function TerrainPrototype() {
       return { positions: [], error: reason instanceof Error ? reason.message : String(reason) }
     }
   }, [showLandmarks, showBlockout, heights, view, exaggeration])
+  const sceneFootprint = useMemo(() => {
+    if (!full || !showLandmarks || !landmarks) return null
+    const site = landmarks.positions.find(({ landmark }) => landmark.name === SCENE01_FAYID_ANCHOR.name)
+    if (!site) return null
+    const [x, markerY, z] = site.position
+    const groundY = markerY - Math.min(view.grid.spacingX, view.grid.spacingZ) * 2
+    const y = groundY + Math.max(2, 5 * exaggeration)
+    const west = x - 60
+    const east = x + 60
+    const north = z - 45
+    const south = z + 45
+    return new Float32Array([
+      west, y, north, east, y, north,
+      east, y, north, east, y, south,
+      east, y, south, west, y, south,
+      west, y, south, west, y, north,
+    ])
+  }, [full, showLandmarks, landmarks, view.grid, exaggeration])
   const scrub = useMemo(() => {
     if (!showScrub || !heights || surfaceData?.view !== viewName) return { instances: [], error: null }
     try {
@@ -559,6 +583,22 @@ export function TerrainPrototype() {
         {showLandmarks && (
           <small style={{ display: 'block' }}>Modern orientation only, not 1973 event locations. Marker height uses this view's base terrain and may differ from detail. Points outside this view or without terrain are omitted.</small>
         )}
+        {showLandmarks && full && landmarks?.positions.some(({ landmark }) => landmark.name === SCENE01_FAYID_ANCHOR.name) && (
+          <>
+            <button type="button" style={{ display: 'block', marginTop: 4 }} onClick={() => {
+              const site = landmarks.positions.find(({ landmark }) => landmark.name === SCENE01_FAYID_ANCHOR.name)
+              if (!site) return
+              const groundY = site.position[1] - Math.min(view.grid.spacingX, view.grid.spacingZ) * 2
+              setCameraMode('orbit')
+              setCameraRequest((previous) => ({
+                mode: 'scene-site',
+                position: [site.position[0], groundY, site.position[2]],
+                revision: previous.revision + 1,
+              }))
+            }}>Focus approximate SC01 area</button>
+            <small style={{ display: 'block' }}>Gold outline: approximate 120 × 90 m scene blockout around the Fayid locality reference, not a documented camp boundary.</small>
+          </>
+        )}
         <label style={{ display: 'block' }}>
           <input type="checkbox" checked={showBlockout} onChange={(event) => setShowBlockout(event.target.checked)} />
           Show Central Suez blockout markers
@@ -592,6 +632,11 @@ export function TerrainPrototype() {
         {(showLandmarks || showBlockout) && (
           <small style={{ display: 'block' }}>
             Abu Sultan Air Base vicinity: <a href="https://en.wikipedia.org/wiki/Abu_Sultan_Air_Base" style={{ color: '#b8dcff' }}>Wikipedia contributors</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" style={{ color: '#b8dcff' }}>CC BY-SA 4.0</a>.
+          </small>
+        )}
+        {showLandmarks && (
+          <small style={{ display: 'block' }}>
+            {SCENE01_FAYID_ANCHOR.name}: <a href={SCENE01_FAYID_ANCHOR.source} style={{ color: '#b8dcff' }}>GNS reference via Wikidata</a>. This locality point does not locate the military camp.
           </small>
         )}
         <p>
@@ -636,7 +681,7 @@ export function TerrainPrototype() {
         {showWaterColor && !waterMask && !waterMaskError && <p role="status">Loading modern water color...</p>}
         {showWaterGuides && !waterGuides && !waterError && <p role="status">Loading modern water guides...</p>}
         {!error && !heights && <p role="status">Loading elevation data...</p>}
-        <a href="#" style={{ color: '#b8dcff' }}>Back to the original test scene</a>
+        <a href="#scene-01" style={{ color: '#b8dcff' }}>Open Scene 01 reconstruction</a>
         <details>
           <summary>Data source and terms of use</summary>
           <small>
@@ -721,6 +766,14 @@ export function TerrainPrototype() {
             </group>
             <EnvironmentLayer instances={scrub.instances} />
             <group name="LandmarkLayer">
+              {sceneFootprint && (
+                <lineSegments name="SC01ApproximateFootprint">
+                  <bufferGeometry>
+                    <bufferAttribute attach="attributes-position" args={[sceneFootprint, 3]} />
+                  </bufferGeometry>
+                  <lineBasicMaterial color="#ffbf5b" />
+                </lineSegments>
+              )}
               {showBlockout && landmarks?.positions.filter(({ landmark }) => landmark.blockout).map(({ landmark, position }) => {
                 const markerHeight = full ? 4000 : 600
                 const markerRadius = full ? 300 : 45
