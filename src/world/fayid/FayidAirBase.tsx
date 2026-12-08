@@ -1,12 +1,7 @@
 import { Line } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import {
-  BufferGeometry,
-  Float32BufferAttribute,
-  Uint32BufferAttribute,
-  Vector3,
-} from 'three'
+import { MeshStandardMaterial, Vector3 } from 'three'
 import type { FayidFacility, FayidPoint, FayidRoute } from './FayidMasterplan'
 import { FayidAdminBuilding } from './FayidAdminBuilding'
 import { FayidBarracksBuilding } from './FayidBarracksBuilding'
@@ -28,95 +23,112 @@ import {
   FAYID_ZONES,
 } from './FayidMasterplan'
 import { isFayidPositionBlocked } from './FayidNavigation'
+import {
+  buildFayidConcreteJointGeometry,
+  buildFayidConcreteWearGeometry,
+  buildFayidPlanarSurfaceGeometry,
+  buildFayidRouteSurfaceGeometry,
+  createFayidSurfaceMaterials,
+  FAYID_SURFACE_STYLES,
+  type FayidSurfaceKind,
+} from './FayidSurfaceMaterials'
 
 export type FayidWorldOrigin = readonly [x: number, y: number, z: number]
 
 const defaultOrigin: FayidWorldOrigin = [0, 0, 0]
-
-function buildStripGeometry(points: readonly FayidPoint[], width: number, y: number): BufferGeometry {
-  if (points.length < 2 || !Number.isFinite(width) || width <= 0) {
-    throw new Error('Invalid Fayid route geometry.')
-  }
-  const halfWidth = width / 2
-  const left: FayidPoint[] = []
-  const right: FayidPoint[] = []
-
-  for (let index = 0; index < points.length; index++) {
-    const previous = points[Math.max(0, index - 1)]
-    const current = points[index]
-    const next = points[Math.min(points.length - 1, index + 1)]
-    const previousLength = Math.hypot(current[0] - previous[0], current[1] - previous[1])
-    const nextLength = Math.hypot(next[0] - current[0], next[1] - current[1])
-    if (index > 0 && previousLength === 0 || index < points.length - 1 && nextLength === 0) {
-      throw new Error('Fayid routes cannot contain duplicate points.')
-    }
-
-    const previousNormal: FayidPoint = index === 0
-      ? [0, 0]
-      : [-(current[1] - previous[1]) / previousLength, (current[0] - previous[0]) / previousLength]
-    const nextNormal: FayidPoint = index === points.length - 1
-      ? [0, 0]
-      : [-(next[1] - current[1]) / nextLength, (next[0] - current[0]) / nextLength]
-    const isEndpoint = index === 0 || index === points.length - 1
-    const sumX = isEndpoint ? (index === 0 ? nextNormal[0] : previousNormal[0]) : previousNormal[0] + nextNormal[0]
-    const sumZ = isEndpoint ? (index === 0 ? nextNormal[1] : previousNormal[1]) : previousNormal[1] + nextNormal[1]
-    const sumLength = Math.hypot(sumX, sumZ) || 1
-    const miterX = sumX / sumLength
-    const miterZ = sumZ / sumLength
-    const denominator = isEndpoint
-      ? 1
-      : Math.max(0.35, Math.abs(miterX * nextNormal[0] + miterZ * nextNormal[1]))
-    const miterLength = isEndpoint ? halfWidth : Math.min(halfWidth / denominator, halfWidth * 2.5)
-    left.push([current[0] + miterX * miterLength, current[1] + miterZ * miterLength])
-    right.push([current[0] - miterX * miterLength, current[1] - miterZ * miterLength])
-  }
-
-  const positions = new Float32Array(points.length * 6)
-  const indices = new Uint32Array((points.length - 1) * 6)
-  for (let index = 0; index < points.length; index++) {
-    const offset = index * 6
-    positions.set([left[index][0], y, left[index][1], right[index][0], y, right[index][1]], offset)
-    if (index < points.length - 1) {
-      const vertex = index * 2
-      const indexOffset = index * 6
-      indices.set([vertex, vertex + 2, vertex + 1, vertex + 1, vertex + 2, vertex + 3], indexOffset)
-    }
-  }
-
-  const geometry = new BufferGeometry()
-  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
-  geometry.setIndex(new Uint32BufferAttribute(indices, 1))
-  geometry.computeVertexNormals()
-  return geometry
+const taxiwayRoute: FayidRoute = {
+  id: 'TAXI-01',
+  name: 'Taxiway',
+  category: 'taxiway',
+  width: 18,
+  points: FAYID_TAXIWAY_POINTS,
 }
 
-function SurfaceStrip({ points, width, y, color }: {
-  points: readonly FayidPoint[]
-  width: number
+type FayidSurfaceMaterials = ReturnType<typeof createFayidSurfaceMaterials>
+type FayidSurfaceDetails = {
+  joints: MeshStandardMaterial
+  wear: MeshStandardMaterial
+}
+
+function SurfacePad({ name, center, size, y, kind, materials, details, seed, spacing = 6, joints = false, wear = false }: {
+  name: string
+  center: FayidPoint
+  size: readonly [width: number, depth: number]
   y: number
-  color: string
+  kind: FayidSurfaceKind
+  materials: FayidSurfaceMaterials
+  details: FayidSurfaceDetails
+  seed: number
+  spacing?: number
+  joints?: boolean
+  wear?: boolean
 }) {
-  const geometry = useMemo(() => buildStripGeometry(points, width, y), [points, width, y])
-  useEffect(() => () => geometry.dispose(), [geometry])
+  const [centerX, centerZ] = center
+  const [width, depth] = size
+  const geometry = useMemo(
+    () => buildFayidPlanarSurfaceGeometry(width, depth, [centerX, centerZ], kind, spacing),
+    [centerX, centerZ, kind, width, depth, spacing],
+  )
+  const jointGeometry = useMemo(
+    () => joints ? buildFayidConcreteJointGeometry(width, depth, seed) : null,
+    [joints, seed, width, depth],
+  )
+  const wearGeometry = useMemo(
+    () => wear ? buildFayidConcreteWearGeometry(width, depth, seed) : null,
+    [wear, seed, width, depth],
+  )
+  useEffect(() => () => {
+    geometry.dispose()
+    jointGeometry?.dispose()
+    wearGeometry?.dispose()
+  }, [geometry, jointGeometry, wearGeometry])
+
   return (
-    <mesh geometry={geometry} receiveShadow={false} castShadow={false}>
-      <meshStandardMaterial color={color} roughness={1} />
-    </mesh>
+    <group name={name} position={[center[0], y, center[1]]}>
+      <mesh name={`${name}-BASE`} geometry={geometry} material={materials[kind]} receiveShadow={false} castShadow={false} />
+      {jointGeometry && (
+        <mesh
+          name={`${name}-JOINTS`}
+          geometry={jointGeometry}
+          material={details.joints}
+          position={[0, 0.008, 0]}
+          receiveShadow={false}
+          castShadow={false}
+        />
+      )}
+      {wearGeometry && (
+        <mesh
+          name={`${name}-WEAR`}
+          geometry={wearGeometry}
+          material={details.wear}
+          position={[0, 0.012, 0]}
+          receiveShadow={false}
+          castShadow={false}
+        />
+      )}
+    </group>
   )
 }
 
-function RouteSurface({ route }: { route: FayidRoute }) {
-  const color = route.category === 'taxiway'
-    ? '#747a7c'
+function RouteSurface({ route, materials }: { route: FayidRoute; materials: FayidSurfaceMaterials }) {
+  const kind: FayidSurfaceKind = route.category === 'taxiway'
+    ? 'taxiway'
     : route.category === 'vehicle-road'
-      ? '#77736a'
-      : '#aaa18e'
+      ? 'vehicle-road'
+      : 'compacted-earth'
+  const y = route.category === 'taxiway' ? 0.12 : 0.14
+  const geometry = useMemo(
+    () => buildFayidRouteSurfaceGeometry(route.points, route.width, y, kind),
+    [kind, route, y],
+  )
+  useEffect(() => () => geometry.dispose(), [geometry])
   return (
-    <SurfaceStrip
-      points={route.points}
-      width={route.width}
-      y={route.category === 'taxiway' ? 0.11 : 0.14}
-      color={color}
+    <mesh
+      name={`${route.id}-SURFACE`}
+      geometry={geometry}
+      material={materials[kind]}
+      receiveShadow={false}
+      castShadow={false}
     />
   )
 }
@@ -124,6 +136,7 @@ function RouteSurface({ route }: { route: FayidRoute }) {
 function FlatSurface({ facility, color }: { facility: FayidFacility; color?: string }) {
   return (
     <mesh
+      name={facility.id}
       position={[facility.center[0], facility.height / 2, facility.center[1]]}
       rotation={[0, facility.rotation, 0]}
       receiveShadow={false}
@@ -135,15 +148,39 @@ function FlatSurface({ facility, color }: { facility: FayidFacility; color?: str
   )
 }
 
-function FacilityBlock({ facility, showCommsInterior, showAdminInterior, showWorkshopInterior, showHangarInterior }: {
+function FacilityBlock({ facility, showCommsInterior, showAdminInterior, showWorkshopInterior, showHangarInterior, surfaceMaterials, surfaceDetails }: {
   facility: FayidFacility
   showCommsInterior: boolean
   showAdminInterior: boolean
   showWorkshopInterior: boolean
   showHangarInterior: boolean
+  surfaceMaterials: FayidSurfaceMaterials
+  surfaceDetails: FayidSurfaceDetails
 }) {
   if (facility.id === 'RUNWAY-01' || facility.id === 'APRON-01' || facility.id === 'VEHICLE-01') {
-    return <FlatSurface facility={facility} />
+    const kind: FayidSurfaceKind = facility.id === 'RUNWAY-01'
+      ? 'runway'
+      : facility.id === 'APRON-01'
+        ? 'apron'
+        : 'compacted-earth'
+    return (
+      <>
+        <FlatSurface facility={facility} color={FAYID_SURFACE_STYLES[kind].color} />
+        <SurfacePad
+          name={`${facility.id}-SURFACE`}
+          center={facility.center}
+          size={facility.footprint}
+          y={facility.height + 0.006}
+          kind={kind}
+          materials={surfaceMaterials}
+          details={surfaceDetails}
+          seed={facility.id.length * 43}
+          spacing={facility.id === 'RUNWAY-01' ? 8 : 5}
+          joints={facility.id === 'APRON-01'}
+          wear={facility.id === 'APRON-01'}
+        />
+      </>
+    )
   }
 
   if (facility.id === 'ADMIN-01') {
@@ -216,6 +253,128 @@ function FacilityBlock({ facility, showCommsInterior, showAdminInterior, showWor
   )
 }
 
+function RunwayShoulders({ materials, details }: {
+  materials: FayidSurfaceMaterials
+  details: FayidSurfaceDetails
+}) {
+  const shoulders = [
+    { id: 'RUNWAY-01-GRAVEL-NORTH', center: [-250, -129.5] as const, size: [750, 4] as const },
+    { id: 'RUNWAY-01-GRAVEL-SOUTH-WEST', center: [-342.5, -70.5] as const, size: [565, 4] as const },
+    { id: 'RUNWAY-01-GRAVEL-SOUTH-EAST', center: [42.5, -70.5] as const, size: [165, 4] as const },
+  ]
+  return (
+    <group name="RUNWAY-01-GRAVEL-SHOULDERS">
+      {shoulders.map((shoulder, index) => (
+        <SurfacePad
+          key={shoulder.id}
+          name={shoulder.id}
+          center={shoulder.center}
+          size={shoulder.size}
+          y={0.006}
+          kind="gravel"
+          materials={materials}
+          details={details}
+          seed={700 + index * 31}
+          spacing={7}
+        />
+      ))}
+    </group>
+  )
+}
+
+function FoundationSurfaces({ materials, details }: {
+  materials: FayidSurfaceMaterials
+  details: FayidSurfaceDetails
+}) {
+  return (
+    <group name="FAYID-BUILDING-FOUNDATION-SURFACES">
+      {FAYID_FACILITIES
+        .filter((facility) => facility.category === 'building' || facility.id === 'GUARD-01')
+        .map((facility) => (
+          <SurfacePad
+            key={facility.id}
+            name={`${facility.id}-FOUNDATION-SURFACE`}
+            center={facility.center}
+            size={[facility.footprint[0] + 0.8, facility.footprint[1] + 0.8]}
+            y={0.045}
+            kind="foundation"
+            materials={materials}
+            details={details}
+            seed={facility.id.length * 67}
+            spacing={3}
+          />
+        ))}
+    </group>
+  )
+}
+
+function ServiceSurfacePads({ materials, details }: {
+  materials: FayidSurfaceMaterials
+  details: FayidSurfaceDetails
+}) {
+  const pads: {
+    id: string
+    center: FayidPoint
+    size: readonly [width: number, depth: number]
+    y: number
+    kind: FayidSurfaceKind
+    joints: boolean
+    wear: boolean
+  }[] = [
+    {
+      id: 'HANGAR-01-AIRCRAFT-APRON-CONNECTOR-SURFACE',
+      center: [321.25, -80],
+      size: [22.5, 34],
+      y: 0.126,
+      kind: 'maintenance',
+      joints: true,
+      wear: true,
+    },
+    {
+      id: 'WORKSHOP-01-SERVICE-APRON-SURFACE',
+      center: [420, -26],
+      size: [8, 6],
+      y: 0.156,
+      kind: 'maintenance',
+      joints: true,
+      wear: true,
+    },
+    {
+      id: 'STORE-01-LOADING-PAD-SURFACE',
+      center: [200, 116.95],
+      size: [4.8, 3.9],
+      y: 0.156,
+      kind: 'maintenance',
+      joints: true,
+      wear: false,
+    },
+    {
+      id: 'MESS-01-ENTRY-COURTYARD-SURFACE',
+      center: [-231.5, 270],
+      size: [5, 4.8],
+      y: 0.156,
+      kind: 'courtyard',
+      joints: true,
+      wear: false,
+    },
+  ]
+  return (
+    <group name="FAYID-SERVICE-AND-MAINTENANCE-SURFACES">
+      {pads.map((pad, index) => (
+        <SurfacePad
+          key={pad.id}
+          {...pad}
+          name={pad.id}
+          materials={materials}
+          details={details}
+          seed={900 + index * 47}
+          spacing={2.5}
+        />
+      ))}
+    </group>
+  )
+}
+
 function ZoneOutline({ zone }: { zone: (typeof FAYID_ZONES)[number] }) {
   const { minX, maxX, minZ, maxZ } = zone.bounds
   const points: [number, number, number][] = [
@@ -276,6 +435,23 @@ export function FayidAirBase({
   showWorkshopInterior?: boolean
   showHangarInterior?: boolean
 }) {
+  const surfaceMaterials = useMemo(() => createFayidSurfaceMaterials(), [])
+  const surfaceDetails = useMemo<FayidSurfaceDetails>(() => ({
+    joints: new MeshStandardMaterial({ color: '#656660', roughness: 1 }),
+    wear: new MeshStandardMaterial({
+      color: '#4e4e49',
+      roughness: 1,
+      transparent: true,
+      opacity: 0.2,
+      depthWrite: false,
+    }),
+  }), [])
+  useEffect(() => () => {
+    Object.values(surfaceMaterials).forEach((material) => material.dispose())
+    surfaceDetails.joints.dispose()
+    surfaceDetails.wear.dispose()
+  }, [surfaceDetails, surfaceMaterials])
+
   const envelope = [
     [-600, 0.16, -450],
     [600, 0.16, -450],
@@ -292,8 +468,20 @@ export function FayidAirBase({
         receiveShadow={false}
       >
         <boxGeometry args={[1250, 0.16, 920]} />
-        <meshStandardMaterial color="#9b927e" roughness={1} />
+        <meshStandardMaterial color={FAYID_SURFACE_STYLES['loose-sand'].color} roughness={1} />
       </mesh>
+      <SurfacePad
+        name="GROUND-PLANE-LOOSE-SAND"
+        center={[-25, 0]}
+        size={[1250, 920]}
+        y={0.004}
+        kind="loose-sand"
+        materials={surfaceMaterials}
+        details={surfaceDetails}
+        seed={1}
+        spacing={8}
+      />
+      <RunwayShoulders materials={surfaceMaterials} details={surfaceDetails} />
       {FAYID_ZONES.map((zone) => <ZoneOutline key={zone.id} zone={zone} />)}
       <Line points={envelope} color="#e5d6b3" lineWidth={1} />
       <Perimeter />
@@ -306,10 +494,21 @@ export function FayidAirBase({
           footprint: [180, 170],
           height: 0.025,
           rotation: 0,
-          color: '#aaa18e',
+          color: FAYID_SURFACE_STYLES['compacted-earth'].color,
           collidable: false,
         }}
-        color="#a8a08c"
+        color={FAYID_SURFACE_STYLES['compacted-earth'].color}
+      />
+      <SurfacePad
+        name="PERSONNEL-ZONE-COMPACTED-EARTH"
+        center={[-270, 230]}
+        size={[180, 170]}
+        y={0.029}
+        kind="compacted-earth"
+        materials={surfaceMaterials}
+        details={surfaceDetails}
+        seed={211}
+        spacing={8}
       />
       <FlatSurface
         facility={{
@@ -320,14 +519,28 @@ export function FayidAirBase({
           footprint: [100, 55],
           height: 0.035,
           rotation: 0,
-          color: '#b3a78e',
+          color: FAYID_SURFACE_STYLES.courtyard.color,
           collidable: false,
         }}
-        color="#b3a78e"
+        color={FAYID_SURFACE_STYLES.courtyard.color}
       />
+      <SurfacePad
+        name="ADMIN-PLAZA-COURTYARD"
+        center={[30, 130]}
+        size={[100, 55]}
+        y={0.039}
+        kind="courtyard"
+        materials={surfaceMaterials}
+        details={surfaceDetails}
+        seed={307}
+        spacing={5}
+        joints
+      />
+      <FoundationSurfaces materials={surfaceMaterials} details={surfaceDetails} />
       {FAYID_ROUTES.filter((route) => route.category !== 'taxiway')
-        .map((route) => <RouteSurface key={route.id} route={route} />)}
-      <SurfaceStrip points={FAYID_TAXIWAY_POINTS} width={18} y={0.12} color="#747a7c" />
+        .map((route) => <RouteSurface key={route.id} route={route} materials={surfaceMaterials} />)}
+      <RouteSurface route={taxiwayRoute} materials={surfaceMaterials} />
+      <ServiceSurfacePads materials={surfaceMaterials} details={surfaceDetails} />
       {FAYID_FACILITIES.map((facility) => (
         <FacilityBlock
           key={facility.id}
@@ -336,6 +549,8 @@ export function FayidAirBase({
           showAdminInterior={showAdminInterior}
           showWorkshopInterior={showWorkshopInterior}
           showHangarInterior={showHangarInterior}
+          surfaceMaterials={surfaceMaterials}
+          surfaceDetails={surfaceDetails}
         />
       ))}
       <group name="PLANNING-ORIENTATION-01" position={[0, 0.1, 0]}>

@@ -2,6 +2,8 @@
 
 Every imported or created asset needs a row before use. Do not add assets without checking license, redistribution rights and attribution requirements.
 
+The Fayid-specific environment assets are tracked in the [Fayid Air Base Asset Register](world/fayid/FAYID_ASSET_REGISTER.md).
+
 | File | Creator / source | License | Download date | Modifications | Target use | Approx. size | Evidence type (historical evidence / artistic reconstruction) |
 |---|---|---|---|---|---|---|---|
 | `public/assets/textures/scene01/dirt_aerial_03_diff_2k.jpg`; `public/assets/textures/scene01/dirt_aerial_03_nor_gl_2k.jpg`; `public/assets/textures/scene01/dirt_aerial_03_rough_2k.jpg` | Rob Tuytel / [Poly Haven — Dirt Aerial 03](https://polyhaven.com/a/dirt_aerial_03) | CC0 | 2026-12-03 | Unmodified 2K diffuse, OpenGL normal and roughness maps; source tile is 25 m wide | SC01 dry-ground PBR material | About 3.2 MB total | Generic artistic reconstruction; not evidence of Fayid or 1967 ground conditions |
