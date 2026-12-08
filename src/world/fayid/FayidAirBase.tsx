@@ -135,13 +135,19 @@ function FlatSurface({ facility, color }: { facility: FayidFacility; color?: str
   )
 }
 
-function FacilityBlock({ facility }: { facility: FayidFacility }) {
+function FacilityBlock({ facility, showCommsInterior, showAdminInterior, showWorkshopInterior, showHangarInterior }: {
+  facility: FayidFacility
+  showCommsInterior: boolean
+  showAdminInterior: boolean
+  showWorkshopInterior: boolean
+  showHangarInterior: boolean
+}) {
   if (facility.id === 'RUNWAY-01' || facility.id === 'APRON-01' || facility.id === 'VEHICLE-01') {
     return <FlatSurface facility={facility} />
   }
 
   if (facility.id === 'ADMIN-01') {
-    return <FayidAdminBuilding facility={facility} />
+    return <FayidAdminBuilding facility={facility} showInterior={showAdminInterior} />
   }
 
   if (facility.id === 'BARRACK-01') {
@@ -149,7 +155,7 @@ function FacilityBlock({ facility }: { facility: FayidFacility }) {
   }
 
   if (facility.id === 'COMMS-01') {
-    return <FayidCommsBuilding facility={facility} />
+    return <FayidCommsBuilding facility={facility} showInterior={showCommsInterior} />
   }
 
   if (facility.id === 'CONTROL-01') {
@@ -157,11 +163,11 @@ function FacilityBlock({ facility }: { facility: FayidFacility }) {
   }
 
   if (facility.id === 'HANGAR-01') {
-    return <FayidHangarBuilding facility={facility} />
+    return <FayidHangarBuilding facility={facility} showInterior={showHangarInterior} />
   }
 
   if (facility.id === 'WORKSHOP-01') {
-    return <FayidWorkshopBuilding facility={facility} />
+    return <FayidWorkshopBuilding facility={facility} showInterior={showWorkshopInterior} />
   }
 
   if (facility.id === 'STORE-01') {
@@ -257,7 +263,19 @@ function Perimeter() {
   )
 }
 
-export function FayidAirBase({ origin = defaultOrigin }: { origin?: FayidWorldOrigin }) {
+export function FayidAirBase({
+  origin = defaultOrigin,
+  showCommsInterior = false,
+  showAdminInterior = false,
+  showWorkshopInterior = false,
+  showHangarInterior = false,
+}: {
+  origin?: FayidWorldOrigin
+  showCommsInterior?: boolean
+  showAdminInterior?: boolean
+  showWorkshopInterior?: boolean
+  showHangarInterior?: boolean
+}) {
   const envelope = [
     [-600, 0.16, -450],
     [600, 0.16, -450],
@@ -310,7 +328,16 @@ export function FayidAirBase({ origin = defaultOrigin }: { origin?: FayidWorldOr
       {FAYID_ROUTES.filter((route) => route.category !== 'taxiway')
         .map((route) => <RouteSurface key={route.id} route={route} />)}
       <SurfaceStrip points={FAYID_TAXIWAY_POINTS} width={18} y={0.12} color="#747a7c" />
-      {FAYID_FACILITIES.map((facility) => <FacilityBlock key={facility.id} facility={facility} />)}
+      {FAYID_FACILITIES.map((facility) => (
+        <FacilityBlock
+          key={facility.id}
+          facility={facility}
+          showCommsInterior={showCommsInterior}
+          showAdminInterior={showAdminInterior}
+          showWorkshopInterior={showWorkshopInterior}
+          showHangarInterior={showHangarInterior}
+        />
+      ))}
       <group name="PLANNING-ORIENTATION-01" position={[0, 0.1, 0]}>
         <axesHelper args={[80]} />
       </group>

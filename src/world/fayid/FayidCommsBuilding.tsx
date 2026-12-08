@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { MeshStandardMaterial } from 'three'
 import type { FayidFacility } from './FayidMasterplan'
+import { FayidCommsInterior } from './FayidCommsInterior'
 
 type WallAxis = 'x' | 'z'
 type Opening = {
@@ -70,17 +71,19 @@ function getWallPanels(length: number, bottom: number, top: number, openings: re
   return panels
 }
 
-function Box({ name, position, size, material }: {
+function Box({ name, position, size, material, visible = true }: {
   name?: string
   position: [number, number, number]
   size: [number, number, number]
   material: MeshStandardMaterial
+  visible?: boolean
 }) {
   return (
     <mesh
       name={name}
       position={position}
       material={material}
+      visible={visible}
       castShadow={false}
       receiveShadow={false}
     >
@@ -111,12 +114,13 @@ function FaceDetail({ axis, along, y, width, height, depth, normal, wallThicknes
   return <Box position={position} size={size} material={material} />
 }
 
-function OpeningDetail({ axis, opening, normal, wallThickness, materials }: {
+function OpeningDetail({ axis, opening, normal, wallThickness, materials, doorOpen }: {
   axis: WallAxis
   opening: Opening
   normal: number
   wallThickness: number
   materials: Materials
+  doorOpen: boolean
 }) {
   const height = opening.top - opening.bottom
   const centerY = (opening.bottom + opening.top) / 2
@@ -146,15 +150,24 @@ function OpeningDetail({ axis, opening, normal, wallThickness, materials }: {
 
   if (opening.kind === 'door') {
     const frame = 0.075
+    const doorLeafRotation = doorOpen
+      ? (axis === 'z' ? -normal : normal) * Math.PI / 2
+      : 0
+    const leafCenter = opening.width / 2
     return (
       <group position={axis === 'x' ? [opening.center, 0, 0] : [0, 0, opening.center]}>
         {[-1, 1].map((side) => (
           <FaceDetail key={side} axis={axis} along={side * (opening.width / 2 - frame / 2)} y={centerY} width={frame} height={height} depth={0.09} normal={normal} wallThickness={wallThickness} material={materials.frame} />
         ))}
         <FaceDetail axis={axis} along={0} y={opening.top - frame / 2} width={opening.width} height={frame} depth={0.09} normal={normal} wallThickness={wallThickness} material={materials.frame} />
-        <FaceDetail axis={axis} along={0} y={opening.bottom + (height - 0.14) / 2} width={opening.width - frame * 2} height={height - 0.14} depth={0.07} normal={normal} wallThickness={wallThickness} inset={0.01} material={materials.door} />
-        <FaceDetail axis={axis} along={0} y={opening.bottom + 0.72} width={opening.width - 0.2} height={0.04} depth={0.035} normal={normal} wallThickness={wallThickness} inset={0.06} material={materials.frame} />
-        <FaceDetail axis={axis} along={opening.width * 0.24} y={opening.bottom + 1.08} width={0.035} height={0.13} depth={0.04} normal={normal} wallThickness={wallThickness} inset={0.06} material={materials.metal} />
+        <group
+          position={axis === 'x' ? [-opening.width / 2, 0, 0] : [0, 0, -opening.width / 2]}
+          rotation={[0, doorLeafRotation, 0]}
+        >
+          <FaceDetail axis={axis} along={leafCenter} y={opening.bottom + (height - 0.14) / 2} width={opening.width - frame * 2} height={height - 0.14} depth={0.07} normal={normal} wallThickness={wallThickness} inset={0.01} material={materials.door} />
+          <FaceDetail axis={axis} along={leafCenter} y={opening.bottom + 0.72} width={opening.width - 0.2} height={0.04} depth={0.035} normal={normal} wallThickness={wallThickness} inset={0.06} material={materials.frame} />
+          <FaceDetail axis={axis} along={leafCenter + opening.width * 0.24} y={opening.bottom + 1.08} width={0.035} height={0.13} depth={0.04} normal={normal} wallThickness={wallThickness} inset={0.06} material={materials.metal} />
+        </group>
       </group>
     )
   }
@@ -176,7 +189,7 @@ function OpeningDetail({ axis, opening, normal, wallThickness, materials }: {
   )
 }
 
-function ExteriorWall({ axis, length, thickness, center, normal, openings, bottom, top, materials }: {
+function ExteriorWall({ axis, length, thickness, center, normal, openings, bottom, top, materials, doorOpen = false }: {
   axis: WallAxis
   length: number
   thickness: number
@@ -186,6 +199,7 @@ function ExteriorWall({ axis, length, thickness, center, normal, openings, botto
   bottom: number
   top: number
   materials: Materials
+  doorOpen?: boolean
 }) {
   const panels = getWallPanels(length, bottom, top, openings)
   return (
@@ -201,13 +215,16 @@ function ExteriorWall({ axis, length, thickness, center, normal, openings, botto
         return <Box key={`${panel.center}-${index}`} position={position} size={size} material={materials.plaster} />
       })}
       {openings.map((opening, index) => (
-        <OpeningDetail key={`${opening.kind}-${index}`} axis={axis} opening={opening} normal={normal} wallThickness={thickness} materials={materials} />
+        <OpeningDetail key={`${opening.kind}-${index}`} axis={axis} opening={opening} normal={normal} wallThickness={thickness} materials={materials} doorOpen={doorOpen} />
       ))}
     </group>
   )
 }
 
-export function FayidCommsBuilding({ facility }: { facility: FayidFacility }) {
+export function FayidCommsBuilding({ facility, showInterior = false }: {
+  facility: FayidFacility
+  showInterior?: boolean
+}) {
   const materials = useMemo(() => createMaterials(), [])
   useEffect(() => () => Object.values(materials).forEach((material) => material.dispose()), [materials])
 
@@ -264,6 +281,7 @@ export function FayidCommsBuilding({ facility }: { facility: FayidFacility }) {
         bottom={foundationHeight}
         top={wallTop}
         materials={materials}
+        doorOpen={showInterior}
       />
       <ExteriorWall
         axis="z"
@@ -295,6 +313,7 @@ export function FayidCommsBuilding({ facility }: { facility: FayidFacility }) {
         position={[0, wallTop + 0.02, 0]}
         size={[width - wallThickness * 2, 0.12, depth - wallThickness * 2]}
         material={materials.roof}
+        visible={!showInterior}
       />
       {([
         { name: 'NORTH', x: 0, z: -depth / 2 + wallThickness / 2, size: [width, 0.38, wallThickness] },
@@ -308,6 +327,7 @@ export function FayidCommsBuilding({ facility }: { facility: FayidFacility }) {
           position={[x, facility.height - 0.19, z]}
           size={[...size]}
           material={materials.plaster}
+          visible={!showInterior}
         />
       ))}
 
@@ -346,6 +366,8 @@ export function FayidCommsBuilding({ facility }: { facility: FayidFacility }) {
           material={materials.serviceBox}
         />
       </group>
+
+      <FayidCommsInterior visible={showInterior} />
 
       <Box
         name="COMMS-01-BASE-WEATHERING"

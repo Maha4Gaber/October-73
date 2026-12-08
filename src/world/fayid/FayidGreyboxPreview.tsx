@@ -17,12 +17,28 @@ const COMMS_REVIEW_VIEWS = [
   { id: 'comms-three-quarter', label: 'Three-quarter', position: [71, 10, 138] as const, target: [80, 1.7, 125] as const },
   { id: 'comms-eye-level', label: 'Player eye level', position: [70, 1.65, 125] as const, target: [77, 1.65, 125] as const },
 ] as const
+const COMMS_INTERIOR_ROOM_VIEWS = [
+  { id: 'comms-interior-radio', label: 'Radio operations room', position: [78, 8.5, 128] as const, target: [78.35, 0.35, 125] as const },
+  { id: 'comms-interior-power', label: 'Power and cable room', position: [82.6, 8.5, 121.8] as const, target: [82.65, 0.35, 125] as const },
+] as const
+const ADMIN_INTERIOR_ROOM_VIEWS = [
+  { id: 'admin-interior-reception', label: 'Entrance and reception', position: [34.5, 10, 98] as const, target: [33.2, 0.5, 94.3] as const },
+  { id: 'admin-interior-office', label: 'Administrative office', position: [34, 10, 94] as const, target: [33.2, 0.5, 90] as const },
+  { id: 'admin-interior-officer', label: "Officer's office", position: [34, 10, 89.5] as const, target: [33.2, 0.5, 85.7] as const },
+  { id: 'admin-interior-meeting', label: 'Meeting room', position: [27, 11, 92] as const, target: [22.7, 0.5, 87.3] as const },
+  { id: 'admin-interior-records', label: 'Records and storage', position: [41.5, 9.5, 88] as const, target: [40.1, 0.5, 85.7] as const },
+] as const
 const HANGAR_REVIEW_VIEWS = [
   { id: 'hangar-front', label: 'Front', position: [300, 13, -80] as const, target: [332.5, 5.2, -80] as const },
   { id: 'hangar-side', label: 'Side', position: [360, 13, -36] as const, target: [360, 5.2, -66] as const },
   { id: 'hangar-rear', label: 'Rear', position: [422, 13, -80] as const, target: [387.5, 5.2, -80] as const },
   { id: 'hangar-three-quarter', label: 'Three-quarter', position: [300, 18, -46] as const, target: [332.5, 5.2, -80] as const },
   { id: 'hangar-eye-level', label: 'Player eye level', position: [299, 1.65, -80] as const, target: [327, 1.65, -80] as const },
+] as const
+const HANGAR_INTERIOR_ROOM_VIEWS = [
+  { id: 'hangar-interior-main', label: 'Main hangar floor', position: [328, 18, -80] as const, target: [354, 3, -80] as const },
+  { id: 'hangar-interior-maintenance', label: 'Maintenance bay', position: [380.5, 5.2, -72.6] as const, target: [384, 1.4, -70] as const },
+  { id: 'hangar-interior-store', label: 'Tool and parts store', position: [379.5, 5.2, -84] as const, target: [384, 1.4, -90] as const },
 ] as const
 const CONTROL_REVIEW_VIEWS = [
   { id: 'control-front', label: 'Front', position: [250, 7, -25] as const, target: [250, 2.4, -5] as const },
@@ -37,6 +53,10 @@ const WORKSHOP_REVIEW_VIEWS = [
   { id: 'workshop-rear', label: 'Rear', position: [420, 10, -85] as const, target: [420, 2, -35] as const },
   { id: 'workshop-three-quarter', label: 'Three-quarter', position: [395, 13, 5] as const, target: [420, 2, -35] as const },
   { id: 'workshop-eye-level', label: 'Player eye level', position: [420, 1.65, 3] as const, target: [420, 1.65, -35] as const },
+] as const
+const WORKSHOP_INTERIOR_ROOM_VIEWS = [
+  { id: 'workshop-interior-bay', label: 'Maintenance workshop bay', position: [427, 8, -30] as const, target: [423, 0.8, -35] as const },
+  { id: 'workshop-interior-store', label: 'Tool and parts store', position: [412, 7, -30] as const, target: [412, 0.8, -35] as const },
 ] as const
 const STORE_REVIEW_VIEWS = [
   { id: 'store-front', label: 'Front', position: [200, 8, 134] as const, target: [200, 2.2, 110] as const },
@@ -70,9 +90,13 @@ const BARRACK_REVIEW_VIEWS = [
 type BuildingReviewView =
   | (typeof ADMIN_REVIEW_VIEWS)[number]['id']
   | (typeof COMMS_REVIEW_VIEWS)[number]['id']
+  | (typeof COMMS_INTERIOR_ROOM_VIEWS)[number]['id']
+  | (typeof ADMIN_INTERIOR_ROOM_VIEWS)[number]['id']
   | (typeof HANGAR_REVIEW_VIEWS)[number]['id']
+  | (typeof HANGAR_INTERIOR_ROOM_VIEWS)[number]['id']
   | (typeof CONTROL_REVIEW_VIEWS)[number]['id']
   | (typeof WORKSHOP_REVIEW_VIEWS)[number]['id']
+  | (typeof WORKSHOP_INTERIOR_ROOM_VIEWS)[number]['id']
   | (typeof STORE_REVIEW_VIEWS)[number]['id']
   | (typeof CLINIC_REVIEW_VIEWS)[number]['id']
   | (typeof MESS_REVIEW_VIEWS)[number]['id']
@@ -93,9 +117,13 @@ const REVIEW_BUILDINGS = [
 const ALL_REVIEW_VIEWS = [
   ...ADMIN_REVIEW_VIEWS,
   ...COMMS_REVIEW_VIEWS,
+  ...COMMS_INTERIOR_ROOM_VIEWS,
+  ...ADMIN_INTERIOR_ROOM_VIEWS,
   ...HANGAR_REVIEW_VIEWS,
+  ...HANGAR_INTERIOR_ROOM_VIEWS,
   ...CONTROL_REVIEW_VIEWS,
   ...WORKSHOP_REVIEW_VIEWS,
+  ...WORKSHOP_INTERIOR_ROOM_VIEWS,
   ...STORE_REVIEW_VIEWS,
   ...CLINIC_REVIEW_VIEWS,
   ...MESS_REVIEW_VIEWS,
@@ -124,6 +152,10 @@ export function FayidGreyboxPreview() {
   const [reviewMenuOpen, setReviewMenuOpen] = useState(false)
   const [selectedBuildingId, setSelectedBuildingId] = useState('')
   const selectedBuilding = REVIEW_BUILDINGS.find(({ id }) => id === selectedBuildingId)
+  const isCommsInteriorView = COMMS_INTERIOR_ROOM_VIEWS.some(({ id }) => id === buildingView)
+  const isAdminInteriorView = ADMIN_INTERIOR_ROOM_VIEWS.some(({ id }) => id === buildingView)
+  const isWorkshopInteriorView = WORKSHOP_INTERIOR_ROOM_VIEWS.some(({ id }) => id === buildingView)
+  const isHangarInteriorView = HANGAR_INTERIOR_ROOM_VIEWS.some(({ id }) => id === buildingView)
 
   return (
     <main style={{ position: 'relative', width: '100%', height: '100%', background: '#101820' }}>
@@ -225,6 +257,82 @@ export function FayidGreyboxPreview() {
                   Whole base
                 </button>
               </div>
+              {selectedBuildingId === 'COMMS-01' && (
+                <>
+                  <h2 style={{ fontSize: 13, margin: '12px 0 4px' }}>Interior rooms</h2>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 4 }}>
+                    {COMMS_INTERIOR_ROOM_VIEWS.map(({ id, label }) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => {
+                          setCameraMode('orbit')
+                          setBuildingView(id)
+                        }}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+              {selectedBuildingId === 'ADMIN-01' && (
+                <>
+                  <h2 style={{ fontSize: 13, margin: '12px 0 4px' }}>Interior rooms</h2>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 4 }}>
+                    {ADMIN_INTERIOR_ROOM_VIEWS.map(({ id, label }) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => {
+                          setCameraMode('orbit')
+                          setBuildingView(id)
+                        }}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+              {selectedBuildingId === 'WORKSHOP-01' && (
+                <>
+                  <h2 style={{ fontSize: 13, margin: '12px 0 4px' }}>Interior rooms</h2>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 4 }}>
+                    {WORKSHOP_INTERIOR_ROOM_VIEWS.map(({ id, label }) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => {
+                          setCameraMode('orbit')
+                          setBuildingView(id)
+                        }}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+              {selectedBuildingId === 'HANGAR-01' && (
+                <>
+                  <h2 style={{ fontSize: 13, margin: '12px 0 4px' }}>Interior rooms</h2>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 4 }}>
+                    {HANGAR_INTERIOR_ROOM_VIEWS.map(({ id, label }) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => {
+                          setCameraMode('orbit')
+                          setBuildingView(id)
+                        }}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
             </>
           )}
 
@@ -253,7 +361,12 @@ export function FayidGreyboxPreview() {
         <color attach="background" args={['#8e9ba0']} />
         <ambientLight intensity={0.8} />
         <directionalLight position={[-300, 700, -250]} intensity={1.1} />
-        <FayidAirBase />
+        <FayidAirBase
+          showCommsInterior={cameraMode === 'walk' || isCommsInteriorView}
+          showAdminInterior={cameraMode === 'walk' || isAdminInteriorView}
+          showWorkshopInterior={cameraMode === 'walk' || isWorkshopInteriorView}
+          showHangarInterior={cameraMode === 'walk' || isHangarInteriorView}
+        />
         <BuildingReviewCamera view={buildingView} />
         {cameraMode === 'orbit' && !buildingView
           ? <OrbitControls

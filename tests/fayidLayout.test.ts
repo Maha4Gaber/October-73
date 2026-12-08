@@ -12,6 +12,16 @@ import {
   pointInsideFayidFootprint,
 } from '../src/world/fayid/FayidMasterplan'
 import { FAYID_PLAYER_RADIUS, isFayidPositionBlocked } from '../src/world/fayid/FayidNavigation'
+import {
+  FAYID_ADMIN_INTERIOR_LAYOUT,
+  getFayidAdminWallSegments,
+} from '../src/world/fayid/FayidAdminInteriorLayout'
+import { FAYID_COMMS_INTERIOR_LAYOUT } from '../src/world/fayid/FayidCommsInteriorLayout'
+import {
+  FAYID_HANGAR_INTERIOR_LAYOUT,
+  getFayidHangarWallSegments,
+} from '../src/world/fayid/FayidHangarInteriorLayout'
+import { FAYID_WORKSHOP_INTERIOR_LAYOUT } from '../src/world/fayid/FayidWorkshopInteriorLayout'
 
 describe('Fayid greybox layout', () => {
   it('defines every required principal facility with a unique ID', () => {
@@ -98,7 +108,7 @@ describe('Fayid greybox layout', () => {
     const administration = getFayidFacility('ADMIN-01')
     expect(administration).toBeDefined()
     if (!administration) throw new Error('ADMIN-01 is missing.')
-    expect(isFayidPositionBlocked(administration.center[0], administration.center[1])).toBe(true)
+    expect(isFayidPositionBlocked(administration.center[0], administration.center[1])).toBe(false)
   })
 
   it('preserves the approved ADMIN-01 position, footprint, height, and exterior collision', () => {
@@ -110,11 +120,66 @@ describe('Fayid greybox layout', () => {
     expect(administration.footprint).toEqual([24, 14])
     expect(administration.height).toBe(3.8)
     expect(administration.collidable).toBe(true)
-    expect(isFayidPositionBlocked(30, 90)).toBe(true)
+    expect(isFayidPositionBlocked(30, 90)).toBe(false)
     expect(isFayidPositionBlocked(30, 97.5)).toBe(false)
   })
 
-  it('preserves the approved HANGAR-01 position, footprint, height, and exterior collision', () => {
+  it('fits ADMIN-01 rooms inside the approved footprint and provides connecting doorways', () => {
+    const { floor, rooms, doors, walls } = FAYID_ADMIN_INTERIOR_LAYOUT
+    for (const room of rooms) {
+      expect(room.center[0] - room.size[0] / 2).toBeGreaterThanOrEqual(floor.minX)
+      expect(room.center[0] + room.size[0] / 2).toBeLessThanOrEqual(floor.maxX)
+      expect(room.center[1] - room.size[1] / 2).toBeGreaterThanOrEqual(floor.minZ)
+      expect(room.center[1] + room.size[1] / 2).toBeLessThanOrEqual(floor.maxZ)
+    }
+
+    expect(rooms.map(({ id }) => id)).toEqual([
+      'entrance-reception',
+      'administrative-office',
+      'officers-office',
+      'meeting-room',
+      'records-storage',
+    ])
+    expect(doors).toHaveLength(6)
+    for (const door of doors) {
+      const wall = walls.find(({ axis, center, openings }) =>
+        openings.some((opening) => opening.width === door.width && (
+          axis === 'z'
+            ? Math.abs(center[0] - door.center[0]) < 0.001 && Math.abs(center[1] + opening.center - door.center[1]) < 0.001
+            : Math.abs(center[1] - door.center[1]) < 0.001 && Math.abs(center[0] + opening.center - door.center[0]) < 0.001
+        )),
+      )
+      expect(wall, `${door.from} should connect to ${door.to}`).toBeDefined()
+    }
+    expect(getFayidAdminWallSegments(walls[0])).toHaveLength(4)
+  })
+
+  it('allows ADMIN-01 entrance and interior routes while blocking walls and furniture', () => {
+    const trace = (start: readonly [number, number], end: readonly [number, number]) => {
+      const distance = Math.hypot(end[0] - start[0], end[1] - start[1])
+      const steps = Math.ceil(distance / 0.1)
+      for (let index = 0; index <= steps; index++) {
+        const progress = index / steps
+        const x = start[0] + (end[0] - start[0]) * progress
+        const z = start[1] + (end[1] - start[1]) * progress
+        expect(isFayidPositionBlocked(x, z), `ADMIN-01 route blocked at (${x}, ${z})`).toBe(false)
+      }
+    }
+
+    trace([30, 102], [30, 90])
+    trace([30, 78], [30, 90])
+    trace([30, 90], [30, 94.3])
+    trace([30, 94.3], [34, 94.3])
+    trace([30, 90], [25.5, 90])
+    trace([30, 85.7], [39.5, 85.7])
+
+    expect(isFayidPositionBlocked(33.2, 92.15)).toBe(true)
+    expect(isFayidPositionBlocked(33.9, 90.65)).toBe(true)
+    expect(isFayidPositionBlocked(41.05, 85.7)).toBe(true)
+    expect(isFayidPositionBlocked(42, 90)).toBe(true)
+  })
+
+  it('preserves the approved HANGAR-01 position, footprint, height, and open interior floor', () => {
     const hangar = getFayidFacility('HANGAR-01')
     expect(hangar).toBeDefined()
     if (!hangar) throw new Error('HANGAR-01 is missing.')
@@ -123,7 +188,7 @@ describe('Fayid greybox layout', () => {
     expect(hangar.footprint).toEqual([55, 28])
     expect(hangar.height).toBe(11)
     expect(hangar.collidable).toBe(true)
-    expect(isFayidPositionBlocked(360, -80)).toBe(true)
+    expect(isFayidPositionBlocked(360, -80)).toBe(false)
     expect(isFayidPositionBlocked(360, -65.5)).toBe(false)
 
     const aviationRoad = FAYID_ROUTES.find(({ id }) => id === 'ROAD-AVIATION-01')
@@ -132,6 +197,60 @@ describe('Fayid greybox layout', () => {
       const z = -55 - step * 0.25
       expect(isFayidPositionBlocked(360, z), `Hangar access is blocked at (360, ${z})`).toBe(false)
     }
+  })
+
+  it('fits HANGAR-01 rooms and equipment within the approved clear footprint', () => {
+    const { floor, rooms, walls, furnitureColliders, structuralColliders } = FAYID_HANGAR_INTERIOR_LAYOUT
+    for (const room of rooms) {
+      expect(room.center[0] - room.size[0] / 2).toBeGreaterThanOrEqual(floor.minX - 0.0001)
+      expect(room.center[0] + room.size[0] / 2).toBeLessThanOrEqual(floor.maxX + 0.0001)
+      expect(room.center[1] - room.size[1] / 2).toBeGreaterThanOrEqual(floor.minZ - 0.0001)
+      expect(room.center[1] + room.size[1] / 2).toBeLessThanOrEqual(floor.maxZ + 0.0001)
+    }
+    for (const item of [...furnitureColliders, ...structuralColliders]) {
+      const contained = rooms.some((room) =>
+        item.center[0] - item.size[0] / 2 >= room.center[0] - room.size[0] / 2 &&
+        item.center[0] + item.size[0] / 2 <= room.center[0] + room.size[0] / 2 &&
+        item.center[1] - item.size[1] / 2 >= room.center[1] - room.size[1] / 2 &&
+        item.center[1] + item.size[1] / 2 <= room.center[1] + room.size[1] / 2,
+      )
+      expect(contained, `${item.id} must fit inside a hangar room`).toBe(true)
+    }
+    for (const wall of walls) {
+      const solidLength = getFayidHangarWallSegments(wall).reduce((total, segment) => total + segment.length, 0)
+      expect(solidLength + wall.openings.reduce((total, opening) => total + opening.width, 0)).toBeCloseTo(wall.length)
+      expect(wall.openings.every(({ width }) => width > 2 * FAYID_PLAYER_RADIUS)).toBe(true)
+    }
+  })
+
+  it('allows movement through both hangar entrances and all connected rooms', () => {
+    const trace = (start: readonly [number, number], end: readonly [number, number], label: string) => {
+      const distance = Math.hypot(end[0] - start[0], end[1] - start[1])
+      const steps = Math.ceil(distance / 0.25)
+      for (let step = 0; step <= steps; step++) {
+        const progress = step / steps
+        const x = start[0] + (end[0] - start[0]) * progress
+        const z = start[1] + (end[1] - start[1]) * progress
+        expect(isFayidPositionBlocked(x, z), `${label} blocked at (${x}, ${z})`).toBe(false)
+      }
+    }
+
+    trace([310, -80], [375, -80], 'Aircraft loading entrance')
+    trace([360, -55], [360, -80], 'Personnel entrance')
+    trace([375, -80], [375, -73.4], 'Maintenance doorway alignment')
+    trace([375, -73.4], [377.25, -73.4], 'Maintenance doorway approach')
+    trace([377.25, -73.4], [382.23, -73.4], 'Maintenance bay entrance')
+    trace([375, -80], [375, -86.6], 'Store doorway alignment')
+    trace([375, -86.6], [377.25, -86.6], 'Store doorway approach')
+    trace([377.25, -86.6], [382.23, -86.6], 'Tool and parts store entrance')
+    trace([382.23, -73.4], [382.23, -86.6], 'Maintenance-to-store doorway')
+
+    expect(isFayidPositionBlocked(377.25, -70)).toBe(true)
+    expect(isFayidPositionBlocked(380, -80)).toBe(true)
+    expect(isFayidPositionBlocked(380.1, -68.4)).toBe(true)
+    expect(isFayidPositionBlocked(381.1, -76.3)).toBe(true)
+    expect(isFayidPositionBlocked(381.225, -91.07)).toBe(true)
+    expect(isFayidPositionBlocked(338, -66.82)).toBe(true)
   })
 
   it('preserves the approved BARRACK-01 anchor and keeps its personnel approach clear', () => {
@@ -153,7 +272,7 @@ describe('Fayid greybox layout', () => {
     }
   })
 
-  it('preserves the approved COMMS-01 position, footprint, height, and exterior collision', () => {
+  it('preserves COMMS-01 dimensions and fits its two connected rooms inside the footprint', () => {
     const comms = getFayidFacility('COMMS-01')
     expect(comms).toBeDefined()
     if (!comms) throw new Error('COMMS-01 is missing.')
@@ -162,8 +281,40 @@ describe('Fayid greybox layout', () => {
     expect(comms.footprint).toEqual([9, 7])
     expect(comms.height).toBe(3.4)
     expect(comms.collidable).toBe(true)
-    expect(isFayidPositionBlocked(80, 125)).toBe(true)
-    expect(isFayidPositionBlocked(74.5, 125)).toBe(false)
+    const [radioRoom, powerRoom] = FAYID_COMMS_INTERIOR_LAYOUT.rooms
+    const roomWidth = radioRoom.size[0] + powerRoom.size[0] + FAYID_COMMS_INTERIOR_LAYOUT.partition.thickness
+    expect(roomWidth).toBeCloseTo(FAYID_COMMS_INTERIOR_LAYOUT.floor.maxX - FAYID_COMMS_INTERIOR_LAYOUT.floor.minX)
+    expect(radioRoom.size[1]).toBe(FAYID_COMMS_INTERIOR_LAYOUT.floor.maxZ - FAYID_COMMS_INTERIOR_LAYOUT.floor.minZ)
+    expect(powerRoom.size[1]).toBe(radioRoom.size[1])
+  })
+
+  it('allows passage through COMMS-01 rooms while blocking walls and functional equipment', () => {
+    const approachStart = [-5, 130] as const
+    const doorway = [75, 125] as const
+    const approachSteps = Math.ceil(Math.hypot(
+      doorway[0] - approachStart[0],
+      doorway[1] - approachStart[1],
+    ) / 0.1)
+    for (let step = 0; step <= approachSteps; step++) {
+      const progress = step / approachSteps
+      const x = approachStart[0] + (doorway[0] - approachStart[0]) * progress
+      const z = approachStart[1] + (doorway[1] - approachStart[1]) * progress
+      expect(isFayidPositionBlocked(x, z), `COMMS-01 exterior approach is blocked at (${x}, ${z})`).toBe(false)
+    }
+
+    const startX = 75
+    const endX = 82.65
+    const steps = Math.ceil((endX - startX) / 0.05)
+    for (let step = 0; step <= steps; step++) {
+      const x = startX + (endX - startX) * step / steps
+      expect(isFayidPositionBlocked(x, 125), `COMMS-01 passage is blocked at (${x}, 125)`).toBe(false)
+    }
+
+    expect(isFayidPositionBlocked(80, 125)).toBe(false)
+    expect(isFayidPositionBlocked(81, 127)).toBe(true)
+    expect(isFayidPositionBlocked(75.6, 127.25)).toBe(true)
+    expect(isFayidPositionBlocked(77.85, 122.65)).toBe(true)
+    expect(isFayidPositionBlocked(82.2, 126.28)).toBe(true)
   })
 
   it('preserves the approved CONTROL-01 position, footprint, height, and exterior collision', () => {
@@ -179,7 +330,7 @@ describe('Fayid greybox layout', () => {
     expect(isFayidPositionBlocked(250, 0)).toBe(false)
   })
 
-  it('preserves the approved WORKSHOP-01 position, footprint, height, and exterior collision', () => {
+  it('preserves the approved WORKSHOP-01 position, footprint, height, and open entrances', () => {
     const workshop = getFayidFacility('WORKSHOP-01')
     expect(workshop).toBeDefined()
     if (!workshop) throw new Error('WORKSHOP-01 is missing.')
@@ -188,8 +339,45 @@ describe('Fayid greybox layout', () => {
     expect(workshop.footprint).toEqual([22, 12])
     expect(workshop.height).toBe(4)
     expect(workshop.collidable).toBe(true)
-    expect(isFayidPositionBlocked(420, -35)).toBe(true)
+    expect(isFayidPositionBlocked(420, -35)).toBe(false)
     expect(isFayidPositionBlocked(420, -26)).toBe(false)
+  })
+
+  it('fits the WORKSHOP-01 rooms and workshop equipment inside the approved footprint', () => {
+    const { floor, rooms, partition, furnitureColliders } = FAYID_WORKSHOP_INTERIOR_LAYOUT
+    for (const room of rooms) {
+      expect(room.center[0] - room.size[0] / 2).toBeGreaterThanOrEqual(floor.minX)
+      expect(room.center[0] + room.size[0] / 2).toBeLessThanOrEqual(floor.maxX)
+      expect(room.center[1] - room.size[1] / 2).toBeGreaterThanOrEqual(floor.minZ)
+      expect(room.center[1] + room.size[1] / 2).toBeLessThanOrEqual(floor.maxZ)
+    }
+    for (const item of furnitureColliders) {
+      expect(item.center[0] - item.size[0] / 2).toBeGreaterThanOrEqual(floor.minX)
+      expect(item.center[0] + item.size[0] / 2).toBeLessThanOrEqual(floor.maxX)
+      expect(item.center[1] - item.size[1] / 2).toBeGreaterThanOrEqual(floor.minZ)
+      expect(item.center[1] + item.size[1] / 2).toBeLessThanOrEqual(floor.maxZ)
+    }
+    expect(partition.openingWidth).toBeGreaterThan(2 * FAYID_PLAYER_RADIUS)
+  })
+
+  it('allows the workshop service and personnel entrances and the connected room doorway', () => {
+    const checkPath = (start: readonly [number, number], end: readonly [number, number]) => {
+      const distance = Math.hypot(end[0] - start[0], end[1] - start[1])
+      const steps = Math.ceil(distance / 0.25)
+      for (let step = 0; step <= steps; step++) {
+        const progress = step / steps
+        const x = start[0] + (end[0] - start[0]) * progress
+        const z = start[1] + (end[1] - start[1]) * progress
+        expect(isFayidPositionBlocked(x, z), `Workshop path is blocked at (${x}, ${z})`).toBe(false)
+      }
+    }
+
+    checkPath([420, -23], [420, -35])
+    checkPath([412, -23], [412, -35])
+    checkPath([416, -35], [413.5, -35])
+    expect(isFayidPositionBlocked(414.7, -33)).toBe(true)
+    expect(isFayidPositionBlocked(421.4, -39.85)).toBe(true)
+    expect(isFayidPositionBlocked(423.5, -32.6)).toBe(true)
   })
 
   it('preserves the approved STORE-01 position, footprint, height, and clear loading approach', () => {

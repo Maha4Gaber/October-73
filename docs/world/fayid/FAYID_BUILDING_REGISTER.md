@@ -1,6 +1,6 @@
 # Fayid Air Base — Greybox Building and Facility Register
 
-**Status:** Phase 2 layout preserved; ADMIN-01, COMMS-01, HANGAR-01, CONTROL-01, WORKSHOP-01, STORE-01, CLINIC-01, MESS-01, and BARRACK-01 exteriors implemented for review  
+**Status:** Phase 2 layout preserved; ADMIN-01, COMMS-01, WORKSHOP-01, and HANGAR-01 interiors and the approved facility exteriors implemented for review  
 **Units:** Local metres; footprints are width × depth in local X/Z  
 **Evidence:** These values are implementation anchors for a greybox, not historical survey measurements.
 
@@ -65,7 +65,17 @@ TAXI-01 is separate from the ten entries in `FAYID_ROUTES`; its centerline is st
 - Two closed, ribbed sliding leaves fill a wide west-facing hangar opening oriented toward the existing aircraft apron. A concrete connector apron bridges the gap to APRON-01 without changing the registered building footprint or collision.
 - Sparse high-level windows are limited to the long side walls and rear gable. A separate human-scale personnel door and concrete access strip connect south to the existing airfield service-road endpoint.
 - Generic painted metal and concrete materials are used; the construction is an artistic production design, not a claim about Fayid-specific architecture. No aircraft or unsupported local details have been added.
-- The preview has no distance-based LOD system, so no separate distant representation was added. Interior fit-out and moving-door behavior remain deferred.
+- The preview has no distance-based LOD system, so no separate distant representation was added. At the exterior review, interior fit-out and moving-door behavior remained deferred; see the interior entry below.
+
+## HANGAR-01 interior — review build
+
+- The interior remains inside the approved `55 × 28 m` footprint and `11 m` height. The clear floor is `54.24 × 27.24 m` after the 0.38 m exterior walls; the main hangar floor is left open for aircraft-scale movement, with no aircraft added.
+- Two support rooms occupy the east end: a maintenance bay and a tool/parts store, each `9.78 × 13.53 m`. Both connect to the main floor through 1.5 m framed openings in a 0.18 m partition; a 1.2 m doorway connects the support rooms.
+- The maintenance bay contains a workbench with hand tools, a tool cabinet, a simplified mechanical stand, and a service cart. The store contains metal shelving, stacked parts crates, and a tool cabinet. The main hangar has overhead structural frames and warm utility work lights.
+- Props use generic period-neutral materials and procedural geometry; no aircraft, Fayid-specific construction detail, or unsupported historical equipment was introduced. Repeated structural members use instanced meshes; stacked crates share geometry and material.
+- The west aircraft-loading opening, south personnel door, roof/gables, and door leaves are cut away only in interior-review or walk mode. The normal exterior, approved position/footprint, and road/apron relationships remain unchanged.
+- Walk collision opens at the aircraft and personnel entrances, the support-room openings, and the room-to-room doorway. Automated route traces cover both entrances and connected rooms; walls, structural posts, shelves, equipment, cart, and parts crates block movement. This is a greybox controller test, not a physics simulation.
+- The preview provides dedicated views for the main hangar floor, maintenance bay, and tool/parts store. All three views were captured with the review menu hidden.
 
 ## ADMIN-01 exterior — review build
 
@@ -76,7 +86,17 @@ TAXI-01 is separate from the ten entries in `FAYID_ROUTES`; its centerline is st
 - Weathering is limited to subtle plaster discoloration near roof edges. No signage, canopy, equipment, furnishings, or historically specific ornament has been added.
 - Materials are generic period-compatible choices from the masterplan, not claims about Fayid-specific construction. No reference has been selected to establish the exact door material or façade detailing.
 - The current preview has no distance-based LOD system, so no separate distant representation was added.
-- Interior layout and walk-through door collision remain deferred to the interior phase; doors are visual, closed exterior panels in this build.
+- The dedicated interior review below keeps the approved anchor, footprint, height, exterior walls, and collision envelope. The normal exterior view remains unchanged.
+
+## ADMIN-01 interior — review build
+
+- The clear floor measures `23.36 × 13.36 m`, fitting inside the approved `24 × 14 m` footprint with 0.32 m exterior walls.
+- A 1.95 m north-south corridor connects both exterior doors. Reception, administrative office, and officer's office open directly from the corridor. A short west-side connector links the meeting room to the corridor; a separate passage connects the officer's office to records/storage.
+- Rooms: entrance/reception (`4.2 × 4.2 m`), administrative office (`4.2 × 4 m`), officer's office (`4.2 × 4.2 m`), meeting room (`8 × 7 m`), and records/storage (`3 × 3 m`).
+- Period-neutral functional props include wooden desks and chairs, reception counter, filing cabinets, paper registers/minutes, wall maps/notices, an analog wall clock, a mechanical typewriter, landline telephones, meeting table, records shelf, and paper folders. No modern screens, computer equipment, or plastic office furniture were added.
+- Interior partitions are 0.16 m thick with framed openings. Warm utility lights serve the corridor and rooms. Repeated typewriter keys, drawer pulls, and record folders use instanced meshes.
+- Walk collision opens at the two exterior doors and room doorways; automated route tests cover the corridor, reception, meeting-room connector, and records passage, with blocking at walls and furniture. This is a greybox controller test, not a physics simulation.
+- The preview includes a dedicated camera button for each room. Screenshots were captured with the review panel hidden.
 
 ## COMMS-01 exterior — review build
 
@@ -85,7 +105,18 @@ TAXI-01 is separate from the ten entries in `FAYID_ROUTES`; its centerline is st
 - High-set louvered vents and surface-mounted cable conduits with a compact service box provide the communications-specific exterior character. The front entrance faces west toward the administration area.
 - Materials are generic plaster, concrete, muted glass, and painted metal, with restrained base weathering; no local construction details are claimed.
 - No antenna or aerial was added because the masterplan makes that conditional on period-reference review. The preview has no distance-based LOD system, so no separate distant representation was added.
-- Interior radio equipment, cable interiors, and door-specific collision remain deferred; the registered facility collision footprint is unchanged.
+- The dedicated interior review below adds an operations room and a connected power/cable room without changing the registered anchor, footprint, height, or exterior collision limits.
+
+## COMMS-01 interior — review build
+
+- The interior floor is `8.44 × 6.44 m`, fitting inside the approved `9 × 7 m` footprint and 0.28 m exterior walls.
+- A `5.15 × 6.44 m` radio operations room connects through a 1.2 m opening in a 0.14 m-thick partition to a `3.15 × 6.44 m` power and cable room. The west-facing exterior door opens into the operations room.
+- Radio operations props: operator desk, analog radio console with instanced dials, operator chair, headset, paper logbook/message forms, and functional message shelves.
+- Power/cable props: analog fuse/switch panel, transformer, battery bank, cable shelf and coil, plus visible cable trunking. No modern digital communications equipment or decorative filler is used.
+- Two warm utility lamps provide local lighting. All equipment is low-poly procedural geometry using component-owned shared materials; the existing model assets are unrelated, so no unrelated asset was repurposed.
+- Walk collision opens only at the west entrance and internal doorway. Test coverage checks a clear exterior-to-room path, inter-room passage, wall blocking, and blocking at the desk and transformer.
+- The preview includes separate room-camera buttons for screenshots. No period-specific radio model is claimed; equipment is a generic analog interpretation pending a selected reference.
+- Browser review captured both room views with the review panel hidden. Automated collision tests passed for the approach and connected-room path, and for blocking at the partition/walls, desk, and transformer; this was not a manual physics walk test.
 
 ## CONTROL-01 exterior — review build
 
@@ -105,7 +136,8 @@ TAXI-01 is separate from the ten entries in `FAYID_ROUTES`; its centerline is st
 - Two high-set rear windows and restrained side ventilation grilles provide the limited openings specified for a workshop. Faded wall staining is confined below the vents.
 - A modest concrete working apron bridges the facade to the existing workshop-road endpoint. The apron is exterior ground detail; it does not change the building footprint or add collision.
 - Materials are generic plaster/concrete and painted or muted metal choices. No Fayid-specific construction detail, modern equipment, or unsupported historical ornament was inferred.
-- The preview has no distance-based LOD system, so no separate distant representation was added. Interior props and walk-through door collision remain deferred.
+- The interior keeps the approved shell and floor footprint, with a maintenance bay connected to a tool/parts store by a 1.2 m opening in a 0.18 m partition. The bay contains two workbenches, a tool cabinet, simplified hand tools, a mechanical drill, a small service trolley, shelving, parts boxes, and utility lights. The personnel entrance leads to the store; the wide service entrance opens to the bay. The cutaway and open doors are review-only. No Fayid-specific equipment or historic detail is claimed.
+- The preview has no distance-based LOD system, so no separate distant representation was added.
 
 ## STORE-01 exterior — review build
 

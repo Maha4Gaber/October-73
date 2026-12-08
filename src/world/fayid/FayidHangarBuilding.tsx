@@ -6,6 +6,7 @@ import {
   Shape,
 } from 'three'
 import type { FayidFacility } from './FayidMasterplan'
+import { FayidHangarInterior } from './FayidHangarInterior'
 
 type WallAxis = 'x' | 'z'
 type Opening = {
@@ -144,12 +145,13 @@ function WindowAssembly({ axis, opening, normal, wallThickness, materials }: {
   )
 }
 
-function PersonnelDoor({ axis, opening, normal, wallThickness, materials }: {
+function PersonnelDoor({ axis, opening, normal, wallThickness, materials, hideLeaf }: {
   axis: WallAxis
   opening: Opening
   normal: number
   wallThickness: number
   materials: Materials
+  hideLeaf: boolean
 }) {
   const height = opening.top - opening.bottom
   const frame = 0.09
@@ -159,14 +161,18 @@ function PersonnelDoor({ axis, opening, normal, wallThickness, materials }: {
         <FaceDetail key={side} axis={axis} along={side * (opening.width / 2 - frame / 2)} y={opening.bottom + height / 2} width={frame} height={height} depth={0.11} normal={normal} wallThickness={wallThickness} material={materials.frame} />
       ))}
       <FaceDetail axis={axis} along={0} y={opening.top - frame / 2} width={opening.width} height={frame} depth={0.11} normal={normal} wallThickness={wallThickness} material={materials.frame} />
-      <FaceDetail axis={axis} along={0} y={opening.bottom + (height - 0.14) / 2} width={opening.width - frame * 2} height={height - 0.14} depth={0.075} normal={normal} wallThickness={wallThickness} inset={0.015} material={materials.door} />
-      <FaceDetail axis={axis} along={0} y={opening.bottom + 0.75} width={opening.width - 0.2} height={0.05} depth={0.04} normal={normal} wallThickness={wallThickness} inset={0.065} material={materials.doorPanel} />
-      <FaceDetail axis={axis} along={opening.width * 0.27} y={opening.bottom + 1.06} width={0.04} height={0.14} depth={0.045} normal={normal} wallThickness={wallThickness} inset={0.065} material={materials.frame} />
+      {!hideLeaf && (
+        <>
+          <FaceDetail axis={axis} along={0} y={opening.bottom + (height - 0.14) / 2} width={opening.width - frame * 2} height={height - 0.14} depth={0.075} normal={normal} wallThickness={wallThickness} inset={0.015} material={materials.door} />
+          <FaceDetail axis={axis} along={0} y={opening.bottom + 0.75} width={opening.width - 0.2} height={0.05} depth={0.04} normal={normal} wallThickness={wallThickness} inset={0.065} material={materials.doorPanel} />
+          <FaceDetail axis={axis} along={opening.width * 0.27} y={opening.bottom + 1.06} width={0.04} height={0.14} depth={0.045} normal={normal} wallThickness={wallThickness} inset={0.065} material={materials.frame} />
+        </>
+      )}
     </group>
   )
 }
 
-function ExteriorWall({ axis, length, thickness, center, normal, openings, bottom, top, materials }: {
+function ExteriorWall({ axis, length, thickness, center, normal, openings, bottom, top, materials, hidePersonnelDoorLeaf }: {
   axis: WallAxis
   length: number
   thickness: number
@@ -176,6 +182,7 @@ function ExteriorWall({ axis, length, thickness, center, normal, openings, botto
   bottom: number
   top: number
   materials: Materials
+  hidePersonnelDoorLeaf: boolean
 }) {
   const panels = getWallPanels(length, bottom, top, openings)
   return (
@@ -193,7 +200,7 @@ function ExteriorWall({ axis, length, thickness, center, normal, openings, botto
       {openings.map((opening, index) => opening.kind === 'window'
         ? <WindowAssembly key={`window-${index}`} axis={axis} opening={opening} normal={normal} wallThickness={thickness} materials={materials} />
         : opening.kind === 'personnel-door'
-          ? <PersonnelDoor key={`door-${index}`} axis={axis} opening={opening} normal={normal} wallThickness={thickness} materials={materials} />
+          ? <PersonnelDoor key={`door-${index}`} axis={axis} opening={opening} normal={normal} wallThickness={thickness} materials={materials} hideLeaf={hidePersonnelDoorLeaf} />
           : null)}
     </group>
   )
@@ -208,20 +215,22 @@ function makeGableGeometry(width: number, rise: number, depth: number): ExtrudeG
   return new ExtrudeGeometry(shape, { depth, bevelEnabled: false })
 }
 
-function GablePanel({ geometry, position, rotation, material }: {
+function GablePanel({ geometry, position, rotation, material, visible }: {
   geometry: ExtrudeGeometry
   position: [number, number, number]
   rotation: [number, number, number]
   material: MeshStandardMaterial
+  visible: boolean
 }) {
-  return <mesh position={position} rotation={rotation} geometry={geometry} material={material} castShadow={false} receiveShadow={false} />
+  return <mesh position={position} rotation={rotation} geometry={geometry} material={material} visible={visible} castShadow={false} receiveShadow={false} />
 }
 
-function SlidingHangarDoors({ opening, wallThickness, buildingWidth, materials }: {
+function SlidingHangarDoors({ opening, wallThickness, buildingWidth, materials, hideLeaves }: {
   opening: Opening
   wallThickness: number
   buildingWidth: number
   materials: Materials
+  hideLeaves: boolean
 }) {
   const leafWidth = opening.width / 2
   const leafHeight = opening.top - opening.bottom - 0.08
@@ -229,7 +238,7 @@ function SlidingHangarDoors({ opening, wallThickness, buildingWidth, materials }
   const leafCenters = [-leafWidth / 2, leafWidth / 2]
   return (
     <group name="HANGAR-01-SLIDING-DOORS">
-      {leafCenters.map((center, leafIndex) => (
+      {!hideLeaves && leafCenters.map((center, leafIndex) => (
         <group key={leafIndex} position={[0, 0, center]}>
           <Box
             name={`HANGAR-01-DOOR-LEAF-${leafIndex + 1}`}
@@ -295,7 +304,10 @@ function SlidingHangarDoors({ opening, wallThickness, buildingWidth, materials }
   )
 }
 
-export function FayidHangarBuilding({ facility }: { facility: FayidFacility }) {
+export function FayidHangarBuilding({ facility, showInterior = false }: {
+  facility: FayidFacility
+  showInterior?: boolean
+}) {
   const materials = useMemo(() => createMaterials(), [])
   useEffect(() => () => Object.values(materials).forEach((material) => material.dispose()), [materials])
 
@@ -366,6 +378,7 @@ export function FayidHangarBuilding({ facility }: { facility: FayidFacility }) {
         bottom={foundationHeight}
         top={eavesY}
         materials={materials}
+        hidePersonnelDoorLeaf={showInterior}
       />
       <ExteriorWall
         axis="z"
@@ -377,6 +390,7 @@ export function FayidHangarBuilding({ facility }: { facility: FayidFacility }) {
         bottom={foundationHeight}
         top={eavesY}
         materials={materials}
+        hidePersonnelDoorLeaf={showInterior}
       />
       <ExteriorWall
         axis="x"
@@ -388,6 +402,7 @@ export function FayidHangarBuilding({ facility }: { facility: FayidFacility }) {
         bottom={foundationHeight}
         top={eavesY}
         materials={materials}
+        hidePersonnelDoorLeaf={showInterior}
       />
       <ExteriorWall
         axis="x"
@@ -399,12 +414,14 @@ export function FayidHangarBuilding({ facility }: { facility: FayidFacility }) {
         bottom={foundationHeight}
         top={eavesY}
         materials={materials}
+        hidePersonnelDoorLeaf={showInterior}
       />
       <SlidingHangarDoors
         opening={hangarDoor}
         wallThickness={wallThickness}
         buildingWidth={width}
         materials={materials}
+        hideLeaves={showInterior}
       />
       <group name="HANGAR-01-SOUTH-PERSONNEL-ENTRY" position={[0, 0, sideDoorFace]}>
         <PersonnelDoor
@@ -413,6 +430,7 @@ export function FayidHangarBuilding({ facility }: { facility: FayidFacility }) {
           normal={1}
           wallThickness={wallThickness}
           materials={materials}
+          hideLeaf={showInterior}
         />
         <Box
           name="HANGAR-01-SIDE-DOOR-STEP"
@@ -449,6 +467,7 @@ export function FayidHangarBuilding({ facility }: { facility: FayidFacility }) {
         material={materials.concrete}
       />
 
+      <group name="HANGAR-01-EXTERIOR-ROOF" visible={!showInterior}>
       {([-1, 1] as const).map((side) => (
         <GablePanel
           key={side}
@@ -456,6 +475,7 @@ export function FayidHangarBuilding({ facility }: { facility: FayidFacility }) {
           position={[side * (width / 2 - wallThickness), eavesY, 0]}
           rotation={[0, side < 0 ? -Math.PI / 2 : Math.PI / 2, 0]}
           material={materials.gable}
+          visible={!showInterior}
         />
       ))}
       {([-1, 1] as const).map((side) => (
@@ -493,6 +513,7 @@ export function FayidHangarBuilding({ facility }: { facility: FayidFacility }) {
           material={materials.frame}
         />
       ))}
+      </group>
       {[-1, 1].map((side) => (
         <Box
           key={side}
@@ -502,6 +523,7 @@ export function FayidHangarBuilding({ facility }: { facility: FayidFacility }) {
           material={materials.weathering}
         />
       ))}
+      <FayidHangarInterior visible={showInterior} />
     </group>
   )
 }
