@@ -23,6 +23,8 @@ import {
   FAYID_ZONES,
 } from './FayidMasterplan'
 import { isFayidPositionBlocked } from './FayidNavigation'
+import { FayidNpcPopulation } from './FayidNpcPopulation'
+import type { FayidNpcPerformanceMetrics } from './FayidNpcPopulation'
 import {
   buildFayidConcreteJointGeometry,
   buildFayidConcreteWearGeometry,
@@ -428,12 +430,14 @@ export function FayidAirBase({
   showAdminInterior = false,
   showWorkshopInterior = false,
   showHangarInterior = false,
+  onNpcMetricsChange,
 }: {
   origin?: FayidWorldOrigin
   showCommsInterior?: boolean
   showAdminInterior?: boolean
   showWorkshopInterior?: boolean
   showHangarInterior?: boolean
+  onNpcMetricsChange?: (metrics: FayidNpcPerformanceMetrics) => void
 }) {
   const surfaceMaterials = useMemo(() => createFayidSurfaceMaterials(), [])
   const surfaceDetails = useMemo<FayidSurfaceDetails>(() => ({
@@ -553,6 +557,7 @@ export function FayidAirBase({
           surfaceDetails={surfaceDetails}
         />
       ))}
+      <FayidNpcPopulation origin={origin} onMetricsChange={onNpcMetricsChange} />
       <group name="PLANNING-ORIENTATION-01" position={[0, 0.1, 0]}>
         <axesHelper args={[80]} />
       </group>

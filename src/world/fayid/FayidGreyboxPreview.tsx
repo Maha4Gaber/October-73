@@ -1,7 +1,8 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useThree } from '@react-three/fiber'
-import { useLayoutEffect, useState } from 'react'
+import { useCallback, useLayoutEffect, useState } from 'react'
 import { FayidAirBase, FayidWalkController } from './FayidAirBase'
+import type { FayidNpcPerformanceMetrics } from './FayidNpcPopulation'
 
 const ADMIN_REVIEW_VIEWS = [
   { id: 'front', label: 'Front', position: [30, 6.2, 127] as const, target: [30, 1.9, 90] as const },
@@ -151,6 +152,10 @@ export function FayidGreyboxPreview() {
   const [buildingView, setBuildingView] = useState<BuildingReviewView | null>(null)
   const [reviewMenuOpen, setReviewMenuOpen] = useState(false)
   const [selectedBuildingId, setSelectedBuildingId] = useState('')
+  const [npcMetrics, setNpcMetrics] = useState<FayidNpcPerformanceMetrics | null>(null)
+  const handleNpcMetricsChange = useCallback((metrics: FayidNpcPerformanceMetrics) => {
+    setNpcMetrics(metrics)
+  }, [])
   const selectedBuilding = REVIEW_BUILDINGS.find(({ id }) => id === selectedBuildingId)
   const isCommsInteriorView = COMMS_INTERIOR_ROOM_VIEWS.some(({ id }) => id === buildingView)
   const isAdminInteriorView = ADMIN_INTERIOR_ROOM_VIEWS.some(({ id }) => id === buildingView)
@@ -366,6 +371,7 @@ export function FayidGreyboxPreview() {
           showAdminInterior={cameraMode === 'walk' || isAdminInteriorView}
           showWorkshopInterior={cameraMode === 'walk' || isWorkshopInteriorView}
           showHangarInterior={cameraMode === 'walk' || isHangarInteriorView}
+          onNpcMetricsChange={handleNpcMetricsChange}
         />
         <BuildingReviewCamera view={buildingView} />
         {cameraMode === 'orbit' && !buildingView
@@ -379,6 +385,31 @@ export function FayidGreyboxPreview() {
             ? <FayidWalkController />
             : null}
       </Canvas>
+      {npcMetrics && (
+        <output
+          aria-label="Fayid NPC performance metrics"
+          style={{
+            position: 'absolute',
+            right: 12,
+            bottom: 12,
+            zIndex: 2,
+            padding: '8px 10px',
+            color: '#f8fafc',
+            background: '#132037ed',
+            borderRadius: 4,
+            font: '12px/1.5 system-ui, sans-serif',
+            pointerEvents: 'none',
+          }}
+        >
+          NPCs in view: {npcMetrics.visibleNpcs}/{npcMetrics.totalNpcs} (session max {npcMetrics.maxVisibleNpcs})
+          <br />
+          L0/L1/L2: {npcMetrics.l0}/{npcMetrics.l1}/{npcMetrics.l2}
+          <br />
+          Frame interval: {npcMetrics.averageFrameMs.toFixed(1)} ms; scene draw calls: {npcMetrics.sceneDrawCalls}
+          <br />
+          Scene triangles: {npcMetrics.sceneTriangles.toLocaleString()}
+        </output>
+      )}
     </main>
   )
 }

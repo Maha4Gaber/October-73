@@ -24,6 +24,7 @@ import {
 import type { Scene01DialogueBeat } from './Scene01DialogueData'
 import { Scene01PlayerController } from './Scene01PlayerController'
 import type { Scene01PlayerMode } from './Scene01PlayerController'
+import { FayidNpcAssetsProvider, FayidNpcCharacter } from '../../../../../world/fayid/FayidNpcPopulation'
 import { Scene01BuildingModels } from './Scene01BuildingModels'
 import { Scene01GroundCover } from './Scene01GroundCover'
 import {
@@ -396,21 +397,6 @@ function NoticeBoardBlockout({ inspected, groundY }: { inspected: boolean; groun
   )
 }
 
-function SoldierBlockout({ position, color }: { position: Point; color: string }) {
-  return (
-    <group position={position}>
-      <mesh position={[0, 1.05, 0]} castShadow>
-        <capsuleGeometry args={[0.32, 0.9, 3, 6]} />
-        <meshStandardMaterial color={color} roughness={1} />
-      </mesh>
-      <mesh position={[0, 1.9, 0]} castShadow>
-        <sphereGeometry args={[0.24, 8, 6]} />
-        <meshStandardMaterial color="#c6a889" roughness={1} />
-      </mesh>
-    </group>
-  )
-}
-
 const MAX_ROUTE_ARROWS = 24
 const ROUTE_ARROW_SPACING = 1.2
 type RouteLinePoint = [number, number, number]
@@ -565,6 +551,11 @@ function SceneBlockout({
     groundHeightAt(position[0], position[2]) + position[1],
     position[2],
   ]
+  const npcMotion = routeProgress.activeSequence === 'conversation' ||
+    routeProgress.activeSequence === 'mahmoud' ||
+    routeProgress.activeSequence === 'fawzy'
+    ? 'talk'
+    : 'idle'
   const boundary: Point[] = [
     onGround([-60, 0.03, -45]), onGround([60, 0.03, -45]), onGround([60, 0.03, 45]),
     onGround([-60, 0.03, 45]), onGround([-60, 0.03, -45]),
@@ -601,8 +592,26 @@ function SceneBlockout({
         inspected={inspectedTargets.includes('noticeBoard')}
         groundY={groundHeightAt(SCENE01_POSITIONS.noticeBoard[0], SCENE01_POSITIONS.noticeBoard[2])}
       />
-      <SoldierBlockout position={onGround(SCENE01_POSITIONS.mahmoud)} color="#839080" />
-      <SoldierBlockout position={onGround(SCENE01_POSITIONS.fawzy)} color="#928d7c" />
+      <FayidNpcAssetsProvider>
+        <group dispose={null}>
+          <FayidNpcCharacter
+            id="SCENE01-MAHMOUD"
+            role="soldier"
+            position={onGround(SCENE01_POSITIONS.mahmoud)}
+            motion={npcMotion}
+            variation={1}
+            facing={-0.18}
+          />
+          <FayidNpcCharacter
+            id="SCENE01-FAWZY"
+            role="soldier"
+            position={onGround(SCENE01_POSITIONS.fawzy)}
+            motion={npcMotion}
+            variation={4}
+            facing={0.18}
+          />
+        </group>
+      </FayidNpcAssetsProvider>
     </>
   )
 }

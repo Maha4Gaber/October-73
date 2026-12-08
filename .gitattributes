@@ -13,3 +13,4 @@
 *.pdf binary
 *.blend binary
 *.qgz binary
+docs/vedios/*.mp4 filter=lfs diff=lfs merge=lfs -text
