@@ -28,8 +28,8 @@ describe('SC01 ground-cover placement', () => {
     const routeSegments = route.slice(0, -1).map((start, index) => [start, route[index + 1]] as const)
     const clearRectangles = [
       { center: SCENE01_POSITIONS.playerStart, halfWidth: 1.5, halfDepth: 2.4 },
-      { center: SCENE01_POSITIONS.operationsBuilding, halfWidth: 11, halfDepth: 7 },
-      { center: SCENE01_POSITIONS.equipmentStore, halfWidth: 5, halfDepth: 3.5 },
+      { center: SCENE01_POSITIONS.adminBuilding, halfWidth: 13, halfDepth: 8 },
+      { center: SCENE01_POSITIONS.commsBuilding, halfWidth: 5, halfDepth: 4 },
       { center: SCENE01_POSITIONS.shelter, halfWidth: 6.5, halfDepth: 4.5 },
       { center: SCENE01_POSITIONS.noticeBoard, halfWidth: 1.4, halfDepth: 0.8 },
     ]

@@ -1,9 +1,13 @@
-import { SCENE01_INTERACTION_RANGE, SCENE01_POSITIONS } from './Scene01Config'
+import {
+  SCENE01_INTERACTION_RANGE,
+  SCENE01_POSITIONS,
+  transformScene01Point,
+} from './Scene01Config'
 import type { Scene01Point } from './Scene01Config'
 
 export type Scene01PlanarPoint = readonly [number, number]
 export type Scene01RouteProgress = {
-  playerMode: 'seated' | 'exiting' | 'walking'
+  playerMode: 'seated' | 'entering' | 'exiting' | 'walking'
   openingComplete: boolean
   conversationComplete: boolean
   inspectedTargets: readonly ('waterContainer' | 'noticeBoard')[]
@@ -14,16 +18,39 @@ export type Scene01RouteProgress = {
 
 export const SCENE01_PLAYER_RADIUS = 0.35
 
-const SCENE01_OBSTACLES = [
-  { minX: -1.4, maxX: 1.4, minZ: -2.1, maxZ: 2.1 },
-  { minX: -1, maxX: 19, minZ: 28, maxZ: 40 },
-  { minX: -29, maxX: -21, minZ: 24.5, maxZ: 29.5 },
+const localVehicleCollider = {
+  minX: -1.4,
+  maxX: 1.4,
+  minZ: -2.1,
+  maxZ: 2.1,
+} as const
+
+const localSceneObstacles = [
+  localVehicleCollider,
   { minX: 10, maxX: 10.28, minZ: 6, maxZ: 14 },
   { minX: 21.72, maxX: 22, minZ: 6, maxZ: 14 },
   { minX: 10, maxX: 22, minZ: 6, maxZ: 6.28 },
 ]
 
-type Rectangle = (typeof SCENE01_OBSTACLES)[number]
+type Rectangle = (typeof localSceneObstacles)[number]
+
+function transformRectangle(rectangle: Rectangle): Rectangle {
+ const corners: Scene01Point[] = [
+   transformScene01Point([rectangle.minX, 0, rectangle.minZ]),
+   transformScene01Point([rectangle.minX, 0, rectangle.maxZ]),
+   transformScene01Point([rectangle.maxX, 0, rectangle.minZ]),
+   transformScene01Point([rectangle.maxX, 0, rectangle.maxZ]),
+ ]
+ return {
+   minX: Math.min(...corners.map(([x]) => x)),
+   maxX: Math.max(...corners.map(([x]) => x)),
+   minZ: Math.min(...corners.map(([, , z]) => z)),
+   maxZ: Math.max(...corners.map(([, , z]) => z)),
+ }
+}
+
+export const SCENE01_VEHICLE_COLLIDER = transformRectangle(localVehicleCollider)
+const SCENE01_OBSTACLES = localSceneObstacles.map(transformRectangle)
 
 function isInsideRectangle(point: Scene01PlanarPoint, rectangle: Rectangle) {
   return point[0] > rectangle.minX &&
@@ -41,6 +68,13 @@ export function isScene01PositionBlocked(x: number, z: number) {
   )
 }
 
+export function isNearScene01Vehicle(x: number, z: number) {
+  return Math.hypot(
+    x - SCENE01_POSITIONS.returnToJeep[0],
+    z - SCENE01_POSITIONS.returnToJeep[2],
+  ) <= SCENE01_INTERACTION_RANGE
+}
+
 export function getScene01RouteTarget(
   position: Scene01PlanarPoint,
   progress: Scene01RouteProgress,
@@ -51,6 +85,7 @@ export function getScene01RouteTarget(
     progress.activeSequence === 'conversation'
   ) return null
 
+  if (progress.playerMode === 'entering') return null
   if (progress.playerMode !== 'walking') return SCENE01_POSITIONS.playerExit
 
   const playerPosition = { x: position[0], z: position[1] }
@@ -113,8 +148,10 @@ export function findScene01Path(
   }))
   const startsInsideJeep = isInsideRectangle(start, obstacles[0])
   const targetsJeepExit =
-    target[0] === SCENE01_POSITIONS.playerExit[0] &&
-    target[1] === SCENE01_POSITIONS.playerExit[2]
+    Math.hypot(
+      target[0] - SCENE01_POSITIONS.playerExit[0],
+      target[1] - SCENE01_POSITIONS.playerExit[2],
+    ) < 1e-6
   if (startsInsideJeep && targetsJeepExit) {
     if (obstacles.slice(1).some((area) => segmentCrossesRectangle(start, target, area))) {
       return []

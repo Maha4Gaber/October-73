@@ -25,6 +25,7 @@ import {
 import { isFayidPositionBlocked } from './FayidNavigation'
 import { FayidNpcPopulation } from './FayidNpcPopulation'
 import type { FayidNpcPerformanceMetrics } from './FayidNpcPopulation'
+import { FayidDustMotes } from './FayidAtmosphere'
 import {
   buildFayidConcreteJointGeometry,
   buildFayidConcreteWearGeometry,
@@ -430,6 +431,7 @@ export function FayidAirBase({
   showAdminInterior = false,
   showWorkshopInterior = false,
   showHangarInterior = false,
+  showPlanningHelpers = true,
   onNpcMetricsChange,
 }: {
   origin?: FayidWorldOrigin
@@ -437,6 +439,7 @@ export function FayidAirBase({
   showAdminInterior?: boolean
   showWorkshopInterior?: boolean
   showHangarInterior?: boolean
+  showPlanningHelpers?: boolean
   onNpcMetricsChange?: (metrics: FayidNpcPerformanceMetrics) => void
 }) {
   const surfaceMaterials = useMemo(() => createFayidSurfaceMaterials(), [])
@@ -465,7 +468,9 @@ export function FayidAirBase({
   ] as [number, number, number][]
 
   return (
+    <>
     <group name="FAYID_AIR_BASE_GREYBOX" position={origin}>
+      <FayidDustMotes />
       <mesh
         name="GROUND-PLANE-01"
         position={[-25, -0.08, 0]}
@@ -486,8 +491,8 @@ export function FayidAirBase({
         spacing={8}
       />
       <RunwayShoulders materials={surfaceMaterials} details={surfaceDetails} />
-      {FAYID_ZONES.map((zone) => <ZoneOutline key={zone.id} zone={zone} />)}
-      <Line points={envelope} color="#e5d6b3" lineWidth={1} />
+      {showPlanningHelpers && FAYID_ZONES.map((zone) => <ZoneOutline key={zone.id} zone={zone} />)}
+      {showPlanningHelpers && <Line points={envelope} color="#e5d6b3" lineWidth={1} />}
       <Perimeter />
       <FlatSurface
         facility={{
@@ -557,23 +562,34 @@ export function FayidAirBase({
           surfaceDetails={surfaceDetails}
         />
       ))}
-      <FayidNpcPopulation origin={origin} onMetricsChange={onNpcMetricsChange} />
-      <group name="PLANNING-ORIENTATION-01" position={[0, 0.1, 0]}>
-        <axesHelper args={[80]} />
-      </group>
-      <mesh
-        name="NORTH-ARROW-01"
-        position={[560, 0.35, -405]}
-        rotation={[-Math.PI / 2, 0, 0]}
-      >
-        <coneGeometry args={[4, 14, 4]} />
-        <meshStandardMaterial color="#e8e0ca" roughness={1} />
-      </mesh>
+      {showPlanningHelpers && (
+        <>
+          <group name="PLANNING-ORIENTATION-01" position={[0, 0.1, 0]}>
+            <axesHelper args={[80]} />
+          </group>
+          <mesh
+            name="NORTH-ARROW-01"
+            position={[560, 0.35, -405]}
+            rotation={[-Math.PI / 2, 0, 0]}
+          >
+            <coneGeometry args={[4, 14, 4]} />
+            <meshStandardMaterial color="#e8e0ca" roughness={1} />
+          </mesh>
+        </>
+      )}
     </group>
+    <FayidNpcPopulation origin={origin} onMetricsChange={onNpcMetricsChange} />
+    </>
   )
 }
 
-export function FayidWalkController({ origin = defaultOrigin }: { origin?: FayidWorldOrigin }) {
+export function FayidWalkController({
+  origin = defaultOrigin,
+  onFootstep,
+}: {
+  origin?: FayidWorldOrigin
+  onFootstep?: () => void
+}) {
   const camera = useThree((state) => state.camera)
   const canvas = useThree((state) => state.gl.domElement)
   const position = useRef(new Vector3())
@@ -581,6 +597,7 @@ export function FayidWalkController({ origin = defaultOrigin }: { origin?: Fayid
   const forward = useRef(new Vector3())
   const right = useRef(new Vector3())
   const direction = useRef(new Vector3())
+  const footstepElapsed = useRef(0)
   const up = useMemo(() => new Vector3(0, 1, 0), [])
   const movementKeys = useMemo(() => new Set([
     'KeyW', 'KeyA', 'KeyS', 'KeyD',
@@ -662,7 +679,10 @@ export function FayidWalkController({ origin = defaultOrigin }: { origin?: Fayid
   }, [camera, canvas, movementKeys, origin])
 
   useFrame((_, delta) => {
-    if (keys.current.size === 0) return
+    if (keys.current.size === 0) {
+      footstepElapsed.current = 0
+      return
+    }
     const pressed = keys.current
     const inputForward = Number(pressed.has('KeyW') || pressed.has('ArrowUp')) -
       Number(pressed.has('KeyS') || pressed.has('ArrowDown'))
@@ -674,19 +694,31 @@ export function FayidWalkController({ origin = defaultOrigin }: { origin?: Fayid
     direction.current
       .addScaledVector(forward.current, inputForward)
       .addScaledVector(right.current, inputStrafe)
-    if (direction.current.lengthSq() === 0) return
+    if (direction.current.lengthSq() === 0) {
+      footstepElapsed.current = 0
+      return
+    }
     direction.current.normalize()
 
     const step = 2.4 * Math.min(delta, 0.05)
     const [originX, originY, originZ] = origin
+    const previousX = position.current.x
+    const previousZ = position.current.z
     const nextX = position.current.x + direction.current.x * step
     const nextZ = position.current.z + direction.current.z * step
     const localX = nextX - originX
     const localZ = nextZ - originZ
     if (!isFayidPositionBlocked(localX, position.current.z - originZ)) position.current.x = nextX
     if (!isFayidPositionBlocked(position.current.x - originX, localZ)) position.current.z = nextZ
+    const distanceMoved = Math.hypot(position.current.x - previousX, position.current.z - previousZ)
+    if (distanceMoved <= 0.0001) return
     position.current.y = originY + 1.65
     camera.position.copy(position.current)
+    footstepElapsed.current += Math.min(delta, 0.05)
+    if (footstepElapsed.current >= 0.52) {
+      footstepElapsed.current -= 0.52
+      onFootstep?.()
+    }
   })
 
   return null

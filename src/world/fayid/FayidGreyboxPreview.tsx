@@ -1,7 +1,10 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useThree } from '@react-three/fiber'
-import { useCallback, useLayoutEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { FayidAirBase, FayidWalkController } from './FayidAirBase'
+import { FayidAmbientAudio } from './FayidAmbientAudio'
+import { FayidAudioListener } from './FayidAudioListener'
+import { FayidDaylight } from './FayidAtmosphere'
 import type { FayidNpcPerformanceMetrics } from './FayidNpcPopulation'
 
 const ADMIN_REVIEW_VIEWS = [
@@ -153,9 +156,34 @@ export function FayidGreyboxPreview() {
   const [reviewMenuOpen, setReviewMenuOpen] = useState(false)
   const [selectedBuildingId, setSelectedBuildingId] = useState('')
   const [npcMetrics, setNpcMetrics] = useState<FayidNpcPerformanceMetrics | null>(null)
+  const [ambientAudio] = useState(() => new FayidAmbientAudio())
+  const [ambientAudioEnabled, setAmbientAudioEnabled] = useState(false)
+  const [ambientAudioBusy, setAmbientAudioBusy] = useState(false)
+  const [ambientAudioError, setAmbientAudioError] = useState<string | null>(null)
   const handleNpcMetricsChange = useCallback((metrics: FayidNpcPerformanceMetrics) => {
     setNpcMetrics(metrics)
   }, [])
+  const handleFootstep = useCallback(() => ambientAudio.playFootstep(), [ambientAudio])
+  const handleAmbientAudioToggle = useCallback(async () => {
+    setAmbientAudioBusy(true)
+    setAmbientAudioError(null)
+    try {
+      if (ambientAudioEnabled) {
+        await ambientAudio.pause()
+        setAmbientAudioEnabled(false)
+      } else {
+        await ambientAudio.start()
+        setAmbientAudioEnabled(true)
+      }
+    } catch (error) {
+      setAmbientAudioError(
+        error instanceof Error ? error.message : `Unable to change ambient audio: ${String(error)}`,
+      )
+    } finally {
+      setAmbientAudioBusy(false)
+    }
+  }, [ambientAudio, ambientAudioEnabled])
+  useEffect(() => () => ambientAudio.dispose(), [ambientAudio])
   const selectedBuilding = REVIEW_BUILDINGS.find(({ id }) => id === selectedBuildingId)
   const isCommsInteriorView = COMMS_INTERIOR_ROOM_VIEWS.some(({ id }) => id === buildingView)
   const isAdminInteriorView = ADMIN_INTERIOR_ROOM_VIEWS.some(({ id }) => id === buildingView)
@@ -164,6 +192,61 @@ export function FayidGreyboxPreview() {
 
   return (
     <main style={{ position: 'relative', width: '100%', height: '100%', background: '#101820' }}>
+      <button
+        type="button"
+        aria-pressed={ambientAudioEnabled}
+        aria-describedby="fayid-ambient-audio-note"
+        disabled={ambientAudioBusy}
+        onClick={handleAmbientAudioToggle}
+        style={{
+          position: 'absolute',
+          zIndex: 3,
+          top: 12,
+          right: 12,
+          padding: '8px 12px',
+          border: '1px solid #53627a',
+          borderRadius: 4,
+          color: '#f8fafc',
+          background: '#132037ed',
+          font: '13px/1.3 system-ui, sans-serif',
+          cursor: ambientAudioBusy ? 'wait' : 'pointer',
+        }}
+      >
+        {ambientAudioBusy
+          ? 'Changing sound...'
+          : `Ambient sound: ${ambientAudioEnabled ? 'on' : 'off'}`}
+      </button>
+      <span
+        id="fayid-ambient-audio-note"
+        style={{
+          position: 'absolute',
+          width: 1,
+          height: 1,
+          overflow: 'hidden',
+          clip: 'rect(0, 0, 0, 0)',
+        }}
+      >
+        Original procedural wind, distant vehicle, building ambience, radio static, and movement-triggered footsteps. No music.
+      </span>
+      {ambientAudioError && (
+        <p
+          role="alert"
+          style={{
+            position: 'absolute',
+            zIndex: 3,
+            top: 52,
+            right: 12,
+            maxWidth: 320,
+            padding: '8px 10px',
+            color: '#fff',
+            background: '#7f1d1d',
+            borderRadius: 4,
+            font: '12px/1.4 system-ui, sans-serif',
+          }}
+        >
+          {ambientAudioError}
+        </p>
+      )}
       <button
         type="button"
         aria-controls={reviewMenuOpen ? 'fayid-building-review-menu' : undefined}
@@ -360,12 +443,12 @@ export function FayidGreyboxPreview() {
         </aside>
       )}
       <Canvas
-        camera={{ position: [850, 900, 1100], fov: 45, near: 0.1, far: 5000 }}
+        camera={{ position: [850, 900, 1100], fov: 45, near: 0.1, far: 7000 }}
         style={{ display: 'block', touchAction: 'none' }}
+        shadows="percentage"
       >
-        <color attach="background" args={['#8e9ba0']} />
-        <ambientLight intensity={0.8} />
-        <directionalLight position={[-300, 700, -250]} intensity={1.1} />
+        <FayidDaylight />
+        <FayidAudioListener soundscape={ambientAudio} />
         <FayidAirBase
           showCommsInterior={cameraMode === 'walk' || isCommsInteriorView}
           showAdminInterior={cameraMode === 'walk' || isAdminInteriorView}
@@ -382,7 +465,7 @@ export function FayidGreyboxPreview() {
               minDistance={8}
             />
           : cameraMode === 'walk'
-            ? <FayidWalkController />
+            ? <FayidWalkController onFootstep={handleFootstep} />
             : null}
       </Canvas>
       {npcMetrics && (

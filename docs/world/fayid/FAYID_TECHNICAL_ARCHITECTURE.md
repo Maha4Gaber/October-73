@@ -1,7 +1,7 @@
 # Fayid Air Base — Technical Architecture
 
 **Status:** Phase 2 layout preserved; ADMIN-01, COMMS-01, WORKSHOP-01, and HANGAR-01 interiors and the approved facility exteriors implemented for review  
-**Compatibility intent:** Preserve the existing world origin, terrain pipeline, regions, and Scene 01 behavior.
+**Compatibility intent:** Preserve the existing world origin, terrain pipeline, and regions while reusing the approved Fayid base in Scene 01 without changing its dialogue or waypoint order.
 
 ## Module boundaries
 
@@ -28,6 +28,9 @@
 | `src/world/fayid/FayidMessBuilding.tsx` | Modular MESS-01 exterior with thick walls, a framed double-leaf entrance, divided windows, secondary door, shallow gabled roof, and covered entry |
 | `src/world/fayid/FayidAirBase.tsx` | Procedural ground/surface strips, facility blocks, perimeter, and isolated first-person walk-test controller; delegates ADMIN-01, BARRACK-01, COMMS-01, HANGAR-01, CONTROL-01, WORKSHOP-01, STORE-01, CLINIC-01, and MESS-01 to their architecture components |
 | `src/world/fayid/FayidGreyboxPreview.tsx` | Opt-in orbit/walk preview with a hideable building selector and per-building review camera presets |
+| `src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Config.ts`, `Scene01Navigation.ts`, and `Scene01PlayerController.tsx` | Rigidly map the existing Scene 01 route to the approved vehicle staging area and apply both Scene 01 prop and Fayid facility collision |
+| `src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01TheWait.tsx` | Mount the reusable Fayid environment and atmosphere into Scene 01 while preserving the original interaction and dialogue state |
+| `src/world/fayid/FayidAudioListener.tsx` | Share camera-relative ambient-audio listener updates between the Fayid preview and Scene 01 |
 | `src/app/App.tsx` | Adds the `#fayid-greybox` route and default-page link; existing terrain and Scene 01 routes are retained |
 | `tests/fayidLayout.test.ts` | Focused checks for facility IDs/count, bounds, aviation connection, road graph anchors, and ADMIN-01/COMMS-01/WORKSHOP-01/HANGAR-01 walk-through paths |
 
@@ -37,7 +40,7 @@ The region is modular in presentation: its layout data, geometry, movement colli
 
 Layout points are local X/Z metres with +X east, +Z south, and Y vertical. `FayidAirBase` accepts an optional world-space origin offset for its group. The walk controller accepts the same origin and converts candidate movement positions back into local coordinates before collision checks.
 
-No UTM site anchor, terrain sample, elevation datum, shared-world transform, or terrain overlay is supplied by this phase. The default origin is local `[0, 0, 0]`. Do not infer a real airbase position from the local origin or the Scene 01 locality point. A later integration must validate the site and full terrain coverage, then use one explicit local-to-world adapter without changing `worldGrid.ts` or the existing region manifests.
+The base remains in local X/Z planning metres with the default origin `[0, 0, 0]`. Scene 01 treats its existing gazetteer locality point as an approximate gameplay anchor, samples the existing DEM at the vehicle staging location for the base's vertical offset, and maps the route with a rigid +90-degree rotation and translation to VEHICLE-01. This mapping does not claim a surveyed airfield coordinate or historical placement, rescale the approved route, or modify `worldGrid.ts` or the region manifests.
 
 ## Rendering and geometry
 
@@ -70,11 +73,11 @@ The controller is for greybox inspection only. It does not provide physics, grav
 
 ## Scene loading and existing systems
 
-The preview is loaded only through `#fayid-greybox`. Existing `#terrain` and `#scene-01` branches are unchanged. The Fayid module does not import Scene 01 terrain, navigation, interaction, or assets, and it does not mutate terrain/global region data. Scene-state reuse and integration with future Scene 01/02 work remain out of scope until the location relationship and gameplay architecture are approved.
+The review preview remains available through `#fayid-greybox`; `#scene-01` now mounts the same Fayid base with planning overlays hidden, keeps its existing terrain and ground-material loading path, and reuses the approved atmosphere and ambient-audio systems. Scene 01 imports Fayid layout/collision/rendering code; the Fayid module does not depend on Scene 01. The existing interaction order, dialogue data, and player waypoint order are retained, and no Scene 02 events are introduced. The approximate locality anchor is a planning integration point, not a verified historical airbase location.
 
 ## Performance and known limitations
 
-This is a low-detail spatial prototype, not a benchmarked production environment. The exterior buildings use lightweight procedural geometry and component-owned materials. COMMS-01 adds two small rooms, a limited prop set, two point lights, and instanced analog dials; HANGAR-01 adds three rooms, eight local point lights, instanced structural members, and 24 crate meshes sharing one geometry/material. No NPCs, animations, or detailed shadows are introduced. Browser/GPU performance has not been measured. The preview has no distance-based LOD support, so separate distant representations were not introduced. Occlusion/streaming, terrain blend, and target hardware remain open validation work.
+This is a low-detail spatial prototype, not a benchmarked production environment. The 42-person NPC roster uses the existing L0/L1/L2 distance tiers and shared procedural character assets; scene-specific story characters reuse the same character system. Exterior buildings remain lightweight procedural geometry, and atmosphere shadows and instanced surface details are reused in Scene 01. Browser/GPU performance depends on the active scene and target hardware; see `FAYID_SCENE01_INTEGRATION_QA.md` for the integration test measurements. Occlusion/streaming, terrain blend, and target-hardware budgets remain open validation work.
 
 Other limitations: no global site coordinate or elevation; no surveyed/historical layout claims; no terrain-grade/foundation treatment; no vehicle/aircraft swept paths; no full perimeter gate security; and no runtime-configurable layout editor. The browser preview has received a visual and input smoke test; the greybox is ready for user review, not production acceptance.
 

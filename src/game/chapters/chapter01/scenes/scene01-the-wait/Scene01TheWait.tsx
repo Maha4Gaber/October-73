@@ -2,16 +2,26 @@ import { Line } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Vector3 } from 'three'
-import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
 import { buildTerrainGeometry } from '../../../../../world/terrain'
+import { FayidAirBase } from '../../../../../world/fayid/FayidAirBase'
+import { FayidAmbientAudio } from '../../../../../world/fayid/FayidAmbientAudio'
+import { FayidAudioListener } from '../../../../../world/fayid/FayidAudioListener'
+import { FayidDaylight } from '../../../../../world/fayid/FayidAtmosphere'
+import { FAYID_PERIMETER_BOUNDS } from '../../../../../world/fayid/FayidMasterplan'
 import {
   SCENE01_APPROACH_CONVERSATION_RANGE,
   SCENE01_FAYID_ANCHOR,
   SCENE01_INTERACTION_RANGE,
   SCENE01_POSITIONS,
+  SCENE01_ROUTE_TRANSFORM,
+  SCENE01_VEHICLE_ENTER_PROMPT,
 } from './Scene01Config'
 import type { Scene01Point } from './Scene01Config'
-import { findScene01Path, getScene01RouteTarget } from './Scene01Navigation'
+import {
+  findScene01Path,
+  getScene01RouteTarget,
+  isNearScene01Vehicle,
+} from './Scene01Navigation'
 import type { Scene01PlanarPoint, Scene01RouteProgress } from './Scene01Navigation'
 import {
   SCENE01_CONVERSATION,
@@ -23,10 +33,9 @@ import {
 } from './Scene01DialogueData'
 import type { Scene01DialogueBeat } from './Scene01DialogueData'
 import { Scene01PlayerController } from './Scene01PlayerController'
-import type { Scene01PlayerMode } from './Scene01PlayerController'
+import type { Scene01PlayerMode, Scene01VehicleSoundEvent } from './Scene01PlayerController'
+import { Scene01UtilityVehicle } from './Scene01UtilityVehicle'
 import { FayidNpcAssetsProvider, FayidNpcCharacter } from '../../../../../world/fayid/FayidNpcPopulation'
-import { Scene01BuildingModels } from './Scene01BuildingModels'
-import { Scene01GroundCover } from './Scene01GroundCover'
 import {
   disposeScene01GroundMaps,
   loadScene01GroundMaps,
@@ -90,7 +99,6 @@ function Scene01InteractionProbe({
   fawzyComplete,
   inspectedTargets,
   viewpointReached,
-  viewpointComplete,
   sceneReady,
   activeSequence,
   onPromptChange,
@@ -98,7 +106,6 @@ function Scene01InteractionProbe({
   onConversationArrive,
   onConversationLeave,
   onViewpointReached,
-  onReturnReached,
 }: {
   mode: Scene01PlayerMode
   openingComplete: boolean
@@ -107,7 +114,6 @@ function Scene01InteractionProbe({
   fawzyComplete: boolean
   inspectedTargets: InspectionTargetId[]
   viewpointReached: boolean
-  viewpointComplete: boolean
   sceneReady: boolean
   activeSequence: DialogueSequence
   onPromptChange: (prompt: string | null) => void
@@ -115,7 +121,6 @@ function Scene01InteractionProbe({
   onConversationArrive: () => void
   onConversationLeave: () => void
   onViewpointReached: () => void
-  onReturnReached: () => void
 }) {
   const camera = useThree((state) => state.camera)
   const elapsed = useRef(0)
@@ -124,7 +129,6 @@ function Scene01InteractionProbe({
   const approachHandled = useRef(false)
   const arrivalHandled = useRef(false)
   const viewpointHandled = useRef(false)
-  const returnHandled = useRef(false)
 
   useFrame((_, delta) => {
     elapsed.current += delta
@@ -181,22 +185,11 @@ function Scene01InteractionProbe({
       onViewpointReached()
     }
 
-    if (
-      !returnHandled.current &&
-      mode === 'walking' &&
-      viewpointComplete &&
-      !sceneReady &&
-      activeSequence === null &&
-      distanceXZ(camera.position, SCENE01_POSITIONS.returnToJeep) <= SCENE01_INTERACTION_RANGE
-    ) {
-      returnHandled.current = true
-      onReturnReached()
-      return
-    }
-
     let prompt: string | null = null
-    if (mode === 'walking' && openingComplete && activeSequence === null) {
-      if (conversationComplete) {
+    if (mode === 'walking' && openingComplete && activeSequence === null && !sceneReady) {
+      if (isNearScene01Vehicle(camera.position.x, camera.position.z)) {
+        prompt = SCENE01_VEHICLE_ENTER_PROMPT
+      } else if (conversationComplete) {
         const talkTargets = [
           {
             available: !mahmoudComplete,
@@ -242,51 +235,7 @@ function Scene01InteractionProbe({
   return null
 }
 
-function JeepBlockout() {
-  return (
-    <group name="FAYID_JEEP_01_BLOCKOUT" rotation={[0, Math.PI, 0]}>
-      <mesh position={[0, 0.55, 0]} castShadow receiveShadow>
-        <boxGeometry args={[1.8, 0.35, 3.8]} />
-        <meshStandardMaterial color="#788697" roughness={0.9} />
-      </mesh>
-      <mesh position={[0, 1.82, 0]} castShadow>
-        <boxGeometry args={[1.8, 0.16, 2.1]} />
-        <meshStandardMaterial color="#96a0aa" roughness={0.9} />
-      </mesh>
-      {[-1, 1].flatMap((side) => [-1, 1].map((axle) => (
-        <mesh key={`cab-${side}-${axle}`} position={[side * 0.82, 1.42, axle * 0.92]} castShadow>
-          <boxGeometry args={[0.12, 0.72, 0.12]} />
-          <meshStandardMaterial color="#87919d" roughness={0.9} />
-        </mesh>
-      )))}
-      <mesh position={[0, 1.05, -1.2]} castShadow>
-        <boxGeometry args={[1.55, 0.28, 0.22]} />
-        <meshStandardMaterial color="#626d79" roughness={0.9} />
-      </mesh>
-      <mesh position={[0, 0.78, 0.42]} castShadow>
-        <boxGeometry args={[0.7, 0.65, 0.75]} />
-        <meshStandardMaterial color="#65717c" roughness={0.9} />
-      </mesh>
-      <mesh position={[0, 1.03, -1.08]} rotation={[0, 0, 0.08]}>
-        <torusGeometry args={[0.18, 0.025, 8, 16]} />
-        <meshStandardMaterial color="#53616d" roughness={0.9} />
-      </mesh>
-      {[-1, 1].flatMap((side) => [-1, 1].map((axle) => (
-        <mesh
-          key={`${side}-${axle}`}
-          position={[side * 1.02, 0.48, axle * 1.2]}
-          rotation={[0, 0, Math.PI / 2]}
-          castShadow
-        >
-          <cylinderGeometry args={[0.38, 0.38, 0.2, 8]} />
-          <meshStandardMaterial color="#303944" roughness={1} />
-        </mesh>
-      )))}
-    </group>
-  )
-}
-
-function ShelterBlockout({ groundY }: { groundY: number }) {
+function ShelterBlockout({ groundY, rotationY }: { groundY: number; rotationY: number }) {
   const width = 12
   const depth = 8
   const height = 3.2
@@ -301,6 +250,7 @@ function ShelterBlockout({ groundY }: { groundY: number }) {
         groundY + SCENE01_POSITIONS.shelter[1],
         SCENE01_POSITIONS.shelter[2],
       ]}
+      rotation={[0, rotationY, 0]}
       name="FAYID_SHELTER_01_BLOCKOUT"
     >
       <mesh position={[0, 0.06, 0]} receiveShadow>
@@ -383,6 +333,7 @@ function NoticeBoardBlockout({ inspected, groundY }: { inspected: boolean; groun
         groundY + SCENE01_POSITIONS.noticeBoard[1],
         SCENE01_POSITIONS.noticeBoard[2],
       ]}
+      rotation={[0, 0, 0]}
       name="NOTICE_BOARD_BLOCKOUT"
     >
       <mesh position={[0, 1.45, 0]} castShadow>
@@ -529,19 +480,14 @@ function SceneBlockout({
   routeProgress,
   terrain,
   groundMaps,
-  onSceneAssetError,
   groundHeightAt,
 }: {
   inspectedTargets: InspectionTargetId[]
   routeProgress: Scene01RouteProgress
   terrain: Scene01TerrainData
   groundMaps: Scene01GroundMaps
-  onSceneAssetError: (message: string) => void
   groundHeightAt: (x: number, z: number) => number
 }) {
-  const renderer = useThree((state) => state.gl)
-  const ktx2Loader = useMemo(() => new KTX2Loader().detectSupport(renderer), [renderer])
-  useEffect(() => () => ktx2Loader.dispose(), [ktx2Loader])
   const terrainGeometry = useMemo(() => buildTerrainGeometry(terrain.heights, terrain.grid, 1), [terrain])
   useEffect(() => () => terrainGeometry.dispose(), [terrainGeometry])
   const groundRepeatX = (terrain.grid.width - 1) * terrain.grid.spacingX / 25
@@ -556,34 +502,34 @@ function SceneBlockout({
     routeProgress.activeSequence === 'fawzy'
     ? 'talk'
     : 'idle'
-  const boundary: Point[] = [
-    onGround([-60, 0.03, -45]), onGround([60, 0.03, -45]), onGround([60, 0.03, 45]),
-    onGround([-60, 0.03, 45]), onGround([-60, 0.03, -45]),
-  ]
 
   return (
     <>
       <mesh geometry={terrainGeometry} receiveShadow>
         <Scene01GroundMaterial maps={groundMaps} repeatX={groundRepeatX} repeatY={groundRepeatY} />
       </mesh>
-      <Scene01GroundCover
-        ktx2Loader={ktx2Loader}
-        groundHeightAt={groundHeightAt}
-        onLoadError={onSceneAssetError}
+      <FayidAirBase
+        origin={[
+          0,
+          groundHeightAt(SCENE01_ROUTE_TRANSFORM.origin[0], SCENE01_ROUTE_TRANSFORM.origin[2]),
+          0,
+        ]}
+        showPlanningHelpers={false}
       />
-      <Scene01BuildingModels
-        ktx2Loader={ktx2Loader}
-        operationsPosition={onGround(SCENE01_POSITIONS.operationsBuilding)}
-        storePosition={onGround(SCENE01_POSITIONS.equipmentStore)}
-        onLoadError={onSceneAssetError}
-      />
-      <Line points={boundary} color="#d5c7a8" lineWidth={1} />
       <Scene01RouteGuide progress={routeProgress} groundHeightAt={groundHeightAt} />
 
-      <group position={onGround([0, 0, 0])}>
-        <JeepBlockout />
+      <group
+        position={onGround(SCENE01_ROUTE_TRANSFORM.origin)}
+        rotation={[0, SCENE01_ROUTE_TRANSFORM.rotationY, 0]}
+      >
+        <Scene01UtilityVehicle
+          doorOpen={routeProgress.playerMode === 'entering' || routeProgress.playerMode === 'exiting'}
+        />
       </group>
-      <ShelterBlockout groundY={groundHeightAt(SCENE01_POSITIONS.shelter[0], SCENE01_POSITIONS.shelter[2])} />
+      <ShelterBlockout
+        groundY={groundHeightAt(SCENE01_POSITIONS.shelter[0], SCENE01_POSITIONS.shelter[2])}
+        rotationY={SCENE01_ROUTE_TRANSFORM.rotationY}
+      />
       <WaterContainerBlockout
         inspected={inspectedTargets.includes('waterContainer')}
         groundY={groundHeightAt(SCENE01_POSITIONS.waterContainer[0], SCENE01_POSITIONS.waterContainer[2])}
@@ -600,7 +546,7 @@ function SceneBlockout({
             position={onGround(SCENE01_POSITIONS.mahmoud)}
             motion={npcMotion}
             variation={1}
-            facing={-0.18}
+            facing={SCENE01_ROUTE_TRANSFORM.rotationY - 0.18}
           />
           <FayidNpcCharacter
             id="SCENE01-FAWZY"
@@ -608,7 +554,7 @@ function SceneBlockout({
             position={onGround(SCENE01_POSITIONS.fawzy)}
             motion={npcMotion}
             variation={4}
-            facing={0.18}
+            facing={SCENE01_ROUTE_TRANSFORM.rotationY + 0.18}
           />
         </group>
       </FayidNpcAssetsProvider>
@@ -635,8 +581,11 @@ export function Scene01TheWait() {
   const [terrainError, setTerrainError] = useState<string | null>(null)
   const [groundMaps, setGroundMaps] = useState<Scene01GroundMaps | null>(null)
   const [groundTextureError, setGroundTextureError] = useState<string | null>(null)
-  const [sceneAssetError, setSceneAssetError] = useState<string | null>(null)
   const [sceneInfoOpen, setSceneInfoOpen] = useState(false)
+  const [ambientAudio] = useState(() => new FayidAmbientAudio())
+  const [ambientAudioEnabled, setAmbientAudioEnabled] = useState(false)
+  const [ambientAudioBusy, setAmbientAudioBusy] = useState(false)
+  const [ambientAudioError, setAmbientAudioError] = useState<string | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -667,13 +616,44 @@ export function Scene01TheWait() {
     }
   }, [])
 
+  const fayidGroundElevation = terrain
+    ? scene01GroundHeightAt(
+      terrain,
+      SCENE01_ROUTE_TRANSFORM.origin[0],
+      SCENE01_ROUTE_TRANSFORM.origin[2],
+    )
+    : null
   const groundHeightAt = useCallback((x: number, z: number) => {
     if (!terrain) throw new Error('Fayid scene terrain is not loaded.')
+    const withinFayidEnvelope =
+      x >= FAYID_PERIMETER_BOUNDS.minX &&
+      x <= FAYID_PERIMETER_BOUNDS.maxX &&
+      z >= FAYID_PERIMETER_BOUNDS.minZ &&
+      z <= FAYID_PERIMETER_BOUNDS.maxZ
+    if (withinFayidEnvelope && fayidGroundElevation !== null) return fayidGroundElevation
     return scene01GroundHeightAt(terrain, x, z)
-  }, [terrain])
-  const handleSceneAssetError = useCallback((message: string) => {
-    setSceneAssetError(message)
-  }, [])
+  }, [fayidGroundElevation, terrain])
+  const handleFootstep = useCallback(() => ambientAudio.playFootstep(), [ambientAudio])
+  const handleAmbientAudioToggle = useCallback(async () => {
+    setAmbientAudioBusy(true)
+    setAmbientAudioError(null)
+    try {
+      if (ambientAudioEnabled) {
+        await ambientAudio.pause()
+        setAmbientAudioEnabled(false)
+      } else {
+        await ambientAudio.start()
+        setAmbientAudioEnabled(true)
+      }
+    } catch (error) {
+      setAmbientAudioError(
+        error instanceof Error ? error.message : `Unable to change ambient audio: ${String(error)}`,
+      )
+    } finally {
+      setAmbientAudioBusy(false)
+    }
+  }, [ambientAudio, ambientAudioEnabled])
+  useEffect(() => () => ambientAudio.dispose(), [ambientAudio])
 
   const finishSequence = useCallback((sequence: Exclude<DialogueSequence, null>) => {
     setActiveSequence(null)
@@ -800,12 +780,24 @@ export function Scene01TheWait() {
     setActiveSequence('ending')
   }, [endingStarted, sceneReady])
 
+  const handleVehicleEntered = useCallback(() => {
+    if (viewpointComplete) handleReturnReached()
+  }, [handleReturnReached, viewpointComplete])
+
+  const handleVehicleSound = useCallback((event: Scene01VehicleSoundEvent) => {
+    window.dispatchEvent(new CustomEvent<Scene01VehicleSoundEvent>('scene01:vehicle-sound', {
+      detail: event,
+    }))
+  }, [])
+
   const currentScript = activeSequence ? dialogueScripts[activeSequence] : null
   const currentBeat = currentScript?.[dialogueIndex] ?? null
   const controlHint = playerMode === 'seated'
-    ? openingComplete ? 'Drag mouse: look around · E: exit the jeep' : 'Drag mouse: look around'
+    ? openingComplete ? 'Drag mouse: look around · E: exit the vehicle' : 'Drag mouse: look around'
+    : playerMode === 'entering'
+      ? 'Entering the vehicle...'
     : playerMode === 'exiting'
-      ? 'Exiting the jeep...'
+      ? 'Exiting the vehicle...'
       : 'W/A/S/D or arrow keys: walk · Drag mouse: look'
 
   return (
@@ -831,6 +823,61 @@ export function Scene01TheWait() {
       >
         {sceneInfoOpen ? 'إخفاء التفاصيل' : 'تفاصيل المشهد'}
       </button>
+      <button
+        type="button"
+        aria-pressed={ambientAudioEnabled}
+        aria-describedby="scene01-ambient-audio-note"
+        disabled={ambientAudioBusy}
+        onClick={handleAmbientAudioToggle}
+        style={{
+          position: 'absolute',
+          zIndex: 3,
+          top: 16,
+          right: 16,
+          padding: '9px 12px',
+          border: '1px solid #64748b',
+          borderRadius: 6,
+          background: 'rgba(15, 23, 42, 0.94)',
+          color: '#f8fafc',
+          cursor: ambientAudioBusy ? 'wait' : 'pointer',
+          font: '14px system-ui, sans-serif',
+        }}
+      >
+        {ambientAudioBusy
+          ? 'Changing sound...'
+          : `Ambient sound: ${ambientAudioEnabled ? 'on' : 'off'}`}
+      </button>
+      <span
+        id="scene01-ambient-audio-note"
+        style={{
+          position: 'absolute',
+          width: 1,
+          height: 1,
+          overflow: 'hidden',
+          clip: 'rect(0, 0, 0, 0)',
+        }}
+      >
+        Original wind, distant vehicle and radio ambience, plus movement-triggered footsteps. No music.
+      </span>
+      {ambientAudioError && (
+        <p
+          role="alert"
+          style={{
+            position: 'absolute',
+            zIndex: 3,
+            top: 54,
+            right: 16,
+            maxWidth: 320,
+            padding: '8px 10px',
+            color: '#fff',
+            background: '#7f1d1d',
+            borderRadius: 4,
+            font: '12px/1.4 system-ui, sans-serif',
+          }}
+        >
+          {ambientAudioError}
+        </p>
+      )}
       {sceneInfoOpen && (
       <header
         id="scene01-info"
@@ -850,17 +897,20 @@ export function Scene01TheWait() {
         <strong>SC01 · THE WAIT — terrain &amp; building pass</strong>
         <div>
           Approximate map area: Fayid locality ({SCENE01_FAYID_ANCHOR.latitude.toFixed(5)}, {SCENE01_FAYID_ANCHOR.longitude.toFixed(5)}).
-          Camp layout is a fictional reconstruction, not a verified historical footprint.
+          The locality point is not a verified camp coordinate; the approved layout remains a fictional reconstruction.
         </div>
-        <div>Local blockout: 120 × 90 m. Waypoints are provisional production coordinates.</div>
+        <div>
+          Base envelope: 1,200 × 900 m. Scene 01 uses its existing route order, rigidly mapped to the approved vehicle staging area and ADMIN-01 plaza.
+        </div>
         <div>
           Terrain patch: {terrain
             ? `${((terrain.grid.width - 1) * terrain.grid.spacingX).toFixed(0)} × ${((terrain.grid.height - 1) * terrain.grid.spacingZ).toFixed(0)} m`
             : 'loading'}; modern Copernicus-derived DEM at {terrain ? `${terrain.sourceSpacingX.toFixed(1)} × ${terrain.sourceSpacingZ.toFixed(1)}` : '56.8 × 56.7'} m source spacing. Heights are relative to the approximate locality point.
         </div>
         <div>Ground surface: Poly Haven Dirt Aerial 03 PBR (CC0), a generic 25 m dry-soil texture; artistic reference only, not evidence of Fayid or 1967 ground. Landsat 1973 remains regional context only.</div>
-        <div>Route: P0 Jeep → P1 Exit → P2 Waiting → P3 Conversation → P4 Shelter → P5 Viewpoint → P6 Return.</div>
-        <div>Remaining blockouts: open staff shelter, jeep, water container, notice board, and fictional staff.</div>
+        <div>Route: P0 Vehicle → P1 Exit → P2 Waiting → P3 Conversation → P4 Shelter → P5 Viewpoint → P6 Return.</div>
+        <div>Vehicle: generic, unmarked utility-vehicle reconstruction; no historical make or model is claimed.</div>
+        <div>Scene-specific props: waiting shelter, water container, and notice board. Story characters remain fictional; dialogue is unchanged.</div>
         <div>Fictional geometry only · local coordinates are not historical placements.</div>
         <div>All dialogue is fictional dramatization, not a historical quotation.</div>
         <nav style={{ display: 'flex', gap: 12, marginTop: 8 }}>
@@ -881,7 +931,13 @@ export function Scene01TheWait() {
         color: '#f8fafc',
         font: '14px/1.45 system-ui, sans-serif',
       }}>
-        <strong>{playerMode === 'seated' ? 'Inside the parked jeep' : playerMode === 'walking' ? 'On foot' : 'Exiting'}</strong>
+        <strong>{playerMode === 'seated'
+          ? 'Inside the parked utility vehicle'
+          : playerMode === 'walking'
+            ? 'On foot'
+            : playerMode === 'entering'
+              ? 'Entering vehicle'
+              : 'Exiting vehicle'}</strong>
         <div>{controlHint}</div>
       </div>
       {interactionPrompt && !activeSequence && !sceneFeedback && !sceneReady && (
@@ -982,13 +1038,21 @@ export function Scene01TheWait() {
       )}
       {terrain && groundMaps ? (
         <Canvas
-          shadows="basic"
-          camera={{ position: [0, 1.3, 0.35], fov: 70, near: 0.1, far: 1000 }}
-          style={{ filter: 'sepia(0.28) saturate(0.72) contrast(0.92) brightness(0.96)' }}
+          shadows="percentage"
+          style={{ touchAction: 'none' }}
+          camera={{
+            position: [
+              SCENE01_POSITIONS.playerStart[0],
+              SCENE01_POSITIONS.playerStart[1],
+              SCENE01_POSITIONS.playerStart[2],
+            ],
+            fov: 70,
+            near: 0.1,
+            far: 7000,
+          }}
         >
-          <color attach="background" args={['#87929a']} />
-          <ambientLight intensity={1.25} />
-          <directionalLight castShadow position={[20, 45, 8]} intensity={2} />
+          <FayidDaylight />
+          <FayidAudioListener soundscape={ambientAudio} />
           <SceneBlockout
             inspectedTargets={inspectedTargets}
             routeProgress={{
@@ -1002,16 +1066,19 @@ export function Scene01TheWait() {
             }}
             terrain={terrain}
             groundMaps={groundMaps}
-            onSceneAssetError={handleSceneAssetError}
             groundHeightAt={groundHeightAt}
           />
           <Scene01PlayerController
             onModeChange={setPlayerMode}
-            canExit={openingComplete}
+            canExit={openingComplete && activeSequence === null && !sceneReady}
+            canEnter={interactionPrompt === SCENE01_VEHICLE_ENTER_PROMPT && !sceneReady}
             canInteract={openingComplete && playerMode === 'walking' && activeSequence === null && !sceneReady}
             canMove={!sceneReady}
             groundHeightAt={groundHeightAt}
             onInteract={handleInteract}
+            onVehicleEntered={handleVehicleEntered}
+            onVehicleSound={handleVehicleSound}
+            onFootstep={handleFootstep}
           />
           <Scene01InteractionProbe
             mode={playerMode}
@@ -1021,7 +1088,6 @@ export function Scene01TheWait() {
             fawzyComplete={fawzyComplete}
             inspectedTargets={inspectedTargets}
             viewpointReached={viewpointReached}
-            viewpointComplete={viewpointComplete}
             sceneReady={sceneReady}
             activeSequence={activeSequence}
             onPromptChange={setInteractionPrompt}
@@ -1029,7 +1095,6 @@ export function Scene01TheWait() {
             onConversationArrive={handleConversationArrive}
             onConversationLeave={endConversationEarly}
             onViewpointReached={handleViewpointReached}
-            onReturnReached={handleReturnReached}
           />
         </Canvas>
       ) : (
@@ -1052,26 +1117,6 @@ export function Scene01TheWait() {
               : terrain
                 ? 'Loading the SC01 PBR ground material…'
                 : 'Loading modern Fayid terrain…'}
-        </div>
-      )}
-      {sceneAssetError && (
-        <div
-          role="alert"
-          style={{
-            position: 'absolute',
-            zIndex: 3,
-            top: 12,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            padding: '8px 12px',
-            borderRadius: 6,
-            background: 'rgba(15, 23, 42, 0.94)',
-            color: '#f8fafc',
-            font: '13px/1.45 system-ui, sans-serif',
-            pointerEvents: 'none',
-          }}
-        >
-          Unable to load an SC01 model: {sceneAssetError}
         </div>
       )}
     </main>
