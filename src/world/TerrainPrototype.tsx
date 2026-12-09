@@ -136,6 +136,10 @@ function LandmarkProjection({
   return null
 }
 
+function isAbortError(reason: unknown): boolean {
+  return typeof reason === 'object' && reason !== null && 'name' in reason && reason.name === 'AbortError'
+}
+
 export function TerrainPrototype() {
   const [viewName, setViewName] = useState<keyof typeof regionManifest>('overview')
   const [heights, setHeights] = useState<Float32Array | null>(null)
@@ -153,6 +157,8 @@ export function TerrainPrototype() {
   const [streamFocus, setStreamFocus] = useState<RegionalTileId | null>(null)
   const [streamTiles, setStreamTiles] = useState<{ key: string; tiles: RegionalTile[] } | null>(null)
   const [streamError, setStreamError] = useState<string | null>(null)
+  const streamRequestVersion = useRef(0)
+  const streamFocusKey = useRef<string | null>(null)
   const [regionalState, setRegionalState] = useState<RegionalDetails | null>(null)
   const tileCache = useRef(new Map<string, RegionalTile>())
   const committedRegional = useRef<RegionalDetails | null>(null)
@@ -221,19 +227,30 @@ export function TerrainPrototype() {
     const controller = new AbortController()
     const ids = nearbyRegionalTiles(streamFocus, heights)
     const key = regionalTileKey(streamFocus)
+    const requestVersion = ++streamRequestVersion.current
+    const isCurrentRequest = () => !controller.signal.aborted &&
+      streamRequestVersion.current === requestVersion &&
+      streamFocusKey.current === key
+    setStreamError(null)
     async function load() {
       const tiles = await Promise.all(ids.map((id) => {
         const cached = tileCache.current.get(regionalTileKey(id))
         return cached ? Promise.resolve(cached) : loadRegionalTile(id, controller.signal)
       }))
-      if (controller.signal.aborted) return
+      if (!isCurrentRequest()) return
       tileCache.current = new Map(tiles.map((tile) => [regionalTileKey(tile.id), tile]))
       setStreamTiles({ key, tiles })
+      setStreamError(null)
     }
     load().catch((reason: unknown) => {
-      if (!controller.signal.aborted) setStreamError(reason instanceof Error ? reason.message : String(reason))
+      if (!isAbortError(reason) && isCurrentRequest()) {
+        setStreamError(reason instanceof Error ? reason.message : String(reason))
+      }
     })
-    return () => controller.abort()
+    return () => {
+      controller.abort()
+      if (streamRequestVersion.current === requestVersion) streamRequestVersion.current++
+    }
   }, [full, streamDetail, useCoarse, heights, streamFocus])
 
   useEffect(() => {
@@ -524,6 +541,7 @@ export function TerrainPrototype() {
               </label>
               <label style={{ display: 'block' }}>
                 <input type="checkbox" checked={streamDetail} onChange={(event) => {
+                  streamRequestVersion.current++
                   setStreamError(null)
                   setCoarseAtDistance(false)
                   setStreamDetail(event.target.checked)
@@ -842,7 +860,12 @@ export function TerrainPrototype() {
             </>
           ) : <DebugFlyCamera width={width} depth={depth} full={full} />}
           {full && streamDetail && heights && (
-            <RegionalFocus controls={controls} cameraMode={cameraMode} distanceLod={distanceLod} heights={heights} exaggeration={exaggeration} onCoarseChange={setCoarseAtDistance} onChange={(id) => {
+            <RegionalFocus controls={controls} cameraMode={cameraMode} distanceLod={distanceLod} heights={heights} exaggeration={exaggeration} onCoarseChange={(coarse) => {
+              streamRequestVersion.current++
+              setCoarseAtDistance(coarse)
+            }} onChange={(id) => {
+              streamFocusKey.current = regionalTileKey(id)
+              streamRequestVersion.current++
               setStreamError(null)
               setStreamFocus(id)
             }} />

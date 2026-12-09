@@ -68,6 +68,10 @@ export function regionalTileKey(id: RegionalTileId): string {
   return `${id.row}-${id.column}`
 }
 
+function throwIfAborted(signal: AbortSignal): void {
+  if (signal.aborted) throw signal.reason ?? new DOMException('The operation was aborted.', 'AbortError')
+}
+
 export async function loadRegionalTile(id: RegionalTileId, signal: AbortSignal): Promise<RegionalTile> {
   if (!Number.isInteger(id.row) || id.row < 0 || id.row >= rows ||
       !Number.isInteger(id.column) || id.column < 0 || id.column >= columns) {
@@ -75,15 +79,33 @@ export async function loadRegionalTile(id: RegionalTileId, signal: AbortSignal):
   }
   const start = (id.row * columns + id.column) * tileBytes
   const end = start + tileBytes - 1
-  const response = await fetch(`${import.meta.env.BASE_URL}assets/terrain/regional_detail.f32`, {
-    headers: { Range: `bytes=${start}-${end}` },
-    signal,
-  })
-  if (response.status !== 206 || response.headers.get('Content-Range') !== `bytes ${start}-${end}/${archiveBytes}`) {
-    if (response.body) await response.body.cancel()
-    throw new Error('Regional detail requires the correct archive and HTTP byte-range support.')
+  let buffer: ArrayBuffer | null = null
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    throwIfAborted(signal)
+    const response = await fetch(`${import.meta.env.BASE_URL}assets/terrain/regional_detail.f32`, {
+      headers: { Range: `bytes=${start}-${end}` },
+      signal,
+    })
+    throwIfAborted(signal)
+    if (response.status !== 206 || response.headers.get('Content-Range') !== `bytes ${start}-${end}/${archiveBytes}`) {
+      if (response.body) await response.body.cancel()
+      throw new Error('Regional detail requires the correct archive and HTTP byte-range support.')
+    }
+
+    buffer = await response.arrayBuffer()
+    throwIfAborted(signal)
+    if (buffer.byteLength === tileBytes) break
+    if (buffer.byteLength > tileBytes || attempt === 1) {
+      throw new Error(`Regional detail tile ${regionalTileKey(id)} returned ${buffer.byteLength} bytes; expected ${tileBytes}.`)
+    }
   }
-  const heights = decodeHeights(await response.arrayBuffer(), tileWidth, tileHeight)
+
+  if (!buffer || buffer.byteLength !== tileBytes) {
+    throw new Error(`Regional detail tile ${regionalTileKey(id)} did not return the expected byte range.`)
+  }
+
+  const heights = decodeHeights(buffer, tileWidth, tileHeight)
   const halfX = (overviewGrid.width - 1) * overviewGrid.spacingX / 2
   const halfZ = (overviewGrid.height - 1) * overviewGrid.spacingZ / 2
   return {
