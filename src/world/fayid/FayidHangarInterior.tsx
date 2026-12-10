@@ -28,7 +28,6 @@ type BeamTransform = {
 
 const HANGAR_FRAME_STATIONS = [-22, -11, 0, 11, 22] as const
 const HANGAR_POST_STATIONS = [-22, -11, -2, 2, 11, 22] as const
-const HANGAR_FLOOR_TOP_Y = 0.44
 
 function createInteriorMaterials(): InteriorMaterials {
   return {
@@ -273,7 +272,7 @@ function PartsBoxes({ materials }: { materials: InteriorMaterials }) {
     return {
       position: [
         19.35 + (slot % 4) * 1.25,
-        HANGAR_FLOOR_TOP_Y + 0.38 + level * 0.72,
+        FAYID_HANGAR_INTERIOR_LAYOUT.floor.topY + 0.38 + level * 0.72,
         -11.35 + Math.floor(slot / 4) * 0.56,
       ] as const,
     }
@@ -300,7 +299,7 @@ function PartsBoxes({ materials }: { materials: InteriorMaterials }) {
 
 function ServiceCart({ materials }: { materials: InteriorMaterials }) {
   return (
-    <group name="HANGAR-01-MAINTENANCE-SERVICE-CART" position={[21.1, HANGAR_FLOOR_TOP_Y, 3.7]}>
+    <group name="HANGAR-01-MAINTENANCE-SERVICE-CART" position={[21.1, FAYID_HANGAR_INTERIOR_LAYOUT.floor.topY, 3.7]}>
       <Box position={[0, 0.58, 0]} size={[1.05, 0.12, 0.66]} material={materials.metal} />
       <Box position={[0, 0.92, 0.3]} size={[0.72, 0.58, 0.06]} material={materials.darkMetal} />
       {[-1, 1].map((xSide) => [-1, 1].map((zSide) => (
@@ -338,7 +337,7 @@ export function FayidHangarInterior({ visible }: { visible: boolean }) {
     <group name="HANGAR-01-INTERIOR" visible={visible}>
       <Box
         name="HANGAR-01-INTERIOR-CONCRETE-FLOOR"
-        position={[0, HANGAR_FLOOR_TOP_Y - 0.02, 0]}
+        position={[0, floor.topY - 0.02, 0]}
         size={[floor.maxX - floor.minX, 0.04, floor.maxZ - floor.minZ]}
         material={materials.floor}
       />
@@ -356,9 +355,9 @@ export function FayidHangarInterior({ visible }: { visible: boolean }) {
         )))}
       </group>
       <group name="HANGAR-01-MAINTENANCE-BAY">
-        <Workbench name="HANGAR-01-MAINTENANCE-WORKBENCH" position={[20.1, HANGAR_FLOOR_TOP_Y, 11.6]} materials={materials} />
-        <ToolCabinet name="HANGAR-01-MAINTENANCE-TOOL-CABINET" position={[26.2, HANGAR_FLOOR_TOP_Y, 4.7]} materials={materials} />
-        <group position={[0, HANGAR_FLOOR_TOP_Y, 0]}>
+        <Workbench name="HANGAR-01-MAINTENANCE-WORKBENCH" position={[20.1, floor.topY, 11.6]} materials={materials} />
+        <ToolCabinet name="HANGAR-01-MAINTENANCE-TOOL-CABINET" position={[26.2, floor.topY, 4.7]} materials={materials} />
+        <group position={[0, floor.topY, 0]}>
           <Box name="HANGAR-01-MECHANICAL-STAND-BASE" position={[25.25, 0.18, 10.4]} size={[1.1, 0.36, 1.1]} material={materials.darkMetal} />
           <Box name="HANGAR-01-MECHANICAL-STAND-POST" position={[25.25, 1.3, 10.4]} size={[0.16, 2, 0.16]} material={materials.metal} />
           <Box name="HANGAR-01-MECHANICAL-STAND-ARM" position={[25.25, 2.28, 10.4]} size={[0.9, 0.16, 0.16]} material={materials.metal} />
@@ -367,10 +366,10 @@ export function FayidHangarInterior({ visible }: { visible: boolean }) {
         <WorkLight position={[20.5, 3.8, 6]} materials={materials} intensity={4.5} distance={10} />
       </group>
       <group name="HANGAR-01-TOOL-PARTS-STORE">
-        <Shelving name="HANGAR-01-PARTS-SHELVING" position={[22.2, HANGAR_FLOOR_TOP_Y, -11.75]} width={6} depth={0.7} materials={materials} />
-        <Shelving name="HANGAR-01-TOOLS-SHELVING" position={[26.35, HANGAR_FLOOR_TOP_Y, -6.2]} width={5.2} depth={0.65} rotation={Math.PI / 2} materials={materials} />
+        <Shelving name="HANGAR-01-PARTS-SHELVING" position={[22.2, floor.topY, -11.75]} width={6} depth={0.7} materials={materials} />
+        <Shelving name="HANGAR-01-TOOLS-SHELVING" position={[26.35, floor.topY, -6.2]} width={5.2} depth={0.65} rotation={Math.PI / 2} materials={materials} />
         <PartsBoxes materials={materials} />
-        <ToolCabinet name="HANGAR-01-STORE-TOOL-CABINET" position={[18.55, HANGAR_FLOOR_TOP_Y, -3.4]} materials={materials} />
+        <ToolCabinet name="HANGAR-01-STORE-TOOL-CABINET" position={[18.55, floor.topY, -3.4]} materials={materials} />
         <WorkLight position={[22.2, 3.8, -6.4]} materials={materials} intensity={4.5} distance={10} />
       </group>
     </group>

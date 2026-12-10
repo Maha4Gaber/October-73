@@ -231,7 +231,6 @@ export function TerrainPrototype() {
     const isCurrentRequest = () => !controller.signal.aborted &&
       streamRequestVersion.current === requestVersion &&
       streamFocusKey.current === key
-    setStreamError(null)
     async function load() {
       const tiles = await Promise.all(ids.map((id) => {
         const cached = tileCache.current.get(regionalTileKey(id))
@@ -862,6 +861,7 @@ export function TerrainPrototype() {
           {full && streamDetail && heights && (
             <RegionalFocus controls={controls} cameraMode={cameraMode} distanceLod={distanceLod} heights={heights} exaggeration={exaggeration} onCoarseChange={(coarse) => {
               streamRequestVersion.current++
+              setStreamError(null)
               setCoarseAtDistance(coarse)
             }} onChange={(id) => {
               streamFocusKey.current = regionalTileKey(id)

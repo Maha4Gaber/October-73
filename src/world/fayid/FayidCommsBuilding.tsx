@@ -71,12 +71,13 @@ function getWallPanels(length: number, bottom: number, top: number, openings: re
   return panels
 }
 
-function Box({ name, position, size, material, visible = true }: {
+function Box({ name, position, size, material, visible = true, castShadow = false }: {
   name?: string
   position: [number, number, number]
   size: [number, number, number]
   material: MeshStandardMaterial
   visible?: boolean
+  castShadow?: boolean
 }) {
   return (
     <mesh
@@ -84,7 +85,7 @@ function Box({ name, position, size, material, visible = true }: {
       position={position}
       material={material}
       visible={visible}
-      castShadow={false}
+      castShadow={castShadow}
       receiveShadow={false}
     >
       <boxGeometry args={size} />
@@ -212,7 +213,7 @@ function ExteriorWall({ axis, length, thickness, center, normal, openings, botto
         const size: [number, number, number] = axis === 'x'
           ? [panel.length, height, thickness]
           : [thickness, height, panel.length]
-        return <Box key={`${panel.center}-${index}`} position={position} size={size} material={materials.plaster} />
+        return <Box key={`${panel.center}-${index}`} position={position} size={size} material={materials.plaster} castShadow />
       })}
       {openings.map((opening, index) => (
         <OpeningDetail key={`${opening.kind}-${index}`} axis={axis} opening={opening} normal={normal} wallThickness={thickness} materials={materials} doorOpen={doorOpen} />
@@ -314,6 +315,7 @@ export function FayidCommsBuilding({ facility, showInterior = false }: {
         size={[width - wallThickness * 2, 0.12, depth - wallThickness * 2]}
         material={materials.roof}
         visible={!showInterior}
+        castShadow={!showInterior}
       />
       {([
         { name: 'NORTH', x: 0, z: -depth / 2 + wallThickness / 2, size: [width, 0.38, wallThickness] },
@@ -328,6 +330,7 @@ export function FayidCommsBuilding({ facility, showInterior = false }: {
           size={[...size]}
           material={materials.plaster}
           visible={!showInterior}
+          castShadow={!showInterior}
         />
       ))}
 

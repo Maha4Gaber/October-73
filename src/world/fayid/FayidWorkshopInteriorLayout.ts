@@ -17,6 +17,7 @@ export const FAYID_WORKSHOP_INTERIOR_LAYOUT = {
     maxX: 10.72,
     minZ: -5.72,
     maxZ: 5.72,
+    topY: 0.225,
   },
   partition: {
     centerX: -5.3,

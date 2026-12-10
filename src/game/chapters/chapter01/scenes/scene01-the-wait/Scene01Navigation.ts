@@ -1,16 +1,18 @@
 import {
+  SCENE01_AIRCRAFT,
   SCENE01_INTERACTION_RANGE,
   SCENE01_POSITIONS,
   transformScene01Point,
 } from './Scene01Config'
 import type { Scene01Point } from './Scene01Config'
+import { getFayidInteriorFocus } from '../../../../../world/fayid/FayidNavigation'
 
 export type Scene01PlanarPoint = readonly [number, number]
 export type Scene01RouteProgress = {
   playerMode: 'seated' | 'entering' | 'exiting' | 'walking'
   openingComplete: boolean
   conversationComplete: boolean
-  inspectedTargets: readonly ('waterContainer' | 'noticeBoard')[]
+  inspectedTargets: readonly 'radioRoom'[]
   viewpointComplete: boolean
   activeSequence: string | null
   sceneReady: boolean
@@ -27,12 +29,9 @@ const localVehicleCollider = {
 
 const localSceneObstacles = [
   localVehicleCollider,
-  { minX: 10, maxX: 10.28, minZ: 6, maxZ: 14 },
-  { minX: 21.72, maxX: 22, minZ: 6, maxZ: 14 },
-  { minX: 10, maxX: 22, minZ: 6, maxZ: 6.28 },
 ]
 
-type Rectangle = (typeof localSceneObstacles)[number]
+type Rectangle = { minX: number; maxX: number; minZ: number; maxZ: number }
 
 function transformRectangle(rectangle: Rectangle): Rectangle {
  const corners: Scene01Point[] = [
@@ -50,7 +49,13 @@ function transformRectangle(rectangle: Rectangle): Rectangle {
 }
 
 export const SCENE01_VEHICLE_COLLIDER = transformRectangle(localVehicleCollider)
-const SCENE01_OBSTACLES = localSceneObstacles.map(transformRectangle)
+const SCENE01_OBSTACLES = [
+  ...localSceneObstacles.map(transformRectangle),
+  ...SCENE01_AIRCRAFT.flatMap(({ center: [x, z], length, width }) => [
+    { minX: x - 1.5, maxX: x + 1.5, minZ: z - length / 2, maxZ: z + length / 2 },
+    { minX: x - width / 2, maxX: x + width / 2, minZ: z - 1.5, maxZ: z + 1.5 },
+  ]),
+]
 
 function isInsideRectangle(point: Scene01PlanarPoint, rectangle: Rectangle) {
   return point[0] > rectangle.minX &&
@@ -88,19 +93,33 @@ export function getScene01RouteTarget(
   if (progress.playerMode === 'entering') return null
   if (progress.playerMode !== 'walking') return SCENE01_POSITIONS.playerExit
 
-  const playerPosition = { x: position[0], z: position[1] }
+  const interior = getFayidInteriorFocus(position[0], position[1])
+  if (interior === 'ADMIN-01' && progress.conversationComplete) {
+    return position[0] > SCENE01_POSITIONS.adminHall[0] + 0.9
+      ? SCENE01_POSITIONS.adminHall
+      : SCENE01_POSITIONS.adminEntrance
+  }
+  if (
+    interior === 'COMMS-01' &&
+    (!progress.conversationComplete || progress.inspectedTargets.includes('radioRoom'))
+  ) return SCENE01_POSITIONS.commsEntrance
+
   if (!progress.conversationComplete) {
-    if (Math.hypot(position[0] - SCENE01_POSITIONS.waitingArea[0], position[1] - SCENE01_POSITIONS.waitingArea[2]) > SCENE01_INTERACTION_RANGE) {
-      return SCENE01_POSITIONS.waitingArea
-    }
-    return SCENE01_POSITIONS.conversation
+    if (
+      interior !== 'ADMIN-01' &&
+      Math.hypot(position[0] - SCENE01_POSITIONS.adminEntrance[0], position[1] - SCENE01_POSITIONS.adminEntrance[2]) > 1.5
+    ) return SCENE01_POSITIONS.adminEntrance
+    return position[1] > SCENE01_POSITIONS.adminHall[2] + 0.5
+      ? SCENE01_POSITIONS.adminHall
+      : SCENE01_POSITIONS.conversation
   }
   if (progress.viewpointComplete) return SCENE01_POSITIONS.returnToJeep
-  if (Math.hypot(playerPosition.x - SCENE01_POSITIONS.shelter[0], playerPosition.z - SCENE01_POSITIONS.shelter[2]) > SCENE01_INTERACTION_RANGE) {
-    return SCENE01_POSITIONS.shelter
+  if (!progress.inspectedTargets.includes('radioRoom')) {
+    return interior === 'COMMS-01' ||
+      Math.hypot(position[0] - SCENE01_POSITIONS.commsEntrance[0], position[1] - SCENE01_POSITIONS.commsEntrance[2]) <= 1.5
+      ? SCENE01_POSITIONS.radioRoom
+      : SCENE01_POSITIONS.commsEntrance
   }
-  if (!progress.inspectedTargets.includes('waterContainer')) return SCENE01_POSITIONS.waterContainer
-  if (!progress.inspectedTargets.includes('noticeBoard')) return SCENE01_POSITIONS.noticeBoard
   return SCENE01_POSITIONS.operationsView
 }
 

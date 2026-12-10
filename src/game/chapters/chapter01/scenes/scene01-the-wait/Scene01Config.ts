@@ -41,18 +41,24 @@ function facilityPosition(id: string): Scene01Point {
 export const SCENE01_POSITIONS = {
   playerStart: transformScene01Point(point(-0.45, 1.48, -0.15)),
   playerExit: transformScene01Point(point(-1.95, 1.65, 0.05)),
-  waitingArea: transformScene01Point(point(7, 0, 4)),
-  conversation: transformScene01Point(point(12, 0, 7)),
-  mahmoud: transformScene01Point(point(11, 0, 7)),
-  fawzy: transformScene01Point(point(13, 0, 7)),
-  shelter: transformScene01Point(point(16, 0, 10)),
-  waterContainer: transformScene01Point(point(17.5, 0, 10.8)),
-  noticeBoard: transformScene01Point(point(16, 0, 8.35)),
-  operationsView: transformScene01Point(point(9, 0, 14)),
+  adminEntrance: point(30, 0, 98.5),
+  adminHall: point(30, 0, 94.3),
+  conversation: point(31.5, 0, 94.3),
+  mahmoud: point(32.4, 0, 94.3),
+  fawzy: point(34, 0, 93.5),
+  commsEntrance: point(74, 0, 125),
+  radioRoom: point(78, 0, 125),
+  operationsView: point(180, 0, -20),
   returnToJeep: transformScene01Point(point(-1.95, 0, 0.05)),
   adminBuilding: facilityPosition('ADMIN-01'),
   commsBuilding: facilityPosition('COMMS-01'),
 }
+
+export const SCENE01_AIRCRAFT = [
+  { id: 'MIG-21-01', model: 'mig21', center: [205, -105], length: 15.76, width: 7.15, height: 4.12 },
+  { id: 'MIG-15-01', model: 'mig15', center: [235, -105], length: 10.1, width: 10.1, height: 3.7 },
+  { id: 'MIG-21-02', model: 'mig21', center: [265, -105], length: 15.76, width: 7.15, height: 4.12 },
+] as const
 
 export { SCENE01_FAYID_ANCHOR }
 
@@ -63,12 +69,13 @@ export const SCENE01_WAYPOINTS: {
   color: string
 }[] = [
   { id: 'P0', label: 'Vehicle / start', position: transformScene01Point(point(0, 0, 0)), color: '#f0b45b' },
-  { id: 'P1', label: 'Exit', position: transformScene01Point(point(2, 0, 1)), color: '#55d6be' },
-  { id: 'P2', label: 'Waiting area', position: SCENE01_POSITIONS.waitingArea, color: '#55d6be' },
+  { id: 'P1', label: 'Exit', position: SCENE01_POSITIONS.playerExit, color: '#55d6be' },
+  { id: 'P2', label: 'Administration entrance', position: SCENE01_POSITIONS.adminEntrance, color: '#55d6be' },
   { id: 'P3', label: 'Conversation', position: SCENE01_POSITIONS.conversation, color: '#55d6be' },
-  { id: 'P4', label: 'Shelter', position: SCENE01_POSITIONS.shelter, color: '#55d6be' },
-  { id: 'P5', label: 'Building viewpoint', position: SCENE01_POSITIONS.operationsView, color: '#55d6be' },
-  { id: 'P6', label: 'Return to vehicle', position: SCENE01_POSITIONS.returnToJeep, color: '#f0b45b' },
+  { id: 'P4', label: 'Communications entrance', position: SCENE01_POSITIONS.commsEntrance, color: '#55d6be' },
+  { id: 'P5', label: 'Radio room', position: SCENE01_POSITIONS.radioRoom, color: '#55d6be' },
+  { id: 'P6', label: 'Apron viewpoint', position: SCENE01_POSITIONS.operationsView, color: '#55d6be' },
+  { id: 'P7', label: 'Return to vehicle', position: SCENE01_POSITIONS.returnToJeep, color: '#f0b45b' },
 ]
 
 export const SCENE01_INTERACTION_RANGE = 2.5

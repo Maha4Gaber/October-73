@@ -1,4 +1,5 @@
 import type { FayidPoint } from './FayidMasterplan'
+import type { FayidSurfaceHeightAt } from './FayidSurfaceMaterials'
 
 export type FayidNpcRole =
   | 'officer'
@@ -46,6 +47,17 @@ function variationForId(id: string): number {
   let hash = 0
   for (const character of id) hash = (hash * 31 + character.charCodeAt(0)) >>> 0
   return hash % 6
+}
+
+export function getFayidNpcGroundHeight(
+  heightAt: FayidSurfaceHeightAt | undefined,
+  x: number,
+  z: number,
+  fallback = 0,
+): number {
+  const height = heightAt ? heightAt(x, z) : fallback
+  if (!Number.isFinite(height)) throw new Error('Invalid Fayid NPC ground height.')
+  return height
 }
 
 function npc(

@@ -203,7 +203,7 @@ export function FayidWorkshopInterior({ visible }: { visible: boolean }) {
     <group name="WORKSHOP-01-INTERIOR" visible={visible}>
       <Box
         name="WORKSHOP-01-INTERIOR-FLOOR"
-        position={[0, 0.205, 0]}
+        position={[0, floor.topY - 0.02, 0]}
         size={[floor.maxX - floor.minX, 0.04, floor.maxZ - floor.minZ]}
         material={materials.floor}
       />

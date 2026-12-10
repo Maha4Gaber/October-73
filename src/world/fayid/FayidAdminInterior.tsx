@@ -405,7 +405,7 @@ export function FayidAdminInterior({ visible }: { visible: boolean }) {
     <group name="ADMIN-01-INTERIOR" visible={visible}>
       <Box
         name="ADMIN-01-INTERIOR-FLOOR"
-        position={[0, 0.235, 0]}
+        position={[0, floor.topY - 0.015, 0]}
         size={[floor.maxX - floor.minX, 0.03, floor.maxZ - floor.minZ]}
         material={materials.floor}
       />

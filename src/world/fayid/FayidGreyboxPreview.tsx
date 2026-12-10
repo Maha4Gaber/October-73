@@ -5,6 +5,7 @@ import { FayidAirBase, FayidWalkController } from './FayidAirBase'
 import { FayidAmbientAudio } from './FayidAmbientAudio'
 import { FayidAudioListener } from './FayidAudioListener'
 import { FayidDaylight } from './FayidAtmosphere'
+import type { FayidAccessibleBuildingId } from './FayidNavigation'
 import type { FayidNpcPerformanceMetrics } from './FayidNpcPopulation'
 
 const ADMIN_REVIEW_VIEWS = [
@@ -90,6 +91,18 @@ const BARRACK_REVIEW_VIEWS = [
   { id: 'barrack-three-quarter', label: 'Three-quarter', position: [-310, 12, 228] as const, target: [-280, 1.8, 200] as const },
   { id: 'barrack-eye-level', label: 'Player eye level', position: [-280, 1.65, 228] as const, target: [-280, 1.65, 209] as const },
 ] as const
+const WATER_REVIEW_VIEWS = [
+  { id: 'water-front', label: 'Front', position: [-330, 9, 170] as const, target: [-330, 3.5, 150] as const },
+  { id: 'water-side', label: 'Side', position: [-307, 8, 150] as const, target: [-330, 3.5, 150] as const },
+  { id: 'water-three-quarter', label: 'Three-quarter', position: [-314, 11, 166] as const, target: [-330, 3.5, 150] as const },
+  { id: 'water-eye-level', label: 'Player eye level', position: [-330, 1.65, 162] as const, target: [-330, 1.65, 150] as const },
+] as const
+const GUARD_REVIEW_VIEWS = [
+  { id: 'guard-front', label: 'Front', position: [-385, 5, 385] as const, target: [-385, 1.4, 375] as const },
+  { id: 'guard-side', label: 'Side', position: [-376, 5, 375] as const, target: [-385, 1.4, 375] as const },
+  { id: 'guard-three-quarter', label: 'Three-quarter', position: [-379, 7, 383] as const, target: [-385, 1.4, 375] as const },
+  { id: 'guard-eye-level', label: 'Player eye level', position: [-385, 1.65, 382] as const, target: [-385, 1.65, 375] as const },
+] as const
 
 type BuildingReviewView =
   | (typeof ADMIN_REVIEW_VIEWS)[number]['id']
@@ -105,6 +118,8 @@ type BuildingReviewView =
   | (typeof CLINIC_REVIEW_VIEWS)[number]['id']
   | (typeof MESS_REVIEW_VIEWS)[number]['id']
   | (typeof BARRACK_REVIEW_VIEWS)[number]['id']
+  | (typeof WATER_REVIEW_VIEWS)[number]['id']
+  | (typeof GUARD_REVIEW_VIEWS)[number]['id']
 
 const REVIEW_BUILDINGS = [
   { id: 'ADMIN-01', label: 'ADMIN-01 — Administration', views: ADMIN_REVIEW_VIEWS },
@@ -116,6 +131,8 @@ const REVIEW_BUILDINGS = [
   { id: 'CLINIC-01', label: 'CLINIC-01 — Clinic', views: CLINIC_REVIEW_VIEWS },
   { id: 'MESS-01', label: 'MESS-01 — Mess', views: MESS_REVIEW_VIEWS },
   { id: 'BARRACK-01', label: 'BARRACK-01 — Barracks', views: BARRACK_REVIEW_VIEWS },
+  { id: 'WATER-01', label: 'WATER-01 — Water service', views: WATER_REVIEW_VIEWS },
+  { id: 'GUARD-01', label: 'GUARD-01 — Guard post', views: GUARD_REVIEW_VIEWS },
 ] as const
 
 const ALL_REVIEW_VIEWS = [
@@ -132,6 +149,8 @@ const ALL_REVIEW_VIEWS = [
   ...CLINIC_REVIEW_VIEWS,
   ...MESS_REVIEW_VIEWS,
   ...BARRACK_REVIEW_VIEWS,
+  ...WATER_REVIEW_VIEWS,
+  ...GUARD_REVIEW_VIEWS,
 ]
 
 function BuildingReviewCamera({ view }: { view: BuildingReviewView | null }) {
@@ -153,6 +172,7 @@ function BuildingReviewCamera({ view }: { view: BuildingReviewView | null }) {
 export function FayidGreyboxPreview() {
   const [cameraMode, setCameraMode] = useState<'orbit' | 'walk'>('orbit')
   const [buildingView, setBuildingView] = useState<BuildingReviewView | null>(null)
+  const [activeInteriorId, setActiveInteriorId] = useState<FayidAccessibleBuildingId | null>(null)
   const [reviewMenuOpen, setReviewMenuOpen] = useState(false)
   const [selectedBuildingId, setSelectedBuildingId] = useState('')
   const [npcMetrics, setNpcMetrics] = useState<FayidNpcPerformanceMetrics | null>(null)
@@ -426,7 +446,7 @@ export function FayidGreyboxPreview() {
 
           <p style={{ margin: '12px 0 6px' }}>
             {cameraMode === 'walk'
-              ? 'WASD/arrows move; drag to look. Buildings and perimeter block movement.'
+              ? 'WASD/arrows move; drag to look. Only approved entrances open; walls and perimeter block movement.'
               : buildingView
                 ? 'Review views are fixed for framing.'
                 : 'Drag to orbit; use the wheel to zoom.'}
@@ -450,10 +470,11 @@ export function FayidGreyboxPreview() {
         <FayidDaylight />
         <FayidAudioListener soundscape={ambientAudio} />
         <FayidAirBase
-          showCommsInterior={cameraMode === 'walk' || isCommsInteriorView}
-          showAdminInterior={cameraMode === 'walk' || isAdminInteriorView}
-          showWorkshopInterior={cameraMode === 'walk' || isWorkshopInteriorView}
-          showHangarInterior={cameraMode === 'walk' || isHangarInteriorView}
+          activeInteriorId={activeInteriorId}
+          showCommsInterior={isCommsInteriorView}
+          showAdminInterior={isAdminInteriorView}
+          showWorkshopInterior={isWorkshopInteriorView}
+          showHangarInterior={isHangarInteriorView}
           onNpcMetricsChange={handleNpcMetricsChange}
         />
         <BuildingReviewCamera view={buildingView} />
@@ -465,7 +486,12 @@ export function FayidGreyboxPreview() {
               minDistance={8}
             />
           : cameraMode === 'walk'
-            ? <FayidWalkController onFootstep={handleFootstep} />
+            ? (
+              <FayidWalkController
+                onFootstep={handleFootstep}
+                onInteriorFocusChange={setActiveInteriorId}
+              />
+            )
             : null}
       </Canvas>
       {npcMetrics && (

@@ -310,7 +310,7 @@ export function FayidCommsInterior({ visible }: { visible: boolean }) {
     <group name="COMMS-01-INTERIOR" visible={visible}>
       <Box
         name="COMMS-01-INTERIOR-FLOOR"
-        position={[0, 0.235, 0]}
+        position={[0, layout.floor.topY - 0.015, 0]}
         size={[
           layout.floor.maxX - layout.floor.minX,
           0.03,

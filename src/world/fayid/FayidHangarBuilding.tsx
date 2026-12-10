@@ -78,12 +78,13 @@ function getWallPanels(length: number, bottom: number, top: number, openings: re
   return panels
 }
 
-function Box({ name, position, size, material, rotation = [0, 0, 0] }: {
+function Box({ name, position, size, material, rotation = [0, 0, 0], castShadow = false }: {
   name?: string
   position: [number, number, number]
   size: [number, number, number]
   material: MeshStandardMaterial
   rotation?: [number, number, number]
+  castShadow?: boolean
 }) {
   return (
     <mesh
@@ -91,7 +92,7 @@ function Box({ name, position, size, material, rotation = [0, 0, 0] }: {
       position={position}
       rotation={rotation}
       material={material}
-      castShadow={false}
+      castShadow={castShadow}
       receiveShadow={false}
     >
       <boxGeometry args={size} />
@@ -195,7 +196,7 @@ function ExteriorWall({ axis, length, thickness, center, normal, openings, botto
         const size: [number, number, number] = axis === 'x'
           ? [panel.length, height, thickness]
           : [thickness, height, panel.length]
-        return <Box key={`${panel.center}-${index}`} position={position} size={size} material={materials.cladding} />
+        return <Box key={`${panel.center}-${index}`} position={position} size={size} material={materials.cladding} castShadow />
       })}
       {openings.map((opening, index) => opening.kind === 'window'
         ? <WindowAssembly key={`window-${index}`} axis={axis} opening={opening} normal={normal} wallThickness={thickness} materials={materials} />
@@ -222,7 +223,7 @@ function GablePanel({ geometry, position, rotation, material, visible }: {
   material: MeshStandardMaterial
   visible: boolean
 }) {
-  return <mesh position={position} rotation={rotation} geometry={geometry} material={material} visible={visible} castShadow={false} receiveShadow={false} />
+  return <mesh position={position} rotation={rotation} geometry={geometry} material={material} visible={visible} castShadow={visible} receiveShadow={false} />
 }
 
 function SlidingHangarDoors({ opening, wallThickness, buildingWidth, materials, hideLeaves }: {
@@ -486,6 +487,7 @@ export function FayidHangarBuilding({ facility, showInterior = false }: {
           size={[width + 0.8, 0.16, roofSlopeLength]}
           rotation={[side * roofPitch, 0, 0]}
           material={materials.roof}
+          castShadow
         />
       ))}
       {([-1, 1] as const).map((side) => [-22, -11, 0, 11, 22].map((x) => (

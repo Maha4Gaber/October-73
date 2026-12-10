@@ -4,6 +4,7 @@ import { isFayidPositionBlocked } from '../src/world/fayid/FayidNavigation'
 import {
   FAYID_NPC_LOD_DISTANCES,
   FAYID_NPC_ROSTER,
+  getFayidNpcGroundHeight,
   getFayidNpcTier,
 } from '../src/world/fayid/FayidNpcRoster'
 
@@ -66,5 +67,13 @@ describe('Fayid NPC population', () => {
     expect(getFayidNpcTier(60, false)).toBe('L1')
     expect(getFayidNpcTier(111, false)).toBe('L2')
     expect(() => getFayidNpcTier(Number.NaN, false)).toThrow()
+  })
+
+  it('samples each actor ground position and rejects invalid terrain heights', () => {
+    expect(getFayidNpcGroundHeight((x, z) => x + z, 2, 3)).toBe(5)
+    expect(getFayidNpcGroundHeight(undefined, 2, 3)).toBe(0)
+    expect(() => getFayidNpcGroundHeight(() => Number.NaN, 2, 3)).toThrow(
+      'Invalid Fayid NPC ground height.',
+    )
   })
 })

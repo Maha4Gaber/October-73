@@ -2,8 +2,17 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { Euler, MathUtils, Quaternion, Vector3 } from 'three'
 import { FAYID_WALK_BOUNDS } from '../../../../../world/fayid/FayidMasterplan'
-import { isFayidPositionBlocked } from '../../../../../world/fayid/FayidNavigation'
-import { SCENE01_POSITIONS, SCENE01_ROUTE_TRANSFORM } from './Scene01Config'
+import {
+  FAYID_PLAYER_RADIUS,
+  getFayidInteriorFocus,
+  getFayidInteriorFloorHeight,
+  isFayidPositionBlocked,
+  type FayidAccessibleBuildingId,
+} from '../../../../../world/fayid/FayidNavigation'
+import {
+  SCENE01_POSITIONS,
+  SCENE01_ROUTE_TRANSFORM,
+} from './Scene01Config'
 import { isScene01PositionBlocked, SCENE01_PLAYER_RADIUS } from './Scene01Navigation'
 
 export type Scene01PlayerMode = 'seated' | 'entering' | 'exiting' | 'walking'
@@ -19,8 +28,6 @@ type VehicleTransition = {
 }
 
 const WALK_SPEED = 2.4
-const MAX_WALK_DISTANCE = 30
-const SCENE01_VEHICLE_POSITION = SCENE01_ROUTE_TRANSFORM.origin
 const MOVEMENT_KEYS = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD',
   'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight',
@@ -35,8 +42,23 @@ export function getScene01MovementInput(pressed: ReadonlySet<string>) {
   }
 }
 
+export function clampScene01PlayerPosition(x: number, z: number): readonly [number, number] {
+  const boundedX = MathUtils.clamp(
+    x,
+    FAYID_WALK_BOUNDS.minX + SCENE01_PLAYER_RADIUS,
+    FAYID_WALK_BOUNDS.maxX - SCENE01_PLAYER_RADIUS,
+  )
+  const boundedZ = MathUtils.clamp(
+    z,
+    FAYID_WALK_BOUNDS.minZ + SCENE01_PLAYER_RADIUS,
+    FAYID_WALK_BOUNDS.maxZ - SCENE01_PLAYER_RADIUS,
+  )
+  return [boundedX, boundedZ]
+}
+
 export function Scene01PlayerController({
   onModeChange,
+  onInteriorFocusChange,
   canExit,
   canEnter,
   canInteract,
@@ -48,6 +70,7 @@ export function Scene01PlayerController({
   onFootstep,
 }: {
   onModeChange: (mode: Scene01PlayerMode) => void
+  onInteriorFocusChange?: (buildingId: FayidAccessibleBuildingId | null) => void
   canExit: boolean
   canEnter: boolean
   canInteract: boolean
@@ -69,6 +92,16 @@ export function Scene01PlayerController({
   const movement = useRef(new Vector3())
   const footstepElapsed = useRef(0)
   const up = useRef(new Vector3(0, 1, 0))
+  const activeInterior = useRef<FayidAccessibleBuildingId | null>(null)
+
+  const updateInteriorFocus = useCallback((x: number, z: number) => {
+    const nextInterior = getFayidInteriorFocus(x, z)
+    if (activeInterior.current !== nextInterior) {
+      activeInterior.current = nextInterior
+      onInteriorFocusChange?.(nextInterior)
+    }
+    return nextInterior
+  }, [onInteriorFocusChange])
 
   const beginExit = useCallback(() => {
     if (mode.current !== 'seated') return
@@ -113,8 +146,9 @@ export function Scene01PlayerController({
     position.current.set(x, groundHeightAt(x, z) + y, z)
     camera.position.copy(position.current)
     camera.rotation.set(0, Math.PI + SCENE01_ROUTE_TRANSFORM.rotationY, 0)
+    updateInteriorFocus(x, z)
     onModeChange('seated')
-  }, [camera, groundHeightAt, onModeChange])
+  }, [camera, groundHeightAt, onModeChange, updateInteriorFocus])
 
   useEffect(() => {
     const pressedKeys = keys.current
@@ -200,12 +234,14 @@ export function Scene01PlayerController({
         vehicleTransition.current = null
         if (transition.mode === 'entering') {
           mode.current = 'seated'
+          updateInteriorFocus(position.current.x, position.current.z)
           onVehicleSound('seat-enter')
           onVehicleSound('door-close')
           onModeChange('seated')
           onVehicleEntered()
         } else {
           mode.current = 'walking'
+          updateInteriorFocus(position.current.x, position.current.z)
           onVehicleSound('seat-exit')
           onVehicleSound('door-close')
           onModeChange('walking')
@@ -234,35 +270,31 @@ export function Scene01PlayerController({
     }
 
     const step = WALK_SPEED * Math.min(delta, 0.05)
-    const nextX = MathUtils.clamp(
+    const [nextX, nextZ] = clampScene01PlayerPosition(
       position.current.x + direction.x * step,
-      FAYID_WALK_BOUNDS.minX + SCENE01_PLAYER_RADIUS,
-      FAYID_WALK_BOUNDS.maxX - SCENE01_PLAYER_RADIUS,
-    )
-    const nextZ = MathUtils.clamp(
       position.current.z + direction.z * step,
-      FAYID_WALK_BOUNDS.minZ + SCENE01_PLAYER_RADIUS,
-      FAYID_WALK_BOUNDS.maxZ - SCENE01_PLAYER_RADIUS,
     )
-    const [vehicleX, , vehicleZ] = SCENE01_VEHICLE_POSITION
-    const offsetX = nextX - vehicleX
-    const offsetZ = nextZ - vehicleZ
-    const distance = Math.hypot(offsetX, offsetZ)
-    const scale = distance > MAX_WALK_DISTANCE ? MAX_WALK_DISTANCE / distance : 1
-    const limitedX = vehicleX + offsetX * scale
-    const limitedZ = vehicleZ + offsetZ * scale
 
     const previousX = position.current.x
     const previousZ = position.current.z
+    const nextXInterior = getFayidInteriorFocus(nextX, position.current.z)
     if (
-      !isScene01PositionBlocked(limitedX, position.current.z) &&
-      !isFayidPositionBlocked(limitedX, position.current.z)
-    ) position.current.x = limitedX
+      !isScene01PositionBlocked(nextX, position.current.z) &&
+      !isFayidPositionBlocked(nextX, position.current.z, FAYID_PLAYER_RADIUS, nextXInterior)
+    ) position.current.x = nextX
+    const nextZInterior = getFayidInteriorFocus(position.current.x, nextZ)
     if (
-      !isScene01PositionBlocked(position.current.x, limitedZ) &&
-      !isFayidPositionBlocked(position.current.x, limitedZ)
-    ) position.current.z = limitedZ
-    position.current.y = groundHeightAt(position.current.x, position.current.z) + 1.65
+      !isScene01PositionBlocked(position.current.x, nextZ) &&
+      !isFayidPositionBlocked(position.current.x, nextZ, FAYID_PLAYER_RADIUS, nextZInterior)
+    ) position.current.z = nextZ
+    updateInteriorFocus(position.current.x, position.current.z)
+    const interiorFloorY = getFayidInteriorFloorHeight(
+      position.current.x,
+      position.current.z,
+      groundHeightAt,
+    )
+    const groundLevel = interiorFloorY ?? groundHeightAt(position.current.x, position.current.z)
+    position.current.y = groundLevel + 1.65
     camera.position.copy(position.current)
     if (Math.hypot(position.current.x - previousX, position.current.z - previousZ) > 0.0001) {
       footstepElapsed.current += Math.min(delta, 0.05)

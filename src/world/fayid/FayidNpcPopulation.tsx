@@ -22,8 +22,10 @@ import type {
 } from './FayidNpcRoster'
 import {
   FAYID_NPC_ROSTER,
+  getFayidNpcGroundHeight,
   getFayidNpcTier,
 } from './FayidNpcRoster'
+import type { FayidSurfaceHeightAt } from './FayidSurfaceMaterials'
 import type { FayidWorldOrigin } from './FayidAirBase'
 
 type NpcGeometries = {
@@ -143,11 +145,13 @@ function poseNpc(
   rightShin: Group,
   actor: Pick<FayidNpcDefinition, 'position' | 'motion' | 'path' | 'facing' | 'variation'>,
   elapsed: number,
+  groundHeightAt?: FayidSurfaceHeightAt,
+  baseGroundY = 0,
 ) {
   const time = elapsed * 1.3 + actor.variation * 0.73
   const walking = actor.motion === 'walk'
   const swing = walking ? Math.sin(time * 5.2) * 0.42 : 0
-  root.position.set(actor.position[0], walking ? Math.abs(Math.sin(time * 5.2)) * 0.025 : 0, actor.position[1])
+  root.position.set(actor.position[0], 0, actor.position[1])
 
   if (actor.path) {
     const progress = 0.5 + Math.sin(time * 0.18) * 0.5
@@ -159,6 +163,12 @@ function poseNpc(
   } else {
     root.rotation.y = actor.facing + (actor.motion === 'turn' ? Math.sin(time * 0.65) * 0.9 : 0)
   }
+  root.position.y = getFayidNpcGroundHeight(
+    groundHeightAt,
+    root.position.x,
+    root.position.z,
+    baseGroundY,
+  ) + (walking ? Math.abs(Math.sin(time * 5.2)) * 0.025 : 0)
 
   const sitting = actor.motion === 'sit'
   const talking = actor.motion === 'talk'
@@ -233,9 +243,13 @@ function CarryProp({ actor, assets }: { actor: FayidNpcDefinition; assets: NpcAs
 function FayidNpcFigure({
   actor,
   tier,
+  groundHeightAt,
+  baseGroundY = 0,
 }: {
   actor: FayidNpcDefinition
   tier: FayidNpcTier
+  groundHeightAt?: FayidSurfaceHeightAt
+  baseGroundY?: number
 }) {
   const assets = useNpcAssets()
   const root = useRef<Group>(null)
@@ -277,11 +291,22 @@ function FayidNpcFigure({
       rightShinTarget,
       actor,
       clock.elapsedTime,
+      groundHeightAt,
+      baseGroundY,
     )
   })
 
   return (
-    <group ref={root} name={actor.id} position={[actor.position[0], 0, actor.position[1]]} dispose={null}>
+    <group
+      ref={root}
+      name={actor.id}
+      position={[
+        actor.position[0],
+        getFayidNpcGroundHeight(groundHeightAt, actor.position[0], actor.position[1], baseGroundY),
+        actor.position[1],
+      ]}
+      dispose={null}
+    >
       <group ref={torso}>
         <mesh geometry={assets.geometries.torso} material={uniform} position={[0, 1.13, 0]} />
         <mesh geometry={assets.geometries.head} material={skin} position={[0, 1.62, 0.015]} />
@@ -349,10 +374,16 @@ export function FayidNpcCharacter({
     interactive: true,
     carry,
   }
-  return <FayidNpcFigure actor={actor} tier="L0" />
+  return <FayidNpcFigure actor={actor} tier="L0" baseGroundY={position[1]} />
 }
 
-function DistantNpcInstances({ actors }: { actors: readonly FayidNpcDefinition[] }) {
+function DistantNpcInstances({
+  actors,
+  groundHeightAt,
+}: {
+  actors: readonly FayidNpcDefinition[]
+  groundHeightAt?: FayidSurfaceHeightAt
+}) {
   const assets = useNpcAssets()
   const bodyMesh = useRef<InstancedMesh>(null)
   const headMesh = useRef<InstancedMesh>(null)
@@ -368,14 +399,15 @@ function DistantNpcInstances({ actors }: { actors: readonly FayidNpcDefinition[]
     if (!body || !heads) return
     actors.forEach((actor, index) => {
       const seated = actor.motion === 'sit'
-      bodyPosition.set(actor.position[0], seated ? 0.5 : 0.68, actor.position[1])
+      const groundY = getFayidNpcGroundHeight(groundHeightAt, actor.position[0], actor.position[1])
+      bodyPosition.set(actor.position[0], groundY + (seated ? 0.5 : 0.68), actor.position[1])
       bodyScale.set(1, seated ? 0.7 : 1, 1)
       rotation.setFromAxisAngle(yAxis, actor.facing)
       transform.compose(bodyPosition, rotation, bodyScale)
       body.setMatrixAt(index, transform)
       body.setColorAt(index, uniformFor(assets, actor.role, actor.variation).color)
 
-      bodyPosition.set(actor.position[0], seated ? 1.15 : 1.55, actor.position[1])
+      bodyPosition.set(actor.position[0], groundY + (seated ? 1.15 : 1.55), actor.position[1])
       bodyScale.set(1, 1, 1)
       transform.compose(bodyPosition, rotation, bodyScale)
       heads.setMatrixAt(index, transform)
@@ -387,7 +419,7 @@ function DistantNpcInstances({ actors }: { actors: readonly FayidNpcDefinition[]
     if (heads.instanceColor) heads.instanceColor.needsUpdate = true
     body.computeBoundingSphere()
     heads.computeBoundingSphere()
-  }, [actors, assets, bodyPosition, bodyScale, rotation, transform, yAxis])
+  }, [actors, assets, bodyPosition, bodyScale, groundHeightAt, rotation, transform, yAxis])
 
   if (actors.length === 0) return null
   return (
@@ -424,9 +456,11 @@ export type FayidNpcPerformanceMetrics = {
 
 export function FayidNpcPopulation({
   origin = [0, 0, 0],
+  groundHeightAt,
   onMetricsChange,
 }: {
   origin?: FayidWorldOrigin
+  groundHeightAt?: FayidSurfaceHeightAt
   onMetricsChange?: (metrics: FayidNpcPerformanceMetrics) => void
 }) {
   const assets = useMemo(() => createNpcAssets(), [])
@@ -460,7 +494,7 @@ export function FayidNpcPopulation({
     FAYID_NPC_ROSTER.forEach((actor, index) => {
       actorPosition.set(
         actor.position[0] + origin[0],
-        origin[1] + 0.82,
+        origin[1] + getFayidNpcGroundHeight(groundHeightAt, actor.position[0], actor.position[1]) + 0.82,
         actor.position[1] + origin[2],
       )
       actorBounds.center.copy(actorPosition)
@@ -517,15 +551,16 @@ export function FayidNpcPopulation({
 
   return (
     <FayidNpcAssetsContext.Provider value={assets}>
-      <group name="FAYID-NPC-POPULATION" dispose={null}>
+      <group name="FAYID-NPC-POPULATION" position={origin} dispose={null}>
         {highDetailActors.map((actor) => (
           <FayidNpcFigure
             key={actor.id}
             actor={actor}
             tier={tiers[FAYID_NPC_ROSTER.indexOf(actor)]}
+            groundHeightAt={groundHeightAt}
           />
         ))}
-        <DistantNpcInstances actors={distantActors} />
+        <DistantNpcInstances actors={distantActors} groundHeightAt={groundHeightAt} />
       </group>
     </FayidNpcAssetsContext.Provider>
   )

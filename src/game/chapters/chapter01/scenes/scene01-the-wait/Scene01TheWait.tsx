@@ -2,12 +2,18 @@ import { Line } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Vector3 } from 'three'
-import { buildTerrainGeometry } from '../../../../../world/terrain'
 import { FayidAirBase } from '../../../../../world/fayid/FayidAirBase'
+import {
+  getFayidInteriorFloorAt,
+  getFayidInteriorFloorHeight,
+  getFayidInteriorFocus,
+  isFayidPositionBlocked,
+} from '../../../../../world/fayid/FayidNavigation'
+import type { FayidAccessibleBuildingId } from '../../../../../world/fayid/FayidNavigation'
 import { FayidAmbientAudio } from '../../../../../world/fayid/FayidAmbientAudio'
 import { FayidAudioListener } from '../../../../../world/fayid/FayidAudioListener'
-import { FayidDaylight } from '../../../../../world/fayid/FayidAtmosphere'
-import { FAYID_PERIMETER_BOUNDS } from '../../../../../world/fayid/FayidMasterplan'
+import { DustyDaylight } from '../../../../../world/fayid/FayidDustyAtmosphere'
+import { AmbientDust, EMITTER_PRESETS, ParticleEmitter } from '../../../../../world/effects/ParticleEffects'
 import {
   SCENE01_APPROACH_CONVERSATION_RANGE,
   SCENE01_FAYID_ANCHOR,
@@ -35,6 +41,18 @@ import type { Scene01DialogueBeat } from './Scene01DialogueData'
 import { Scene01PlayerController } from './Scene01PlayerController'
 import type { Scene01PlayerMode, Scene01VehicleSoundEvent } from './Scene01PlayerController'
 import { Scene01UtilityVehicle } from './Scene01UtilityVehicle'
+import {
+  disposeScene01VehicleModel,
+  loadScene01VehicleModel,
+  Scene01VehicleExterior,
+} from './Scene01VehicleModel'
+import type { Scene01VehicleModel } from './Scene01VehicleModel'
+import {
+  disposeScene01Aircraft,
+  loadScene01Aircraft,
+  Scene01Aircraft,
+} from './Scene01Aircraft'
+import type { Scene01AircraftModels } from './Scene01Aircraft'
 import { FayidNpcAssetsProvider, FayidNpcCharacter } from '../../../../../world/fayid/FayidNpcPopulation'
 import {
   disposeScene01GroundMaps,
@@ -42,8 +60,10 @@ import {
   Scene01GroundMaterial,
 } from './Scene01GroundMaterial'
 import type { Scene01GroundMaps } from './Scene01GroundMaterial'
-import { loadScene01Terrain, scene01GroundHeightAt } from './Scene01Terrain'
+import { loadScene01Terrain } from './Scene01Terrain'
 import type { Scene01TerrainData } from './Scene01Terrain'
+import { buildScene01GroundGeometry, createScene01GroundField } from './Scene01GroundField'
+import type { Scene01GroundField } from './Scene01GroundField'
 
 type Point = Scene01Point
 type DialogueSequence =
@@ -55,7 +75,7 @@ type DialogueSequence =
   | 'viewpoint'
   | 'ending'
   | null
-type InspectionTargetId = 'waterContainer' | 'noticeBoard'
+type InspectionTargetId = 'radioRoom'
 
 const inspectionTargets: {
   id: InspectionTargetId
@@ -64,16 +84,10 @@ const inspectionTargets: {
   position: Point
 }[] = [
   {
-    id: 'waterContainer',
-    label: 'وعاء المياه',
-    prompt: 'E — Inspect water container',
-    position: SCENE01_POSITIONS.waterContainer,
-  },
-  {
-    id: 'noticeBoard',
-    label: 'لوحة الإعلانات',
-    prompt: 'E — Inspect notice board',
-    position: SCENE01_POSITIONS.noticeBoard,
+    id: 'radioRoom',
+    label: 'غرفة الاتصالات',
+    prompt: 'E — Check communications room',
+    position: SCENE01_POSITIONS.radioRoom,
   },
 ]
 
@@ -151,6 +165,7 @@ function Scene01InteractionProbe({
     if (mode === 'walking' && openingComplete && !conversationComplete) {
       if (
         conversationDistance <= SCENE01_INTERACTION_RANGE &&
+        getFayidInteriorFloorAt(camera.position.x, camera.position.z)?.id === 'ADMIN-01' &&
         !arrivalHandled.current
       ) {
         arrivalHandled.current = true
@@ -176,8 +191,7 @@ function Scene01InteractionProbe({
       mode === 'walking' &&
       openingComplete &&
       conversationComplete &&
-      inspectedTargets.includes('waterContainer') &&
-      inspectedTargets.includes('noticeBoard') &&
+      inspectedTargets.includes('radioRoom') &&
       activeSequence === null &&
       distanceXZ(camera.position, SCENE01_POSITIONS.operationsView) <= SCENE01_INTERACTION_RANGE
     ) {
@@ -219,6 +233,7 @@ function Scene01InteractionProbe({
           const target = inspectionTargets.find(
             ({ id, position }) =>
               !inspectedTargets.includes(id) &&
+              getFayidInteriorFloorAt(camera.position.x, camera.position.z)?.id === 'COMMS-01' &&
               distanceXZ(camera.position, position) <= SCENE01_INTERACTION_RANGE,
           )
           prompt = target?.prompt ?? null
@@ -233,119 +248,6 @@ function Scene01InteractionProbe({
   })
 
   return null
-}
-
-function ShelterBlockout({ groundY, rotationY }: { groundY: number; rotationY: number }) {
-  const width = 12
-  const depth = 8
-  const height = 3.2
-  const benchX = -2.5
-  const benchZ = -depth / 2 + 1.1
-  const tableX = 2.5
-  const tableZ = -1.1
-  return (
-    <group
-      position={[
-        SCENE01_POSITIONS.shelter[0],
-        groundY + SCENE01_POSITIONS.shelter[1],
-        SCENE01_POSITIONS.shelter[2],
-      ]}
-      rotation={[0, rotationY, 0]}
-      name="FAYID_SHELTER_01_BLOCKOUT"
-    >
-      <mesh position={[0, 0.06, 0]} receiveShadow>
-        <boxGeometry args={[width + 0.5, 0.12, depth + 0.5]} />
-        <meshStandardMaterial color="#938b79" roughness={1} />
-      </mesh>
-      <mesh position={[0, height, 0]} castShadow receiveShadow>
-        <boxGeometry args={[width, 0.3, depth]} />
-        <meshStandardMaterial color="#5a5244" roughness={0.98} />
-      </mesh>
-      {[-1, 1].map((side) => (
-        <mesh key={side} position={[side * (width / 2 - 0.14), height / 2, 0]} castShadow receiveShadow>
-          <boxGeometry args={[0.28, height, depth]} />
-          <meshStandardMaterial color="#9f9178" roughness={1} />
-        </mesh>
-      ))}
-      <mesh position={[0, height / 2, -depth / 2 + 0.14]} castShadow receiveShadow>
-        <boxGeometry args={[width, height, 0.28]} />
-        <meshStandardMaterial color="#9f9178" roughness={1} />
-      </mesh>
-      <group name="SHELTER_BENCH_01">
-        <mesh position={[benchX, 0.54, benchZ]} castShadow receiveShadow>
-          <boxGeometry args={[2.2, 0.12, 0.55]} />
-          <meshStandardMaterial color="#71604a" roughness={0.96} />
-        </mesh>
-        {[-0.9, 0.9].map((offset) => (
-          <mesh key={offset} position={[benchX + offset, 0.3, benchZ]} castShadow>
-            <boxGeometry args={[0.12, 0.36, 0.12]} />
-            <meshStandardMaterial color="#514b40" roughness={0.9} metalness={0.12} />
-          </mesh>
-        ))}
-        <mesh position={[benchX, 1.02, benchZ - 0.28]} castShadow receiveShadow>
-          <boxGeometry args={[2.2, 0.9, 0.12]} />
-          <meshStandardMaterial color="#665640" roughness={0.96} />
-        </mesh>
-      </group>
-      <group name="SHELTER_TABLE_01">
-        <mesh position={[tableX, 0.9, tableZ]} castShadow receiveShadow>
-          <boxGeometry args={[1.5, 0.12, 0.9]} />
-          <meshStandardMaterial color="#75634a" roughness={0.96} />
-        </mesh>
-        {[-0.58, 0.58].flatMap((x) => [-0.3, 0.3].map((z) => (
-          <mesh key={`${x}-${z}`} position={[tableX + x, 0.48, tableZ + z]} castShadow>
-            <boxGeometry args={[0.1, 0.72, 0.1]} />
-            <meshStandardMaterial color="#514b40" roughness={0.9} metalness={0.12} />
-          </mesh>
-        )))}
-      </group>
-    </group>
-  )
-}
-
-function WaterContainerBlockout({ inspected, groundY }: { inspected: boolean; groundY: number }) {
-  return (
-    <group
-      position={[
-        SCENE01_POSITIONS.waterContainer[0],
-        groundY + SCENE01_POSITIONS.waterContainer[1],
-        SCENE01_POSITIONS.waterContainer[2],
-      ]}
-      name="WATER_CONTAINER_BLOCKOUT"
-    >
-      <mesh position={[0, 0.48, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.32, 0.32, 0.85, 12]} />
-        <meshStandardMaterial color={inspected ? '#899b91' : '#626e68'} roughness={0.85} metalness={0.35} />
-      </mesh>
-      <mesh position={[0, 0.93, 0]} castShadow>
-        <cylinderGeometry args={[0.34, 0.34, 0.08, 12]} />
-        <meshStandardMaterial color="#46534e" roughness={0.8} metalness={0.4} />
-      </mesh>
-    </group>
-  )
-}
-
-function NoticeBoardBlockout({ inspected, groundY }: { inspected: boolean; groundY: number }) {
-  return (
-    <group
-      position={[
-        SCENE01_POSITIONS.noticeBoard[0],
-        groundY + SCENE01_POSITIONS.noticeBoard[1],
-        SCENE01_POSITIONS.noticeBoard[2],
-      ]}
-      rotation={[0, 0, 0]}
-      name="NOTICE_BOARD_BLOCKOUT"
-    >
-      <mesh position={[0, 1.45, 0]} castShadow>
-        <boxGeometry args={[1.45, 0.95, 0.12]} />
-        <meshStandardMaterial color="#574b3c" roughness={1} />
-      </mesh>
-      <mesh position={[0, 1.45, 0.07]}>
-        <boxGeometry args={[1.25, 0.75, 0.025]} />
-        <meshStandardMaterial color={inspected ? '#b7b6a6' : '#aaa18e'} roughness={1} />
-      </mesh>
-    </group>
-  )
 }
 
 const MAX_ROUTE_ARROWS = 24
@@ -442,7 +344,9 @@ function Scene01RouteGuide({
       const [directionX, directionZ] = sample.direction
       const perpendicularX = -directionZ
       const perpendicularZ = directionX
-      const height = groundHeightAt(sample.position[0], sample.position[1]) + 0.08
+      const [x, z] = sample.position
+      if (isFayidPositionBlocked(x, z, undefined, getFayidInteriorFocus(x, z))) continue
+      const height = (getFayidInteriorFloorHeight(x, z, groundHeightAt) ?? groundHeightAt(x, z)) + 0.08
       const pointAt = (forward: number, sideways = 0): RouteLinePoint => [
         sample.position[0] + directionX * forward + perpendicularX * sideways,
         height,
@@ -476,22 +380,30 @@ function Scene01RouteGuide({
 }
 
 function SceneBlockout({
-  inspectedTargets,
   routeProgress,
-  terrain,
+  groundField,
   groundMaps,
   groundHeightAt,
+  activeInteriorId,
+  vehicleModel,
+  aircraftModels,
 }: {
-  inspectedTargets: InspectionTargetId[]
   routeProgress: Scene01RouteProgress
-  terrain: Scene01TerrainData
+  groundField: Scene01GroundField
   groundMaps: Scene01GroundMaps
   groundHeightAt: (x: number, z: number) => number
+  activeInteriorId: FayidAccessibleBuildingId | null
+  vehicleModel: Scene01VehicleModel
+  aircraftModels: Scene01AircraftModels
 }) {
-  const terrainGeometry = useMemo(() => buildTerrainGeometry(terrain.heights, terrain.grid, 1), [terrain])
+  const terrainGeometry = useMemo(() => buildScene01GroundGeometry(groundField), [groundField])
   useEffect(() => () => terrainGeometry.dispose(), [terrainGeometry])
-  const groundRepeatX = (terrain.grid.width - 1) * terrain.grid.spacingX / 25
-  const groundRepeatY = (terrain.grid.height - 1) * terrain.grid.spacingZ / 25
+  const groundRepeatX = groundField.halfExtent[0] * 2 / 25
+  const groundRepeatY = groundField.halfExtent[1] * 2 / 25
+  const messSmokePosition = useMemo<Point>(
+    () => [-220, groundHeightAt(-220, 270) + 4.4, 270],
+    [groundHeightAt],
+  )
   const onGround = (position: Point): Point => [
     position[0],
     groundHeightAt(position[0], position[2]) + position[1],
@@ -514,36 +426,35 @@ function SceneBlockout({
           groundHeightAt(SCENE01_ROUTE_TRANSFORM.origin[0], SCENE01_ROUTE_TRANSFORM.origin[2]),
           0,
         ]}
+        showBaseGround={false}
         showPlanningHelpers={false}
+        groundHeightAt={groundHeightAt}
+        activeInteriorId={activeInteriorId}
       />
+      <Scene01Aircraft models={aircraftModels} groundHeightAt={groundHeightAt} />
+      <ParticleEmitter position={messSmokePosition} preset={EMITTER_PRESETS.smoke} />
       <Scene01RouteGuide progress={routeProgress} groundHeightAt={groundHeightAt} />
 
       <group
         position={onGround(SCENE01_ROUTE_TRANSFORM.origin)}
         rotation={[0, SCENE01_ROUTE_TRANSFORM.rotationY, 0]}
       >
-        <Scene01UtilityVehicle
-          doorOpen={routeProgress.playerMode === 'entering' || routeProgress.playerMode === 'exiting'}
-        />
+        {routeProgress.playerMode === 'walking'
+          ? <Scene01VehicleExterior model={vehicleModel} />
+          : <Scene01UtilityVehicle
+            doorOpen={routeProgress.playerMode === 'entering' || routeProgress.playerMode === 'exiting'}
+          />}
       </group>
-      <ShelterBlockout
-        groundY={groundHeightAt(SCENE01_POSITIONS.shelter[0], SCENE01_POSITIONS.shelter[2])}
-        rotationY={SCENE01_ROUTE_TRANSFORM.rotationY}
-      />
-      <WaterContainerBlockout
-        inspected={inspectedTargets.includes('waterContainer')}
-        groundY={groundHeightAt(SCENE01_POSITIONS.waterContainer[0], SCENE01_POSITIONS.waterContainer[2])}
-      />
-      <NoticeBoardBlockout
-        inspected={inspectedTargets.includes('noticeBoard')}
-        groundY={groundHeightAt(SCENE01_POSITIONS.noticeBoard[0], SCENE01_POSITIONS.noticeBoard[2])}
-      />
       <FayidNpcAssetsProvider>
         <group dispose={null}>
           <FayidNpcCharacter
             id="SCENE01-MAHMOUD"
             role="soldier"
-            position={onGround(SCENE01_POSITIONS.mahmoud)}
+            position={[
+              SCENE01_POSITIONS.mahmoud[0],
+              getFayidInteriorFloorHeight(SCENE01_POSITIONS.mahmoud[0], SCENE01_POSITIONS.mahmoud[2], groundHeightAt) ?? groundHeightAt(SCENE01_POSITIONS.mahmoud[0], SCENE01_POSITIONS.mahmoud[2]),
+              SCENE01_POSITIONS.mahmoud[2],
+            ]}
             motion={npcMotion}
             variation={1}
             facing={SCENE01_ROUTE_TRANSFORM.rotationY - 0.18}
@@ -551,7 +462,11 @@ function SceneBlockout({
           <FayidNpcCharacter
             id="SCENE01-FAWZY"
             role="soldier"
-            position={onGround(SCENE01_POSITIONS.fawzy)}
+            position={[
+              SCENE01_POSITIONS.fawzy[0],
+              getFayidInteriorFloorHeight(SCENE01_POSITIONS.fawzy[0], SCENE01_POSITIONS.fawzy[2], groundHeightAt) ?? groundHeightAt(SCENE01_POSITIONS.fawzy[0], SCENE01_POSITIONS.fawzy[2]),
+              SCENE01_POSITIONS.fawzy[2],
+            ]}
             motion={npcMotion}
             variation={4}
             facing={SCENE01_ROUTE_TRANSFORM.rotationY + 0.18}
@@ -564,6 +479,7 @@ function SceneBlockout({
 
 export function Scene01TheWait() {
   const [playerMode, setPlayerMode] = useState<Scene01PlayerMode>('seated')
+  const [activeInteriorId, setActiveInteriorId] = useState<FayidAccessibleBuildingId | null>(null)
   const [openingComplete, setOpeningComplete] = useState(false)
   const [conversationComplete, setConversationComplete] = useState(false)
   const [mahmoudComplete, setMahmoudComplete] = useState(false)
@@ -581,6 +497,10 @@ export function Scene01TheWait() {
   const [terrainError, setTerrainError] = useState<string | null>(null)
   const [groundMaps, setGroundMaps] = useState<Scene01GroundMaps | null>(null)
   const [groundTextureError, setGroundTextureError] = useState<string | null>(null)
+  const [vehicleModel, setVehicleModel] = useState<Scene01VehicleModel | null>(null)
+  const [vehicleModelError, setVehicleModelError] = useState<string | null>(null)
+  const [aircraftModels, setAircraftModels] = useState<Scene01AircraftModels | null>(null)
+  const [aircraftError, setAircraftError] = useState<string | null>(null)
   const [sceneInfoOpen, setSceneInfoOpen] = useState(false)
   const [ambientAudio] = useState(() => new FayidAmbientAudio())
   const [ambientAudioEnabled, setAmbientAudioEnabled] = useState(false)
@@ -616,23 +536,49 @@ export function Scene01TheWait() {
     }
   }, [])
 
-  const fayidGroundElevation = terrain
-    ? scene01GroundHeightAt(
-      terrain,
-      SCENE01_ROUTE_TRANSFORM.origin[0],
-      SCENE01_ROUTE_TRANSFORM.origin[2],
-    )
-    : null
+  useEffect(() => {
+    let active = true
+    let loadedModel: Scene01VehicleModel | null = null
+    loadScene01VehicleModel().then((model) => {
+      if (!active) {
+        disposeScene01VehicleModel(model.scene)
+        return
+      }
+      loadedModel = model
+      setVehicleModel(model)
+    }).catch((reason: unknown) => {
+      if (active) setVehicleModelError(reason instanceof Error ? reason.message : String(reason))
+    })
+    return () => {
+      active = false
+      if (loadedModel) disposeScene01VehicleModel(loadedModel.scene)
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    let loadedModels: Scene01AircraftModels | null = null
+    loadScene01Aircraft().then((models) => {
+      if (!active) {
+        disposeScene01Aircraft(models)
+        return
+      }
+      loadedModels = models
+      setAircraftModels(models)
+    }).catch((reason: unknown) => {
+      if (active) setAircraftError(reason instanceof Error ? reason.message : String(reason))
+    })
+    return () => {
+      active = false
+      if (loadedModels) disposeScene01Aircraft(loadedModels)
+    }
+  }, [])
+
+  const groundField = useMemo(() => terrain ? createScene01GroundField(terrain) : null, [terrain])
   const groundHeightAt = useCallback((x: number, z: number) => {
-    if (!terrain) throw new Error('Fayid scene terrain is not loaded.')
-    const withinFayidEnvelope =
-      x >= FAYID_PERIMETER_BOUNDS.minX &&
-      x <= FAYID_PERIMETER_BOUNDS.maxX &&
-      z >= FAYID_PERIMETER_BOUNDS.minZ &&
-      z <= FAYID_PERIMETER_BOUNDS.maxZ
-    if (withinFayidEnvelope && fayidGroundElevation !== null) return fayidGroundElevation
-    return scene01GroundHeightAt(terrain, x, z)
-  }, [fayidGroundElevation, terrain])
+    if (!groundField) throw new Error('Fayid scene terrain is not loaded.')
+    return groundField.heightAt(x, z)
+  }, [groundField])
   const handleFootstep = useCallback(() => ambientAudio.playFootstep(), [ambientAudio])
   const handleAmbientAudioToggle = useCallback(async () => {
     setAmbientAudioBusy(true)
@@ -702,6 +648,7 @@ export function Scene01TheWait() {
     if (!openingComplete || playerMode !== 'walking' || activeSequence) return
     if (
       !conversationComplete &&
+      getFayidInteriorFloorAt(position.x, position.z)?.id === 'ADMIN-01' &&
       distanceXZ(position, SCENE01_POSITIONS.conversation) <= SCENE01_INTERACTION_RANGE
     ) {
       setDialogueIndex(0)
@@ -739,6 +686,7 @@ export function Scene01TheWait() {
         const target = inspectionTargets.find(
           ({ id, position: targetPosition }) =>
             !inspectedTargets.includes(id) &&
+            getFayidInteriorFloorAt(position.x, position.z)?.id === 'COMMS-01' &&
             distanceXZ(position, targetPosition) <= SCENE01_INTERACTION_RANGE,
         )
         if (target) {
@@ -799,6 +747,13 @@ export function Scene01TheWait() {
     : playerMode === 'exiting'
       ? 'Exiting the vehicle...'
       : 'W/A/S/D or arrow keys: walk · Drag mouse: look'
+  const objective = !conversationComplete
+    ? 'ادخل مبنى الإدارة وقابل محمود وفوزي.'
+    : !inspectedTargets.includes('radioRoom')
+      ? 'ادخل مبنى الاتصالات وتفقد غرفة الراديو.'
+      : !viewpointComplete
+        ? 'اتجه لناحية ساحة الطائرات.'
+        : 'ارجع للعربية واستنى التعليمات.'
 
   return (
     <main style={{ position: 'relative', width: '100%', height: '100%', background: '#101820' }}>
@@ -900,7 +855,7 @@ export function Scene01TheWait() {
           The locality point is not a verified camp coordinate; the approved layout remains a fictional reconstruction.
         </div>
         <div>
-          Base envelope: 1,200 × 900 m. Scene 01 uses its existing route order, rigidly mapped to the approved vehicle staging area and ADMIN-01 plaza.
+          Explore the airport within the perimeter; buildings and other obstacles remain solid.
         </div>
         <div>
           Terrain patch: {terrain
@@ -908,9 +863,15 @@ export function Scene01TheWait() {
             : 'loading'}; modern Copernicus-derived DEM at {terrain ? `${terrain.sourceSpacingX.toFixed(1)} × ${terrain.sourceSpacingZ.toFixed(1)}` : '56.8 × 56.7'} m source spacing. Heights are relative to the approximate locality point.
         </div>
         <div>Ground surface: Poly Haven Dirt Aerial 03 PBR (CC0), a generic 25 m dry-soil texture; artistic reference only, not evidence of Fayid or 1967 ground. Landsat 1973 remains regional context only.</div>
-        <div>Route: P0 Vehicle → P1 Exit → P2 Waiting → P3 Conversation → P4 Shelter → P5 Viewpoint → P6 Return.</div>
-        <div>Vehicle: generic, unmarked utility-vehicle reconstruction; no historical make or model is claimed.</div>
-        <div>Scene-specific props: waiting shelter, water container, and notice board. Story characters remain fictional; dialogue is unchanged.</div>
+        <div>Route: vehicle → administration → communications → apron → vehicle.</div>
+        <div>Vehicle: user-selected Humvee-style exterior with a provisional interior; not a period-accurate reconstruction.</div>
+        <div>
+          Aircraft: <a href="https://blendswap.com/blend/20994" style={{ color: '#9bd7ff' }}>MiG-21</a> (CC0)
+          and <a href="https://blendswap.com/blend/20816" style={{ color: '#9bd7ff' }}>MiG-15</a> by DaSergant
+          (<a href="https://creativecommons.org/licenses/by/3.0/" style={{ color: '#9bd7ff' }}>CC BY 3.0</a>);
+          converted, rescaled and recolored.
+        </div>
+        <div>Story characters remain fictional; dialogue is unchanged.</div>
         <div>Fictional geometry only · local coordinates are not historical placements.</div>
         <div>All dialogue is fictional dramatization, not a historical quotation.</div>
         <nav style={{ display: 'flex', gap: 12, marginTop: 8 }}>
@@ -972,11 +933,11 @@ export function Scene01TheWait() {
           {sceneFeedback}
         </div>
       )}
-      {viewpointComplete && !sceneReady && (
+      {openingComplete && !sceneReady && (
         <div dir="rtl" lang="ar" style={{
           position: 'absolute',
           zIndex: 1,
-          top: 16,
+          top: 64,
           right: 16,
           padding: '10px 12px',
           border: '1px solid #64748b',
@@ -985,7 +946,7 @@ export function Scene01TheWait() {
           color: '#f8fafc',
           font: '14px/1.45 system-ui, sans-serif',
         }}>
-          ارجع للعربية واستنى التعليمات.
+          {objective}
         </div>
       )}
       <div
@@ -1036,7 +997,7 @@ export function Scene01TheWait() {
           {currentBeat.text}
         </section>
       )}
-      {terrain && groundMaps ? (
+      {terrain && groundField && groundMaps && vehicleModel && aircraftModels ? (
         <Canvas
           shadows="percentage"
           style={{ touchAction: 'none' }}
@@ -1051,10 +1012,11 @@ export function Scene01TheWait() {
             far: 7000,
           }}
         >
-          <FayidDaylight />
+          <DustyDaylight />
+          <AmbientDust count={90} box={[1400, 0, 1400]} height={[3, 40]} size={[90, 260]} opacity={0.05} seed={11} />
+          <AmbientDust count={240} box={[110, 0, 110]} height={[0.2, 3.2]} size={[0.8, 3.2]} opacity={0.1} windScale={1.6} seed={23} />
           <FayidAudioListener soundscape={ambientAudio} />
           <SceneBlockout
-            inspectedTargets={inspectedTargets}
             routeProgress={{
               playerMode,
               openingComplete,
@@ -1064,12 +1026,16 @@ export function Scene01TheWait() {
               activeSequence,
               sceneReady,
             }}
-            terrain={terrain}
+            groundField={groundField}
             groundMaps={groundMaps}
             groundHeightAt={groundHeightAt}
+            activeInteriorId={activeInteriorId}
+            vehicleModel={vehicleModel}
+            aircraftModels={aircraftModels}
           />
           <Scene01PlayerController
             onModeChange={setPlayerMode}
+            onInteriorFocusChange={setActiveInteriorId}
             canExit={openingComplete && activeSequence === null && !sceneReady}
             canEnter={interactionPrompt === SCENE01_VEHICLE_ENTER_PROMPT && !sceneReady}
             canInteract={openingComplete && playerMode === 'walking' && activeSequence === null && !sceneReady}
@@ -1099,7 +1065,7 @@ export function Scene01TheWait() {
         </Canvas>
       ) : (
         <div
-          role={terrainError || groundTextureError ? 'alert' : 'status'}
+          role={terrainError || groundTextureError || vehicleModelError || aircraftError ? 'alert' : 'status'}
           style={{
             position: 'absolute',
             inset: 0,
@@ -1114,9 +1080,17 @@ export function Scene01TheWait() {
             ? `Unable to load Fayid terrain: ${terrainError}`
             : groundTextureError
               ? `Unable to load SC01 ground material: ${groundTextureError}`
-              : terrain
-                ? 'Loading the SC01 PBR ground material…'
-                : 'Loading modern Fayid terrain…'}
+              : vehicleModelError
+                ? `Unable to load SC01 vehicle: ${vehicleModelError}`
+                : aircraftError
+                  ? aircraftError
+                  : vehicleModel && terrain && groundMaps
+                    ? 'Loading the SC01 aircraft models…'
+                    : terrain && groundMaps
+                  ? 'Loading the SC01 vehicle model…'
+                  : terrain
+                    ? 'Loading the SC01 PBR ground material…'
+                    : 'Loading modern Fayid terrain…'}
         </div>
       )}
     </main>

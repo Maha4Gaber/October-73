@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  FAYID_ADMIN_PLAZA_SURFACE_SECTIONS,
   FAYID_FACILITIES,
   FAYID_GATE_OPENING,
   FAYID_PERIMETER_BOUNDS,
@@ -11,7 +12,18 @@ import {
   getFayidFacility,
   pointInsideFayidFootprint,
 } from '../src/world/fayid/FayidMasterplan'
-import { FAYID_PLAYER_RADIUS, isFayidPositionBlocked } from '../src/world/fayid/FayidNavigation'
+import {
+  FAYID_GUARD_POST_LAYOUT,
+  FAYID_WATER_TOWER_LAYOUT,
+} from '../src/world/fayid/FayidSupportBuildings'
+import {
+  FAYID_ACCESSIBLE_BUILDING_IDS,
+  FAYID_PLAYER_RADIUS,
+  getFayidInteriorFocus,
+  getFayidInteriorFloorAt,
+  getFayidInteriorFloorHeight,
+  isFayidPositionBlocked,
+} from '../src/world/fayid/FayidNavigation'
 import {
   FAYID_ADMIN_INTERIOR_LAYOUT,
   getFayidAdminWallSegments,
@@ -24,6 +36,48 @@ import {
 import { FAYID_WORKSHOP_INTERIOR_LAYOUT } from '../src/world/fayid/FayidWorkshopInteriorLayout'
 
 describe('Fayid greybox layout', () => {
+  it('assigns the plaza overlap to the vehicle pad and communications foundation', () => {
+    const plaza = { center: [30, 130] as const, size: [100, 55] as const }
+    const vehiclePad = getFayidFacility('VEHICLE-01')
+    const comms = getFayidFacility('COMMS-01')
+    expect(vehiclePad && comms).toBeDefined()
+    if (!vehiclePad || !comms) throw new Error('A plaza surface owner is missing.')
+
+    const bounds = ({ center, size }: { center: readonly [number, number]; size: readonly [number, number] }) => ({
+      minX: center[0] - size[0] / 2,
+      maxX: center[0] + size[0] / 2,
+      minZ: center[1] - size[1] / 2,
+      maxZ: center[1] + size[1] / 2,
+    })
+    const intersects = (
+      first: ReturnType<typeof bounds>,
+      second: ReturnType<typeof bounds>,
+    ) => first.minX < second.maxX && first.maxX > second.minX &&
+      first.minZ < second.maxZ && first.maxZ > second.minZ
+    const sectionBounds = FAYID_ADMIN_PLAZA_SURFACE_SECTIONS.map(bounds)
+    const commsFoundation = {
+      center: comms.center,
+      size: [comms.footprint[0] + 0.8, comms.footprint[1] + 0.8] as const,
+    }
+
+    expect(sectionBounds.every((section) => intersects(section, bounds(plaza)))).toBe(true)
+    expect(sectionBounds.some((section) => intersects(section, bounds({
+      center: vehiclePad.center,
+      size: vehiclePad.footprint,
+    })))).toBe(false)
+    expect(sectionBounds.some((section) => intersects(section, bounds(commsFoundation)))).toBe(false)
+    for (let first = 0; first < sectionBounds.length; first++) {
+      for (let second = first + 1; second < sectionBounds.length; second++) {
+        expect(intersects(sectionBounds[first], sectionBounds[second])).toBe(false)
+      }
+    }
+    const coveredArea = FAYID_ADMIN_PLAZA_SURFACE_SECTIONS.reduce(
+      (area, { size }) => area + size[0] * size[1],
+      0,
+    )
+    expect(coveredArea).toBeCloseTo(4790.32)
+  })
+
   it('defines every required principal facility with a unique ID', () => {
     const ids = FAYID_FACILITIES.map(({ id }) => id)
     expect(new Set(ids).size).toBe(ids.length)
@@ -31,6 +85,76 @@ describe('Fayid greybox layout', () => {
       expect(ids).toContain(id)
     }
     expect(FAYID_PRINCIPAL_FACILITY_IDS).toHaveLength(10)
+  })
+
+  it('preserves every existing facility ID, center, and footprint', () => {
+    const approvedRecords = [
+      ['RUNWAY-01', [-250, -100], [750, 55]],
+      ['TAXI-01', [45, -51], [220, 18]],
+      ['APRON-01', [225, -90], [170, 115]],
+      ['HANGAR-01', [360, -80], [55, 28]],
+      ['WORKSHOP-01', [420, -35], [22, 12]],
+      ['CONTROL-01', [250, -5], [12, 9]],
+      ['ADMIN-01', [30, 90], [24, 14]],
+      ['COMMS-01', [80, 125], [9, 7]],
+      ['VEHICLE-01', [-5, 135], [30, 22]],
+      ['STORE-01', [200, 110], [16, 10]],
+      ['FUEL-01', [300, 160], [45, 35]],
+      ['CLINIC-01', [-100, 180], [12, 8]],
+      ['BARRACK-01', [-280, 200], [35, 18]],
+      ['MESS-01', [-220, 270], [18, 12]],
+      ['WATER-01', [-330, 150], [10, 10]],
+      ['GATE-01', [-400, 400], [25, 12]],
+      ['GUARD-01', [-385, 375], [5, 4]],
+    ] as const
+
+    expect(FAYID_FACILITIES).toHaveLength(approvedRecords.length)
+    expect(FAYID_FACILITIES.map(({ id }) => id)).toEqual(
+      approvedRecords.map(([id]) => id),
+    )
+    for (const [id, center, footprint] of approvedRecords) {
+      const facility = getFayidFacility(id)
+      expect(facility).toBeDefined()
+      if (!facility) throw new Error(`${id} is missing from the Fayid facility inventory.`)
+      expect(facility.center).toEqual(center)
+      expect(facility.footprint).toEqual(footprint)
+    }
+  })
+
+  it('keeps new support exteriors within their existing facility envelopes', () => {
+    const waterTower = getFayidFacility('WATER-01')
+    const guardPost = getFayidFacility('GUARD-01')
+    expect(waterTower && guardPost).toBeDefined()
+    if (!waterTower || !guardPost) throw new Error('A support facility is missing.')
+
+    expect(FAYID_WATER_TOWER_LAYOUT.tankRadius * 2).toBeLessThanOrEqual(waterTower.footprint[0])
+    expect(FAYID_WATER_TOWER_LAYOUT.tankRadius * 2).toBeLessThanOrEqual(waterTower.footprint[1])
+    expect(FAYID_WATER_TOWER_LAYOUT.supportOffset + FAYID_WATER_TOWER_LAYOUT.supportWidth / 2)
+      .toBeLessThan(waterTower.footprint[0] / 2)
+    expect(FAYID_WATER_TOWER_LAYOUT.supportOffset + FAYID_WATER_TOWER_LAYOUT.supportWidth / 2)
+      .toBeLessThan(waterTower.footprint[1] / 2)
+    expect(
+      FAYID_WATER_TOWER_LAYOUT.tankCenterY +
+      FAYID_WATER_TOWER_LAYOUT.tankHeight / 2 +
+      FAYID_WATER_TOWER_LAYOUT.capHeight,
+    ).toBeLessThan(waterTower.height)
+
+    const { door, windows, wallThickness, foundationHeight, wallTop } = FAYID_GUARD_POST_LAYOUT
+    const frontOpenings = [door, ...windows].sort((a, b) => a.center - b.center)
+    expect(wallThickness * 2).toBeLessThan(guardPost.footprint[0])
+    expect(door.width).toBeLessThan(guardPost.footprint[0] - wallThickness * 2)
+    expect(door.top).toBeLessThanOrEqual(wallTop)
+    for (let index = 0; index < frontOpenings.length; index++) {
+      const opening = frontOpenings[index]
+      expect(opening.center - opening.width / 2).toBeGreaterThanOrEqual(-guardPost.footprint[0] / 2)
+      expect(opening.center + opening.width / 2).toBeLessThanOrEqual(guardPost.footprint[0] / 2)
+      expect(opening.bottom).toBeGreaterThanOrEqual(foundationHeight)
+      expect(opening.top).toBeLessThanOrEqual(wallTop)
+      const next = frontOpenings[index + 1]
+      if (next) {
+        expect(opening.center + opening.width / 2).toBeLessThanOrEqual(next.center - next.width / 2)
+      }
+    }
   })
 
   it('keeps the approved anchors inside the planning bounds and the runway extension inside the perimeter', () => {
@@ -60,18 +184,23 @@ describe('Fayid greybox layout', () => {
     expect(apron && pointInsideFayidFootprint(taxiEnd, apron)).toBe(true)
   })
 
-  it('connects the entrance road, vehicle staging, and service routes', () => {
+  it('connects existing roads to separate edges of vehicle staging', () => {
     const access = FAYID_ROUTES.find(({ id }) => id === 'ROAD-ACCESS-01')
+    const admin = FAYID_ROUTES.find(({ id }) => id === 'ROAD-ADMIN-01')
     const logistics = FAYID_ROUTES.find(({ id }) => id === 'ROAD-LOGISTICS-01')
     const aviation = FAYID_ROUTES.find(({ id }) => id === 'ROAD-AVIATION-01')
     const parking = getFayidFacility('VEHICLE-01')
-    expect(access && logistics && aviation && parking).toBeDefined()
-    if (!access || !logistics || !aviation || !parking) throw new Error('A required greybox route is missing.')
+    expect(access && admin && logistics && aviation && parking).toBeDefined()
+    if (!access || !admin || !logistics || !aviation || !parking) throw new Error('A required greybox route is missing.')
 
-    const parkingPoint = parking.center
-    expect(access.points.at(-1)).toEqual(parkingPoint)
-    expect(logistics.points[0]).toEqual(parkingPoint)
-    expect(aviation.points[0]).toEqual(parkingPoint)
+    const minX = parking.center[0] - parking.footprint[0] / 2
+    const maxX = parking.center[0] + parking.footprint[0] / 2
+    const minZ = parking.center[1] - parking.footprint[1] / 2
+    const maxZ = parking.center[1] + parking.footprint[1] / 2
+    expect(access.points.at(-1)).toEqual([minX, 140])
+    expect(admin.points[0]).toEqual([7 / 3, minZ])
+    expect(logistics.points[0]).toEqual([maxX, 140])
+    expect(aviation.points[0]).toEqual([-5, minZ])
     expect(access.points[0]).toEqual([-400, FAYID_PERIMETER_BOUNDS.maxZ])
     for (const route of FAYID_ROUTES) {
       expect(route.width).toBeGreaterThan(0)
@@ -86,8 +215,55 @@ describe('Fayid greybox layout', () => {
           const progress = step / samples
           const x = start[0] + (end[0] - start[0]) * progress
           const z = start[1] + (end[1] - start[1]) * progress
+          const insideStaging =
+            x > minX + 0.001 && x < maxX - 0.001 &&
+            z > minZ + 0.001 && z < maxZ - 0.001
+          expect(insideStaging, `${route.id} crosses vehicle staging at (${x}, ${z})`).toBe(false)
           if (route.id === 'ROAD-ACCESS-01' && z + FAYID_PLAYER_RADIUS > FAYID_WALK_BOUNDS.maxZ) continue
           expect(isFayidPositionBlocked(x, z), `${route.id} is blocked at (${x}, ${z})`).toBe(false)
+        }
+      }
+    }
+  })
+
+  it('keeps the full width of every route outside collidable building footprints', () => {
+    const strictlyInside = (point: readonly [number, number], facility: (typeof FAYID_FACILITIES)[number]) => {
+      const dx = point[0] - facility.center[0]
+      const dz = point[1] - facility.center[1]
+      const cosine = Math.cos(facility.rotation)
+      const sine = Math.sin(facility.rotation)
+      const localX = dx * cosine + dz * sine
+      const localZ = -dx * sine + dz * cosine
+      return Math.abs(localX) < facility.footprint[0] / 2 - 0.05 &&
+        Math.abs(localZ) < facility.footprint[1] / 2 - 0.05
+    }
+
+    for (const route of FAYID_ROUTES) {
+      for (let segment = 1; segment < route.points.length; segment++) {
+        const start = route.points[segment - 1]
+        const end = route.points[segment]
+        const dx = end[0] - start[0]
+        const dz = end[1] - start[1]
+        const length = Math.hypot(dx, dz)
+        const steps = Math.ceil(length / 0.5)
+        const normalX = -dz / length * route.width / 2
+        const normalZ = dx / length * route.width / 2
+        for (let step = 0; step <= steps; step++) {
+          const progress = step / steps
+          const centerX = start[0] + dx * progress
+          const centerZ = start[1] + dz * progress
+          for (const side of [-1, 0, 1]) {
+            const point: readonly [number, number] = [
+              centerX + normalX * side,
+              centerZ + normalZ * side,
+            ]
+            for (const facility of FAYID_FACILITIES.filter(({ collidable }) => collidable)) {
+              expect(
+                strictlyInside(point, facility),
+                `${route.id} surface overlaps ${facility.id} at (${point[0]}, ${point[1]})`,
+              ).toBe(false)
+            }
+          }
         }
       }
     }
@@ -109,6 +285,62 @@ describe('Fayid greybox layout', () => {
     expect(administration).toBeDefined()
     if (!administration) throw new Error('ADMIN-01 is missing.')
     expect(isFayidPositionBlocked(administration.center[0], administration.center[1])).toBe(false)
+  })
+
+  it('opens only the approved building entrances when the player is nearby', () => {
+    expect(FAYID_ACCESSIBLE_BUILDING_IDS).toEqual([
+      'ADMIN-01',
+      'COMMS-01',
+      'HANGAR-01',
+      'WORKSHOP-01',
+    ])
+    expect(getFayidInteriorFocus(30, 96.9)).toBe('ADMIN-01')
+    expect(getFayidInteriorFocus(75.2, 125)).toBe('COMMS-01')
+    expect(getFayidInteriorFocus(332.8, -80)).toBe('HANGAR-01')
+    expect(getFayidInteriorFocus(420, -28.9)).toBe('WORKSHOP-01')
+    expect(getFayidInteriorFocus(250, -5)).toBeNull()
+    expect(getFayidInteriorFocus(41.8, 90)).toBeNull()
+    expect(getFayidInteriorFocus(84.4, 125)).toBeNull()
+    expect(getFayidInteriorFocus(332.2, -68)).toBeNull()
+    expect(getFayidInteriorFocus(430.6, -35)).toBeNull()
+
+    const closedEntrances = [
+      { position: [30, 96.9] as const, id: 'ADMIN-01' as const },
+      { position: [75.2, 125] as const, id: 'COMMS-01' as const },
+      { position: [332.8, -80] as const, id: 'HANGAR-01' as const },
+      { position: [420, -28.9] as const, id: 'WORKSHOP-01' as const },
+    ]
+    for (const { position: [x, z], id } of closedEntrances) {
+      expect(isFayidPositionBlocked(x, z), `${id} must block its closed entrance`).toBe(true)
+      expect(isFayidPositionBlocked(x, z, FAYID_PLAYER_RADIUS, id)).toBe(false)
+      const wrongBuilding = FAYID_ACCESSIBLE_BUILDING_IDS.find((candidate) => candidate !== id)
+      if (!wrongBuilding) throw new Error('Expected another accessible building ID.')
+      expect(isFayidPositionBlocked(x, z, FAYID_PLAYER_RADIUS, wrongBuilding)).toBe(true)
+    }
+
+    expect(isFayidPositionBlocked(41.8, 90, FAYID_PLAYER_RADIUS, 'ADMIN-01')).toBe(true)
+    expect(isFayidPositionBlocked(84.4, 125, FAYID_PLAYER_RADIUS, 'COMMS-01')).toBe(true)
+    expect(isFayidPositionBlocked(332.2, -68, FAYID_PLAYER_RADIUS, 'HANGAR-01')).toBe(true)
+    expect(isFayidPositionBlocked(430.6, -35, FAYID_PLAYER_RADIUS, 'WORKSHOP-01')).toBe(true)
+  })
+
+  it('keeps the player grounded on the matching approved interior floor', () => {
+    const floorSamples = [
+      { id: 'ADMIN-01', position: [30, 90] as const, topY: 0.25 },
+      { id: 'COMMS-01', position: [80, 125] as const, topY: 0.25 },
+      { id: 'HANGAR-01', position: [360, -80] as const, topY: 0.44 },
+      { id: 'WORKSHOP-01', position: [420, -35] as const, topY: 0.225 },
+    ] as const
+    const groundHeightAt = (x: number, z: number) => x * 0.01 + z * 0.02
+
+    for (const { id, position: [x, z], topY } of floorSamples) {
+      expect(getFayidInteriorFloorAt(x, z)).toMatchObject({ id, topY })
+      const expectedHeight = groundHeightAt(x, z) + topY
+      expect(getFayidInteriorFloorHeight(x, z, groundHeightAt)).toBeCloseTo(expectedHeight)
+    }
+
+    expect(getFayidInteriorFloorAt(30, 98)).toBeNull()
+    expect(getFayidInteriorFloorHeight(30, 98, groundHeightAt)).toBeNull()
   })
 
   it('preserves the approved ADMIN-01 position, footprint, height, and exterior collision', () => {
@@ -162,12 +394,14 @@ describe('Fayid greybox layout', () => {
         const progress = index / steps
         const x = start[0] + (end[0] - start[0]) * progress
         const z = start[1] + (end[1] - start[1]) * progress
-        expect(isFayidPositionBlocked(x, z), `ADMIN-01 route blocked at (${x}, ${z})`).toBe(false)
+        expect(isFayidPositionBlocked(x, z, FAYID_PLAYER_RADIUS, 'ADMIN-01'), `ADMIN-01 route blocked at (${x}, ${z})`).toBe(false)
       }
     }
 
     trace([30, 102], [30, 90])
+    trace([30, 90], [30, 102])
     trace([30, 78], [30, 90])
+    trace([30, 90], [30, 78])
     trace([30, 90], [30, 94.3])
     trace([30, 94.3], [34, 94.3])
     trace([30, 90], [25.5, 90])
@@ -231,12 +465,14 @@ describe('Fayid greybox layout', () => {
         const progress = step / steps
         const x = start[0] + (end[0] - start[0]) * progress
         const z = start[1] + (end[1] - start[1]) * progress
-        expect(isFayidPositionBlocked(x, z), `${label} blocked at (${x}, ${z})`).toBe(false)
+        expect(isFayidPositionBlocked(x, z, FAYID_PLAYER_RADIUS, 'HANGAR-01'), `${label} blocked at (${x}, ${z})`).toBe(false)
       }
     }
 
     trace([310, -80], [375, -80], 'Aircraft loading entrance')
+    trace([375, -80], [310, -80], 'Aircraft loading exit')
     trace([360, -55], [360, -80], 'Personnel entrance')
+    trace([360, -80], [360, -55], 'Personnel exit')
     trace([375, -80], [375, -73.4], 'Maintenance doorway alignment')
     trace([375, -73.4], [377.25, -73.4], 'Maintenance doorway approach')
     trace([377.25, -73.4], [382.23, -73.4], 'Maintenance bay entrance')
@@ -299,7 +535,13 @@ describe('Fayid greybox layout', () => {
       const progress = step / approachSteps
       const x = approachStart[0] + (doorway[0] - approachStart[0]) * progress
       const z = approachStart[1] + (doorway[1] - approachStart[1]) * progress
-      expect(isFayidPositionBlocked(x, z), `COMMS-01 exterior approach is blocked at (${x}, ${z})`).toBe(false)
+      expect(isFayidPositionBlocked(x, z, FAYID_PLAYER_RADIUS, 'COMMS-01'), `COMMS-01 exterior approach is blocked at (${x}, ${z})`).toBe(false)
+    }
+
+    const returnSteps = Math.ceil(5 / 0.1)
+    for (let step = 0; step <= returnSteps; step++) {
+      const x = 80 - 5 * step / returnSteps
+      expect(isFayidPositionBlocked(x, 125, FAYID_PLAYER_RADIUS, 'COMMS-01'), `COMMS-01 return path is blocked at (${x}, 125)`).toBe(false)
     }
 
     const startX = 75
@@ -307,7 +549,7 @@ describe('Fayid greybox layout', () => {
     const steps = Math.ceil((endX - startX) / 0.05)
     for (let step = 0; step <= steps; step++) {
       const x = startX + (endX - startX) * step / steps
-      expect(isFayidPositionBlocked(x, 125), `COMMS-01 passage is blocked at (${x}, 125)`).toBe(false)
+      expect(isFayidPositionBlocked(x, 125, FAYID_PLAYER_RADIUS, 'COMMS-01'), `COMMS-01 passage is blocked at (${x}, 125)`).toBe(false)
     }
 
     expect(isFayidPositionBlocked(80, 125)).toBe(false)
@@ -368,12 +610,14 @@ describe('Fayid greybox layout', () => {
         const progress = step / steps
         const x = start[0] + (end[0] - start[0]) * progress
         const z = start[1] + (end[1] - start[1]) * progress
-        expect(isFayidPositionBlocked(x, z), `Workshop path is blocked at (${x}, ${z})`).toBe(false)
+        expect(isFayidPositionBlocked(x, z, FAYID_PLAYER_RADIUS, 'WORKSHOP-01'), `Workshop path is blocked at (${x}, ${z})`).toBe(false)
       }
     }
 
     checkPath([420, -23], [420, -35])
+    checkPath([420, -35], [420, -23])
     checkPath([412, -23], [412, -35])
+    checkPath([412, -35], [412, -23])
     checkPath([416, -35], [413.5, -35])
     expect(isFayidPositionBlocked(414.7, -33)).toBe(true)
     expect(isFayidPositionBlocked(421.4, -39.85)).toBe(true)

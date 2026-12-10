@@ -44,6 +44,7 @@ export const FAYID_HANGAR_INTERIOR_LAYOUT = {
     maxX: 27.12,
     minZ: -13.62,
     maxZ: 13.62,
+    topY: 0.44,
   },
   supportPartition: {
     x: 17.25,

@@ -16,6 +16,7 @@ export const FAYID_COMMS_INTERIOR_LAYOUT = {
     maxX: 4.22,
     minZ: -3.22,
     maxZ: 3.22,
+    topY: 0.25,
   },
   partition: {
     centerX: 1,

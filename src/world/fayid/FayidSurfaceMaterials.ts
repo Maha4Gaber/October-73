@@ -8,6 +8,8 @@ import {
 } from 'three'
 import type { FayidPoint } from './FayidMasterplan'
 
+export const FAYID_DIRT_TEXTURE_TILE_METRES = 25
+
 export const FAYID_SURFACE_KINDS = [
   'runway',
   'taxiway',
@@ -22,6 +24,23 @@ export const FAYID_SURFACE_KINDS = [
 ] as const
 
 export type FayidSurfaceKind = (typeof FAYID_SURFACE_KINDS)[number]
+export type FayidSurfaceHeightAt = (x: number, z: number) => number
+
+export function getFayidDirtTextureRepeat(width: number, depth: number): readonly [number, number] {
+  if (![width, depth].every(Number.isFinite) || width <= 0 || depth <= 0) {
+    throw new Error('Invalid Fayid dirt texture surface dimensions.')
+  }
+  return [
+    width / FAYID_DIRT_TEXTURE_TILE_METRES,
+    depth / FAYID_DIRT_TEXTURE_TILE_METRES,
+  ]
+}
+
+function sampleSurfaceHeight(heightAt: FayidSurfaceHeightAt, x: number, z: number): number {
+  const height = heightAt(x, z)
+  if (!Number.isFinite(height)) throw new Error('Invalid Fayid surface height sample.')
+  return height
+}
 
 type SurfaceStyle = {
   color: string
@@ -35,7 +54,7 @@ export const FAYID_SURFACE_STYLES: Record<FayidSurfaceKind, SurfaceStyle> = {
   apron: { color: '#99958a', roughness: 0.96, variation: 0.075 },
   'vehicle-road': { color: '#777064', roughness: 0.98, variation: 0.11 },
   'compacted-earth': { color: '#97866a', roughness: 0.99, variation: 0.12 },
-  'loose-sand': { color: '#b7a17b', roughness: 1, variation: 0.14 },
+  'loose-sand': { color: '#b7a17b', roughness: 1, variation: 0.9 },
   gravel: { color: '#8a8577', roughness: 0.99, variation: 0.12 },
   foundation: { color: '#898579', roughness: 0.97, variation: 0.055 },
   courtyard: { color: '#aaa28f', roughness: 0.97, variation: 0.065 },
@@ -59,7 +78,14 @@ export function createFayidSurfaceMaterials(): Record<FayidSurfaceKind, MeshStan
 
 function createMaterial(kind: FayidSurfaceKind): MeshStandardMaterial {
   const { roughness } = FAYID_SURFACE_STYLES[kind]
-  return new MeshStandardMaterial({ color: '#ffffff', roughness, vertexColors: true })
+  return new MeshStandardMaterial({
+    color: kind === 'loose-sand' ? FAYID_SURFACE_STYLES[kind].color : '#ffffff',
+    roughness,
+    vertexColors: true,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  })
 }
 
 function latticeValue(x: number, z: number, seed: number): number {
@@ -87,7 +113,8 @@ function surfaceColor(kind: FayidSurfaceKind, x: number, z: number, wear = 0): C
   const fine = valueNoise(x / 3.2, z / 3.2, 113)
   const tone = broad * 0.58 + medium * 0.3 + fine * 0.12
   const variation = 1 + (tone - 0.5) * style.variation
-  return new Color(style.color).multiplyScalar(variation * (1 - Math.min(0.16, wear)))
+  const color = kind === 'loose-sand' ? new Color('#ffffff') : new Color(style.color)
+  return color.multiplyScalar(variation * (1 - Math.min(0.16, wear)))
 }
 
 export function sampleFayidSurfaceColor(
@@ -109,6 +136,7 @@ export function buildFayidPlanarSurfaceGeometry(
   center: FayidPoint,
   kind: FayidSurfaceKind,
   spacing = 6,
+  heightAt?: FayidSurfaceHeightAt,
 ): PlaneGeometry {
   if (![width, depth, ...center, spacing].every(Number.isFinite) || width <= 0 || depth <= 0 || spacing <= 0) {
     throw new Error('Invalid Fayid planar surface geometry.')
@@ -123,24 +151,37 @@ export function buildFayidPlanarSurfaceGeometry(
   const positions = geometry.getAttribute('position')
   const colors = new Float32Array(positions.count * 3)
   for (let index = 0; index < positions.count; index++) {
+    const x = center[0] + positions.getX(index)
+    const z = center[1] + positions.getZ(index)
     const color = surfaceColor(
       kind,
-      center[0] + positions.getX(index),
-      center[1] + positions.getZ(index),
+      x,
+      z,
     )
+    if (heightAt) positions.setY(index, sampleSurfaceHeight(heightAt, x, z))
     colors[index * 3] = color.r
     colors[index * 3 + 1] = color.g
     colors[index * 3 + 2] = color.b
   }
+  positions.needsUpdate = true
   geometry.setAttribute('color', new Float32BufferAttribute(colors, 3))
   geometry.computeVertexNormals()
   return geometry
 }
 
-function buildRibbonGeometry(paths: readonly (readonly FayidPoint[])[], width: number, y: number): BufferGeometry {
+function buildRibbonGeometry(
+  paths: readonly (readonly FayidPoint[])[],
+  width: number,
+  y: number,
+  heightAt?: FayidSurfaceHeightAt,
+  origin: FayidPoint = [0, 0],
+): BufferGeometry {
   const positions: number[] = []
   const indices: number[] = []
   let vertexOffset = 0
+  const surfaceY = (x: number, z: number) => y + (heightAt
+    ? sampleSurfaceHeight(heightAt, origin[0] + x, origin[1] + z)
+    : 0)
   for (const path of paths) {
     for (let index = 1; index < path.length; index++) {
       const start = path[index - 1]
@@ -152,10 +193,10 @@ function buildRibbonGeometry(paths: readonly (readonly FayidPoint[])[], width: n
       const nx = -dz / length * width / 2
       const nz = dx / length * width / 2
       positions.push(
-        start[0] + nx, y, start[1] + nz,
-        start[0] - nx, y, start[1] - nz,
-        end[0] + nx, y, end[1] + nz,
-        end[0] - nx, y, end[1] - nz,
+        start[0] + nx, surfaceY(start[0] + nx, start[1] + nz), start[1] + nz,
+        start[0] - nx, surfaceY(start[0] - nx, start[1] - nz), start[1] - nz,
+        end[0] + nx, surfaceY(end[0] + nx, end[1] + nz), end[1] + nz,
+        end[0] - nx, surfaceY(end[0] - nx, end[1] - nz), end[1] - nz,
       )
       indices.push(
         vertexOffset, vertexOffset + 2, vertexOffset + 1,
@@ -179,6 +220,8 @@ export function buildFayidConcreteJointGeometry(
   width: number,
   depth: number,
   seed: number,
+  heightAt?: FayidSurfaceHeightAt,
+  center: FayidPoint = [0, 0],
 ): BufferGeometry {
   if (![width, depth, seed].every(Number.isFinite) || width <= 0 || depth <= 0) {
     throw new Error('Invalid Fayid concrete joint geometry.')
@@ -213,13 +256,15 @@ export function buildFayidConcreteJointGeometry(
     z += 6.5 + seeded(seed, row + 1, 25) * 4
     row++
   }
-  return buildRibbonGeometry(paths, 0.035, 0)
+  return buildRibbonGeometry(paths, 0.035, 0, heightAt, center)
 }
 
 export function buildFayidConcreteWearGeometry(
   width: number,
   depth: number,
   seed: number,
+  heightAt?: FayidSurfaceHeightAt,
+  center: FayidPoint = [0, 0],
 ): BufferGeometry {
   if (![width, depth, seed].every(Number.isFinite) || width <= 0 || depth <= 0) {
     throw new Error('Invalid Fayid concrete wear geometry.')
@@ -244,7 +289,7 @@ export function buildFayidConcreteWearGeometry(
     }
     paths.push(path)
   }
-  return buildRibbonGeometry(paths, 0.018, 0)
+  return buildRibbonGeometry(paths, 0.018, 0, heightAt, center)
 }
 
 export function buildFayidRouteSurfaceGeometry(
@@ -252,11 +297,16 @@ export function buildFayidRouteSurfaceGeometry(
   width: number,
   y: number,
   kind: FayidSurfaceKind,
+  heightAt?: FayidSurfaceHeightAt,
+  transitionYAt?: (progress: number) => number,
 ): BufferGeometry {
   if (points.length < 2 || !Number.isFinite(width) || width <= 0 || !Number.isFinite(y)) {
     throw new Error('Invalid Fayid route surface geometry.')
   }
-  const samples: FayidPoint[] = []
+  const totalLength = points.slice(1).reduce((total, end, index) =>
+    total + Math.hypot(end[0] - points[index][0], end[1] - points[index][1]), 0)
+  const samples: { point: FayidPoint; progress: number }[] = []
+  let distanceAlongRoute = 0
   for (let segment = 0; segment < points.length - 1; segment++) {
     const start = points[segment]
     const end = points[segment + 1]
@@ -265,13 +315,17 @@ export function buildFayidRouteSurfaceGeometry(
     const steps = Math.ceil(length / 4)
     for (let step = 0; step < steps; step++) {
       const progress = step / steps
-      samples.push([
-        start[0] + (end[0] - start[0]) * progress,
-        start[1] + (end[1] - start[1]) * progress,
-      ])
+      samples.push({
+        point: [
+          start[0] + (end[0] - start[0]) * progress,
+          start[1] + (end[1] - start[1]) * progress,
+        ],
+        progress: (distanceAlongRoute + length * progress) / totalLength,
+      })
     }
+    distanceAlongRoute += length
   }
-  samples.push(points[points.length - 1])
+  samples.push({ point: points[points.length - 1], progress: 1 })
 
   const acrossSegments = Math.max(12, Math.min(40, Math.ceil(width / 0.25)))
   const positions = new Float32Array(samples.length * (acrossSegments + 1) * 3)
@@ -280,9 +334,10 @@ export function buildFayidRouteSurfaceGeometry(
   const baseColor = new Color()
   let vertex = 0
   for (let station = 0; station < samples.length; station++) {
-    const previous = samples[Math.max(0, station - 1)]
-    const current = samples[station]
-    const next = samples[Math.min(samples.length - 1, station + 1)]
+    const previous = samples[Math.max(0, station - 1)].point
+    const currentSample = samples[station]
+    const current = currentSample.point
+    const next = samples[Math.min(samples.length - 1, station + 1)].point
     const beforeLength = Math.hypot(current[0] - previous[0], current[1] - previous[1])
     const afterLength = Math.hypot(next[0] - current[0], next[1] - current[1])
     const beforeNormal: FayidPoint = station === 0
@@ -306,7 +361,10 @@ export function buildFayidRouteSurfaceGeometry(
       const x = current[0] + miterX * lateral
       const z = current[1] + miterZ * lateral
       positions[vertex * 3] = x
-      positions[vertex * 3 + 1] = y
+      const terrainHeight = heightAt ? sampleSurfaceHeight(heightAt, x, z) : 0
+      const transitionHeight = transitionYAt?.(currentSample.progress) ?? 0
+      if (!Number.isFinite(transitionHeight)) throw new Error('Invalid Fayid route transition height.')
+      positions[vertex * 3 + 1] = y + terrainHeight + transitionHeight
       positions[vertex * 3 + 2] = z
       const trackOffset = kind === 'vehicle-road' ? Math.min(0.9, width * 0.22) : 0
       const trackDistance = Math.abs(Math.abs((t - 0.5) * width) - trackOffset)

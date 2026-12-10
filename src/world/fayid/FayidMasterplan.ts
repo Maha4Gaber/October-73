@@ -273,6 +273,14 @@ export const FAYID_TAXIWAY_POINTS: readonly FayidPoint[] = [
   [140, -70],
 ]
 
+export const FAYID_ADMIN_PLAZA_SURFACE_SECTIONS = [
+  { id: 'NORTH-WEST', center: [27.3, 113.25], size: [94.6, 21.5] },
+  { id: 'NORTH-EAST', center: [77.3, 111.45], size: [5.4, 17.9] },
+  { id: 'MIDDLE-EAST', center: [42.3, 126.8], size: [64.6, 5.6] },
+  { id: 'SOUTH-EAST', center: [45, 137.8], size: [70, 16.4] },
+  { id: 'SOUTH', center: [30, 151.75], size: [100, 11.5] },
+] as const
+
 export const FAYID_ROUTES: readonly FayidRoute[] = [
   {
     id: 'ROAD-ACCESS-01',
@@ -281,7 +289,7 @@ export const FAYID_ROUTES: readonly FayidRoute[] = [
     width: 6,
     points: [
       [-400, 450], [-400, 360], [-360, 320], [-300, 275], [-250, 235],
-      [-190, 200], [-150, 180], [-100, 165], [-50, 150], [-5, 135],
+      [-190, 200], [-150, 180], [-100, 165], [-50, 150], [-20, 140],
     ],
   },
   {
@@ -289,14 +297,14 @@ export const FAYID_ROUTES: readonly FayidRoute[] = [
     name: 'Administration access',
     category: 'pedestrian-path',
     width: 2,
-    points: [[-5, 135], [5, 120], [15, 108], [30, 105]],
+    points: [[7 / 3, 124], [5, 120], [15, 108], [30, 105]],
   },
   {
     id: 'ROAD-LOGISTICS-01',
     name: 'Logistics service road',
     category: 'vehicle-road',
     width: 5,
-    points: [[-5, 135], [80, 140], [130, 145], [170, 140], [190, 130], [200, 121]],
+    points: [[10, 140], [80, 140], [130, 145], [170, 140], [190, 130], [200, 121]],
   },
   {
     id: 'ROAD-FUEL-01',
@@ -311,7 +319,7 @@ export const FAYID_ROUTES: readonly FayidRoute[] = [
     category: 'vehicle-road',
     width: 5,
     points: [
-      [-5, 135], [60, 90], [120, 55], [180, 25], [230, 12],
+      [-5, 124], [50, 110], [60, 90], [120, 55], [180, 25], [230, 12],
       [270, 12], [320, 0], [350, -30], [360, -55],
     ],
   },

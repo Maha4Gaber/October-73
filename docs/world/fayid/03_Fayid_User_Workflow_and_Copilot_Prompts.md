@@ -788,7 +788,7 @@ Final status: READY_FOR_FINAL_REVIEW.
 الجزء الرابع — برومبتات مساعدة عند ظهور مشكلة
 
 A. لو Copilot اقترح إعادة بناء نظام موجود
-
+                          
 Stop the proposed replacement.
 
 The project already contains an existing implementation.
@@ -796,3 +796,4 @@ The project already contains an existing implementation.
 Inspect the current implementation and explain whether the requested improvement can be achieved by extending it.
 
 Do not create a para
+                                          

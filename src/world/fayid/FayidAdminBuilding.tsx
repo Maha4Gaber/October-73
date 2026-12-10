@@ -80,18 +80,19 @@ function getSolidSpans(length: number, openings: readonly Opening[]) {
   return spans
 }
 
-function Box({ name, position, size, material }: {
+function Box({ name, position, size, material, castShadow = false }: {
   name?: string
   position: [number, number, number]
   size: [number, number, number]
   material: MeshStandardMaterial
+  castShadow?: boolean
 }) {
   return (
     <mesh
       name={name}
       position={position}
       material={material}
-      castShadow={false}
+      castShadow={castShadow}
       receiveShadow={false}
     >
       <boxGeometry args={size} />
@@ -209,7 +210,7 @@ function Facade({ axis, length, thickness, center, normal, openings, wallBottom,
         const size: [number, number, number] = axis === 'x'
           ? [panel.length, height, thickness]
           : [thickness, height, panel.length]
-        return <Box key={`${panel.center}-${index}`} position={position} size={size} material={materials.plaster} />
+        return <Box key={`${panel.center}-${index}`} position={position} size={size} material={materials.plaster} castShadow />
       })}
       {bandSpans.map(({ center: along, length: spanLength }) => (
         <FacadeBox
@@ -261,30 +262,35 @@ function FlatRoof({ width, depth, wallThickness, wallTop, height, materials, vis
         position={[0, wallTop - 0.02, 0]}
         size={[width - wallThickness * 2, 0.16, depth - wallThickness * 2]}
         material={materials.roof}
+        castShadow
       />
       <Box
         name="ADMIN-01-PARAPET-SOUTH"
         position={[0, parapetCenterY, depth / 2 - wallThickness / 2]}
         size={[width, parapetHeight, wallThickness]}
         material={materials.plaster}
+        castShadow
       />
       <Box
         name="ADMIN-01-PARAPET-NORTH"
         position={[0, parapetCenterY, -depth / 2 + wallThickness / 2]}
         size={[width, parapetHeight, wallThickness]}
         material={materials.plaster}
+        castShadow
       />
       <Box
         name="ADMIN-01-PARAPET-EAST"
         position={[width / 2 - wallThickness / 2, parapetCenterY, 0]}
         size={[wallThickness, parapetHeight, depth - wallThickness * 2]}
         material={materials.plaster}
+        castShadow
       />
       <Box
         name="ADMIN-01-PARAPET-WEST"
         position={[-width / 2 + wallThickness / 2, parapetCenterY, 0]}
         size={[wallThickness, parapetHeight, depth - wallThickness * 2]}
         material={materials.plaster}
+        castShadow
       />
     </group>
   )

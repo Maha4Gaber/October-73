@@ -30,11 +30,8 @@ describe('SC01 ground-cover placement', () => {
       { center: SCENE01_POSITIONS.playerStart, halfWidth: 1.5, halfDepth: 2.4 },
       { center: SCENE01_POSITIONS.adminBuilding, halfWidth: 13, halfDepth: 8 },
       { center: SCENE01_POSITIONS.commsBuilding, halfWidth: 5, halfDepth: 4 },
-      { center: SCENE01_POSITIONS.shelter, halfWidth: 6.5, halfDepth: 4.5 },
-      { center: SCENE01_POSITIONS.noticeBoard, halfWidth: 1.4, halfDepth: 0.8 },
     ]
     const clearCircles = [
-      { center: SCENE01_POSITIONS.waterContainer, radius: 1 },
       { center: SCENE01_POSITIONS.mahmoud, radius: 0.75 },
       { center: SCENE01_POSITIONS.fawzy, radius: 0.75 },
     ]

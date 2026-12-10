@@ -40,4 +40,12 @@ describe('SC01 Fayid terrain patch', () => {
     tile.grid.noData = -9999
     expect(() => buildScene01Terrain(tile)).toThrow('no valid terrain sample')
   })
+
+  it('does not substitute a flat height when a GIS ground sample is NoData', () => {
+    const terrain = buildScene01Terrain(makePlaneTile())
+    const noData = terrain.grid.noData
+    if (noData === undefined) throw new Error('Expected the scene terrain NoData value.')
+    terrain.heights[39 * terrain.grid.width + 39] = noData
+    expect(() => scene01GroundHeightAt(terrain, 0, 0)).toThrow('terrain is unavailable')
+  })
 })

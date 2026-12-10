@@ -20,6 +20,22 @@ type DustMote = {
   size: number
 }
 
+type DustCluster = {
+  x: number
+  z: number
+  radius: number
+  count: number
+}
+
+const DUST_CLUSTERS: readonly DustCluster[] = [
+  { x: 520, z: 335, radius: 32, count: 10 },
+  { x: 500, z: -320, radius: 34, count: 8 },
+  { x: -560, z: -330, radius: 30, count: 8 },
+  { x: -560, z: 280, radius: 32, count: 8 },
+  { x: 490, z: 210, radius: 25, count: 8 },
+  { x: 420, z: 325, radius: 28, count: 6 },
+]
+
 function createSkyGeometry() {
   const geometry = new SphereGeometry(1, 32, 24)
   const vertices = geometry.getAttribute('position')
@@ -36,22 +52,14 @@ function createSkyGeometry() {
   return geometry
 }
 
-function createDustMotes(): DustMote[] {
-  const clusters = [
-    { x: 30, z: 128, radius: 34, count: 10 },
-    { x: 80, z: 125, radius: 24, count: 8 },
-    { x: 315, z: -80, radius: 42, count: 8 },
-    { x: -270, z: 230, radius: 44, count: 8 },
-    { x: -400, z: 400, radius: 32, count: 6 },
-    { x: 200, z: 115, radius: 26, count: 8 },
-  ]
+export function buildFayidDustMotes(): DustMote[] {
   let seed = 19670605
   const random = () => {
     seed = (seed * 1664525 + 1013904223) >>> 0
     return seed / 0x100000000
   }
 
-  return clusters.flatMap(({ x, z, radius, count }) =>
+  return DUST_CLUSTERS.flatMap(({ x, z, radius, count }) =>
     Array.from({ length: count }, () => {
       const angle = random() * Math.PI * 2
       const distance = Math.sqrt(random()) * radius
@@ -68,7 +76,7 @@ function createDustMotes(): DustMote[] {
 
 export function FayidDustMotes() {
   const mesh = useRef<InstancedMesh>(null)
-  const motes = useMemo(() => createDustMotes(), [])
+  const motes = useMemo(() => buildFayidDustMotes(), [])
   const geometry = useMemo(() => new SphereGeometry(1, 5, 4), [])
   const material = useMemo(() => new MeshBasicMaterial({
     color: '#c4b38e',
@@ -156,7 +164,7 @@ export function FayidDaylight() {
         dispose={null}
         name="FAYID-DAYLIGHT-SKY-DOME"
       />
-      <fog attach="fog" args={['#c5ced0', 1300, 3600]} />
+      <fog attach="fog" args={['#c7d7dc', 1300, 3600]} />
       <hemisphereLight args={['#dce8ed', '#81745e', 0.85]} />
       <directionalLight
         castShadow

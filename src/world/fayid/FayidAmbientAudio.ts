@@ -29,6 +29,8 @@ export class FayidAmbientAudio {
   }
 
   async pause() {
+    if (this.radioTimer !== null) window.clearTimeout(this.radioTimer)
+    this.radioTimer = null
     const context = this.context
     if (!context || context.state !== 'running') return
     const masterGain = this.masterGain

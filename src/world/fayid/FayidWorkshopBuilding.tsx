@@ -78,12 +78,13 @@ function getWallPanels(length: number, bottom: number, top: number, openings: re
   return panels
 }
 
-function Box({ name, position, size, material, rotation = [0, 0, 0] }: {
+function Box({ name, position, size, material, rotation = [0, 0, 0], castShadow = false }: {
   name?: string
   position: [number, number, number]
   size: [number, number, number]
   material: MeshStandardMaterial
   rotation?: [number, number, number]
+  castShadow?: boolean
 }) {
   return (
     <mesh
@@ -91,7 +92,7 @@ function Box({ name, position, size, material, rotation = [0, 0, 0] }: {
       position={position}
       rotation={rotation}
       material={material}
-      castShadow={false}
+      castShadow={castShadow}
       receiveShadow={false}
     >
       <boxGeometry args={size} />
@@ -258,7 +259,7 @@ function ExteriorWall({ axis, length, thickness, center, normal, openings, botto
         const size: [number, number, number] = axis === 'x'
           ? [panel.length, height, thickness]
           : [thickness, height, panel.length]
-        return <Box key={`${panel.center}-${index}`} position={position} size={size} material={materials.plaster} />
+        return <Box key={`${panel.center}-${index}`} position={position} size={size} material={materials.plaster} castShadow />
       })}
       {openings.map((opening, index) => {
         if (opening.kind === 'door') {
@@ -344,7 +345,7 @@ function GablePanel({ width, eavesY, ridgeY, thickness, position, material, visi
 }) {
   const geometry = useMemo(() => createGableGeometry(width, eavesY, ridgeY, thickness), [width, eavesY, ridgeY, thickness])
   useEffect(() => () => geometry.dispose(), [geometry])
-  return <mesh geometry={geometry} position={position} material={material} visible={visible} castShadow={false} receiveShadow={false} />
+  return <mesh geometry={geometry} position={position} material={material} visible={visible} castShadow={visible} receiveShadow={false} />
 }
 
 function PitchedRoof({ width, depth, eavesY, ridgeY, materials, visible }: {
@@ -373,6 +374,7 @@ function PitchedRoof({ width, depth, eavesY, ridgeY, materials, visible }: {
               size={[width, 0.14, slopeLength]}
               rotation={rotation}
               material={materials.roof}
+              castShadow
             />
             {[-8, -4, 0, 4, 8].map((x) => (
               <Box

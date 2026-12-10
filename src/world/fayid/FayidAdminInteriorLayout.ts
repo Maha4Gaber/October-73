@@ -49,6 +49,7 @@ export const FAYID_ADMIN_INTERIOR_LAYOUT = {
     maxX: 11.68,
     minZ: -6.68,
     maxZ: 6.68,
+    topY: 0.25,
   },
   corridor: {
     center: [0, 0] as const,
