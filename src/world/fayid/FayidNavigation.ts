@@ -25,6 +25,85 @@ export type FayidAccessibleBuildingId = (typeof FAYID_ACCESSIBLE_BUILDING_IDS)[n
 
 const INTERIOR_FOCUS_MARGIN = 1.25
 
+export type FayidDoorway = {
+  id: string
+  buildingId: FayidAccessibleBuildingId
+  label: string
+}
+
+type FayidDoorwayLayout = FayidDoorway & {
+  axis: 'x' | 'z'
+  center: number
+  face: number
+  width: number
+}
+
+const FAYID_DOORWAY_LAYOUTS: readonly FayidDoorwayLayout[] = [
+  {
+    id: 'ADMIN-01-SOUTH',
+    buildingId: 'ADMIN-01',
+    label: 'مبنى الإدارة',
+    axis: 'x',
+    center: 0,
+    face: FAYID_ADMIN_INTERIOR_LAYOUT.exterior.depth / 2,
+    width: FAYID_ADMIN_INTERIOR_LAYOUT.exterior.southDoorWidth,
+  },
+  {
+    id: 'ADMIN-01-NORTH',
+    buildingId: 'ADMIN-01',
+    label: 'مبنى الإدارة',
+    axis: 'x',
+    center: 0,
+    face: -FAYID_ADMIN_INTERIOR_LAYOUT.exterior.depth / 2,
+    width: FAYID_ADMIN_INTERIOR_LAYOUT.exterior.northDoorWidth,
+  },
+  {
+    id: 'COMMS-01-WEST',
+    buildingId: 'COMMS-01',
+    label: 'مبنى الاتصالات',
+    axis: 'z',
+    center: 0,
+    face: -FAYID_COMMS_INTERIOR_LAYOUT.exterior.width / 2,
+    width: FAYID_COMMS_INTERIOR_LAYOUT.exterior.doorWidth,
+  },
+  {
+    id: 'HANGAR-01-LOADING',
+    buildingId: 'HANGAR-01',
+    label: 'الحظيرة',
+    axis: 'z',
+    center: 0,
+    face: -FAYID_HANGAR_INTERIOR_LAYOUT.exterior.width / 2,
+    width: FAYID_HANGAR_INTERIOR_LAYOUT.exterior.loadingDoorWidth,
+  },
+  {
+    id: 'HANGAR-01-PERSONNEL',
+    buildingId: 'HANGAR-01',
+    label: 'الحظيرة',
+    axis: 'x',
+    center: 0,
+    face: FAYID_HANGAR_INTERIOR_LAYOUT.exterior.depth / 2,
+    width: FAYID_HANGAR_INTERIOR_LAYOUT.exterior.personnelDoorWidth,
+  },
+  {
+    id: 'WORKSHOP-01-SERVICE',
+    buildingId: 'WORKSHOP-01',
+    label: 'الورشة',
+    axis: 'x',
+    center: 0,
+    face: FAYID_WORKSHOP_INTERIOR_LAYOUT.exterior.depth / 2,
+    width: FAYID_WORKSHOP_INTERIOR_LAYOUT.exterior.serviceDoorWidth,
+  },
+  {
+    id: 'WORKSHOP-01-PERSONNEL',
+    buildingId: 'WORKSHOP-01',
+    label: 'الورشة',
+    axis: 'x',
+    center: FAYID_WORKSHOP_INTERIOR_LAYOUT.exterior.personnelDoor.centerX,
+    face: FAYID_WORKSHOP_INTERIOR_LAYOUT.exterior.depth / 2,
+    width: FAYID_WORKSHOP_INTERIOR_LAYOUT.exterior.personnelDoor.width,
+  },
+]
+
 function circleIntersectsRectangle(
   x: number,
   z: number,
@@ -37,6 +116,42 @@ function circleIntersectsRectangle(
   return (x - nearestX) ** 2 + (z - nearestZ) ** 2 < radius ** 2
 }
 
+function getLocalPosition(x: number, z: number, buildingId: FayidAccessibleBuildingId) {
+  const facility = FAYID_FACILITIES.find(({ id }) => id === buildingId)
+  if (!facility) throw new Error(`Missing accessible Fayid facility ${buildingId}.`)
+  const dx = x - facility.center[0]
+  const dz = z - facility.center[1]
+  const cosine = Math.cos(facility.rotation)
+  const sine = Math.sin(facility.rotation)
+  return {
+    x: dx * cosine + dz * sine,
+    z: -dx * sine + dz * cosine,
+  }
+}
+
+function isNearDoorway(
+  x: number,
+  z: number,
+  doorway: FayidDoorwayLayout,
+  radius: number,
+  normalMargin: number,
+) {
+  const local = getLocalPosition(x, z, doorway.buildingId)
+  const along = doorway.axis === 'x' ? local.x : local.z
+  const across = doorway.axis === 'x' ? local.z : local.x
+  return Math.abs(along - doorway.center) <= doorway.width / 2 + radius &&
+    Math.abs(across - doorway.face) <= normalMargin
+}
+
+export function getFayidDoorAt(x: number, z: number): FayidDoorway | null {
+  if (!Number.isFinite(x) || !Number.isFinite(z)) {
+    throw new Error('Invalid Fayid doorway position.')
+  }
+  return FAYID_DOORWAY_LAYOUTS.find((doorway) =>
+    isNearDoorway(x, z, doorway, FAYID_PLAYER_RADIUS, INTERIOR_FOCUS_MARGIN),
+  ) ?? null
+}
+
 export function getFayidInteriorFocus(x: number, z: number): FayidAccessibleBuildingId | null {
   if (!Number.isFinite(x) || !Number.isFinite(z)) {
     throw new Error('Invalid Fayid interior focus position.')
@@ -45,76 +160,18 @@ export function getFayidInteriorFocus(x: number, z: number): FayidAccessibleBuil
   const floor = getFayidInteriorFloorAt(x, z)
   if (floor) return floor.id
 
-  for (const id of FAYID_ACCESSIBLE_BUILDING_IDS) {
-    const facility = FAYID_FACILITIES.find(({ id: facilityId }) => facilityId === id)
-    if (!facility) throw new Error(`Missing accessible Fayid facility ${id}.`)
-    const dx = x - facility.center[0]
-    const dz = z - facility.center[1]
-    const cosine = Math.cos(facility.rotation)
-    const sine = Math.sin(facility.rotation)
-    const localX = dx * cosine + dz * sine
-    const localZ = -dx * sine + dz * cosine
-    const entrances = id === 'ADMIN-01'
-      ? [
-        {
-          axis: 'x' as const,
-          center: 0,
-          face: FAYID_ADMIN_INTERIOR_LAYOUT.exterior.depth / 2,
-          width: FAYID_ADMIN_INTERIOR_LAYOUT.exterior.southDoorWidth,
-        },
-        {
-          axis: 'x' as const,
-          center: 0,
-          face: -FAYID_ADMIN_INTERIOR_LAYOUT.exterior.depth / 2,
-          width: FAYID_ADMIN_INTERIOR_LAYOUT.exterior.northDoorWidth,
-        },
-      ]
-      : id === 'COMMS-01'
-        ? [
-          {
-            axis: 'z' as const,
-            center: 0,
-            face: -FAYID_COMMS_INTERIOR_LAYOUT.exterior.width / 2,
-            width: FAYID_COMMS_INTERIOR_LAYOUT.exterior.doorWidth,
-          },
-        ]
-        : id === 'HANGAR-01'
-          ? [
-            {
-              axis: 'z' as const,
-              center: 0,
-              face: -FAYID_HANGAR_INTERIOR_LAYOUT.exterior.width / 2,
-              width: FAYID_HANGAR_INTERIOR_LAYOUT.exterior.loadingDoorWidth,
-            },
-            {
-              axis: 'x' as const,
-              center: 0,
-              face: FAYID_HANGAR_INTERIOR_LAYOUT.exterior.depth / 2,
-              width: FAYID_HANGAR_INTERIOR_LAYOUT.exterior.personnelDoorWidth,
-            },
-          ]
-          : [
-            {
-              axis: 'x' as const,
-              center: 0,
-              face: FAYID_WORKSHOP_INTERIOR_LAYOUT.exterior.depth / 2,
-              width: FAYID_WORKSHOP_INTERIOR_LAYOUT.exterior.serviceDoorWidth,
-            },
-            {
-              axis: 'x' as const,
-              center: FAYID_WORKSHOP_INTERIOR_LAYOUT.exterior.personnelDoor.centerX,
-              face: FAYID_WORKSHOP_INTERIOR_LAYOUT.exterior.depth / 2,
-              width: FAYID_WORKSHOP_INTERIOR_LAYOUT.exterior.personnelDoor.width,
-            },
-          ]
-    const isNearEntrance = entrances.some((entrance) => entrance.axis === 'x'
-      ? Math.abs(localX - entrance.center) <= entrance.width / 2 + FAYID_PLAYER_RADIUS &&
-        Math.abs(localZ - entrance.face) <= INTERIOR_FOCUS_MARGIN
-      : Math.abs(localZ - entrance.center) <= entrance.width / 2 + FAYID_PLAYER_RADIUS &&
-        Math.abs(localX - entrance.face) <= INTERIOR_FOCUS_MARGIN)
-    if (isNearEntrance) return id
-  }
-  return null
+  return getFayidDoorAt(x, z)?.buildingId ?? null
+}
+
+export function getFayidInteriorPassageAccessId(
+  x: number,
+  z: number,
+  openDoorIds: ReadonlySet<string>,
+): FayidAccessibleBuildingId | null {
+  const floor = getFayidInteriorFloorAt(x, z)
+  if (floor) return floor.id
+  const doorway = getFayidDoorAt(x, z)
+  return doorway && openDoorIds.has(doorway.id) ? doorway.buildingId : null
 }
 
 export function getFayidInteriorFloorAt(
@@ -360,6 +417,7 @@ export function isFayidPositionBlocked(
   z: number,
   radius = FAYID_PLAYER_RADIUS,
   activeInteriorId: FayidAccessibleBuildingId | null = null,
+  openDoorIds?: ReadonlySet<string>,
 ): boolean {
   if (![x, z, radius].every(Number.isFinite) || radius < 0) {
     throw new Error('Invalid Fayid movement position.')
@@ -370,6 +428,14 @@ export function isFayidPositionBlocked(
     z - radius < FAYID_WALK_BOUNDS.minZ ||
     z + radius > FAYID_WALK_BOUNDS.maxZ
   ) return true
+
+  if (openDoorIds) {
+    const closedDoor = FAYID_DOORWAY_LAYOUTS.some((doorway) =>
+      !openDoorIds.has(doorway.id) &&
+      isNearDoorway(x, z, doorway, radius, radius + 0.1),
+    )
+    if (closedDoor) return true
+  }
 
   return FAYID_FACILITIES.some((facility) => {
     if (!facility.collidable) return false

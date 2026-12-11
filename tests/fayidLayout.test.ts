@@ -19,7 +19,9 @@ import {
 import {
   FAYID_ACCESSIBLE_BUILDING_IDS,
   FAYID_PLAYER_RADIUS,
+  getFayidDoorAt,
   getFayidInteriorFocus,
+  getFayidInteriorPassageAccessId,
   getFayidInteriorFloorAt,
   getFayidInteriorFloorHeight,
   isFayidPositionBlocked,
@@ -298,6 +300,10 @@ describe('Fayid greybox layout', () => {
     expect(getFayidInteriorFocus(75.2, 125)).toBe('COMMS-01')
     expect(getFayidInteriorFocus(332.8, -80)).toBe('HANGAR-01')
     expect(getFayidInteriorFocus(420, -28.9)).toBe('WORKSHOP-01')
+    expect(getFayidDoorAt(30, 96.9)?.id).toBe('ADMIN-01-SOUTH')
+    expect(getFayidDoorAt(75.2, 125)?.id).toBe('COMMS-01-WEST')
+    expect(getFayidDoorAt(332.8, -80)?.id).toBe('HANGAR-01-LOADING')
+    expect(getFayidDoorAt(420, -28.9)?.id).toBe('WORKSHOP-01-SERVICE')
     expect(getFayidInteriorFocus(250, -5)).toBeNull()
     expect(getFayidInteriorFocus(41.8, 90)).toBeNull()
     expect(getFayidInteriorFocus(84.4, 125)).toBeNull()
@@ -313,6 +319,14 @@ describe('Fayid greybox layout', () => {
     for (const { position: [x, z], id } of closedEntrances) {
       expect(isFayidPositionBlocked(x, z), `${id} must block its closed entrance`).toBe(true)
       expect(isFayidPositionBlocked(x, z, FAYID_PLAYER_RADIUS, id)).toBe(false)
+      const doorway = getFayidDoorAt(x, z)
+      expect(doorway?.buildingId).toBe(id)
+      expect(getFayidInteriorPassageAccessId(x, z, new Set())).toBeNull()
+      expect(getFayidInteriorPassageAccessId(x, z, new Set([doorway?.id ?? ''])))
+        .toBe(id)
+      expect(isFayidPositionBlocked(x, z, FAYID_PLAYER_RADIUS, id, new Set())).toBe(true)
+      expect(isFayidPositionBlocked(x, z, FAYID_PLAYER_RADIUS, id, new Set([doorway?.id ?? ''])))
+        .toBe(false)
       const wrongBuilding = FAYID_ACCESSIBLE_BUILDING_IDS.find((candidate) => candidate !== id)
       if (!wrongBuilding) throw new Error('Expected another accessible building ID.')
       expect(isFayidPositionBlocked(x, z, FAYID_PLAYER_RADIUS, wrongBuilding)).toBe(true)

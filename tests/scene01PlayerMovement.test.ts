@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   clampScene01PlayerPosition,
   getScene01MovementInput,
+  getScene01MovementSpeed,
 } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01PlayerController'
 import { FAYID_WALK_BOUNDS } from '../src/world/fayid/FayidMasterplan'
 import { SCENE01_PLAYER_RADIUS } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Navigation'
@@ -23,6 +24,13 @@ describe('SC01 player movement keys', () => {
       forward: 1,
       strafe: 1,
     })
+  })
+
+  it('uses a slightly faster walk and only sprints while moving with Shift held', () => {
+    expect(getScene01MovementSpeed(new Set(['KeyW']))).toBe(2.8)
+    expect(getScene01MovementSpeed(new Set(['KeyW', 'ShiftLeft']))).toBe(5.2)
+    expect(getScene01MovementSpeed(new Set(['ArrowUp', 'ShiftRight']))).toBe(5.2)
+    expect(getScene01MovementSpeed(new Set(['ShiftLeft']))).toBe(0)
   })
 
   it('allows travel across the airport while keeping the player inside the perimeter', () => {

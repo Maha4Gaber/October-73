@@ -6,7 +6,7 @@ import {
   buildFayidRouteSurfaceGeometry,
   FAYID_SURFACE_KINDS,
   FAYID_SURFACE_STYLES,
-  getFayidDirtTextureRepeat,
+  getFayidSandTextureRepeat,
   sampleFayidSurfaceColor,
 } from '../src/world/fayid/FayidSurfaceMaterials'
 
@@ -49,9 +49,9 @@ describe('Fayid surface materials', () => {
     route.dispose()
   })
 
-  it('tiles the approved loose-sand texture at its 25 m source scale', () => {
-    expect(getFayidDirtTextureRepeat(1250, 920)).toEqual([50, 36.8])
-    expect(() => getFayidDirtTextureRepeat(0, 20)).toThrow()
+  it('tiles the compacted sand texture at its 1.5 m source scale', () => {
+    expect(getFayidSandTextureRepeat(150, 90)).toEqual([100, 60])
+    expect(() => getFayidSandTextureRepeat(0, 20)).toThrow()
   })
 
   it('uses neutral, varied vertex color for loose-sand texture breakup', () => {

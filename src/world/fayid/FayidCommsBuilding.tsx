@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { MeshStandardMaterial } from 'three'
 import type { FayidFacility } from './FayidMasterplan'
 import { FayidCommsInterior } from './FayidCommsInterior'
+import { createFayidExteriorWallMaterial } from './FayidBuildingWallTextures'
 
 type WallAxis = 'x' | 'z'
 type Opening = {
@@ -33,7 +34,7 @@ type Materials = {
 
 function createMaterials(): Materials {
   return {
-    plaster: new MeshStandardMaterial({ color: '#c0b49a', roughness: 0.98 }),
+    plaster: createFayidExteriorWallMaterial({ color: '#c0b49a', roughness: 0.98 }),
     foundation: new MeshStandardMaterial({ color: '#918c7e', roughness: 1 }),
     roof: new MeshStandardMaterial({ color: '#9b927f', roughness: 1 }),
     frame: new MeshStandardMaterial({ color: '#565951', roughness: 0.9 }),
@@ -222,9 +223,10 @@ function ExteriorWall({ axis, length, thickness, center, normal, openings, botto
   )
 }
 
-export function FayidCommsBuilding({ facility, showInterior = false }: {
+export function FayidCommsBuilding({ facility, showInterior = false, doorOpen = false }: {
   facility: FayidFacility
   showInterior?: boolean
+  doorOpen?: boolean
 }) {
   const materials = useMemo(() => createMaterials(), [])
   useEffect(() => () => Object.values(materials).forEach((material) => material.dispose()), [materials])
@@ -282,7 +284,7 @@ export function FayidCommsBuilding({ facility, showInterior = false }: {
         bottom={foundationHeight}
         top={wallTop}
         materials={materials}
-        doorOpen={showInterior}
+        doorOpen={doorOpen}
       />
       <ExteriorWall
         axis="z"
@@ -314,8 +316,7 @@ export function FayidCommsBuilding({ facility, showInterior = false }: {
         position={[0, wallTop + 0.02, 0]}
         size={[width - wallThickness * 2, 0.12, depth - wallThickness * 2]}
         material={materials.roof}
-        visible={!showInterior}
-        castShadow={!showInterior}
+        castShadow
       />
       {([
         { name: 'NORTH', x: 0, z: -depth / 2 + wallThickness / 2, size: [width, 0.38, wallThickness] },
@@ -329,8 +330,7 @@ export function FayidCommsBuilding({ facility, showInterior = false }: {
           position={[x, facility.height - 0.19, z]}
           size={[...size]}
           material={materials.plaster}
-          visible={!showInterior}
-          castShadow={!showInterior}
+          castShadow
         />
       ))}
 

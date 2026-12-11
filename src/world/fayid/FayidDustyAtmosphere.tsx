@@ -70,7 +70,13 @@ const skyFragmentShader = /* glsl */ `
   }
 `
 
-export function DustyDaylight({ settings = SCENE01_ATMOSPHERE }: { settings?: DustyAtmosphereSettings }) {
+export function DustyDaylight({
+  settings = SCENE01_ATMOSPHERE,
+  showSky = true,
+}: {
+  settings?: DustyAtmosphereSettings
+  showSky?: boolean
+}) {
   const sunDirectionVector = useMemo(() => sunDirection(settings), [settings])
   const skyGeometry = useMemo(() => new SphereGeometry(1, 40, 24), [])
   const skyMaterial = useMemo(() => new ShaderMaterial({
@@ -107,18 +113,20 @@ export function DustyDaylight({ settings = SCENE01_ATMOSPHERE }: { settings?: Du
 
   return (
     <>
-      <color attach="background" args={[settings.hazeColor]} />
+      {showSky && <color attach="background" args={[settings.hazeColor]} />}
       <fogExp2 attach="fog" args={[settings.hazeColor, settings.fogDensity]} />
-      <mesh
-        ref={dome}
-        geometry={skyGeometry}
-        material={skyMaterial}
-        scale={4500}
-        renderOrder={-1000}
-        frustumCulled={false}
-        dispose={null}
-        name="SCENE01-DUSTY-SKY-DOME"
-      />
+      {showSky && (
+        <mesh
+          ref={dome}
+          geometry={skyGeometry}
+          material={skyMaterial}
+          scale={4500}
+          renderOrder={-1000}
+          frustumCulled={false}
+          dispose={null}
+          name="SCENE01-DUSTY-SKY-DOME"
+        />
+      )}
       <hemisphereLight args={['#e6eef4', '#b4a58c', 1.15]} />
       <directionalLight
         ref={light}

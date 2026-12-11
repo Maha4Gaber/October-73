@@ -6,6 +6,7 @@ import {
   Shape,
 } from 'three'
 import type { FayidFacility } from './FayidMasterplan'
+import { createFayidExteriorWallMaterial } from './FayidBuildingWallTextures'
 
 type WallAxis = 'x' | 'z'
 type Opening = {
@@ -38,7 +39,7 @@ type Materials = {
 
 function createMaterials(): Materials {
   return {
-    plaster: new MeshStandardMaterial({ color: '#b8af9d', roughness: 0.97 }),
+    plaster: createFayidExteriorWallMaterial({ color: '#b8af9d', roughness: 0.97 }),
     foundation: new MeshStandardMaterial({ color: '#8f897e', roughness: 1 }),
     roof: new MeshStandardMaterial({ color: '#676c68', roughness: 0.92, metalness: 0.12 }),
     roofRib: new MeshStandardMaterial({ color: '#777b76', roughness: 0.9, metalness: 0.14 }),
@@ -48,7 +49,7 @@ function createMaterials(): Materials {
     doorPanel: new MeshStandardMaterial({ color: '#747872', roughness: 0.92 }),
     metal: new MeshStandardMaterial({ color: '#4e554f', roughness: 0.88, metalness: 0.14 }),
     weathering: new MeshStandardMaterial({ color: '#aaa18e', roughness: 1 }),
-    gable: new MeshStandardMaterial({ color: '#b8af9d', roughness: 0.97, side: DoubleSide }),
+    gable: createFayidExteriorWallMaterial({ color: '#b8af9d', roughness: 0.97, side: DoubleSide }),
     concrete: new MeshStandardMaterial({ color: '#999487', roughness: 1 }),
   }
 }

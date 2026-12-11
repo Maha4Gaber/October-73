@@ -39,8 +39,8 @@ function facilityPosition(id: string): Scene01Point {
 }
 
 export const SCENE01_POSITIONS = {
-  playerStart: transformScene01Point(point(-0.45, 1.48, -0.15)),
-  playerExit: transformScene01Point(point(-1.95, 1.65, 0.05)),
+  playerStart: transformScene01Point(point(0.45, 1.25, 0.25)),
+  playerExit: transformScene01Point(point(1.95, 1.65, 0.05)),
   adminEntrance: point(30, 0, 98.5),
   adminHall: point(30, 0, 94.3),
   conversation: point(31.5, 0, 94.3),
@@ -49,7 +49,7 @@ export const SCENE01_POSITIONS = {
   commsEntrance: point(74, 0, 125),
   radioRoom: point(78, 0, 125),
   operationsView: point(180, 0, -20),
-  returnToJeep: transformScene01Point(point(-1.95, 0, 0.05)),
+  returnToJeep: transformScene01Point(point(1.95, 0, 0.05)),
   adminBuilding: facilityPosition('ADMIN-01'),
   commsBuilding: facilityPosition('COMMS-01'),
 }

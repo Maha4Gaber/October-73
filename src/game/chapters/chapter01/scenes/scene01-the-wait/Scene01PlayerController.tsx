@@ -6,6 +6,7 @@ import {
   FAYID_PLAYER_RADIUS,
   getFayidInteriorFocus,
   getFayidInteriorFloorHeight,
+  getFayidInteriorPassageAccessId,
   isFayidPositionBlocked,
   type FayidAccessibleBuildingId,
 } from '../../../../../world/fayid/FayidNavigation'
@@ -27,10 +28,14 @@ type VehicleTransition = {
   mode: 'entering' | 'exiting'
 }
 
-const WALK_SPEED = 2.4
+const WALK_SPEED = 2.8
+const SPRINT_SPEED = 5.2
+const WALK_FOOTSTEP_INTERVAL = 0.46
+const SPRINT_FOOTSTEP_INTERVAL = 0.38
 const MOVEMENT_KEYS = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD',
   'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight',
+  'ShiftLeft', 'ShiftRight',
 ])
 
 export function getScene01MovementInput(pressed: ReadonlySet<string>) {
@@ -40,6 +45,14 @@ export function getScene01MovementInput(pressed: ReadonlySet<string>) {
     strafe: Number(pressed.has('KeyD') || pressed.has('ArrowRight')) -
       Number(pressed.has('KeyA') || pressed.has('ArrowLeft')),
   }
+}
+
+export function getScene01MovementSpeed(pressed: ReadonlySet<string>) {
+  const { forward, strafe } = getScene01MovementInput(pressed)
+  if (forward === 0 && strafe === 0) return 0
+  return pressed.has('ShiftLeft') || pressed.has('ShiftRight')
+    ? SPRINT_SPEED
+    : WALK_SPEED
 }
 
 export function clampScene01PlayerPosition(x: number, z: number): readonly [number, number] {
@@ -63,7 +76,10 @@ export function Scene01PlayerController({
   canEnter,
   canInteract,
   canMove,
+  openDoorIds,
   groundHeightAt,
+  onPointerLockChange,
+  onPointerLockError,
   onInteract,
   onVehicleEntered,
   onVehicleSound,
@@ -75,7 +91,10 @@ export function Scene01PlayerController({
   canEnter: boolean
   canInteract: boolean
   canMove: boolean
+  openDoorIds: ReadonlySet<string>
   groundHeightAt: (x: number, z: number) => number
+  onPointerLockChange: (locked: boolean) => void
+  onPointerLockError: (message: string) => void
   onInteract: (position: Vector3) => void
   onVehicleEntered: () => void
   onVehicleSound: (event: Scene01VehicleSoundEvent) => void
@@ -153,6 +172,12 @@ export function Scene01PlayerController({
   useEffect(() => {
     const pressedKeys = keys.current
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.code === 'Escape' && document.pointerLockElement === canvas) {
+        event.preventDefault()
+        pressedKeys.clear()
+        document.exitPointerLock()
+        return
+      }
       if (event.code === 'KeyE' && !event.repeat) {
         event.preventDefault()
         if (mode.current === 'seated' && canExit) beginExit()
@@ -177,45 +202,51 @@ export function Scene01PlayerController({
       window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('blur', clearKeys)
     }
-  }, [beginEnter, beginExit, canExit, canEnter, canInteract, canMove, onInteract])
+  }, [beginEnter, beginExit, canExit, canEnter, canInteract, canMove, onInteract, canvas])
 
   useEffect(() => {
-    let dragging = false
-    let previousX = 0
-    let previousY = 0
-
+    const reportLockError = (reason: unknown) => {
+      const message = reason instanceof Error ? reason.message : String(reason)
+      onPointerLockError(`تعذر تفعيل الماوس: ${message}`)
+    }
     const onPointerDown = (event: PointerEvent) => {
-      if (event.button !== 0) return
-      dragging = true
-      previousX = event.clientX
-      previousY = event.clientY
-      canvas.setPointerCapture(event.pointerId)
+      if (event.button !== 0 || !canMove || document.pointerLockElement === canvas) return
+      try {
+        const request = canvas.requestPointerLock()
+        if (request instanceof Promise) {
+          void request.catch(reportLockError)
+        }
+      } catch (reason) {
+        reportLockError(reason)
+      }
     }
     const onPointerMove = (event: PointerEvent) => {
-      if (!dragging) return
-      const deltaX = event.clientX - previousX
-      const deltaY = event.clientY - previousY
-      previousX = event.clientX
-      previousY = event.clientY
-      camera.rotation.y -= deltaX * 0.0025
-      camera.rotation.x = MathUtils.clamp(camera.rotation.x - deltaY * 0.0025, -1.35, 1.35)
+      if (document.pointerLockElement !== canvas || !canMove) return
+      camera.rotation.y -= event.movementX * 0.0025
+      camera.rotation.x = MathUtils.clamp(camera.rotation.x - event.movementY * 0.0025, -1.35, 1.35)
     }
-    const onPointerUp = (event: PointerEvent) => {
-      dragging = false
-      if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId)
+    const handlePointerLockChange = () => {
+      const locked = document.pointerLockElement === canvas
+      onPointerLockChange(locked)
+      if (!locked) keys.current.clear()
+    }
+    const onPointerLockErrorEvent = () => {
+      onPointerLockError('المتصفح رفض التحكم بالماوس. اضغط داخل المشهد وحاول مرة أخرى.')
     }
 
     canvas.addEventListener('pointerdown', onPointerDown)
-    canvas.addEventListener('pointermove', onPointerMove)
-    canvas.addEventListener('pointerup', onPointerUp)
-    canvas.addEventListener('pointercancel', onPointerUp)
+    document.addEventListener('pointermove', onPointerMove)
+    document.addEventListener('pointerlockchange', handlePointerLockChange)
+    document.addEventListener('pointerlockerror', onPointerLockErrorEvent)
+    if (!canMove && document.pointerLockElement === canvas) document.exitPointerLock()
     return () => {
       canvas.removeEventListener('pointerdown', onPointerDown)
-      canvas.removeEventListener('pointermove', onPointerMove)
-      canvas.removeEventListener('pointerup', onPointerUp)
-      canvas.removeEventListener('pointercancel', onPointerUp)
+      document.removeEventListener('pointermove', onPointerMove)
+      document.removeEventListener('pointerlockchange', handlePointerLockChange)
+      document.removeEventListener('pointerlockerror', onPointerLockErrorEvent)
+      if (document.pointerLockElement === canvas) document.exitPointerLock()
     }
-  }, [camera, canvas])
+  }, [camera, canvas, canMove, onPointerLockChange, onPointerLockError])
 
   useFrame((_, delta) => {
     if (
@@ -257,6 +288,8 @@ export function Scene01PlayerController({
 
     const pressed = keys.current
     const { forward: forwardInput, strafe: strafeInput } = getScene01MovementInput(pressed)
+    const movementSpeed = getScene01MovementSpeed(pressed)
+    const isSprinting = movementSpeed > WALK_SPEED
     const direction = movement.current
     direction.set(0, 0, 0)
 
@@ -269,7 +302,7 @@ export function Scene01PlayerController({
         .normalize()
     }
 
-    const step = WALK_SPEED * Math.min(delta, 0.05)
+    const step = movementSpeed * Math.min(delta, 0.05)
     const [nextX, nextZ] = clampScene01PlayerPosition(
       position.current.x + direction.x * step,
       position.current.z + direction.z * step,
@@ -277,15 +310,15 @@ export function Scene01PlayerController({
 
     const previousX = position.current.x
     const previousZ = position.current.z
-    const nextXInterior = getFayidInteriorFocus(nextX, position.current.z)
+    const nextXInterior = getFayidInteriorPassageAccessId(nextX, position.current.z, openDoorIds)
     if (
       !isScene01PositionBlocked(nextX, position.current.z) &&
-      !isFayidPositionBlocked(nextX, position.current.z, FAYID_PLAYER_RADIUS, nextXInterior)
+      !isFayidPositionBlocked(nextX, position.current.z, FAYID_PLAYER_RADIUS, nextXInterior, openDoorIds)
     ) position.current.x = nextX
-    const nextZInterior = getFayidInteriorFocus(position.current.x, nextZ)
+    const nextZInterior = getFayidInteriorPassageAccessId(position.current.x, nextZ, openDoorIds)
     if (
       !isScene01PositionBlocked(position.current.x, nextZ) &&
-      !isFayidPositionBlocked(position.current.x, nextZ, FAYID_PLAYER_RADIUS, nextZInterior)
+      !isFayidPositionBlocked(position.current.x, nextZ, FAYID_PLAYER_RADIUS, nextZInterior, openDoorIds)
     ) position.current.z = nextZ
     updateInteriorFocus(position.current.x, position.current.z)
     const interiorFloorY = getFayidInteriorFloorHeight(
@@ -298,8 +331,9 @@ export function Scene01PlayerController({
     camera.position.copy(position.current)
     if (Math.hypot(position.current.x - previousX, position.current.z - previousZ) > 0.0001) {
       footstepElapsed.current += Math.min(delta, 0.05)
-      if (footstepElapsed.current >= 0.52) {
-        footstepElapsed.current -= 0.52
+      const footstepInterval = isSprinting ? SPRINT_FOOTSTEP_INTERVAL : WALK_FOOTSTEP_INTERVAL
+      if (footstepElapsed.current >= footstepInterval) {
+        footstepElapsed.current -= footstepInterval
         onFootstep()
       }
     } else {

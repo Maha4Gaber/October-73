@@ -8,7 +8,7 @@ import {
 } from 'three'
 import type { FayidPoint } from './FayidMasterplan'
 
-export const FAYID_DIRT_TEXTURE_TILE_METRES = 25
+export const FAYID_SAND_TEXTURE_TILE_METRES = 1.5
 
 export const FAYID_SURFACE_KINDS = [
   'runway',
@@ -26,13 +26,13 @@ export const FAYID_SURFACE_KINDS = [
 export type FayidSurfaceKind = (typeof FAYID_SURFACE_KINDS)[number]
 export type FayidSurfaceHeightAt = (x: number, z: number) => number
 
-export function getFayidDirtTextureRepeat(width: number, depth: number): readonly [number, number] {
+export function getFayidSandTextureRepeat(width: number, depth: number): readonly [number, number] {
   if (![width, depth].every(Number.isFinite) || width <= 0 || depth <= 0) {
-    throw new Error('Invalid Fayid dirt texture surface dimensions.')
+    throw new Error('Invalid Fayid sand texture surface dimensions.')
   }
   return [
-    width / FAYID_DIRT_TEXTURE_TILE_METRES,
-    depth / FAYID_DIRT_TEXTURE_TILE_METRES,
+    width / FAYID_SAND_TEXTURE_TILE_METRES,
+    depth / FAYID_SAND_TEXTURE_TILE_METRES,
   ]
 }
 

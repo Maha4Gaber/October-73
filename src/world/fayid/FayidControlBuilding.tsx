@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { MeshStandardMaterial } from 'three'
 import type { FayidFacility } from './FayidMasterplan'
+import { createFayidExteriorWallMaterial } from './FayidBuildingWallTextures'
 
 type FaceAxis = 'x' | 'z'
 type Opening = {
@@ -31,7 +32,7 @@ type Materials = {
 
 function createMaterials(): Materials {
   return {
-    plaster: new MeshStandardMaterial({ color: '#cec3ac', roughness: 0.96 }),
+    plaster: createFayidExteriorWallMaterial({ color: '#cec3ac', roughness: 0.96 }),
     plinth: new MeshStandardMaterial({ color: '#a69b84', roughness: 1 }),
     roof: new MeshStandardMaterial({ color: '#a59b87', roughness: 1 }),
     frame: new MeshStandardMaterial({ color: '#56564f', roughness: 0.85 }),

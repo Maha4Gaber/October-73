@@ -7,6 +7,7 @@ import {
 } from 'three'
 import type { FayidFacility } from './FayidMasterplan'
 import { FayidWorkshopInterior } from './FayidWorkshopInterior'
+import { createFayidExteriorWallMaterial } from './FayidBuildingWallTextures'
 
 type WallAxis = 'x' | 'z'
 type Opening = {
@@ -39,7 +40,7 @@ type Materials = {
 
 function createMaterials(): Materials {
   return {
-    plaster: new MeshStandardMaterial({ color: '#bdb49f', roughness: 0.96 }),
+    plaster: createFayidExteriorWallMaterial({ color: '#bdb49f', roughness: 0.96 }),
     foundation: new MeshStandardMaterial({ color: '#928b7b', roughness: 1 }),
     roof: new MeshStandardMaterial({ color: '#686d69', roughness: 0.9, metalness: 0.16 }),
     roofRib: new MeshStandardMaterial({ color: '#777b76', roughness: 0.86, metalness: 0.2 }),
@@ -49,7 +50,7 @@ function createMaterials(): Materials {
     doorPanel: new MeshStandardMaterial({ color: '#686c66', roughness: 0.92 }),
     metal: new MeshStandardMaterial({ color: '#4d514c', roughness: 0.88, metalness: 0.18 }),
     weathering: new MeshStandardMaterial({ color: '#aaa18e', roughness: 1 }),
-    gable: new MeshStandardMaterial({ color: '#bdb49f', roughness: 0.96, side: DoubleSide }),
+    gable: createFayidExteriorWallMaterial({ color: '#bdb49f', roughness: 0.96, side: DoubleSide }),
     concrete: new MeshStandardMaterial({ color: '#999487', roughness: 1 }),
   }
 }
@@ -172,22 +173,25 @@ function PersonnelDoor({ axis, opening, normal, wallThickness, materials, hideLe
   )
 }
 
-function ServiceDoor({ width, bottom, top, wallThickness, normal, materials, hideLeaves }: {
+function ServiceDoor({ width, bottom, top, wallThickness, normal, materials, doorOpen }: {
   width: number
   bottom: number
   top: number
   wallThickness: number
   normal: number
   materials: Materials
-  hideLeaves: boolean
+  doorOpen: boolean
 }) {
   const height = top - bottom
   const leafHeight = height - 0.18
   const leafWidth = width / 2 + 0.08
   return (
     <group name="WORKSHOP-01-SERVICE-DOOR">
-      {!hideLeaves && [-1, 1].map((side) => (
-        <group key={side} position={[side * width / 4, 0, 0]}>
+      {[-1, 1].map((side) => (
+        <group
+          key={side}
+          position={[side * (doorOpen ? width / 2 + leafWidth / 2 : width / 4), 0, 0]}
+        >
           <FaceDetail axis="x" along={0} y={bottom + leafHeight / 2} width={leafWidth} height={leafHeight} depth={0.09} normal={normal} wallThickness={wallThickness} material={materials.door} />
           {[-1, 1].map((ribSide) => (
             <FaceDetail key={ribSide} axis="x" along={ribSide * leafWidth * 0.36} y={bottom + leafHeight / 2} width={0.055} height={leafHeight - 0.12} depth={0.035} normal={normal} wallThickness={wallThickness} material={materials.frame} />
@@ -407,9 +411,16 @@ function PitchedRoof({ width, depth, eavesY, ridgeY, materials, visible }: {
   )
 }
 
-export function FayidWorkshopBuilding({ facility, showInterior = false }: {
+export function FayidWorkshopBuilding({
+  facility,
+  showInterior = false,
+  serviceDoorOpen = false,
+  personnelDoorOpen = false,
+}: {
   facility: FayidFacility
   showInterior?: boolean
+  serviceDoorOpen?: boolean
+  personnelDoorOpen?: boolean
 }) {
   const materials = useMemo(() => createMaterials(), [])
   useEffect(() => () => Object.values(materials).forEach((material) => material.dispose()), [materials])
@@ -468,7 +479,7 @@ export function FayidWorkshopBuilding({ facility, showInterior = false }: {
         bottom={foundationHeight}
         top={eavesY}
         materials={materials}
-        hideDoorLeaves={showInterior}
+        hideDoorLeaves={personnelDoorOpen}
       />
       <ExteriorWall
         axis="x"
@@ -480,7 +491,7 @@ export function FayidWorkshopBuilding({ facility, showInterior = false }: {
         bottom={foundationHeight}
         top={eavesY}
         materials={materials}
-        hideDoorLeaves={showInterior}
+        hideDoorLeaves={false}
       />
       <ExteriorWall
         axis="z"
@@ -492,7 +503,7 @@ export function FayidWorkshopBuilding({ facility, showInterior = false }: {
         bottom={foundationHeight}
         top={eavesY}
         materials={materials}
-        hideDoorLeaves={showInterior}
+        hideDoorLeaves={false}
       />
       <ExteriorWall
         axis="z"
@@ -504,7 +515,7 @@ export function FayidWorkshopBuilding({ facility, showInterior = false }: {
         bottom={foundationHeight}
         top={eavesY}
         materials={materials}
-        hideDoorLeaves={showInterior}
+        hideDoorLeaves={false}
       />
       <GablePanel
         width={width}
@@ -513,7 +524,7 @@ export function FayidWorkshopBuilding({ facility, showInterior = false }: {
         thickness={wallThickness}
         position={[0, 0, -depth / 2 + wallThickness / 2]}
         material={materials.gable}
-        visible={!showInterior}
+        visible
       />
       <GablePanel
         width={width}
@@ -522,9 +533,9 @@ export function FayidWorkshopBuilding({ facility, showInterior = false }: {
         thickness={wallThickness}
         position={[0, 0, depth / 2 - wallThickness / 2]}
         material={materials.gable}
-        visible={!showInterior}
+        visible
       />
-      <PitchedRoof width={width} depth={depth} eavesY={eavesY} ridgeY={ridgeY} materials={materials} visible={!showInterior} />
+      <PitchedRoof width={width} depth={depth} eavesY={eavesY} ridgeY={ridgeY} materials={materials} visible />
       {[-1, 1].map((xSide) => [-1, 1].map((zSide) => (
         <Box
           key={`${xSide}-${zSide}`}
@@ -542,7 +553,7 @@ export function FayidWorkshopBuilding({ facility, showInterior = false }: {
           wallThickness={wallThickness}
           normal={1}
           materials={materials}
-          hideLeaves={showInterior}
+          doorOpen={serviceDoorOpen}
         />
       </group>
       <Box

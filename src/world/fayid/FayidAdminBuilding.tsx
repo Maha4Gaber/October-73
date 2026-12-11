@@ -1,7 +1,9 @@
-import { useEffect, useMemo } from 'react'
-import { MeshStandardMaterial } from 'three'
+import { useFrame } from '@react-three/fiber'
+import { useEffect, useMemo, useRef } from 'react'
+import { Group, MathUtils, MeshStandardMaterial } from 'three'
 import type { FayidFacility } from './FayidMasterplan'
 import { FayidAdminInterior } from './FayidAdminInterior'
+import { createFayidExteriorWallMaterial } from './FayidBuildingWallTextures'
 
 type WallAxis = 'x' | 'z'
 type Opening = {
@@ -31,7 +33,7 @@ type Materials = {
 
 function createMaterials(): Materials {
   return {
-    plaster: new MeshStandardMaterial({ color: '#d2c8b3', roughness: 0.96 }),
+    plaster: createFayidExteriorWallMaterial({ color: '#d2c8b3', roughness: 0.96 }),
     foundation: new MeshStandardMaterial({ color: '#a69b84', roughness: 1 }),
     roof: new MeshStandardMaterial({ color: '#a59b87', roughness: 1 }),
     frame: new MeshStandardMaterial({ color: '#56564f', roughness: 0.85 }),
@@ -147,46 +149,68 @@ function WindowAssembly({ axis, opening, normal, wallThickness, materials }: {
   )
 }
 
-function DoorAssembly({ axis, opening, normal, wallThickness, materials, hideLeaf }: {
+function DoorAssembly({ axis, opening, normal, wallThickness, materials, doorOpen }: {
   axis: WallAxis
   opening: Opening
   normal: number
   wallThickness: number
   materials: Materials
-  hideLeaf: boolean
+  doorOpen: boolean
 }) {
   const height = opening.head - opening.sill
   const frameWidth = 0.08
   const leafWidth = opening.width - 0.16
   const leafHeight = height - 0.14
   const leafCenterY = opening.sill + height / 2
+  const leafPivot = useRef<Group>(null)
+  const openRotation = doorOpen
+    ? (axis === 'x' ? normal : -normal) * Math.PI / 2
+    : 0
+
+  useFrame((_, delta) => {
+    if (!leafPivot.current) return
+    leafPivot.current.rotation.y = MathUtils.damp(
+      leafPivot.current.rotation.y,
+      openRotation,
+      8,
+      Math.min(delta, 0.05),
+    )
+  })
+
   return (
     <group position={axis === 'x' ? [opening.center, 0, 0] : [0, 0, opening.center]}>
       <FacadeBox axis={axis} along={-opening.width / 2 + frameWidth / 2} y={leafCenterY} width={frameWidth} height={height} depth={0.08} normal={normal} wallThickness={wallThickness} material={materials.frame} />
       <FacadeBox axis={axis} along={opening.width / 2 - frameWidth / 2} y={leafCenterY} width={frameWidth} height={height} depth={0.08} normal={normal} wallThickness={wallThickness} material={materials.frame} />
       <FacadeBox axis={axis} along={0} y={opening.head - frameWidth / 2} width={opening.width} height={frameWidth} depth={0.08} normal={normal} wallThickness={wallThickness} material={materials.frame} />
-      {!hideLeaf && <FacadeBox axis={axis} along={0} y={opening.sill + leafHeight / 2 + 0.03} width={leafWidth} height={leafHeight} depth={0.07} normal={normal} wallThickness={wallThickness} inset={0.015} material={materials.door} />}
-      {!hideLeaf && [-1, 1].map((side) => (
-        <FacadeBox
-          key={side}
-          axis={axis}
-          along={side * leafWidth * 0.23}
-          y={opening.sill + leafHeight * 0.58}
-          width={leafWidth * 0.34}
-          height={leafHeight * 0.24}
-          depth={0.025}
-          normal={normal}
-          wallThickness={wallThickness}
-          inset={0.055}
-          material={materials.doorPanel}
-        />
-      ))}
-      {!hideLeaf && <FacadeBox axis={axis} along={opening.width / 2 - 0.19} y={opening.sill + 1.02} width={0.035} height={0.12} depth={0.04} normal={normal} wallThickness={wallThickness} inset={0.055} material={materials.metal} />}
+      <group
+        ref={leafPivot}
+        position={axis === 'x'
+          ? [-opening.width / 2 + frameWidth, 0, 0]
+          : [0, 0, -opening.width / 2 + frameWidth]}
+      >
+        <FacadeBox axis={axis} along={leafWidth / 2} y={opening.sill + leafHeight / 2 + 0.03} width={leafWidth} height={leafHeight} depth={0.07} normal={normal} wallThickness={wallThickness} inset={0.015} material={materials.door} />
+        {[-1, 1].map((side) => (
+          <FacadeBox
+            key={side}
+            axis={axis}
+            along={leafWidth / 2 + side * leafWidth * 0.23}
+            y={opening.sill + leafHeight * 0.58}
+            width={leafWidth * 0.34}
+            height={leafHeight * 0.24}
+            depth={0.025}
+            normal={normal}
+            wallThickness={wallThickness}
+            inset={0.055}
+            material={materials.doorPanel}
+          />
+        ))}
+        <FacadeBox axis={axis} along={leafWidth - 0.19} y={opening.sill + 1.02} width={0.035} height={0.12} depth={0.04} normal={normal} wallThickness={wallThickness} inset={0.055} material={materials.metal} />
+      </group>
     </group>
   )
 }
 
-function Facade({ axis, length, thickness, center, normal, openings, wallBottom, wallTop, materials, hideDoorLeaves }: {
+function Facade({ axis, length, thickness, center, normal, openings, wallBottom, wallTop, materials, doorOpen }: {
   axis: WallAxis
   length: number
   thickness: number
@@ -196,7 +220,7 @@ function Facade({ axis, length, thickness, center, normal, openings, wallBottom,
   wallBottom: number
   wallTop: number
   materials: Materials
-  hideDoorLeaves: boolean
+  doorOpen: boolean
 }) {
   const panels = getWallPanels(length, wallBottom, wallTop, openings)
   const bandSpans = getSolidSpans(length, openings)
@@ -229,7 +253,7 @@ function Facade({ axis, length, thickness, center, normal, openings, wallBottom,
       ))}
       {openings.map((opening, index) => opening.kind === 'window'
         ? <WindowAssembly key={`window-${index}`} axis={axis} opening={opening} normal={normal} wallThickness={thickness} materials={materials} />
-        : <DoorAssembly key={`door-${index}`} axis={axis} opening={opening} normal={normal} wallThickness={thickness} materials={materials} hideLeaf={hideDoorLeaves} />)}
+        : <DoorAssembly key={`door-${index}`} axis={axis} opening={opening} normal={normal} wallThickness={thickness} materials={materials} doorOpen={doorOpen} />)}
       {[-1, 1].map((side) => {
         const along = side * (length / 2 - 1.05)
         const position = axis === 'x'
@@ -244,19 +268,18 @@ function Facade({ axis, length, thickness, center, normal, openings, wallBottom,
   )
 }
 
-function FlatRoof({ width, depth, wallThickness, wallTop, height, materials, visible }: {
+function FlatRoof({ width, depth, wallThickness, wallTop, height, materials }: {
   width: number
   depth: number
   wallThickness: number
   wallTop: number
   height: number
   materials: Materials
-  visible: boolean
 }) {
   const parapetHeight = height - wallTop + 0.02
   const parapetCenterY = wallTop - 0.02 + parapetHeight / 2
   return (
-    <group visible={visible}>
+    <group>
       <Box
         name="ADMIN-01-ROOF-SLAB"
         position={[0, wallTop - 0.02, 0]}
@@ -296,9 +319,11 @@ function FlatRoof({ width, depth, wallThickness, wallTop, height, materials, vis
   )
 }
 
-export function FayidAdminBuilding({ facility, showInterior = false }: {
+export function FayidAdminBuilding({ facility, showInterior = false, southDoorOpen = false, northDoorOpen = false }: {
   facility: FayidFacility
   showInterior?: boolean
+  southDoorOpen?: boolean
+  northDoorOpen?: boolean
 }) {
   const materials = useMemo(() => createMaterials(), [])
   useEffect(() => () => Object.values(materials).forEach((material) => material.dispose()), [materials])
@@ -354,7 +379,7 @@ export function FayidAdminBuilding({ facility, showInterior = false }: {
         wallBottom={wallBottom}
         wallTop={wallTop}
         materials={materials}
-        hideDoorLeaves={showInterior}
+        doorOpen={southDoorOpen}
       />
       <Facade
         axis="x"
@@ -366,7 +391,7 @@ export function FayidAdminBuilding({ facility, showInterior = false }: {
         wallBottom={wallBottom}
         wallTop={wallTop}
         materials={materials}
-        hideDoorLeaves={showInterior}
+        doorOpen={northDoorOpen}
       />
       <Facade
         axis="z"
@@ -378,7 +403,7 @@ export function FayidAdminBuilding({ facility, showInterior = false }: {
         wallBottom={wallBottom}
         wallTop={wallTop}
         materials={materials}
-        hideDoorLeaves={showInterior}
+        doorOpen={false}
       />
       <Facade
         axis="z"
@@ -390,7 +415,7 @@ export function FayidAdminBuilding({ facility, showInterior = false }: {
         wallBottom={wallBottom}
         wallTop={wallTop}
         materials={materials}
-        hideDoorLeaves={showInterior}
+        doorOpen={false}
       />
       <FlatRoof
         width={width}
@@ -399,7 +424,6 @@ export function FayidAdminBuilding({ facility, showInterior = false }: {
         wallTop={wallTop}
         height={facility.height}
         materials={materials}
-        visible={!showInterior}
       />
       <Box
         name="ADMIN-01-ENTRANCE-UPPER-STEP"

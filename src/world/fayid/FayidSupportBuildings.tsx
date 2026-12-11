@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { MeshStandardMaterial } from 'three'
 import type { FayidFacility } from './FayidMasterplan'
+import { createFayidExteriorWallMaterial } from './FayidBuildingWallTextures'
 
 type WallAxis = 'x' | 'z'
 type Opening = {
@@ -72,7 +73,7 @@ export const FAYID_GUARD_POST_LAYOUT = {
 
 function createMaterials(): Materials {
   return {
-    wall: new MeshStandardMaterial({ color: '#c4baa3', roughness: 0.97 }),
+    wall: createFayidExteriorWallMaterial({ color: '#c4baa3', roughness: 0.97 }),
     foundation: new MeshStandardMaterial({ color: '#918c7e', roughness: 1 }),
     roof: new MeshStandardMaterial({ color: '#928b7a', roughness: 0.98 }),
     frame: new MeshStandardMaterial({ color: '#555b55', roughness: 0.88 }),

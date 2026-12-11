@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Vector3 } from 'three'
 import { FayidAirBase } from '../../../../../world/fayid/FayidAirBase'
 import {
+  getFayidDoorAt,
   getFayidInteriorFloorAt,
   getFayidInteriorFloorHeight,
   getFayidInteriorFocus,
@@ -40,7 +41,6 @@ import {
 import type { Scene01DialogueBeat } from './Scene01DialogueData'
 import { Scene01PlayerController } from './Scene01PlayerController'
 import type { Scene01PlayerMode, Scene01VehicleSoundEvent } from './Scene01PlayerController'
-import { Scene01UtilityVehicle } from './Scene01UtilityVehicle'
 import {
   disposeScene01VehicleModel,
   loadScene01VehicleModel,
@@ -57,9 +57,12 @@ import { FayidNpcAssetsProvider, FayidNpcCharacter } from '../../../../../world/
 import {
   disposeScene01GroundMaps,
   loadScene01GroundMaps,
+  SCENE01_SAND_TEXTURE_TILE_METRES,
   Scene01GroundMaterial,
 } from './Scene01GroundMaterial'
 import type { Scene01GroundMaps } from './Scene01GroundMaterial'
+import { Scene01HDRIEnvironment } from './Scene01HDRIEnvironment'
+import { Scene01ScreenRecorder } from './Scene01ScreenRecorder'
 import { loadScene01Terrain } from './Scene01Terrain'
 import type { Scene01TerrainData } from './Scene01Terrain'
 import { buildScene01GroundGeometry, createScene01GroundField } from './Scene01GroundField'
@@ -115,6 +118,7 @@ function Scene01InteractionProbe({
   viewpointReached,
   sceneReady,
   activeSequence,
+  openDoorIds,
   onPromptChange,
   onConversationApproach,
   onConversationArrive,
@@ -130,6 +134,7 @@ function Scene01InteractionProbe({
   viewpointReached: boolean
   sceneReady: boolean
   activeSequence: DialogueSequence
+  openDoorIds: ReadonlySet<string>
   onPromptChange: (prompt: string | null) => void
   onConversationApproach: () => void
   onConversationArrive: () => void
@@ -201,7 +206,12 @@ function Scene01InteractionProbe({
 
     let prompt: string | null = null
     if (mode === 'walking' && openingComplete && activeSequence === null && !sceneReady) {
-      if (isNearScene01Vehicle(camera.position.x, camera.position.z)) {
+      const doorway = getFayidDoorAt(camera.position.x, camera.position.z)
+      if (doorway) {
+        prompt = openDoorIds.has(doorway.id)
+          ? `E — اضغط لإغلاق باب ${doorway.label}`
+          : `E — اضغط لفتح باب ${doorway.label}`
+      } else if (isNearScene01Vehicle(camera.position.x, camera.position.z)) {
         prompt = SCENE01_VEHICLE_ENTER_PROMPT
       } else if (conversationComplete) {
         const talkTargets = [
@@ -385,21 +395,25 @@ function SceneBlockout({
   groundMaps,
   groundHeightAt,
   activeInteriorId,
+  openDoorIds,
   vehicleModel,
   aircraftModels,
+  onWallTextureError,
 }: {
   routeProgress: Scene01RouteProgress
   groundField: Scene01GroundField
   groundMaps: Scene01GroundMaps
   groundHeightAt: (x: number, z: number) => number
   activeInteriorId: FayidAccessibleBuildingId | null
+  openDoorIds: ReadonlySet<string>
   vehicleModel: Scene01VehicleModel
   aircraftModels: Scene01AircraftModels
+  onWallTextureError: (message: string) => void
 }) {
   const terrainGeometry = useMemo(() => buildScene01GroundGeometry(groundField), [groundField])
   useEffect(() => () => terrainGeometry.dispose(), [terrainGeometry])
-  const groundRepeatX = groundField.halfExtent[0] * 2 / 25
-  const groundRepeatY = groundField.halfExtent[1] * 2 / 25
+  const groundRepeatX = groundField.halfExtent[0] * 2 / SCENE01_SAND_TEXTURE_TILE_METRES
+  const groundRepeatY = groundField.halfExtent[1] * 2 / SCENE01_SAND_TEXTURE_TILE_METRES
   const messSmokePosition = useMemo<Point>(
     () => [-220, groundHeightAt(-220, 270) + 4.4, 270],
     [groundHeightAt],
@@ -430,6 +444,8 @@ function SceneBlockout({
         showPlanningHelpers={false}
         groundHeightAt={groundHeightAt}
         activeInteriorId={activeInteriorId}
+        openDoorIds={openDoorIds}
+        onWallTextureError={onWallTextureError}
       />
       <Scene01Aircraft models={aircraftModels} groundHeightAt={groundHeightAt} />
       <ParticleEmitter position={messSmokePosition} preset={EMITTER_PRESETS.smoke} />
@@ -439,11 +455,7 @@ function SceneBlockout({
         position={onGround(SCENE01_ROUTE_TRANSFORM.origin)}
         rotation={[0, SCENE01_ROUTE_TRANSFORM.rotationY, 0]}
       >
-        {routeProgress.playerMode === 'walking'
-          ? <Scene01VehicleExterior model={vehicleModel} />
-          : <Scene01UtilityVehicle
-            doorOpen={routeProgress.playerMode === 'entering' || routeProgress.playerMode === 'exiting'}
-          />}
+        <Scene01VehicleExterior model={vehicleModel} />
       </group>
       <FayidNpcAssetsProvider>
         <group dispose={null}>
@@ -480,6 +492,7 @@ function SceneBlockout({
 export function Scene01TheWait() {
   const [playerMode, setPlayerMode] = useState<Scene01PlayerMode>('seated')
   const [activeInteriorId, setActiveInteriorId] = useState<FayidAccessibleBuildingId | null>(null)
+  const [openDoorIds, setOpenDoorIds] = useState<ReadonlySet<string>>(() => new Set())
   const [openingComplete, setOpeningComplete] = useState(false)
   const [conversationComplete, setConversationComplete] = useState(false)
   const [mahmoudComplete, setMahmoudComplete] = useState(false)
@@ -490,6 +503,8 @@ export function Scene01TheWait() {
   const [endingStarted, setEndingStarted] = useState(false)
   const [sceneReady, setSceneReady] = useState(false)
   const [sceneFeedback, setSceneFeedback] = useState<string | null>(null)
+  const [pointerLocked, setPointerLocked] = useState(false)
+  const [pointerLockError, setPointerLockError] = useState<string | null>(null)
   const [activeSequence, setActiveSequence] = useState<DialogueSequence>('opening')
   const [dialogueIndex, setDialogueIndex] = useState(0)
   const [interactionPrompt, setInteractionPrompt] = useState<string | null>(null)
@@ -497,6 +512,8 @@ export function Scene01TheWait() {
   const [terrainError, setTerrainError] = useState<string | null>(null)
   const [groundMaps, setGroundMaps] = useState<Scene01GroundMaps | null>(null)
   const [groundTextureError, setGroundTextureError] = useState<string | null>(null)
+  const [skyTextureError, setSkyTextureError] = useState<string | null>(null)
+  const [wallTextureError, setWallTextureError] = useState<string | null>(null)
   const [vehicleModel, setVehicleModel] = useState<Scene01VehicleModel | null>(null)
   const [vehicleModelError, setVehicleModelError] = useState<string | null>(null)
   const [aircraftModels, setAircraftModels] = useState<Scene01AircraftModels | null>(null)
@@ -646,6 +663,16 @@ export function Scene01TheWait() {
 
   const handleInteract = useCallback((position: Vector3) => {
     if (!openingComplete || playerMode !== 'walking' || activeSequence) return
+    const doorway = getFayidDoorAt(position.x, position.z)
+    if (doorway) {
+      setOpenDoorIds((current) => {
+        const next = new Set(current)
+        if (next.has(doorway.id)) next.delete(doorway.id)
+        else next.add(doorway.id)
+        return next
+      })
+      return
+    }
     if (
       !conversationComplete &&
       getFayidInteriorFloorAt(position.x, position.z)?.id === 'ADMIN-01' &&
@@ -737,16 +764,26 @@ export function Scene01TheWait() {
       detail: event,
     }))
   }, [])
+  const handlePointerLockChange = useCallback((locked: boolean) => {
+    setPointerLocked(locked)
+    if (locked) setPointerLockError(null)
+  }, [])
+  const handlePointerLockError = useCallback((message: string) => {
+    setPointerLockError(message)
+  }, [])
 
   const currentScript = activeSequence ? dialogueScripts[activeSequence] : null
   const currentBeat = currentScript?.[dialogueIndex] ?? null
+  const mouseHint = pointerLocked
+    ? 'تحريك الكاميرا بالماوس · Esc لإظهار المؤشر'
+    : 'اضغط مرة داخل المشهد لتفعيل الماوس'
   const controlHint = playerMode === 'seated'
-    ? openingComplete ? 'Drag mouse: look around · E: exit the vehicle' : 'Drag mouse: look around'
+    ? openingComplete ? `${mouseHint} · E للخروج من السيارة` : mouseHint
     : playerMode === 'entering'
       ? 'Entering the vehicle...'
     : playerMode === 'exiting'
       ? 'Exiting the vehicle...'
-      : 'W/A/S/D or arrow keys: walk · Drag mouse: look'
+      : `${mouseHint} · W/A/S/D أو الأسهم: حركة · Shift: جري`
   const objective = !conversationComplete
     ? 'ادخل مبنى الإدارة وقابل محمود وفوزي.'
     : !inspectedTargets.includes('radioRoom')
@@ -756,7 +793,8 @@ export function Scene01TheWait() {
         : 'ارجع للعربية واستنى التعليمات.'
 
   return (
-    <main style={{ position: 'relative', width: '100%', height: '100%', background: '#101820' }}>
+    <main style={{ position: 'relative', width: '100%', height: '100%', background: '#d7c8ac' }}>
+      <Scene01ScreenRecorder />
       <button
         type="button"
         aria-expanded={sceneInfoOpen}
@@ -833,6 +871,25 @@ export function Scene01TheWait() {
           {ambientAudioError}
         </p>
       )}
+      {pointerLockError && (
+        <p
+          role="alert"
+          style={{
+            position: 'absolute',
+            zIndex: 3,
+            top: 58,
+            left: 16,
+            maxWidth: 360,
+            padding: '8px 10px',
+            color: '#fff',
+            background: '#7f1d1d',
+            borderRadius: 4,
+            font: '12px/1.4 system-ui, sans-serif',
+          }}
+        >
+          {pointerLockError}
+        </p>
+      )}
       {sceneInfoOpen && (
       <header
         id="scene01-info"
@@ -862,9 +919,13 @@ export function Scene01TheWait() {
             ? `${((terrain.grid.width - 1) * terrain.grid.spacingX).toFixed(0)} × ${((terrain.grid.height - 1) * terrain.grid.spacingZ).toFixed(0)} m`
             : 'loading'}; modern Copernicus-derived DEM at {terrain ? `${terrain.sourceSpacingX.toFixed(1)} × ${terrain.sourceSpacingZ.toFixed(1)}` : '56.8 × 56.7'} m source spacing. Heights are relative to the approximate locality point.
         </div>
-        <div>Ground surface: Poly Haven Dirt Aerial 03 PBR (CC0), a generic 25 m dry-soil texture; artistic reference only, not evidence of Fayid or 1967 ground. Landsat 1973 remains regional context only.</div>
+        <div>Ground surface: Poly Haven Sand 01 PBR detail (CC0) over broad Dirt Aerial 03 color variation (CC0); artistic reference only, not evidence of Fayid or 1967 ground. Landsat 1973 remains regional context only.</div>
         <div>Route: vehicle → administration → communications → apron → vehicle.</div>
-        <div>Vehicle: user-selected Humvee-style exterior with a provisional interior; not a period-accurate reconstruction.</div>
+        <div>
+          Vehicle exterior: <a href="https://poly.pizza/m/Ebryot9iKM" style={{ color: '#9bd7ff' }}>Humvee</a>
+          {' '}by madtrollstudio, <a href="https://creativecommons.org/licenses/by/3.0/" style={{ color: '#9bd7ff' }}>CC BY 3.0</a>;
+          {' '}scaled and rotated for placement. The seated view now uses this vehicle model around the player; its cabin detail is limited, and it is not period-verified.
+        </div>
         <div>
           Aircraft: <a href="https://blendswap.com/blend/20994" style={{ color: '#9bd7ff' }}>MiG-21</a> (CC0)
           and <a href="https://blendswap.com/blend/20816" style={{ color: '#9bd7ff' }}>MiG-15</a> by DaSergant
@@ -997,6 +1058,23 @@ export function Scene01TheWait() {
           {currentBeat.text}
         </section>
       )}
+      {(skyTextureError || wallTextureError) && (
+        <div role="alert" dir="rtl" lang="ar" style={{
+          position: 'absolute',
+          zIndex: 3,
+          top: 16,
+          left: 16,
+          maxWidth: 'min(680px, calc(100% - 32px))',
+          padding: '10px 12px',
+          border: '1px solid #d97706',
+          borderRadius: 6,
+          background: 'rgba(69, 26, 3, 0.94)',
+          color: '#fff7ed',
+          font: '14px/1.45 system-ui, sans-serif',
+        }}>
+          {skyTextureError || wallTextureError}
+        </div>
+      )}
       {terrain && groundField && groundMaps && vehicleModel && aircraftModels ? (
         <Canvas
           shadows="percentage"
@@ -1012,7 +1090,8 @@ export function Scene01TheWait() {
             far: 7000,
           }}
         >
-          <DustyDaylight />
+          <DustyDaylight showSky={false} />
+          <Scene01HDRIEnvironment onLoadError={setSkyTextureError} />
           <AmbientDust count={90} box={[1400, 0, 1400]} height={[3, 40]} size={[90, 260]} opacity={0.05} seed={11} />
           <AmbientDust count={240} box={[110, 0, 110]} height={[0.2, 3.2]} size={[0.8, 3.2]} opacity={0.1} windScale={1.6} seed={23} />
           <FayidAudioListener soundscape={ambientAudio} />
@@ -1030,8 +1109,10 @@ export function Scene01TheWait() {
             groundMaps={groundMaps}
             groundHeightAt={groundHeightAt}
             activeInteriorId={activeInteriorId}
+            openDoorIds={openDoorIds}
             vehicleModel={vehicleModel}
             aircraftModels={aircraftModels}
+            onWallTextureError={setWallTextureError}
           />
           <Scene01PlayerController
             onModeChange={setPlayerMode}
@@ -1040,7 +1121,10 @@ export function Scene01TheWait() {
             canEnter={interactionPrompt === SCENE01_VEHICLE_ENTER_PROMPT && !sceneReady}
             canInteract={openingComplete && playerMode === 'walking' && activeSequence === null && !sceneReady}
             canMove={!sceneReady}
+            openDoorIds={openDoorIds}
             groundHeightAt={groundHeightAt}
+            onPointerLockChange={handlePointerLockChange}
+            onPointerLockError={handlePointerLockError}
             onInteract={handleInteract}
             onVehicleEntered={handleVehicleEntered}
             onVehicleSound={handleVehicleSound}
@@ -1056,6 +1140,7 @@ export function Scene01TheWait() {
             viewpointReached={viewpointReached}
             sceneReady={sceneReady}
             activeSequence={activeSequence}
+            openDoorIds={openDoorIds}
             onPromptChange={setInteractionPrompt}
             onConversationApproach={handleConversationApproach}
             onConversationArrive={handleConversationArrive}
@@ -1071,7 +1156,7 @@ export function Scene01TheWait() {
             inset: 0,
             display: 'grid',
             placeItems: 'center',
-            color: '#f8fafc',
+            color: '#3b3426',
             font: '14px system-ui, sans-serif',
             pointerEvents: 'none',
           }}

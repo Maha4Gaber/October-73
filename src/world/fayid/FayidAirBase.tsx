@@ -1,7 +1,7 @@
 import { Line } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
-import { BoxGeometry, MeshStandardMaterial, Vector3 } from 'three'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { BoxGeometry, Group, MeshStandardMaterial, Vector3 } from 'three'
 import type { FayidFacility, FayidPoint, FayidRoute } from './FayidMasterplan'
 import { FayidAdminBuilding } from './FayidAdminBuilding'
 import { FayidBarracksBuilding } from './FayidBarracksBuilding'
@@ -34,6 +34,12 @@ import {
 import { FayidNpcPopulation } from './FayidNpcPopulation'
 import type { FayidNpcPerformanceMetrics } from './FayidNpcPopulation'
 import { FayidDustMotes } from './FayidAtmosphere'
+import {
+  applyFayidBuildingWallMaps,
+  disposeFayidBuildingWallMaps,
+  loadFayidBuildingWallMaps,
+} from './FayidBuildingWallTextures'
+import type { FayidBuildingWallMaps } from './FayidBuildingWallTextures'
 import { FayidGroundCover } from './FayidGroundCover'
 import {
   disposeScene01GroundMaps,
@@ -47,7 +53,7 @@ import {
   buildFayidRouteSurfaceGeometry,
   createFayidSurfaceMaterials,
   FAYID_SURFACE_STYLES,
-  getFayidDirtTextureRepeat,
+  getFayidSandTextureRepeat,
   type FayidSurfaceHeightAt,
   type FayidSurfaceKind,
 } from './FayidSurfaceMaterials'
@@ -218,13 +224,14 @@ function FlatSurface({ facility, color }: { facility: FayidFacility; color?: str
   )
 }
 
-function FacilityBlock({ facility, showCommsInterior, showAdminInterior, showWorkshopInterior, showHangarInterior, activeInteriorId, surfaceMaterials, surfaceDetails, showBaseGround, heightAt }: {
+function FacilityBlock({ facility, showCommsInterior, showAdminInterior, showWorkshopInterior, showHangarInterior, activeInteriorId, openDoorIds, surfaceMaterials, surfaceDetails, showBaseGround, heightAt }: {
   facility: FayidFacility
   showCommsInterior: boolean
   showAdminInterior: boolean
   showWorkshopInterior: boolean
   showHangarInterior: boolean
   activeInteriorId: FayidAccessibleBuildingId | null
+  openDoorIds?: ReadonlySet<string>
   surfaceMaterials: FayidSurfaceMaterials
   surfaceDetails: FayidSurfaceDetails
   showBaseGround: boolean
@@ -263,7 +270,14 @@ function FacilityBlock({ facility, showCommsInterior, showAdminInterior, showWor
   }
 
   if (facility.id === 'ADMIN-01') {
-    return <FayidAdminBuilding facility={facility} showInterior={showAdminInterior || activeInteriorId === 'ADMIN-01'} />
+    return (
+      <FayidAdminBuilding
+        facility={facility}
+        showInterior={showAdminInterior || activeInteriorId === 'ADMIN-01'}
+        southDoorOpen={openDoorIds?.has('ADMIN-01-SOUTH') ?? false}
+        northDoorOpen={openDoorIds?.has('ADMIN-01-NORTH') ?? false}
+      />
+    )
   }
 
   if (facility.id === 'BARRACK-01') {
@@ -271,7 +285,13 @@ function FacilityBlock({ facility, showCommsInterior, showAdminInterior, showWor
   }
 
   if (facility.id === 'COMMS-01') {
-    return <FayidCommsBuilding facility={facility} showInterior={showCommsInterior || activeInteriorId === 'COMMS-01'} />
+    return (
+      <FayidCommsBuilding
+        facility={facility}
+        showInterior={showCommsInterior || activeInteriorId === 'COMMS-01'}
+        doorOpen={openDoorIds?.has('COMMS-01-WEST') ?? false}
+      />
+    )
   }
 
   if (facility.id === 'CONTROL-01') {
@@ -279,11 +299,25 @@ function FacilityBlock({ facility, showCommsInterior, showAdminInterior, showWor
   }
 
   if (facility.id === 'HANGAR-01') {
-    return <FayidHangarBuilding facility={facility} showInterior={showHangarInterior || activeInteriorId === 'HANGAR-01'} />
+    return (
+      <FayidHangarBuilding
+        facility={facility}
+        showInterior={showHangarInterior || activeInteriorId === 'HANGAR-01'}
+        loadingDoorOpen={openDoorIds?.has('HANGAR-01-LOADING') ?? false}
+        personnelDoorOpen={openDoorIds?.has('HANGAR-01-PERSONNEL') ?? false}
+      />
+    )
   }
 
   if (facility.id === 'WORKSHOP-01') {
-    return <FayidWorkshopBuilding facility={facility} showInterior={showWorkshopInterior || activeInteriorId === 'WORKSHOP-01'} />
+    return (
+      <FayidWorkshopBuilding
+        facility={facility}
+        showInterior={showWorkshopInterior || activeInteriorId === 'WORKSHOP-01'}
+        serviceDoorOpen={openDoorIds?.has('WORKSHOP-01-SERVICE') ?? false}
+        personnelDoorOpen={openDoorIds?.has('WORKSHOP-01-PERSONNEL') ?? false}
+      />
+    )
   }
 
   if (facility.id === 'STORE-01') {
@@ -570,6 +604,7 @@ function Perimeter({ heightAt, originY }: { heightAt?: FayidSurfaceHeightAt; ori
 export function FayidAirBase({
   origin = defaultOrigin,
   activeInteriorId = null,
+  openDoorIds,
   showCommsInterior = false,
   showAdminInterior = false,
   showWorkshopInterior = false,
@@ -578,9 +613,11 @@ export function FayidAirBase({
   showPlanningHelpers = true,
   groundHeightAt,
   onNpcMetricsChange,
+  onWallTextureError,
 }: {
   origin?: FayidWorldOrigin
   activeInteriorId?: FayidAccessibleBuildingId | null
+  openDoorIds?: ReadonlySet<string>
   showCommsInterior?: boolean
   showAdminInterior?: boolean
   showWorkshopInterior?: boolean
@@ -589,8 +626,11 @@ export function FayidAirBase({
   showPlanningHelpers?: boolean
   groundHeightAt?: FayidSurfaceHeightAt
   onNpcMetricsChange?: (metrics: FayidNpcPerformanceMetrics) => void
+  onWallTextureError?: (message: string) => void
 }) {
   const textureAnisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy())
+  const airBaseRef = useRef<Group>(null)
+  const [wallMaps, setWallMaps] = useState<FayidBuildingWallMaps | null>(null)
   const originY = origin[1]
   const surfaceHeightAt = useMemo(
     () => groundHeightAt
@@ -625,6 +665,42 @@ export function FayidAirBase({
   }, [surfaceDetails, surfaceMaterials])
 
   useEffect(() => {
+    let active = true
+    let loadedMaps: FayidBuildingWallMaps | null = null
+    loadFayidBuildingWallMaps().then((maps) => {
+      if (!active) {
+        disposeFayidBuildingWallMaps(maps)
+        return
+      }
+      loadedMaps = maps
+      for (const texture of [maps.diffuse, maps.normal, maps.roughness]) {
+        texture.anisotropy = textureAnisotropy
+        texture.needsUpdate = true
+      }
+      setWallMaps(maps)
+    }).catch((reason: unknown) => {
+      if (!active) return
+      const message = reason instanceof Error ? reason.message : String(reason)
+      if (onWallTextureError) onWallTextureError(message)
+      else console.error('Unable to load Fayid exterior wall textures.', reason)
+    })
+    return () => {
+      active = false
+      if (loadedMaps) disposeFayidBuildingWallMaps(loadedMaps)
+    }
+  }, [onWallTextureError, textureAnisotropy])
+
+  useLayoutEffect(() => {
+    if (!wallMaps || !airBaseRef.current) return
+    const appliedCount = applyFayidBuildingWallMaps(airBaseRef.current, wallMaps)
+    if (appliedCount === 0) {
+      const message = 'No exterior plaster materials were found for the downloaded wall textures.'
+      if (onWallTextureError) onWallTextureError(message)
+      else console.error(message)
+    }
+  }, [onWallTextureError, wallMaps])
+
+  useEffect(() => {
     if (!showBaseGround) return
 
     let active = true
@@ -637,20 +713,20 @@ export function FayidAirBase({
 
       loadedMaps = maps
       const looseSand = surfaceMaterials['loose-sand']
-      const [repeatX, repeatY] = getFayidDirtTextureRepeat(
+      const [repeatX, repeatY] = getFayidSandTextureRepeat(
         FAYID_BASE_GROUND_SIZE[0],
         FAYID_BASE_GROUND_SIZE[1],
       )
-      for (const texture of [maps.diffuse, maps.normal, maps.roughness]) {
-        texture.repeat.set(repeatX, repeatY)
+      for (const texture of [maps.diffuse, maps.normal, maps.roughness, maps.macroDiffuse]) {
+        if (texture === maps.macroDiffuse) texture.repeat.set(1, 1)
+        else texture.repeat.set(repeatX, repeatY)
         texture.anisotropy = textureAnisotropy
       }
-      looseSand.vertexColors = true
-      // Warm linear gain lifts the dark source map without replacing or rescaling it.
-      looseSand.color.setRGB(2.6, 2.4, 1.9)
-      looseSand.map = maps.diffuse
+      looseSand.vertexColors = false
+      looseSand.color.set('#ffffff')
+      looseSand.map = maps.macroDiffuse
       looseSand.normalMap = maps.normal
-      looseSand.normalScale.set(0.45, 0.45)
+      looseSand.normalScale.set(0.35, 0.35)
       looseSand.roughnessMap = maps.roughness
       looseSand.needsUpdate = true
     }).catch((error: unknown) => {
@@ -681,7 +757,7 @@ export function FayidAirBase({
 
   return (
     <>
-    <group name="FAYID_AIR_BASE_GREYBOX" position={origin}>
+    <group ref={airBaseRef} name="FAYID_AIR_BASE_GREYBOX" position={origin}>
       <FayidDustMotes />
       {showBaseGround && (
         <>
@@ -812,6 +888,7 @@ export function FayidAirBase({
               showWorkshopInterior={showWorkshopInterior}
               showHangarInterior={showHangarInterior}
               activeInteriorId={activeInteriorId}
+              openDoorIds={openDoorIds}
               surfaceMaterials={surfaceMaterials}
               surfaceDetails={surfaceDetails}
               showBaseGround={showBaseGround}

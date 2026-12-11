@@ -25,7 +25,32 @@ Begin implementation in small vertical slices, without rebuilding or moving the 
 5. **Narrative and presentation (dialogue triggers implemented; verification pending):** opening, P3 conversation, complete optional Mahmoud and Fawzy exchanges, the P5 internal monologue, and the P6 return monologue are stored separately from presentation and played as RTL Arabic subtitles. Keep dramatized dialogue distinct from documented quotations; radio-operator ambience, aircraft, and period-specific uniforms/vehicles still require source review.
 6. **Verification and review:** test each slice, run type-check, lint, tests and build, and complete a browser walkthrough. Record sources, confidence, limitations and manual checks in a sprint report, then wait for user review before the next scene.
 
-Current slice: the graybox, basic player loop, opening sequence, P3 conversation, optional character exchanges, P5 monologue, and P6 return/ready transition are implemented in `src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01TheWait.tsx`, reachable at `#scene-01`. SC01 now loads a native-spacing Fayid-area DEM patch from the same regional archive as the world map; scene objects and player height follow the sampled surface. Browser QA confirmed terrain loading and the seated-to-walking transition. Earlier browser QA verified both P4 inspections, the P5/P6 dialogue flow, the final ready fade, and the post-fade movement lock. P5 now waits until both P4 props have been inspected. The last build and 46-test run passed before these latest dialogue/trigger edits; no build or test run has verified the current edits. Full-project lint also reports ESLint immutability errors on the controller's Three.js camera/canvas setup and a refs warning.
+Current slice: the graybox, basic player loop, opening sequence, P3 conversation, optional character exchanges, P5 monologue, and P6 return/ready transition are implemented in `src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01TheWait.tsx`, reachable at `#scene-01`. SC01 now loads a native-spacing Fayid-area DEM patch from the same regional archive as the world map; scene objects and player height follow the sampled surface. Earlier browser QA verified the scene interactions and mouse capture. The latest full check passed type-check, lint, 120 tests, and production build; two existing lint warnings and the large-bundle warning remain. A current visual browser walkthrough is pending because the preview task could not start and the previously open page showed a terrain-fetch failure.
+
+### Sprint 09 user-requested addendum — SC01 visuals and controls
+
+The user requested adding this work to Sprint 09 without replacing its historical-structures and fortification research:
+- Give SC01 building walls a natural, weathered masonry surface; use only reviewed, licensed texture maps and record the asset.
+- Use the user-provided Poly Haven Sand 01 PBR maps for fine sand detail, blended with the registered Dirt Aerial 03 diffuse map for broad variation. Keep runway, apron, and road surfaces separate.
+- Increase normal walking speed slightly and add sprint while holding `Shift`.
+- Use a sky-only HDRI for the visible sky and environment lighting; retain the warm haze and directional sun, and do not build procedural cloud puffs for SC01.
+- Replace click-drag camera look with click-to-capture mouse-look; `Escape` releases the pointer.
+
+These are artistic reconstruction and gameplay changes, not evidence about Fayid's 1967 or 1973 buildings, ground, weather, or sky. Use the existing Three.js/R3F/Drei dependencies; do not add packages or disturb the terrain geometry. The user-provided 2K Sand 01, Plaster Brick 01, and Qwantani Sunset Pure Sky files are placed under `public/assets`; record their Poly Haven CC0 sources before use. The HDRI is a sky/background and lighting source, not a ground material. Keep Sprint 09's unresolved historical research open and do not mark the sprint approved or complete based only on this addendum.
+
+#### Follow-up user visual feedback
+
+- Display the Dirt Aerial 03 diffuse image once across the SC01 terrain instead of repeating its color pattern. Keep Sand 01 normal/roughness maps as fine PBR detail; they may repeat at their source scale. The HDRI remains a sky/environment source only.
+- Remove the extra sand color multiplier and ground vertex-color tint from the main scene. No scene-wide color-grading pass was found; retain the physical HDRI, daylight, and atmosphere.
+- Keep accessible building roofs visible while interiors are shown. Near every configured accessible doorway, display an Arabic `E` prompt and let the player open or close that door; closed doors block passage.
+- The user confirmed that `jeep.glb` is Poly Pizza's [Humvee by madtrollstudio](https://poly.pizza/m/Ebryot9iKM), listed under CC BY 3.0; attribution is included in the scene details and asset register. SC01 now renders that same model around the seated player as well as on foot. The single low-poly mesh has limited cabin detail and no animated door, and it is not a period-verified vehicle.
+- Latest code verification passed, but the browser review is still pending; see `docs/reports/SPRINT_09_REPORT.md`.
+
+#### MP4 recording addendum
+
+- The user asked for game recordings to be saved as MP4. Because SC01 had no in-game recorder, add a browser screen-capture control that records the selected game tab/window, then downloads the actual MP4 produced by `MediaRecorder`.
+- Do not rename WebM data to `.mp4` or silently fall back to another format. If the browser lacks MP4 encoding or the user denies screen sharing, report the reason and do not create a file.
+- Include shared audio when the browser offers it and the user enables it. Keep this work in Sprint 09; historical research and visual approval remain open.
 
 ### Next scene steps
 1. Browser QA verified both P4 inspections, the P5/P6 dialogue flow, the final ready fade, and the post-fade movement lock. P5 now waits until both P4 props have been inspected. Build/tests and the operations-building boundary check remain outstanding.
@@ -50,7 +75,7 @@ Verified · Approximate reconstruction · Modern reference only. Never invent ex
 | 06 | World blockout and region/chunk architecture |
 | 07 | Terrain refinement and water systems |
 | 08 | Environment layout and natural assets |
-| 09 | Historical structures and fortification research |
+| 09 | Historical structures and fortification research; user-requested SC01 visual/control addendum |
 | 10 | 3D asset pipeline and first landmark |
 | 11 | Roads, paths and movement corridors |
 | 12 | Lighting, sky and visual atmosphere |
