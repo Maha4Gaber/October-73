@@ -1,7 +1,7 @@
 # Sprint 09 Report — Historical structures and fortification research
 
 ## Status
-تمامIn progress. The reference inventory and overview-map review have started, and a generic Blender blockout kit is available for inspection. No historically specific structure, dimensions or precise position has been approved. Actual hours were not recorded.
+Approved by the user on 2026-12-13 to proceed with Sprint 10 despite disclosed outstanding work. The reference inventory and overview-map review have started, and a generic Blender blockout kit is available for inspection. No historically specific structure, dimensions or precise position has been approved. Actual hours were not recorded.
 
 ## Initial reference review
 - The locally held SRC-001 campaign map `research/historical-maps/ArabIsraeli12a-01.jpg` was inspected on 2026-11-30. It is an operational overview, not a detailed view or survey of individual structures. Its artwork requires permission for reprinting; do not copy it into the game.
@@ -62,7 +62,7 @@ The user asked for a single non-repeating ground image, roofs inside accessible 
 
 The user confirmed that `public/assets/models/vehicles/jeep.glb` is Poly Pizza's [Humvee by madtrollstudio](https://poly.pizza/m/Ebryot9iKM), listed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Required attribution is present in the scene details and asset registers. SC01 now uses the linked model around the seated player as well as for the on-foot exterior; the single low-poly mesh has limited cabin detail and no animated door, and is not historically verified. The initial dark loading background was changed to match the warm scene fallback; the intentional end-of-story fade remains. Browser QA still needs review; report details are in [`../reports/SPRINT_09_REPORT.md`](../reports/SPRINT_09_REPORT.md).
 
-The fortification research and its unresolved historical questions above remain open; this addendum alone does not close or approve Sprint 09.
+The fortification research and its unresolved historical questions above remain open. The user subsequently approved Sprint 09 on 2026-12-13 while those questions remained open.
 
 ### MP4 recording follow-up
 

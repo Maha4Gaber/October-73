@@ -2,6 +2,7 @@
 
 | Sprint | Status | Scope / notes |
 |---|---|---|
-| 09 | IN_PROGRESS | Historical structure research and final user visual review remain open. Follow-up SC01 ground, roof, door, color-tint, loading-background, seated-Humvee, and MP4 screen-recording changes are implemented; recording still needs browser verification. The Humvee's CC BY 3.0 source is credited; its low-poly cabin detail and static doors still need visual review. |
+| 09 | APPROVED | User approval received on 2026-12-13 to proceed despite the previously disclosed open work. Historical research, visual review, vehicle cabin limitations and MP4 browser verification remain unresolved; approval does not imply these were completed. |
+| 10 | READY_FOR_REVIEW | A fictional earth-bank module exercises Blender-to-GLB export and an isolated game review; it is not a historical landmark. Blender/game preview and tests are recorded in the report. Asset redistribution is blocked pending a licence decision; user approval remains required. |
 
-Sprint 09 is not approved or complete. Do not start another sprint until this one has been reviewed and the user has explicitly approved it.
+Do not start Sprint 11 until Sprint 10 has been reviewed and explicitly approved by the user.

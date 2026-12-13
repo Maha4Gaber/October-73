@@ -52,6 +52,10 @@ These are artistic reconstruction and gameplay changes, not evidence about Fayid
 - Do not rename WebM data to `.mp4` or silently fall back to another format. If the browser lacks MP4 encoding or the user denies screen sharing, report the reason and do not create a file.
 - Include shared audio when the browser offers it and the user enables it. Keep this work in Sprint 09; historical research and visual approval remain open.
 
+### Sprint 10 — asset pipeline review
+
+The user approved Sprint 09 with its disclosed outstanding work and requested Sprint 10. The first pipeline example is an isolated, fictional earth-bank module, not a historically verified landmark or map placement. A separate working Blender file, UVs, PBR material and GLB were created from the existing project-created illustrative blockout. The `#asset-pipeline` route provides a loader/error/cleanup review. The asset's explicit redistribution licence remains unassigned; do not redistribute it until rights are established. See `docs/reports/SPRINT_10_REPORT.md` for checks, limitations and review instructions. Sprint 10 is not approved.
+
 ### Next scene steps
 1. Browser QA verified both P4 inspections, the P5/P6 dialogue flow, the final ready fade, and the post-fade movement lock. P5 now waits until both P4 props have been inspected. Build/tests and the operations-building boundary check remain outstanding.
 2. Add the distant radio operator and quiet ambient lines/audio without inventing operational orders; then complete remaining character movement and environment blockout.

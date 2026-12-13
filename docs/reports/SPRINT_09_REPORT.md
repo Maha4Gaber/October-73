@@ -3,7 +3,7 @@
 ## Sprint identifier and objective
 - **Sprint:** 09 — Historical structures and fortification research.
 - **Addendum objective:** Integrate the user-provided natural surface textures and sky HDRI into Scene 01, retain the requested walk/sprint and mouse-look behavior, address the latest ground, roof, door, and color feedback, and remove the dark startup flash.
-- **Final status:** `IN_PROGRESS`. Historical research and user visual review remain open. The Poly Pizza vehicle source/license is verified, but the model has no cabin interior. This report does not mark the sprint approved or complete.
+- **Final status:** `APPROVED` by the user on 2026-12-13 to proceed to Sprint 10 after disclosure of open work. Approval does not mean the outstanding historical research, visual review, vehicle-cabin limitations or MP4 browser verification were completed.
 
 ## Tasks completed
 - Added the SC01 visual/control addendum to the user-selected game roadmap, `docs/MASTER_PLAN.md`, without replacing Sprint 09's historical research.
@@ -18,12 +18,12 @@
 - Added Arabic `E` prompts and per-door open/close state for accessible entrances. Closed doors block movement; opening the door permits passage. Hangar sliding doors and workshop service doors visibly move aside.
 - Added focused coverage for door identification/collision and single-pass ground texture sampling.
 - Changed the initial document and scene loading fallback from dark navy to the warm HDRI placeholder, with dark loading text for contrast. The end-of-story fade remains a separate intentional narrative transition.
-- Verified the user-provided vehicle link as Poly Pizza's “Humvee” by madtrollstudio, listed under CC BY 3.0. Added creator/source/license attribution to the in-scene details and asset registers; the model remains exterior-only because it has no separate cabin.
+- Verified the user-provided vehicle link as Poly Pizza's “Humvee” by madtrollstudio, listed under CC BY 3.0. Added creator/source/license attribution to the in-scene details and asset registers. The same model appears around the seated player and on foot; its cabin detail is limited and its doors do not open.
 
 ## Tasks incomplete
 - Sprint 09 historical structure research is still open; unresolved evidence, source provenance, and historical placement questions remain listed in `docs/sprint-reports/SPRINT-09.md`.
 - The current browser visual review is pending. The configured preview task could not start because no terminal was available; the previously open `localhost:5173` page showed a terrain-fetch error. No screenshot was saved.
-- Replacing the provisional seated cockpit with the linked model remains blocked: `jeep.glb` is a combined exterior with no separate cabin or opening door. Its CC BY 3.0 source and attribution are recorded, but it is not a period-verified vehicle. A suitable interior model is still required.
+- The linked model is used around the seated player, but its single low-poly mesh has limited cabin detail and no opening door. Its CC BY 3.0 source and attribution are recorded, but it is not a period-verified vehicle. The seated view still needs visual review.
 - The single-pass ground image uses Dirt Aerial 03 beyond its published 25 m tiling scale; close-up sharpness and composition need visual review.
 - The source Plaster Brick 01 texture contains damp/moss weathering; confirm the close-up visual result suits the intended dry reference.
 - The selected HDRI is a `Pure Sky` file with no distinct cloud formations. If visible clouds are essential to match the reference, use a cloud-bearing HDRI rather than fabricating procedural clouds.
@@ -90,7 +90,7 @@
 - **Poly Haven Dirt Aerial 03** — CC0; existing registered maps retained; diffuse map is used once across the SC01 ground. This broad mapping does not use its published 25 m tile scale.
 - **Poly Haven Plaster Brick 01** — CC0; user-provided files are under `public/assets/textures/scene01/`; used only on tagged exterior plaster/masonry walls.
 - **Poly Haven Qwantani Sunset Pure Sky** — CC0; user-provided HDRI is under `public/assets/hdri/scene01/`; used for sky/background and environment lighting.
-- **Poly Pizza Humvee** — `public/assets/models/vehicles/jeep.glb`; user-confirmed source, by madtrollstudio, CC BY 3.0. Creator, source, and license are linked in the scene details. Its exterior is used on foot; it has no distinct cabin, so the seated cockpit remains provisional. Its model identity and historical fit are not verified for the 1967 scene.
+- **Poly Pizza Humvee** — `public/assets/models/vehicles/jeep.glb`; user-confirmed source, by madtrollstudio, CC BY 3.0. Creator, source, and license are linked in the scene details. The model is used on foot and around the seated player; cabin detail is limited and the door does not open. Its historical fit is not verified for the 1967 scene.
 - All are artistic reconstruction, not evidence for Fayid's historical surfaces, buildings, weather, or time of day. The asset register records sources and license links. User-provided originals are preserved.
 
 ## Known limitations, errors, and warnings
@@ -112,7 +112,7 @@
 3. قرب كل باب، ظهور رسالة عربية توضّح أن `E` يفتح أو يغلق الباب؛ اختبري أن الباب المغلق يمنع المرور والمفتوح يسمح به.
 4. أن الرمل لا يحمل تلوينًا إضافيًا، مع بقاء الإضاءة والسماء والضباب الطبيعيين.
 5. أن خلفية التحميل لم تعد تُظهر وميضًا داكنًا قبل ظهور المشهد.
-6. أن منظور السيارة يعرض قمرة مؤقتة؛ موديل Humvee المرتبط بالخارج لا يحتوي على قمرة داخلية.
+6. أن منظور الجلوس يعرض موديل Humvee نفسه حول اللاعب، مع ملاحظة أن تفاصيل القمرة محدودة والباب لا يفتح.
 
 ## Final status
-**`IN_PROGRESS`** — البحث التاريخي والمراجعة البصرية ما زالا مفتوحين. مصدر وترخيص موديل Humvee موثقان، لكن استبدال القمرة ينتظر نموذجًا داخليًا مناسبًا. لا تبدأ Sprint آخر.
+**`APPROVED`** — وافقت المستخدمة على الانتقال إلى Sprint 10 بتاريخ 2026-12-13 بعد توضيح الأعمال المفتوحة. يظل البحث التاريخي والتحقق البصري واختبار تسجيل MP4 دون اكتمال؛ والموديل المستخدم لا يقدم قمرة داخلية مفصلة.

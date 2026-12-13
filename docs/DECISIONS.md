@@ -29,3 +29,13 @@
 - Use only browser-supported MP4 MIME types; never rename WebM data or silently use a different format. Surface screen-share denial, unsupported capture, and recording failures.
 - Request shared audio where supported; the user must enable tab/window audio in the browser's share dialog when available. No dependencies or server-side conversion are needed.
 - Keep this as a Sprint 09 follow-up; it does not close historical research or visual review.
+
+## Sprint 09 approval
+
+- On 2026-12-13 the user explicitly approved Sprint 09 and requested Sprint 10 after being informed that historical research, visual review, and MP4 browser verification remained open. These items remain unresolved and approval does not constitute historical or technical validation.
+- The user confirmed that `docs/sprint-reports/SPRINT-09.md` accurately describes the seated vehicle: the same Humvee model is rendered around the player, with limited cabin detail. The older `docs/reports/SPRINT_09_REPORT.md` exterior-only description was corrected; visual review and historical limitations remain.
+
+## Sprint 10 pipeline example
+
+- The game roadmap permits a generic prop when historical landmark geometry is unverified. Use a separate working copy of the previously reviewed fictional earth-bank blockout for an isolated Blender/GLB pipeline review; do not place it on the map or describe it as a 1973 structure.
+- The project-created source has no assigned redistribution licence. Local technical review is permitted, but external redistribution is blocked until rights are decided and recorded.

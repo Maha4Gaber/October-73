@@ -1,6 +1,7 @@
-import { Box3, Material, Mesh, Texture, Vector3 } from 'three'
+import { Box3, Mesh, Vector3 } from 'three'
 import type { Object3D } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { disposeGlbAsset } from '../../../../../world/assets/glbAsset'
 
 export type Scene01VehicleModel = {
   scene: Object3D
@@ -34,24 +35,7 @@ export async function loadScene01VehicleModel(): Promise<Scene01VehicleModel> {
   }
 }
 
-export function disposeScene01VehicleModel(scene: Object3D) {
-  const geometries = new Set<Mesh['geometry']>()
-  const materials = new Set<Material>()
-  const textures = new Set<Texture>()
-  scene.traverse((object) => {
-    if (!(object instanceof Mesh)) return
-    geometries.add(object.geometry)
-    for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
-      materials.add(material)
-      for (const value of Object.values(material)) {
-        if (value instanceof Texture) textures.add(value)
-      }
-    }
-  })
-  geometries.forEach((geometry) => geometry.dispose())
-  materials.forEach((material) => material.dispose())
-  textures.forEach((texture) => texture.dispose())
-}
+export const disposeScene01VehicleModel = disposeGlbAsset
 
 export function Scene01VehicleExterior({ model }: { model: Scene01VehicleModel }) {
   return (
