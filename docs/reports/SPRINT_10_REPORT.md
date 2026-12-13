@@ -1,7 +1,7 @@
 # Sprint 10 Report — 3D asset pipeline and first landmark
 
 ## Objective and status
-- **Sprint:** 10, game roadmap. **Status:** `READY_FOR_REVIEW`, not approved.
+- **Sprint:** 10, game roadmap. **Status:** `APPROVED` by the user on 2026-12-13.
 - **Objective:** Establish a repeatable Blender-to-game asset pipeline with one representative asset.
 - **Actual hours:** not recorded.
 - The user confirmed that the Sprint 09 description of the same Humvee around the seated player is correct; the conflicting older report was updated. Cabin detail remains limited.
@@ -15,7 +15,7 @@
 | Export and re-import | Passed | GLB re-imported in a clean Blender scene; checks below. |
 | Reusable loader | Done | GLB loader with bounds validation, error propagation, and shared geometry/material/texture disposal; isolated review route. |
 | Asset registry and previews | Done | `docs/ASSET_REGISTER.md`; Blender and game screenshots below. |
-| User visual review | Pending | Compare previews; approval is required before Sprint 11. |
+| User approval | Received | Explicitly approved on 2026-12-13; no specific visual observations were supplied. |
 | Redistribution licence | Blocked | Project-created asset; explicit redistribution licence not assigned. Local review only. |
 
 ## Source, asset and export checklist
@@ -50,4 +50,4 @@
 ## Known limitations and final status
 - This is a simple six-face illustrative blockout, not a realistic finished landmark or evidence of any 1973 location. Its corners are flat; there is no baked texture, LOD, gameplay collision, map placement or performance benchmark.
 - Sprint 09 historical research, SC01 visual review and MP4 recording verification remain open despite the approval to proceed.
-- **`READY_FOR_REVIEW`** — wait for explicit user approval; do not start Sprint 11.
+- **`APPROVED`** — user approval recorded on 2026-12-13. The redistribution restriction and other limitations above remain. Do not start Sprint 11 without an explicit request.
