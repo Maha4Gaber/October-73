@@ -21,7 +21,7 @@ import {
   FAYID_PERIMETER_BOUNDS,
   FAYID_PLANNING_BOUNDS,
   FAYID_ROUTES,
-  FAYID_TAXIWAY_POINTS,
+  FAYID_TAXIWAY_ROUTE,
   FAYID_ZONES,
 } from './FayidMasterplan'
 import {
@@ -61,13 +61,6 @@ import {
 export type FayidWorldOrigin = readonly [x: number, y: number, z: number]
 
 const defaultOrigin: FayidWorldOrigin = [0, 0, 0]
-const taxiwayRoute: FayidRoute = {
-  id: 'TAXI-01',
-  name: 'Taxiway',
-  category: 'taxiway',
-  width: 18,
-  points: FAYID_TAXIWAY_POINTS,
-}
 
 function facilitySurfaceY(id: string): number {
   const facility = FAYID_FACILITIES.find((candidate) => candidate.id === id)
@@ -868,7 +861,7 @@ export function FayidAirBase({
             heightAt={surfaceHeightAt}
           />
         ))}
-      <RouteSurface route={taxiwayRoute} materials={surfaceMaterials} heightAt={surfaceHeightAt} />
+      <RouteSurface route={FAYID_TAXIWAY_ROUTE} materials={surfaceMaterials} heightAt={surfaceHeightAt} />
       <ServiceSurfacePads
         materials={surfaceMaterials}
         details={surfaceDetails}

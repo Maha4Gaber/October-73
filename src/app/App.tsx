@@ -5,6 +5,7 @@ import { Scene01TheWait } from '../game/chapters/chapter01/scenes/scene01-the-wa
 import { FayidGreyboxPreview } from '../world/fayid/FayidGreyboxPreview'
 import { TerrainPrototype } from '../world/TerrainPrototype'
 import { AssetPipelinePreview } from '../world/assets/AssetPipelinePreview'
+import { FayidRouteReview } from '../world/fayid/FayidRouteReview'
 
 // Environment smoke test only: confirms React + R3F + Drei render. Not part of the game world.
 export function App() {
@@ -19,6 +20,7 @@ export function App() {
   if (hash === '#scene-01') return <Scene01TheWait />
   if (hash === '#fayid-greybox') return <FayidGreyboxPreview />
   if (hash === '#asset-pipeline') return <AssetPipelinePreview />
+  if (hash === '#fayid-routes') return <FayidRouteReview />
 
   return (
     <>
@@ -34,6 +36,9 @@ export function App() {
         </a>
         <a href="#asset-pipeline" style={{ color: 'white', background: '#132037', padding: 10 }}>
           Asset pipeline review
+        </a>
+        <a href="#fayid-routes" style={{ color: 'white', background: '#132037', padding: 10 }}>
+          Fayid route review
         </a>
       </nav>
       <Canvas camera={{ position: [6, 5, 8], fov: 50 }}>

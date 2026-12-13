@@ -273,6 +273,14 @@ export const FAYID_TAXIWAY_POINTS: readonly FayidPoint[] = [
   [140, -70],
 ]
 
+export const FAYID_TAXIWAY_ROUTE: FayidRoute = {
+  id: 'TAXI-01',
+  name: 'Taxiway',
+  category: 'taxiway',
+  width: 18,
+  points: FAYID_TAXIWAY_POINTS,
+}
+
 export const FAYID_ADMIN_PLAZA_SURFACE_SECTIONS = [
   { id: 'NORTH-WEST', center: [27.3, 113.25], size: [94.6, 21.5] },
   { id: 'NORTH-EAST', center: [77.3, 111.45], size: [5.4, 17.9] },

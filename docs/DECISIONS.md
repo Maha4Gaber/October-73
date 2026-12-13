@@ -39,3 +39,8 @@
 
 - The game roadmap permits a generic prop when historical landmark geometry is unverified. Use a separate working copy of the previously reviewed fictional earth-bank blockout for an isolated Blender/GLB pipeline review; do not place it on the map or describe it as a 1973 structure.
 - The project-created source has no assigned redistribution licence. Local technical review is permitted, but external redistribution is blocked until rights are decided and recorded.
+
+## Sprint 11 route provenance
+
+- Review the existing project-authored Fayid layout as fictional, with source ID `SC01-FICTIONAL-PLAN`. Its local metre coordinates are not surveyed historical positions, and its JSON export is not a georeferenced GIS layer.
+- Do not trace historical roads from the operational overview or the coarse Landsat imagery. Historical digitization and alignment remain blocked until an appropriate dated source and its rights and registration are verified.

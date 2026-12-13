@@ -56,6 +56,10 @@ These are artistic reconstruction and gameplay changes, not evidence about Fayid
 
 The user approved Sprint 09 with its disclosed outstanding work and requested Sprint 10. The first pipeline example is an isolated, fictional earth-bank module, not a historically verified landmark or map placement. A separate working Blender file, UVs, PBR material and GLB were created from the existing project-created illustrative blockout. The `#asset-pipeline` route provides a loader/error/cleanup review. The asset's explicit redistribution licence remains unassigned; do not redistribute it until rights are established. See `docs/reports/SPRINT_10_REPORT.md` for checks and limitations. The user approved Sprint 10 on 2026-12-13; approval does not resolve the redistribution restriction.
 
+### Sprint 11 — road and path review
+
+The user requested Sprint 11 after approving Sprint 10. `#fayid-routes` reviews the existing fictional SC01 routes and taxiway, with local centre lines, widths, a source identifier and a downloadable local-coordinate JSON. It is not a historical or GIS-derived road network. The existing operational-map overlay lacks validated alignment and is too general for precise roads; the 1973 Landsat imagery cannot resolve camp-scale roads. Historical road sourcing, QGIS digitization, georeferencing and comparison with the source remain blocked. See `docs/reports/SPRINT_11_REPORT.md`; do not treat the sprint as approved or start Sprint 12.
+
 ### Next scene steps
 1. Browser QA verified both P4 inspections, the P5/P6 dialogue flow, the final ready fade, and the post-fade movement lock. P5 now waits until both P4 props have been inspected. Build/tests and the operations-building boundary check remain outstanding.
 2. Add the distant radio operator and quiet ambient lines/audio without inventing operational orders; then complete remaining character movement and environment blockout.
