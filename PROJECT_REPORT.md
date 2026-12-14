@@ -1,140 +1,434 @@
-# PROJECT_REPORT
-
-## 1. Executive summary
-
-**October 73** is a browser-based historical-education project about the October 1973 War from an Egyptian perspective. Its current playable slice, **SC01 — The Wait**, is a fictionalized first-person scene set on **5 June 1967**, near Fayid. The earlier date is specific to this scene, not a change to the overall project period.
-
-The current entry point opens the approved **alternative fictional airbase layout** directly. The player begins inside a parked vehicle, visits administration, inspects a radio, reaches an observation point, and returns to the vehicle.
-
-**Maturity:** playable prototype, not a historically verified reconstruction or release-ready game. Sprint 11 remains **BLOCKED** pending suitable historical sources and GIS comparison.
-
-### Scope and confidence of this report
-
-This report is based on the current entry point, scene and navigation code, selected asset pipelines, configuration, project documentation, file inventories, and tests run for this review. It is **not a complete inspection of every source line, PDF, binary asset, or scene mesh**. In particular, visual appearance and the full gameplay route were not independently reviewed in a browser during this analysis. Do not treat this document as a substitute for inspecting the remaining assets and code where production decisions require it.
-
-No project files were intentionally modified. Git reported a clean tracked working tree; ignored local files are not included in that conclusion.
-
----
-
-## 2. Source-of-truth and documentation discrepancies
-
-The user approved using current code and newer dated decisions/reports while documenting discrepancies.
-
-| Topic              | Discrepancy                                                                                                                                        | Current interpretation                                                      |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Sprint progress    | `README.md` says Sprint 02 is in progress. `Sprint 02 report` records approval to proceed with georeferencing deferred.                            | README status is stale.                                                     |
-| Current scene      | `ARCHITECTURE.md` describes earlier entry screens. `App.tsx` directly mounts the alternative scene.                                                | Current code and the 2026-12-14 decision govern the active entry.           |
-| Old routes         | Earlier sections of `Sprint 11 report` describe separate hash routes. Its later follow-up says they no longer route to review pages.               | Existing hash URLs now load the same active scene.                          |
-| Character roadmap  | `SOLDIER_CHARACTER_MASTER_PLAN.md` defines a separate 14-sprint reusable character pipeline. `Game master plan` describes a separate game roadmap. | They are different workstreams; their sprint numbers must not be conflated. |
-| Required brief     | `docs\PROJECT_BRIEF.md` is absent.                                                                                                                 | Its contents cannot be inferred.                                            |
-| Asset descriptions | Some older asset-register descriptions describe prior scene versions.                                                                              | Verify actual use in code and newer decisions before acting.                |
-
----
-
-## 3. Tech stack and environment
-
-### Runtime
-
-| Technology        | Pinned version | Purpose                                    |
-| ----------------- | -------------: | ------------------------------------------ |
-| React / React DOM |         19.3.1 | UI and application state                   |
-| Three.js          |        0.187.0 | 3D rendering and geometry                  |
-| React Three Fiber |          9.8.2 | React integration with Three.js            |
-| Drei              |         10.7.9 | Three/R3F helpers                          |
-| TypeScript        |          6.0.3 | Application language and static checking   |
-| Vite              |          8.3.8 | Development server and production bundling |
-| Node.js           |    `>=22.12.0` | Build/tooling runtime                      |
-
-Exact direct dependencies are in `package.json`; resolved dependency metadata is in `package-lock.json`.
-
-### Development dependencies
-
-| Package                     | Version |
-| --------------------------- | ------: |
-| `@eslint/js`                |  10.0.1 |
-| `@types/react`              |  19.3.0 |
-| `@types/react-dom`          |  19.3.0 |
-| `@types/three`              | 0.187.0 |
-| `@vitejs/plugin-react`      |   6.3.0 |
-| ESLint                      | 10.15.0 |
-| `eslint-plugin-react-hooks` |   7.1.1 |
-| `globals`                   | 17.14.0 |
-| `typescript-eslint`         |  8.73.0 |
-| Vitest                      |   5.1.1 |
-
-### Other tools and services
-
-- **QGIS/GDAL:** offline geographic data preparation. Historical documentation records QGIS 3.44.15 and GDAL 3.13.3; current installations were not independently checked.
-- **Blender:** offline asset conversion and preview scripts. A report records Blender 5.3 for a tree re-import; current installation was not independently checked.
-- **Python:** used by Blender and GIS scripts. No Python dependency manifest was identified in the inspected root configuration. Scripts use combinations of `bpy`, `bmesh`, GDAL/OGR, NumPy and Shapely; they require their respective tool environments, not necessarily system Python.
-- **Browser APIs:** WebGL, Pointer Lock, Web Audio, `getDisplayMedia`, `MediaRecorder`, fetch and HTTP byte ranges.
-- **Backend/database:** none identified. There is no account, multiplayer, backend or database implementation in the inspected application.
-- **Containers:** no Docker/Compose configuration was identified in the inspected project inventory.
-- External links in scene metadata are attribution/reference links, not observed runtime data APIs.
-
----
-
-## 4. Architecture and repository layout
-
-### Architectural style
-
-A **client-side, component-based React application** with declarative Three.js rendering through React Three Fiber. The active scene combines:
-
-1. Data-driven local facility, road and story-position definitions.
-2. Procedurally generated and imported visual assets.
-3. React state for narrative and interaction progress.
-4. Per-frame camera, collision and visual updates.
-5. Static local assets served by Vite or a compatible web server.
-
-It is not an MVC application or microservice system. Some directories are placeholders for future separation; the active scene still contains substantial orchestration in one component.
-
-### Top-level tree
-
-```text
-october-73/
-├── src/                 Application and 3D source
-├── public/              Runtime-served assets and source archives
-├── research/            GIS, imagery, source assets and research
-├── scripts/             Blender and geospatial export scripts
-├── tests/               Vitest tests
-├── docs/                Plans, decisions, reports and historical records
-├── dist/                Existing generated build output; Git-ignored
-├── node_modules/        Installed packages; Git-ignored
-├── .github/             Repository Copilot instructions
-├── .vscode/             Local VS Code configuration; mostly Git-ignored
-├── package.json         Dependencies and commands
-├── package-lock.json    Resolved npm dependency tree
-├── index.html           HTML host and full-window root
-├── vite.config.ts       React plugin and Vitest configuration
-├── tsconfig.json        Strict TypeScript configuration
-├── eslint.config.js     ESLint flat configuration
-├── .gitignore           Exclusions for generated, raw and private data
-├── .gitattributes       Binary handling and video Git LFS rules
+دليل مشروع مصنع الشخصيات ثلاثية الأبعاد
+SALAH EL-DIN: THE UNTOLD GENERATION | Character Production Pipeline
+الإصدار: 1.0 — تاريخ الإعداد: 14 ديسمبر 2026
+النطاق: شخصيات تاريخية من 1948 إلى 2011 — إنتاج Hybrid — Optimized Realism
+1. ملخص المشروع
+نحن نبني خط إنتاج قابلًا للتكرار لشخصيات لعبة تاريخية تعمل على الويب باستخدام Three.js / React Three Fiber. الهدف ليس إنتاج مجسمات جميلة للعرض فقط، بل إنتاج أصول ثلاثية الأبعاد قابلة للاستيراد والتشغيل والتحريك داخل اللعبة.
+الفئات المعتمدة
+القوات المصرية: جنود، ضباط، قيادات، وأدوار متخصصة.
+القوات الإسرائيلية: خصوم بحسب الحقبة والأحداث التاريخية الموثقة.
+القوات البريطانية: عند ظهورها تاريخيًا في نطاق القصة.
+المدنيون: رجال ونساء وأطفال وفئات اجتماعية ومهنية متنوعة.
+لا نضيف قوات أو تشكيلات أخرى إلا عندما تتطلبها أحداث اللعبة وتوجد مراجع موثوقة لها.
+القرارات الفنية الثابتة
+الواقعية: Optimized Realism؛ تفاصيل مقنعة بصريًا مع ميزانية أداء مناسبة للعبة.
+الإنتاج: Hybrid؛ أجسام أساسية مشتركة عند صلاحيتها، مع ملابس ومعدات ورؤوس/ملامح مستقلة عند الحاجة.
+المحرك: Three.js / React Three Fiber؛ التسليم الأساسي GLB/glTF.
+Blender: محطة التنظيف والفحص والتجهيز والتصدير.
+Meshy AI: مولّد مساعد للمجسمات، وليس مصدرًا للحقيقة التاريخية أو ضمانًا لجاهزية اللعبة.
+GitHub Copilot: مساعد لكتابة سكربتات Blender Python، وتنظيم الملفات، والفحوصات الآلية. لا يُسمح له باعتماد جودة فنية أو تاريخية من تلقاء نفسه.
+الميزانية المستهدفة للأداة المدفوعة: 20–30 دولارًا شهريًا كحد أقصى، ولا نشتري اشتراكًا قبل اختبار سير العمل بالخطة المجانية.
+قاعدة تاريخية لا تقبل التفاوض
+لا نغيّر لون زي حقبة واحدة لنمثّل به حقبًا أخرى. لكل فترة ملف مراجع ومواصفات منفصل. أي تفصيلة غير مؤكدة تُوسم بوضوح: Verified / Probable / Unverified، ولا تُعرض كحقيقة.
+2. دور كل أداة
+الأداة
+دورها
+ما لا نعتمد عليها فيه
+ChatGPT / البحث التاريخي
+بناء ملف مواصفات موثق، تلخيص المراجع، صياغة البرومبتات، مراجعة القرارات
+اختراع تفاصيل الزي أو الشارات
+Meshy AI
+تحويل صورة مرجعية إلى مجسم أولي، خامات، Remesh، ومحاولة Rig عند توفرها
+الدقة التاريخية النهائية، topology مثالي، أو Rig مضمون
+Blender
+فحص Mesh/UV/Materials، تنظيف المجسم، ضبط المقاسات والمحاور، Rig/weights عند الحاجة، التصدير
+لا يُفترض أن التنظيف آلي بالكامل
+GitHub Copilot
+كتابة سكربتات Python محددة داخل Blender، إنشاء تقارير QC، تنظيم الملفات
+الحكم الفني، التوثيق التاريخي، أو حذف/تعديل أصول دون موافقة
+Three.js / R3F
+اختبار GLB في بيئة اللعبة، المواد، المقاس، الأداء، والتحريك
+لا يُستخدم كبديل عن فحص Blender
+مهم: لا ترسلي إلى Copilot كلمات مرور أو مفاتيح API أو ملفات شخصية. ولا تسمحي له بتشغيل أوامر حذف شاملة أو استبدال ملفات نهائية دون موافقة صريحة.
+3. هيكل المشروع
+أنشئي مجلدًا رئيسيًا باسم SalahEldin_CharacterFactory، ثم استخدمي الهيكل التالي:
+SalahEldin_CharacterFactory/
+├── PROJECT_BRIEF.md
+├── PROMPT_LIBRARY_AR.md
 ├── README.md
-├── SOLDIER_CHARACTER_MASTER_PLAN.md
-├── Master_Plan.pdf
-└── SC01_The_Wait_Copilot_Brief.pdf
-```
+├── project_config/
+│   ├── project_settings.json
+│   ├── character_schema.json
+│   └── naming_rules.md
+├── research/
+│   ├── source_register.csv
+│   ├── historical_periods/
+│   │   ├── 1948/
+│   │   ├── 1952_1956/
+│   │   ├── 1956/
+│   │   ├── 1967/
+│   │   ├── 1973/
+│   │   ├── 1979_1989/
+│   │   └── 1990_2011/
+│   └── approved_reference_sheets/
+├── characters/
+│   ├── base_bodies/
+│   ├── egyptian/
+│   ├── israeli/
+│   ├── british/
+│   └── civilians/
+├── blender/
+│   ├── scripts/
+│   ├── templates/
+│   ├── working/
+│   └── reports/
+├── meshy/
+│   ├── input_images/
+│   ├── generations/
+│   ├── approved/
+│   └── prompt_logs/
+├── exports/
+│   ├── glb/
+│   ├── fbx/
+│   └── textures/
+├── game_tests/
+│   ├── viewer/
+│   ├── screenshots/
+│   └── reports/
+└── archive/
+قواعد التسمية
+استخدمي أسماء إنجليزية ثابتة لتفادي مشاكل المسارات: [NATION]_[PERIOD]_[ROLE]_[RANK]_[VARIANT]_[VERSION]
+مثال توضيحي غير تاريخي:
+EGY_1948_INFANTRY_PRIVATE_FIELD_A01_v001
+لا تستخدمي اسم FINAL إلا بعد الاعتماد. احتفظي بالإصدارات السابقة بدل الكتابة فوقها.
+4. بطاقة المواصفات التاريخية لكل شخصية
+قبل توليد أي شخصية، يجب أن توجد بطاقة مواصفات. لا تبدأ Meshy من جملة عامة مثل "جندي مصري قديم".
+asset_id: EGY_1948_INFANTRY_PRIVATE_FIELD_A01
+period: 1948
+nation_or_force: Egyptian
+role: Infantry
+rank: Private
+uniform_reference_status: Verified / Probable / Unverified
+headgear_status: Verified / Probable / Unverified
+footwear_status: Verified / Probable / Unverified
+webbing_and_equipment_status: Verified / Probable / Unverified
+insignia_status: Verified / Probable / Unverified
+body_type: Average adult male
+pose: A-pose
+visual_style: Optimized realistic historical game character
+target_engine: Three.js / React Three Fiber
+target_format: GLB
+reference_ids: [REF-1948-001, REF-1948-002]
+unknowns_and_assumptions: []
+approval: Not approved
+سجل المراجع
+لكل صورة أو وثيقة:
+Reference ID.
+اسم الصورة/الوثيقة.
+الجهة أو المصور/الأرشيف إن كان معروفًا.
+الرابط أو بيانات الكتاب/الأرشيف.
+التاريخ الذي يظهر في المصدر، وليس تاريخ رفع الصورة فقط.
+ما الذي تثبته الصورة تحديدًا.
+ما الذي لا يمكن استنتاجه منها.
+مستوى الثقة: Verified / Probable / Unverified.
+ملاحظات حقوق الاستخدام والترخيص.
+لا يكفي أن تكون الصورة من نفس الدولة؛ يجب أن تتوافق مع السنة أو الحدث أو الوحدة قدر الإمكان. صورة إعادة تمثيل حديثة ليست مرجعًا تاريخيًا أوليًا.
+5. مراحل المشروع وخطة التنفيذ
+Phase 0 — تأسيس بيئة العمل
+الهدف: تجهيز الأدوات والمجلدات قبل توليد أي شخصية.
+أنشئي المجلد الرئيسي والهيكل السابق.
+ثبتي Blender بإصدار مستقر، وVS Code، وGitHub Copilot.
+افتحي مجلد المشروع في VS Code.
+أنشئي ملف PROJECT_BRIEF.md من القسم 1 إلى 10 من هذا الدليل.
+لا تثبتي إضافات Blender مجهولة المصدر.
+شغّلي Blender مرة واحدة وتحققي من إصدار Python المدمج.
+أنشئي نسخة احتياطية أو Git repository قبل أي أتمتة.
+لا تشتركي في Meshy الآن؛ ابدئي بالخطة المجانية لاختبار جودة المدخلات والتصدير.
+مخرج المرحلة: مجلد منظم، الأدوات تفتح، وملف المشروع ظاهر في VS Code.
+بوابة الاعتماد: لا توجد أخطاء في المسارات أو فتح Blender، ويمكن حفظ ملف .blend.
+برومبت Copilot — Phase 0
+You are the technical pipeline assistant for a historical 3D game character factory.
+Read PROJECT_BRIEF.md and PROMPT_LIBRARY_AR.md before doing anything.
 
-### Source directories
+Task:
+1. Inspect the current workspace structure.
+2. Propose the missing folders and documentation files required by the brief.
+3. Do not delete, rename, overwrite, or move existing files.
+4. Create only missing folders and starter text/config files.
+5. Use relative paths and Windows-compatible paths.
+6. Add comments explaining every generated configuration field.
+7. Before executing any command, show me the exact command and explain its effect.
+8. Return a report listing created items, skipped items, and unresolved questions.
 
-- `src/app/` — application shell; `App.tsx` renders `Scene01TheWait` with `alternative` enabled.
-- `src/game/` — chapter/scene orchestration, dialogue, player controller, terrain integration and recording.
-- `src/world/` — geographic terrain, tiling, water, camera prototypes, Fayid structures, atmosphere and navigation.
-- `src/maps/` — includes a fictional local-route JSON snapshot, not the live route source.
-- `src/audio/`, `src/data/`, `src/interaction/`, `src/narrative/`, `src/player/`, `src/shared/` and `src/ui/` exist as structural areas; active functionality inspected here is primarily in `game` and `world`.
+Do not generate or modify any 3D asset in this phase.
+Do not invent historical uniform facts.
+Wait for my approval before continuing.
+Phase 1 — أول شخصية اختبار: جندي مشاة مصري 1948
+الهدف: إثبات أن خط الإنتاج يعمل من المرجع إلى GLB ثم إلى Three.js، وليس إنتاج مكتبة كاملة بعد.
+الخطوات
+اجمعي 3–6 مراجع بصرية موثوقة لنفس الشخصية/الفترة قدر الإمكان.
+اختاري صورة رئيسية واضحة للجسم كاملًا، ويفضل خلفية بسيطة.
+جهزي صورًا إضافية أمامية/جانبية/خلفية للشخص نفسه أو لنفس الزي فقط إذا كانت متوافقة.
+أنشئي بطاقة المواصفات التاريخية.
+اكتبي قائمة العناصر المؤكدة وغير المؤكدة.
+جهزي Concept Sheet موحدًا قبل Meshy. لا تطلبي من مولد الصور إضافة شارات أو تفاصيل لا تدعمها المراجع.
+استخدمي Image to 3D كبداية، وليس Text to 3D، عندما يكون التطابق مع الزي أهم من حرية التصميم.
+اختاري وضع Smart Topology عند اختبار أصول اللعبة، واستخدمي High Detail فقط إذا احتجتِ مرجعًا بصريًا أعلى ثم أعيدي بناء/تبسيط الأصل.
+اجعلي الوضعية A-pose أو T-pose حسب الخيارات المتاحة، مع تفضيل A-pose إذا كان ملائمًا للـ rig.
+افحصي الموديل من الأمام والخلف والجانبين ومن أعلى وأسفل.
+نزّلي GLB، واحتفظي بملفات الخامات/المصدر إذا كانت متاحة.
+افتحي GLB في Blender. لا تفترضي وجود Armature حتى تريه في Outliner.
+افحصي المقياس، الاتجاه، الأجزاء المنفصلة، الخامات، UV، والـ normals.
+جرّبي Rigging. إذا لم يوجد Skeleton صالح، اعتبري الموديل غير مقبول للتحريك حتى يتم Rigging فعليًا.
+اختبري حركة بسيطة: الوقوف، رفع الذراعين، ثني الركبة، والمشي إن توفر Rig.
+صدّري GLB من Blender، ثم اختبريه في Three.js/R3F.
+بوابة الاعتماد
+الهيئة العامة مطابقة للمراجع.
+لا توجد أجزاء مفقودة أو تشوهات كبيرة.
+لا توجد خامة سوداء/مفقودة أو UV كارثي.
+يوجد Skeleton حقيقي إذا كانت الشخصية مطلوبة للتحريك.
+Skin weights لا تسبب انهيارًا واضحًا عند اختبار الحركة.
+GLB يفتح في Blender وفي عارض Three.js.
+لا توجد تفاصيل تاريخية مخترعة أو غير موسومة.
+تقرير QC محفوظ.
+برومبت Copilot — Phase 1 / تجهيز ملف الشخصية
+Read PROJECT_BRIEF.md and the character specification file for this asset.
 
-### Important scene modules
+Create a non-destructive Blender Python inspection script for the currently open scene.
+The script must:
+- Print Blender version and scene name.
+- List all objects, object types, mesh vertex/edge/polygon counts.
+- List materials and whether each material has image textures.
+- Detect UV layers on every mesh.
+- Detect Armature objects and report bone counts and bone names.
+- Report mesh objects with no armature modifier.
+- Report object dimensions and bounding-box dimensions.
+- Report missing image files where detectable.
+- Never modify, apply, delete, join, rename, or save over scene objects.
+- Write a timestamped UTF-8 report into blender/reports/.
+- If the report folder does not exist, ask before creating it.
 
-| Module                        | Responsibility                                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------------ |
-| `Scene01TheWait.tsx`          | Loads required resources, owns scene state, renders Canvas and overlays, sequences interactions. |
-| `Scene01AlternativeConfig.ts` | Alternative story coordinates, obstacle checks and sequential route targets.                     |
-| `Scene01PlayerController.tsx` | Camera, pointer lock, keyboard movement, vehicle transitions and collision.                      |
-| `Scene01DialogueData.ts`      | Timed Egyptian Arabic dialogue and pauses.                                                       |
-| `Scene01Terrain.ts`           | Loads and samples the local Fayid terrain patch.                                                 |
-| `Scene01GroundField.ts`       | Terrain interpolation, deterministic desert relief and developed-area mask.                      |
-| `Scene01GroundMaterial.tsx`   | Ground texture loading and material setup.                                                       |
+Show me the script first. Explain how to run it in Blender's Scripting workspace.
+Do not claim that a model is rigged unless an Armature and valid deformation relationship are detected.
+Phase 2 — إصلاح وتجهيز الشخصية داخل Blender
+الهدف: تحويل الناتج إلى أصل نظيف وقابل للاستخدام.
+ترتيب العمل:
+حفظ نسخة واردة باسم *_MESHY_SOURCE.blend.
+إنشاء نسخة عمل باسم *_WORKING.blend.
+ضبط الوحدات والمقياس والاتجاه بعد التحقق.
+فحص الأجزاء المتداخلة أو المنفصلة خطأ.
+فحص normals والوجوه المقلوبة.
+فحص UV وتوزيع الخامات.
+تقليل التفاصيل غير المرئية أو غير المهمة للأداء، بعد الاحتفاظ بنسخة المصدر.
+لا تدمجي الملابس والمعدات في جسم واحد إلا إذا كان ذلك يخدم الأداء ولا يمنع التبديل أو التحريك.
+افحصي تقاطع الملابس مع الجسم، خصوصًا الإبطين والكتفين والخصر والركبتين.
+افحصي تشوه القماش عند الحركة.
+Rigging: استخدمي Rig Meshy كمسودة فقط. افحصي عدد العظام واتجاهها ومواضعها وارتباطها بالـ mesh.
+إذا لم يوجد Rig سليم، استخدمي مسار Rigging مناسبًا في Blender أو أداة موثوقة، ثم اختبريه.
+أنشئي تقرير QC قبل وبعد الإصلاح.
+برومبت Copilot — سكربت فحص غير تدميري
+Write a Blender Python quality-control script for the active character.
+Inspection only. Do not change the scene.
+
+Checks:
+1. Mesh statistics per object and total.
+2. Non-manifold edge count where the API allows a reliable check.
+3. Loose geometry indicators.
+4. UV layer presence.
+5. Material slot assignments and missing image references.
+6. Armature presence, bone count, deform-bone count, and mesh armature modifiers.
+7. Objects with unapplied transforms: report only; do not apply them.
+8. Approximate character height from world-space bounding box.
+9. Objects outside the expected character bounds.
+10. Produce PASS / WARNING / FAIL per check, with reasons and suggested manual action.
+
+Important:
+- A mesh with an Armature modifier is not automatically considered correctly rigged.
+- Do not auto-fix topology, weights, UVs, materials, or transforms.
+- Do not save the .blend file.
+- Save only the report to blender/reports after asking me to approve the output path.
+Show the complete script before execution.
+Phase 3 — تأسيس النظام الـ Hybrid
+الهدف: عدم إعادة بناء كل شيء من الصفر، دون التضحية بالفروق التاريخية.
+قسّمي الأصول إلى:
+Base body: جسم أساسي أو أكثر حسب اختلاف البنية والحقبة.
+Head/face variants: رؤوس وملامح متنوعة عند الحاجة.
+Uniform sets: مجموعات ملابس منفصلة لكل فترة وقوة.
+Equipment sets: أحزمة، حقائب، خوذ، أحذية، أدوات ومعدات موثقة.
+Insignia: شارات منفصلة فقط عندما تكون موثقة وقابلة للقراءة.
+Materials: خامات قابلة لإعادة الاستخدام مع اختلافات لونية موثقة.
+لا تستخدمي جسمًا واحدًا لكل الأعمار والأجناس والبنيات. لا تستخدمي زيًا واحدًا لكل العقود. النظام المشترك هو نظام إنتاج ومكونات، وليس زيًا موحدًا زمنيًا.
+برومبت Copilot — بناء مكتبة الأصول
+Design a modular character asset catalog for this project.
+Do not create 3D geometry yet.
+
+Create:
+- A JSON schema for character metadata.
+- A JSON schema for modular asset metadata.
+- A naming convention validator.
+- A report that detects missing required metadata.
+- A validation rule that prevents a uniform asset from being assigned to a different historical period unless an explicit approved compatibility entry exists.
+
+Required metadata includes:
+asset_id, period_start, period_end, nation_or_force, role, rank,
+uniform_reference_status, equipment_reference_status, source_ids,
+license_notes, target_lod, rig_status, approval_status.
+
+Use only verified data supplied in project files.
+Never infer a historical compatibility relationship.
+Show proposed files and sample data before writing them.
+Phase 4 — الشخصيات المصرية حسب الفئات والرتب
+الهدف: إنتاج مجموعة مصرية متماسكة زمنيًا.
+ابدئي بهذا الترتيب:
+جندي مشاة 1948 — نموذج الاختبار.
+تنويعات الجندي من نفس الفترة فقط بعد اعتماد الأول.
+ضابط من نفس الفترة بعد جمع مراجع منفصلة للرتبة والشارات.
+تخصصات أخرى عند وجود حاجة في مشاهد اللعبة ومراجع كافية.
+انتقلي للفترة التالية فقط بعد إنشاء بطاقة تاريخية مستقلة لها.
+لا تستنتجي الرتبة من شكل الزي وحده. الرتبة والشارات تحتاج مرجعًا واضحًا. لا تضيفي شارات أو رتبًا لمجرد أنها تبدو عسكرية.
+Phase 5 — القوات الإسرائيلية والبريطانية
+نفس خط الإنتاج، لكن بملفات مواصفات مستقلة لكل قوة ولكل فترة ظهور موثقة.
+لا تعيدي استخدام زي مصري مع تغيير اللون.
+لا تعيدي استخدام زي بريطاني أو إسرائيلي بين عقود مختلفة دون دليل.
+لا تخلطي المعدات بين القوات.
+لا تنشئي تشكيلًا أو رتبة أو شارة من الذاكرة أو التخمين.
+أضيفي القوة فقط في الحقبة التي تظهر فيها في القصة بناءً على توثيق تاريخي.
+Phase 6 — المدنيون
+ابدئي بقاعدة مدنية منفصلة:
+رجال ونساء وأطفال حسب الحاجة السردية.
+ملابس يومية ومهنية مرتبطة بالمكان والفترة.
+تنوع في الأعمار والبنيات والوجوه.
+لا تستخدمي زيًا عسكريًا أو إكسسوارات عسكرية على المدنيين إلا إذا كانت الشخصية موثقة بذلك.
+الملابس المدنية تحتاج مراجع زمنية واجتماعية أيضًا.
+Phase 7 — تحسين الأداء والتصدير
+لكل أصل:
+حددي هل هو Hero / Gameplay / Background.
+حددي ميزانية المضلعات بعد قياس المشهد الفعلي؛ لا تعتمدي رقمًا ثابتًا قبل اختبار الأداء.
+افحصي عدد المواد وملفات الصور وأحجامها.
+قللي عدد المواد عند الإمكان دون خسارة مرئية.
+جهزي LODs إذا احتاجها المشهد.
+اختبري GLB في Three.js / R3F.
+افحصي التحميل، الاتجاه، المقياس، الظلال، PBR، الشفافية، والـ skinning.
+احتفظي بملف مصدر Blender منفصل عن ملف اللعبة النهائي.
+برومبت Copilot — فحص GLB للمشروع
+Help me create a repeatable GLB validation checklist and, where practical,
+a Blender-side export report for the active character.
+
+Target runtime: Three.js / React Three Fiber.
+Target delivery: GLB/glTF.
+
+Report:
+- Export file path and file size.
+- Mesh/object count.
+- Triangle count.
+- Material count.
+- Texture image names and dimensions when available.
+- Armature and animation action presence.
+- Character bounding dimensions.
+- Missing external texture references.
+- Warnings for unsupported or suspicious material setups.
+
+Do not claim runtime compatibility based only on Blender export success.
+Provide a separate manual test checklist for loading the GLB in Three.js.
+Do not overwrite any existing export.
+Show the script and report format first.
+Phase 8 — الأتمتة والتوسع
+بعد نجاح 3 شخصيات اختبار مختلفة (شخصية عسكرية مصرية، شخصية من قوة أخرى، وشخصية مدنية):
+ثبتي قوالب Blender.
+ثبتي سكربتات QC.
+أضيفي نظام إصدار للأصول.
+أضيفي سجلًا لنتائج Meshy prompts.
+أضيفي مقارنة بين إصدارات الموديل.
+لا تنفذي Batch Generation على نطاق واسع قبل معرفة نسبة نجاح النموذج الأول وتكلفته.
+6. دليل التعامل مع Meshy AI
+قبل فتح Meshy
+لازم يكون عندك:
+بطاقة مواصفات الشخصية.
+صورة مرجعية أساسية واضحة.
+مراجع إضافية إن كانت متاحة.
+قرار واضح بشأن A-pose/T-pose.
+قائمة بالتفاصيل المسموح بها والممنوع اختراعها.
+تجهيز الصورة المرجعية
+أفضل مدخل هو صورة واحدة لشخصية كاملة وواضحة على خلفية بسيطة، بدقة مناسبة. يجب أن تكون الشخصية كاملة داخل الكادر، دون قص القدمين أو الرأس. تجنبي الظلال القوية والخلفيات المزدحمة. إذا استخدمتِ عدة صور، تأكدي أنها لنفس الشخصية أو نفس التصميم، وبزوايا أمامية وجانبية وخلفية متناسقة. لا تخلطي صورًا من سنوات مختلفة أو وحدات مختلفة.
+طريقة العمل داخل Meshy
+قد تتغير أسماء القوائم حسب تحديث الواجهة؛ اتبعي أسماء الوظائف لا مكان الزر:
+افتحي Meshy وسجلي الدخول.
+افتحي Model.
+اختاري Image to 3D عند وجود مرجع بصري دقيق.
+ارفعي الصورة الأساسية.
+اختاري Smart Topology لتجربة أصول اللعبة، أو High Detail كمرجع تفصيلي ثم خططي لمعالجة إضافية.
+إذا كان Multi-view متاحًا، أضيفي صورًا متوافقة من زوايا مختلفة.
+اختاري A-pose أو T-pose إذا كانت الخيارات موجودة.
+ابدئي بإعدادات افتراضية معقولة، وسجلي عدد الـ credits قبل التنفيذ.
+بعد التوليد، افحصي النموذج من كل الجهات.
+جرّبي Remesh أو Retexture فقط إذا كان هناك سبب واضح.
+جرّبي Rig/Animate، لكن لا تعتبري نجاح الزر إثباتًا لسلامة الـ rig.
+نزّلي GLB، واحتفظي بنسخة المصدر.
+سجلي الإعدادات والنتيجة والتكلفة في meshy/prompt_logs/.
+ما الذي تختارينه؟
+Image to 3D: الخيار الأساسي عندما تكون مطابقة الزي المرجعي مهمة.
+Text to 3D: للتجارب الأولية أو الأصول التي لا تملك مرجعًا بصريًا محددًا.
+Smart Topology: نقطة بداية لأصول real-time، مع ضرورة فحص النتيجة.
+High Detail: للتفاصيل أو المقارنة، وليس بالضرورة أفضل ملف للعبة.
+Multi-view: استخدميه فقط مع صور متناسقة لنفس التصميم.
+Rigging: اعتبريه محاولة أولية تتطلب فحصًا داخل Blender.
+سجل كل محاولة
+سجلي:
+Asset ID.
+التاريخ.
+نسخة Meshy/model type.
+Image-to-3D أو Text-to-3D.
+الإعدادات.
+عدد الـ credits.
+رابط/اسم صورة الإدخال.
+البرومبت.
+نتيجة المحاولة.
+المشاكل.
+قرار Keep / Retry / Reject.
+7. مكتبة برومبتات Meshy AI
+قاعدة: استخدمي الإنجليزية في برومبتات التوليد غالبًا لتحسين وضوح المصطلحات الفنية. استبدلي الحقول بين الأقواس ببيانات من بطاقة المواصفات فقط. لا تتركي Meshy يخترع تفاصيل تاريخية.
+M1 — برومبت Image to 3D لشخصية تاريخية
+Create a full-body, realistic 3D game character based strictly on the uploaded reference image.
+Preserve the visible silhouette, clothing layers, headwear, footwear, equipment placement,
+body proportions, and overall design shown in the reference.
+
+Character specification:
+- Asset ID: [ASSET_ID]
+- Historical period: [EXACT YEAR OR PERIOD]
+- Force/nation: [FORCE]
+- Role: [ROLE]
+- Rank: [RANK OR UNKNOWN]
+- Pose: A-pose, neutral and symmetrical
+- Style: optimized realistic historical game character
+- Target use: real-time game character for Three.js
+- Required output: complete full-body character, clean readable forms
+
+Historical accuracy constraints:
+- Do not add medals, badges, rank insignia, flags, weapons, pouches, straps,
+  or accessories that are not visible in the reference or explicitly listed.
+- Do not modernize the clothing or equipment.
+- Do not mix details from other decades or other military forces.
+- Do not invent text, logos, or symbols.
+- Keep clothing fitted naturally to the body; avoid inflated or balloon-like fabric.
+- Keep hands, fingers, boots, headwear, and clothing boundaries clearly formed.
+
+Technical goals:
+- Prefer clean, coherent geometry suitable for later rigging.
+- Keep separate parts where it helps material editing or animation.
+- Avoid floating pieces, fused fingers, intersecting accessories, and hidden geometry.
+- Maintain a neutral pose with arms slightly away from the torso.
+This is a first-pass game asset and must be inspected and cleaned in Blender.
+M2 — Text to 3D عندما لا يوجد مرجع كافٍ
+Create a historically cautious, full-body 3D character concept for a real-time historical game.
+Use only the following approved visual description:
+[PASTE VERIFIED DESCRIPTION FROM THE CHARACTER SPECIFICATION]
+
+Period: [PERIOD]
+Force: [FORCE]
+Role/rank: [ROLE/RANK]
+Pose: A-pose
+Style: optimized realism, grounded proportions, natural cloth fit.
+
+Do not invent insignia, medals, weapons, badges, flags, text, or equipment.
+If a detail is not specified, keep it plain and visually understated rather than guessing.
+Do not borrow clothing or equipment from another period.
+Clean silhouette, readable clothing layers, separated major accessories where practical.
+This is a prototype mesh, not a historically certified final asset.
+M3 — إعادة معالجة الملابس المنتفخة
+Refine the clothing fit while preserving the approved historical design.
+Reduce unnatural balloon-like volume and excessive gaps between fabric and body.
+Keep realistic fabric thickness and natural folds around shoulders, elbows, waist, knees, and ankles.
+Do not change the garment type, period, colors, seams, cl                                                   |
 | `Scene01HDRIEnvironment.tsx`  | HDR sky and environment lighting.                                                                |
 | `Scene01VehicleModel.tsx`     | Vehicle GLB loading, placement and cleanup.                                                      |
 | `Scene01ScreenRecorder.tsx`   | Browser screen capture and MP4 download.                                                         |
