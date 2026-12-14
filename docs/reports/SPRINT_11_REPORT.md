@@ -72,3 +72,15 @@
 - The browser run followed one story route; it does not establish that all decorative obstacles, remote locations or terrain/building edges are visually correct. Some decorations lack collision; the fuel and airfield layout is not a safety assessment. No new preview image was saved.
 - للمراجعة: افتحي `#scene-01-alternative`، وانتظري انتهاء التحميل وحديث البداية، ثم اضغطي `E` للخروج. اتبعي الأسهم للإدارة، وافتحي بابها بـ `E`، ثم تفقدي جهاز الاتصالات، واذهبي لنقطة المراقبة وارجعي للعربية. راجعي شكل المباني والطرق والأرض، وخصوصًا التصاقها ببعضها. استخدمي `#scene-01` للمقارنة بالنسخة القديمة.
 - **Status remains `BLOCKED`**: historical source research and QGIS comparison remain unresolved, and the user has not approved Sprint 11.
+
+## Follow-up — approved scene and archived views
+
+- On 2026-12-14 the user approved the newer scene and asked to remove the old scene and old road-review page from the game, retaining the old files as an archive. The user specifically chose to keep in-game roads and guidance arrows.
+- The root URL now opens the approved playable scene directly. Old hash links also open the approved scene; no review page or previous scene is routed. The source of old views and shared assets remains in its existing locations, rather than being moved or deleted. Old airbase and aircraft rendering are separate lazy chunks and are not requested in normal gameplay; shared structures and data remain.
+- Modified `src/app/App.tsx`, `src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01TheWait.tsx`, `docs/DECISIONS.md`, `docs/MASTER_PLAN.md`, `docs/SPRINT_STATUS.md`, and this report. No files or original assets were deleted.
+- `npm run build`: passed; Vite reported the existing large-chunk warning. The previous single JavaScript bundle was 1,687.30 kB; the new build splits the main entry and shared GLTF loader into 1,133.60 kB and 444.74 kB, with legacy airbase and aircraft in separate 12.93 kB and 1.55 kB chunks. These sizes are not a measurement of frame rate or actual loading time.
+- Browser check of the root entry reached the opening and transitioned out of the vehicle. The former `#fayid-routes` address displayed the game instead of the review page. Network resource entries did not include the old airbase, old aircraft, terrain prototype or route-review modules. Full story replay and broad performance measurements were not repeated.
+- Two full `npm run test` runs each passed 139 tests; the existing old-layout route-width test exceeded its 5-second timeout in both runs. The alternative scene navigation tests passed in both. PowerShell could not start (`OpenThread failed: Access is denied`); the existing VS Code tasks were used.
+- `npm run lint`: zero errors, with two existing warnings in `TerrainPrototype.tsx` and `FayidAirBase.tsx`.
+- للمراجعة: افتحي الصفحة الرئيسية وراجعي إن اللعبة تبدأ بالمشهد الجديد، ثم اخرجي من العربية وتأكدي من وجود الطرق والأسهم.
+- **Status remains `BLOCKED`** pending the historical source and QGIS comparison; approving the scene does not approve Sprint 11.

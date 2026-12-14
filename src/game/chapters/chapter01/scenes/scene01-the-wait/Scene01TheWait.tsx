@@ -1,8 +1,7 @@
 import { Line } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Vector3 } from 'three'
-import { FayidAirBase } from '../../../../../world/fayid/FayidAirBase'
 import {
   getFayidDoorAt,
   getFayidInteriorFloorAt,
@@ -47,11 +46,6 @@ import {
   Scene01VehicleExterior,
 } from './Scene01VehicleModel'
 import type { Scene01VehicleModel } from './Scene01VehicleModel'
-import {
-  disposeScene01Aircraft,
-  loadScene01Aircraft,
-  Scene01Aircraft,
-} from './Scene01Aircraft'
 import type { Scene01AircraftModels } from './Scene01Aircraft'
 import { FayidNpcAssetsProvider, FayidNpcCharacter } from '../../../../../world/fayid/FayidNpcPopulation'
 import {
@@ -83,6 +77,9 @@ type DialogueSequence =
   | 'ending'
   | null
 type InspectionTargetId = 'radioRoom'
+
+const FayidAirBase = lazy(() => import('../../../../../world/fayid/FayidAirBase').then((module) => ({ default: module.FayidAirBase })))
+const Scene01Aircraft = lazy(() => import('./Scene01Aircraft').then((module) => ({ default: module.Scene01Aircraft })))
 
 function getInspectionTargets(alternative: boolean): {
   id: InspectionTargetId
@@ -463,7 +460,7 @@ function SceneBlockout({
             <FayidAlternativeWorld groundHeightAt={groundHeightAt} activeInteriorId={activeInteriorId} openDoorIds={openDoorIds} onError={onWallTextureError} onReady={onWorldReady} showLabels={false} showWallTextures={false} />
           </Suspense>
         </FayidAlternativeWorldBoundary>
-      ) : <FayidAirBase
+      ) : <Suspense fallback={null}><FayidAirBase
         origin={[
           0,
           groundHeightAt(SCENE01_ROUTE_TRANSFORM.origin[0], SCENE01_ROUTE_TRANSFORM.origin[2]),
@@ -475,8 +472,8 @@ function SceneBlockout({
         activeInteriorId={activeInteriorId}
         openDoorIds={openDoorIds}
         onWallTextureError={onWallTextureError}
-      />}
-      {!alternative && aircraftModels && <Scene01Aircraft models={aircraftModels} groundHeightAt={groundHeightAt} />}
+      /></Suspense>}
+      {!alternative && aircraftModels && <Suspense fallback={null}><Scene01Aircraft models={aircraftModels} groundHeightAt={groundHeightAt} /></Suspense>}
       {!alternative && <ParticleEmitter position={messSmokePosition} preset={EMITTER_PRESETS.smoke} />}
       {alternative && (
         <group position={[ALTERNATIVE_SCENE_POSITIONS.radioDevice[0], groundHeightAt(10, 240) + 1.22, ALTERNATIVE_SCENE_POSITIONS.radioDevice[2]]}>
@@ -616,9 +613,13 @@ export function Scene01TheWait({ alternative = false }: { alternative?: boolean 
     if (alternative) return
     let active = true
     let loadedModels: Scene01AircraftModels | null = null
-    loadScene01Aircraft().then((models) => {
+    let disposeModels: ((models: Scene01AircraftModels) => void) | null = null
+    import('./Scene01Aircraft').then(async ({ loadScene01Aircraft, disposeScene01Aircraft }) => {
+      disposeModels = disposeScene01Aircraft
+      return loadScene01Aircraft()
+    }).then((models) => {
       if (!active) {
-        disposeScene01Aircraft(models)
+        disposeModels?.(models)
         return
       }
       loadedModels = models
@@ -628,7 +629,7 @@ export function Scene01TheWait({ alternative = false }: { alternative?: boolean 
     })
     return () => {
       active = false
-      if (loadedModels) disposeScene01Aircraft(loadedModels)
+      if (loadedModels) disposeModels?.(loadedModels)
     }
   }, [alternative])
 
@@ -981,10 +982,6 @@ export function Scene01TheWait({ alternative = false }: { alternative?: boolean 
         <div>Story characters remain fictional; dialogue is unchanged.</div>
         <div>Fictional geometry only · local coordinates are not historical placements.</div>
         <div>All dialogue is fictional dramatization, not a historical quotation.</div>
-        <nav style={{ display: 'flex', gap: 12, marginTop: 8 }}>
-          <a href="/" style={{ color: '#9bd7ff' }}>Smoke test</a>
-          <a href="/#terrain" style={{ color: '#9bd7ff' }}>Terrain preview</a>
-        </nav>
       </header>
       )}
       <div aria-live="polite" style={{
