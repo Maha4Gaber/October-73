@@ -268,19 +268,21 @@ export class FayidAlternativeWorldBoundary extends Component<{
   }
 }
 
-export function FayidAlternativeWorld({ onError, onReady, activeInteriorId = null, openDoorIds = NO_OPEN_DOORS, groundHeightAt, showLabels = true }: {
+export function FayidAlternativeWorld({ onError, onReady, activeInteriorId = null, openDoorIds = NO_OPEN_DOORS, groundHeightAt, showLabels = true, showWallTextures = true }: {
   onError: (message: string) => void
   onReady: () => void
   activeInteriorId?: FayidAccessibleBuildingId | null
   openDoorIds?: ReadonlySet<string>
   groundHeightAt?: FayidSurfaceHeightAt
   showLabels?: boolean
+  showWallTextures?: boolean
 }) {
   const group = useRef<Group>(null)
   const materials = useMemo(() => createFayidSurfaceMaterials(), [])
   useEffect(() => onReady(), [onReady])
   useEffect(() => () => Object.values(materials).forEach((material) => material.dispose()), [materials])
   useEffect(() => {
+    if (!showWallTextures) return
     let active = true
     let dispose: (() => void) | undefined
     loadFayidBuildingWallMaps().then((maps) => {
@@ -302,12 +304,12 @@ export function FayidAlternativeWorld({ onError, onReady, activeInteriorId = nul
       if (active) onError(error instanceof Error ? error.message : String(error))
     })
     return () => { active = false; dispose?.() }
-  }, [onError])
+  }, [onError, showWallTextures])
   const fuel = alternativeFacility('FUEL-01')
   const comms = alternativeFacility('COMMS-01')
   return (
     <>
-      <group ref={group}>
+      <group key={showWallTextures ? 'textured' : 'plain'} ref={group}>
         <Perimeter groundHeightAt={groundHeightAt} />
         <FayidAlternativeDressing onError={onError} groundHeightAt={groundHeightAt} />
         <Surface facility={alternativeFacility('RUNWAY-01')} kind="runway" material={materials.runway} groundHeightAt={groundHeightAt} />

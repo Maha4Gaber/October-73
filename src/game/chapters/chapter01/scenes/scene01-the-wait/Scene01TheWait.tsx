@@ -460,7 +460,7 @@ function SceneBlockout({
       {alternative ? (
         <FayidAlternativeWorldBoundary onError={onWallTextureError}>
           <Suspense fallback={null}>
-            <FayidAlternativeWorld groundHeightAt={groundHeightAt} activeInteriorId={activeInteriorId} openDoorIds={openDoorIds} onError={onWallTextureError} onReady={onWorldReady} showLabels={false} />
+            <FayidAlternativeWorld groundHeightAt={groundHeightAt} activeInteriorId={activeInteriorId} openDoorIds={openDoorIds} onError={onWallTextureError} onReady={onWorldReady} showLabels={false} showWallTextures={false} />
           </Suspense>
         </FayidAlternativeWorldBoundary>
       ) : <FayidAirBase
