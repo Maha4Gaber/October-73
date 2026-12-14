@@ -1,6 +1,7 @@
 import { Float32BufferAttribute, BufferGeometry, Uint32BufferAttribute } from 'three'
 import { computeTerrainNormals } from '../../../../../world/terrain'
 import { FAYID_FACILITIES, FAYID_ROUTES } from '../../../../../world/fayid/FayidMasterplan'
+import type { FayidFacility, FayidRoute } from '../../../../../world/fayid/FayidMasterplan'
 import { WIND_DIRECTION } from '../../../../../world/wind'
 import { scene01GroundHeightAt } from './Scene01Terrain'
 import type { Scene01TerrainData } from './Scene01Terrain'
@@ -56,14 +57,16 @@ function distanceToSegment(px: number, pz: number, ax: number, az: number, bx: n
   return Math.hypot(px - (ax + dx * t), pz - (az + dz * t))
 }
 
-function distanceToDevelopedArea(x: number, z: number): number {
+type GroundLayout = { facilities: readonly FayidFacility[]; routes: readonly FayidRoute[] }
+
+function distanceToDevelopedArea(x: number, z: number, layout: GroundLayout): number {
   let best = Infinity
-  for (const facility of FAYID_FACILITIES) {
+  for (const facility of layout.facilities) {
     const dx = Math.max(Math.abs(x - facility.center[0]) - facility.footprint[0] / 2, 0)
     const dz = Math.max(Math.abs(z - facility.center[1]) - facility.footprint[1] / 2, 0)
     best = Math.min(best, Math.hypot(dx, dz))
   }
-  for (const route of FAYID_ROUTES) {
+  for (const route of layout.routes) {
     for (let index = 1; index < route.points.length; index += 1) {
       const [ax, az] = route.points[index - 1]
       const [bx, bz] = route.points[index]
@@ -73,29 +76,25 @@ function distanceToDevelopedArea(x: number, z: number): number {
   return best
 }
 
-let developedMask: Float32Array | null = null
 const maskColumns = Math.floor((MASK_BOUNDS.maxX - MASK_BOUNDS.minX) / MASK_CELL) + 1
 const maskRows = Math.floor((MASK_BOUNDS.maxZ - MASK_BOUNDS.minZ) / MASK_CELL) + 1
 
-function getDevelopedMask(): Float32Array {
-  if (developedMask) return developedMask
+function buildDevelopedMask(layout: GroundLayout): Float32Array {
   const mask = new Float32Array(maskColumns * maskRows)
   for (let row = 0; row < maskRows; row += 1) {
     for (let column = 0; column < maskColumns; column += 1) {
       const distance = distanceToDevelopedArea(
         MASK_BOUNDS.minX + column * MASK_CELL,
         MASK_BOUNDS.minZ + row * MASK_CELL,
+        layout,
       )
       mask[row * maskColumns + column] = smoothstep(MASK_NEAR, MASK_FAR, distance)
     }
   }
-  developedMask = mask
   return mask
 }
 
-// 0 inside or beside runways, roads and buildings (kept as authored), 1 in open desert.
-export function sampleDevelopedMask(x: number, z: number): number {
-  const mask = getDevelopedMask()
+function sampleMask(mask: Float32Array, x: number, z: number): number {
   const column = (x - MASK_BOUNDS.minX) / MASK_CELL
   const row = (z - MASK_BOUNDS.minZ) / MASK_CELL
   if (column < 0 || row < 0 || column > maskColumns - 1 || row > maskRows - 1) return 1
@@ -110,6 +109,14 @@ export function sampleDevelopedMask(x: number, z: number): number {
   return a + (b - a) * fx + (d - a) * fz + (a - b - d + e) * fx * fz
 }
 
+let defaultMask: Float32Array | undefined
+
+// 0 inside or beside runways, roads and buildings (kept as authored), 1 in open desert.
+export function sampleDevelopedMask(x: number, z: number): number {
+  defaultMask ??= buildDevelopedMask({ facilities: FAYID_FACILITIES, routes: FAYID_ROUTES })
+  return sampleMask(defaultMask, x, z)
+}
+
 // Wind-aligned dune and ripple relief in metres, long enough to survive the 8 m mesh spacing.
 export function sampleDesertDetail(x: number, z: number): number {
   const [windX, windZ] = WIND_DIRECTION
@@ -121,8 +128,10 @@ export function sampleDesertDetail(x: number, z: number): number {
   return dunes + waves + roughness
 }
 
-export function createScene01GroundField(terrain: Scene01TerrainData): Scene01GroundField {
+export function createScene01GroundField(terrain: Scene01TerrainData, layout?: GroundLayout): Scene01GroundField {
   const { grid } = terrain
+  const mask = layout ? buildDevelopedMask(layout) : null
+  const developedMaskAt = mask ? (x: number, z: number) => sampleMask(mask, x, z) : sampleDevelopedMask
   const halfX = (grid.width - 1) * grid.spacingX / 2
   const halfZ = (grid.height - 1) * grid.spacingZ / 2
   const noData = grid.noData
@@ -153,9 +162,9 @@ export function createScene01GroundField(terrain: Scene01TerrainData): Scene01Gr
   }
 
   return {
-    heightAt: (x, z) => smoothElevationAt(x, z) + sampleDesertDetail(x, z) * sampleDevelopedMask(x, z),
+    heightAt: (x, z) => smoothElevationAt(x, z) + sampleDesertDetail(x, z) * developedMaskAt(x, z),
     detailAt: sampleDesertDetail,
-    developedMaskAt: sampleDevelopedMask,
+    developedMaskAt,
     halfExtent: [halfX, halfZ],
   }
 }

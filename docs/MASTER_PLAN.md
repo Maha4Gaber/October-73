@@ -60,6 +60,12 @@ The user approved Sprint 09 with its disclosed outstanding work and requested Sp
 
 The user requested Sprint 11 after approving Sprint 10. `#fayid-routes` reviews the existing fictional SC01 routes and taxiway, with local centre lines, widths, a source identifier and a downloadable local-coordinate JSON. It is not a historical or GIS-derived road network. The existing operational-map overlay lacks validated alignment and is too general for precise roads; the 1973 Landsat imagery cannot resolve camp-scale roads. Historical road sourcing, QGIS digitization, georeferencing and comparison with the source remain blocked. See `docs/reports/SPRINT_11_REPORT.md`; do not treat the sprint as approved or start Sprint 12.
 
+The user selected the fictional `#fayid-alternative` layout for SC01 gameplay integration on 2026-12-13. The playable version is `#scene-01-alternative`, while `#scene-01` retains the original scene. The playable version uses the existing geographic terrain, not the illustrative lake from the orbit preview. Its shortened story route has been walked in the browser; complete visual terrain alignment and user review remain outstanding. See `docs/DECISIONS.md` and `docs/reports/SPRINT_11_REPORT.md` for limitations.
+
+The alternative's service roads approach the building entrances or their existing entry platforms, with pedestrian connections for several secondary doors. These are illustrative connections, not a safety assessment; review them visually before choosing either layout.
+
+An incomplete surroundings pass adds sparse reused grass, simple service props, and user-provided CC0 palms, rocks and reduced trees in the alternative only. Direct downloads were blocked by HTTP 403; the user supplied the files. Placement and tree quality need visual review, and remaining image-specific details are not complete. See `docs/DECISIONS.md` and `docs/world/fayid/FAYID_ASSET_REGISTER.md`.
+
 ### Next scene steps
 1. Browser QA verified both P4 inspections, the P5/P6 dialogue flow, the final ready fade, and the post-fade movement lock. P5 now waits until both P4 props have been inspected. Build/tests and the operations-building boundary check remain outstanding.
 2. Add the distant radio operator and quiet ambient lines/audio without inventing operational orders; then complete remaining character movement and environment blockout.

@@ -6,6 +6,7 @@ import { FayidGreyboxPreview } from '../world/fayid/FayidGreyboxPreview'
 import { TerrainPrototype } from '../world/TerrainPrototype'
 import { AssetPipelinePreview } from '../world/assets/AssetPipelinePreview'
 import { FayidRouteReview } from '../world/fayid/FayidRouteReview'
+import { FayidAlternativePreview } from '../world/fayid/FayidAlternativePreview'
 
 // Environment smoke test only: confirms React + R3F + Drei render. Not part of the game world.
 export function App() {
@@ -18,9 +19,11 @@ export function App() {
 
   if (hash === '#terrain') return <TerrainPrototype />
   if (hash === '#scene-01') return <Scene01TheWait />
+  if (hash === '#scene-01-alternative') return <Scene01TheWait alternative />
   if (hash === '#fayid-greybox') return <FayidGreyboxPreview />
   if (hash === '#asset-pipeline') return <AssetPipelinePreview />
   if (hash === '#fayid-routes') return <FayidRouteReview />
+  if (hash === '#fayid-alternative') return <FayidAlternativePreview />
 
   return (
     <>
@@ -29,7 +32,10 @@ export function App() {
           Terrain prototype
         </a>
         <a href="#scene-01" style={{ color: 'white', background: '#132037', padding: 10 }}>
-          SC01 graybox
+          SC01 original
+        </a>
+        <a href="#scene-01-alternative" style={{ color: 'white', background: '#132037', padding: 10 }}>
+          SC01 new airbase
         </a>
         <a href="#fayid-greybox" style={{ color: 'white', background: '#132037', padding: 10 }}>
           Fayid airbase greybox
@@ -39,6 +45,9 @@ export function App() {
         </a>
         <a href="#fayid-routes" style={{ color: 'white', background: '#132037', padding: 10 }}>
           Fayid route review
+        </a>
+        <a href="#fayid-alternative" style={{ color: 'white', background: '#132037', padding: 10 }}>
+          Fayid alternative
         </a>
       </nav>
       <Canvas camera={{ position: [6, 5, 8], fov: 50 }}>

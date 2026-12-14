@@ -12,6 +12,14 @@ import {
   isScene01PositionBlocked,
 } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Navigation'
 import { getFayidInteriorFocus, isFayidPositionBlocked } from '../src/world/fayid/FayidNavigation'
+import { ALTERNATIVE_NAVIGATION_LAYOUT } from '../src/world/fayid/FayidAlternativeNavigation'
+import {
+  ALTERNATIVE_SCENE_POSITIONS as alt,
+  ALTERNATIVE_SCENE_TRANSFORM,
+  getAlternativeSceneRouteTarget,
+  isAlternativeScenePositionBlocked,
+  isNearAlternativeSceneVehicle,
+} from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01AlternativeConfig'
 
 const planar = ([x, , z]: [number, number, number]) => [x, z] as const
 
@@ -25,6 +33,56 @@ describe('SC01 navigation', () => {
       planar(SCENE01_POSITIONS.playerStart),
       planar(SCENE01_POSITIONS.playerExit),
     )).toEqual([planar(SCENE01_POSITIONS.playerStart), planar(SCENE01_POSITIONS.playerExit)])
+  })
+
+  describe('SC01 alternative airbase', () => {
+    it('keeps the vehicle exit and the complete story route accessible', () => {
+      expect(isAlternativeScenePositionBlocked(...planar(ALTERNATIVE_SCENE_TRANSFORM.origin))).toBe(true)
+      expect(isAlternativeScenePositionBlocked(...planar(alt.playerExit))).toBe(false)
+      expect(isNearAlternativeSceneVehicle(...planar(alt.playerExit))).toBe(true)
+      const points = [
+        alt.playerExit, alt.adminEntrance, alt.adminHall, alt.conversation,
+        alt.adminHall, alt.radioHall, alt.radioRoom, alt.radioHall,
+        alt.adminHall, alt.adminEntrance, alt.eastSouth, alt.eastNorth,
+        alt.operationsView, alt.eastNorth, alt.eastSouth, alt.returnToJeep,
+      ]
+      const doors = new Set(['ADMIN-01-SOUTH'])
+      for (let segment = 0; segment < points.length - 1; segment++) {
+        const start = points[segment]
+        const end = points[segment + 1]
+        const steps = Math.ceil(Math.hypot(end[0] - start[0], end[2] - start[2]) / 0.05)
+        for (let step = 0; step <= steps; step++) {
+          const x = start[0] + (end[0] - start[0]) * step / steps
+          const z = start[2] + (end[2] - start[2]) * step / steps
+          expect(isAlternativeScenePositionBlocked(x, z)).toBe(false)
+          const interior = getFayidInteriorFocus(x, z, ALTERNATIVE_NAVIGATION_LAYOUT)
+          expect(isFayidPositionBlocked(x, z, undefined, interior, doors, ALTERNATIVE_NAVIGATION_LAYOUT)).toBe(false)
+        }
+      }
+      expect(Math.hypot(alt.radioDevice[0] - alt.radioRoom[0], alt.radioDevice[2] - alt.radioRoom[2])).toBeLessThan(2.5)
+    })
+
+    it('guides the story through admin and around the building to the viewpoint and back', () => {
+      const progress: Scene01RouteProgress = {
+        playerMode: 'walking', openingComplete: true, conversationComplete: false,
+        inspectedTargets: [], viewpointComplete: false, activeSequence: null, sceneReady: false,
+      }
+      expect(getAlternativeSceneRouteTarget(planar(alt.playerExit), progress)).toBe(alt.adminEntrance)
+      expect(getAlternativeSceneRouteTarget(planar(alt.adminHall), progress)).toBe(alt.conversation)
+      progress.conversationComplete = true
+      expect(getAlternativeSceneRouteTarget(planar(alt.conversation), progress)).toBe(alt.adminHall)
+      expect(getAlternativeSceneRouteTarget(planar(alt.adminHall), progress)).toBe(alt.radioHall)
+      expect(getAlternativeSceneRouteTarget(planar(alt.radioHall), progress)).toBe(alt.radioRoom)
+      progress.inspectedTargets = ['radioRoom']
+      expect(getAlternativeSceneRouteTarget(planar(alt.radioRoom), progress)).toBe(alt.radioHall)
+      expect(getAlternativeSceneRouteTarget(planar(alt.adminEntrance), progress)).toBe(alt.eastSouth)
+      expect(getAlternativeSceneRouteTarget(planar(alt.eastSouth), progress)).toBe(alt.eastNorth)
+      expect(getAlternativeSceneRouteTarget(planar(alt.eastNorth), progress)).toBe(alt.operationsView)
+      progress.viewpointComplete = true
+      expect(getAlternativeSceneRouteTarget(planar(alt.operationsView), progress)).toBe(alt.eastNorth)
+      expect(getAlternativeSceneRouteTarget(planar(alt.eastNorth), progress)).toBe(alt.eastSouth)
+      expect(getAlternativeSceneRouteTarget(planar(alt.eastSouth), progress)).toBe(alt.returnToJeep)
+    })
   })
 
   it('blocks parked aircraft while leaving the apron accessible around them', () => {

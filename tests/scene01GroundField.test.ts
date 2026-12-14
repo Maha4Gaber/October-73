@@ -7,6 +7,7 @@ import {
   createScene01GroundField,
 } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundField'
 import { WIND_BASE_SPEED, getWindAt } from '../src/world/wind'
+import { ALTERNATIVE_FACILITIES, ALTERNATIVE_ROADS, ALTERNATIVE_TAXIWAY } from '../src/world/fayid/FayidAlternativePlan'
 
 function makeTerrain() {
   const grid = { width: 85, height: 85, spacingX: 56.78, spacingZ: 56.69 }
@@ -42,6 +43,17 @@ describe('SC01 natural ground field', () => {
     expect(Math.abs(relief)).toBeGreaterThan(0.001)
     expect(Math.abs(relief)).toBeLessThan(3)
     expect(field.heightAt(x, z)).toBe(field.heightAt(x, z))
+  })
+
+  it('uses the selected layout to keep terrain detail away from its buildings and roads', () => {
+    const alternative = createScene01GroundField(terrain, {
+      facilities: ALTERNATIVE_FACILITIES,
+      routes: [...ALTERNATIVE_ROADS, ALTERNATIVE_TAXIWAY],
+    })
+    expect(alternative.developedMaskAt(440, -290)).toBe(0)
+    expect(alternative.developedMaskAt(560, -150)).toBe(0)
+    expect(alternative.heightAt(440, -290)).toBeCloseTo(scene01GroundHeightAt(terrain, 440, -290), 1)
+    expect(field.developedMaskAt(440, -290)).toBeGreaterThan(0)
   })
 
   it('builds finite geometry whose vertices follow the height field', () => {

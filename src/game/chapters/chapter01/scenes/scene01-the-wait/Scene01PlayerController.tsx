@@ -2,6 +2,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { Euler, MathUtils, Quaternion, Vector3 } from 'three'
 import { FAYID_WALK_BOUNDS } from '../../../../../world/fayid/FayidMasterplan'
+import type { FayidBounds } from '../../../../../world/fayid/FayidMasterplan'
 import {
   FAYID_PLAYER_RADIUS,
   getFayidInteriorFocus,
@@ -9,6 +10,7 @@ import {
   getFayidInteriorPassageAccessId,
   isFayidPositionBlocked,
   type FayidAccessibleBuildingId,
+  type FayidNavigationLayout,
 } from '../../../../../world/fayid/FayidNavigation'
 import {
   SCENE01_POSITIONS,
@@ -55,16 +57,16 @@ export function getScene01MovementSpeed(pressed: ReadonlySet<string>) {
     : WALK_SPEED
 }
 
-export function clampScene01PlayerPosition(x: number, z: number): readonly [number, number] {
+export function clampScene01PlayerPosition(x: number, z: number, bounds: FayidBounds = FAYID_WALK_BOUNDS): readonly [number, number] {
   const boundedX = MathUtils.clamp(
     x,
-    FAYID_WALK_BOUNDS.minX + SCENE01_PLAYER_RADIUS,
-    FAYID_WALK_BOUNDS.maxX - SCENE01_PLAYER_RADIUS,
+    bounds.minX + SCENE01_PLAYER_RADIUS,
+    bounds.maxX - SCENE01_PLAYER_RADIUS,
   )
   const boundedZ = MathUtils.clamp(
     z,
-    FAYID_WALK_BOUNDS.minZ + SCENE01_PLAYER_RADIUS,
-    FAYID_WALK_BOUNDS.maxZ - SCENE01_PLAYER_RADIUS,
+    bounds.minZ + SCENE01_PLAYER_RADIUS,
+    bounds.maxZ - SCENE01_PLAYER_RADIUS,
   )
   return [boundedX, boundedZ]
 }
@@ -84,6 +86,10 @@ export function Scene01PlayerController({
   onVehicleEntered,
   onVehicleSound,
   onFootstep,
+  positions = SCENE01_POSITIONS,
+  vehicleRotation = SCENE01_ROUTE_TRANSFORM.rotationY,
+  navigationLayout,
+  isSceneObstacleBlocked = isScene01PositionBlocked,
 }: {
   onModeChange: (mode: Scene01PlayerMode) => void
   onInteriorFocusChange?: (buildingId: FayidAccessibleBuildingId | null) => void
@@ -99,6 +105,10 @@ export function Scene01PlayerController({
   onVehicleEntered: () => void
   onVehicleSound: (event: Scene01VehicleSoundEvent) => void
   onFootstep: () => void
+  positions?: Pick<typeof SCENE01_POSITIONS, 'playerStart' | 'playerExit'>
+  vehicleRotation?: number
+  navigationLayout?: FayidNavigationLayout
+  isSceneObstacleBlocked?: (x: number, z: number) => boolean
 }) {
   const camera = useThree((state) => state.camera)
   const canvas = useThree((state) => state.gl.domElement)
@@ -114,17 +124,17 @@ export function Scene01PlayerController({
   const activeInterior = useRef<FayidAccessibleBuildingId | null>(null)
 
   const updateInteriorFocus = useCallback((x: number, z: number) => {
-    const nextInterior = getFayidInteriorFocus(x, z)
+    const nextInterior = getFayidInteriorFocus(x, z, navigationLayout)
     if (activeInterior.current !== nextInterior) {
       activeInterior.current = nextInterior
       onInteriorFocusChange?.(nextInterior)
     }
     return nextInterior
-  }, [onInteriorFocusChange])
+  }, [navigationLayout, onInteriorFocusChange])
 
   const beginExit = useCallback(() => {
     if (mode.current !== 'seated') return
-    const [x, y, z] = SCENE01_POSITIONS.playerExit
+    const [x, y, z] = positions.playerExit
     vehicleTransition.current = {
       from: camera.position.clone(),
       to: new Vector3(x, groundHeightAt(x, z) + y, z),
@@ -136,18 +146,18 @@ export function Scene01PlayerController({
     mode.current = 'exiting'
     onVehicleSound('door-open')
     onModeChange('exiting')
-  }, [camera, groundHeightAt, onModeChange, onVehicleSound])
+  }, [camera, groundHeightAt, onModeChange, onVehicleSound, positions])
 
   const beginEnter = useCallback(() => {
     if (mode.current !== 'walking' || !canEnter) return
-    const [x, y, z] = SCENE01_POSITIONS.playerStart
+    const [x, y, z] = positions.playerStart
     vehicleTransition.current = {
       from: camera.position.clone(),
       to: new Vector3(x, groundHeightAt(x, z) + y, z),
       fromRotation: camera.quaternion.clone(),
       toRotation: new Quaternion().setFromEuler(new Euler(
         0,
-        Math.PI + SCENE01_ROUTE_TRANSFORM.rotationY,
+        Math.PI + vehicleRotation,
         0,
         'YXZ',
       )),
@@ -157,17 +167,17 @@ export function Scene01PlayerController({
     mode.current = 'entering'
     onVehicleSound('door-open')
     onModeChange('entering')
-  }, [camera, canEnter, groundHeightAt, onModeChange, onVehicleSound])
+  }, [camera, canEnter, groundHeightAt, onModeChange, onVehicleSound, positions, vehicleRotation])
 
   useLayoutEffect(() => {
     camera.rotation.reorder('YXZ')
-    const [x, y, z] = SCENE01_POSITIONS.playerStart
+    const [x, y, z] = positions.playerStart
     position.current.set(x, groundHeightAt(x, z) + y, z)
     camera.position.copy(position.current)
-    camera.rotation.set(0, Math.PI + SCENE01_ROUTE_TRANSFORM.rotationY, 0)
+    camera.rotation.set(0, Math.PI + vehicleRotation, 0)
     updateInteriorFocus(x, z)
     onModeChange('seated')
-  }, [camera, groundHeightAt, onModeChange, updateInteriorFocus])
+  }, [camera, groundHeightAt, onModeChange, positions, updateInteriorFocus, vehicleRotation])
 
   useEffect(() => {
     const pressedKeys = keys.current
@@ -306,25 +316,27 @@ export function Scene01PlayerController({
     const [nextX, nextZ] = clampScene01PlayerPosition(
       position.current.x + direction.x * step,
       position.current.z + direction.z * step,
+      navigationLayout?.bounds,
     )
 
     const previousX = position.current.x
     const previousZ = position.current.z
-    const nextXInterior = getFayidInteriorPassageAccessId(nextX, position.current.z, openDoorIds)
+    const nextXInterior = getFayidInteriorPassageAccessId(nextX, position.current.z, openDoorIds, navigationLayout)
     if (
-      !isScene01PositionBlocked(nextX, position.current.z) &&
-      !isFayidPositionBlocked(nextX, position.current.z, FAYID_PLAYER_RADIUS, nextXInterior, openDoorIds)
+      !isSceneObstacleBlocked(nextX, position.current.z) &&
+      !isFayidPositionBlocked(nextX, position.current.z, FAYID_PLAYER_RADIUS, nextXInterior, openDoorIds, navigationLayout)
     ) position.current.x = nextX
-    const nextZInterior = getFayidInteriorPassageAccessId(position.current.x, nextZ, openDoorIds)
+    const nextZInterior = getFayidInteriorPassageAccessId(position.current.x, nextZ, openDoorIds, navigationLayout)
     if (
-      !isScene01PositionBlocked(position.current.x, nextZ) &&
-      !isFayidPositionBlocked(position.current.x, nextZ, FAYID_PLAYER_RADIUS, nextZInterior, openDoorIds)
+      !isSceneObstacleBlocked(position.current.x, nextZ) &&
+      !isFayidPositionBlocked(position.current.x, nextZ, FAYID_PLAYER_RADIUS, nextZInterior, openDoorIds, navigationLayout)
     ) position.current.z = nextZ
     updateInteriorFocus(position.current.x, position.current.z)
     const interiorFloorY = getFayidInteriorFloorHeight(
       position.current.x,
       position.current.z,
       groundHeightAt,
+      navigationLayout,
     )
     const groundLevel = interiorFloorY ?? groundHeightAt(position.current.x, position.current.z)
     position.current.y = groundLevel + 1.65

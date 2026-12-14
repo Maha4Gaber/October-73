@@ -6,6 +6,7 @@ import {
 } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01PlayerController'
 import { FAYID_WALK_BOUNDS } from '../src/world/fayid/FayidMasterplan'
 import { SCENE01_PLAYER_RADIUS } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Navigation'
+import { ALTERNATIVE_NAVIGATION_LAYOUT } from '../src/world/fayid/FayidAlternativeNavigation'
 
 describe('SC01 player movement keys', () => {
   it('maps arrow keys to the same movement as WASD', () => {
@@ -39,6 +40,15 @@ describe('SC01 player movement keys', () => {
     expect(clampScene01PlayerPosition(-10000, 10000)).toEqual([
       FAYID_WALK_BOUNDS.minX + SCENE01_PLAYER_RADIUS,
       FAYID_WALK_BOUNDS.maxZ - SCENE01_PLAYER_RADIUS,
+    ])
+  })
+
+  it('uses the alternative perimeter when supplied without changing the original boundary', () => {
+    expect(clampScene01PlayerPosition(620, 0, ALTERNATIVE_NAVIGATION_LAYOUT.bounds)).toEqual([620, 0])
+    expect(clampScene01PlayerPosition(620, 0)[0]).toBe(FAYID_WALK_BOUNDS.maxX - SCENE01_PLAYER_RADIUS)
+    expect(clampScene01PlayerPosition(1000, 1000, ALTERNATIVE_NAVIGATION_LAYOUT.bounds)).toEqual([
+      ALTERNATIVE_NAVIGATION_LAYOUT.bounds.maxX - SCENE01_PLAYER_RADIUS,
+      ALTERNATIVE_NAVIGATION_LAYOUT.bounds.maxZ - SCENE01_PLAYER_RADIUS,
     ])
   })
 })

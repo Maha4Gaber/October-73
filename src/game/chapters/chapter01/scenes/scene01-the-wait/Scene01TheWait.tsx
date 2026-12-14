@@ -1,6 +1,6 @@
 import { Line } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Vector3 } from 'three'
 import { FayidAirBase } from '../../../../../world/fayid/FayidAirBase'
 import {
@@ -19,8 +19,8 @@ import {
   SCENE01_APPROACH_CONVERSATION_RANGE,
   SCENE01_FAYID_ANCHOR,
   SCENE01_INTERACTION_RANGE,
-  SCENE01_POSITIONS,
-  SCENE01_ROUTE_TRANSFORM,
+  SCENE01_POSITIONS as ORIGINAL_POSITIONS,
+  SCENE01_ROUTE_TRANSFORM as ORIGINAL_TRANSFORM,
   SCENE01_VEHICLE_ENTER_PROMPT,
 } from './Scene01Config'
 import type { Scene01Point } from './Scene01Config'
@@ -67,6 +67,10 @@ import { loadScene01Terrain } from './Scene01Terrain'
 import type { Scene01TerrainData } from './Scene01Terrain'
 import { buildScene01GroundGeometry, createScene01GroundField } from './Scene01GroundField'
 import type { Scene01GroundField } from './Scene01GroundField'
+import { FayidAlternativeWorld, FayidAlternativeWorldBoundary } from '../../../../../world/fayid/FayidAlternativePreview'
+import { ALTERNATIVE_NAVIGATION_LAYOUT } from '../../../../../world/fayid/FayidAlternativeNavigation'
+import { ALTERNATIVE_FACILITIES, ALTERNATIVE_ROADS, ALTERNATIVE_TAXIWAY } from '../../../../../world/fayid/FayidAlternativePlan'
+import { ALTERNATIVE_SCENE_POSITIONS, ALTERNATIVE_SCENE_TRANSFORM, getAlternativeSceneRouteTarget, isAlternativeScenePositionBlocked, isNearAlternativeSceneVehicle } from './Scene01AlternativeConfig'
 
 type Point = Scene01Point
 type DialogueSequence =
@@ -80,19 +84,21 @@ type DialogueSequence =
   | null
 type InspectionTargetId = 'radioRoom'
 
-const inspectionTargets: {
+function getInspectionTargets(alternative: boolean): {
   id: InspectionTargetId
   label: string
   prompt: string
   position: Point
-}[] = [
-  {
-    id: 'radioRoom',
-    label: 'غرفة الاتصالات',
-    prompt: 'E — Check communications room',
-    position: SCENE01_POSITIONS.radioRoom,
-  },
-]
+}[] {
+  return [
+    {
+      id: 'radioRoom',
+      label: alternative ? 'جهاز الاتصالات في الإدارة' : 'غرفة الاتصالات',
+      prompt: alternative ? 'E — تفقد جهاز الاتصالات' : 'E — Check communications room',
+      position: alternative ? ALTERNATIVE_SCENE_POSITIONS.radioDevice : ORIGINAL_POSITIONS.radioRoom,
+    },
+  ]
+}
 
 const dialogueScripts: Record<Exclude<DialogueSequence, null>, Scene01DialogueBeat[]> = {
   opening: SCENE01_OPENING,
@@ -109,6 +115,7 @@ function distanceXZ(position: { x: number; z: number }, target: Point) {
 }
 
 function Scene01InteractionProbe({
+  alternative,
   mode,
   openingComplete,
   conversationComplete,
@@ -125,6 +132,7 @@ function Scene01InteractionProbe({
   onConversationLeave,
   onViewpointReached,
 }: {
+  alternative: boolean
   mode: Scene01PlayerMode
   openingComplete: boolean
   conversationComplete: boolean
@@ -141,6 +149,8 @@ function Scene01InteractionProbe({
   onConversationLeave: () => void
   onViewpointReached: () => void
 }) {
+  const SCENE01_POSITIONS = alternative ? ALTERNATIVE_SCENE_POSITIONS : ORIGINAL_POSITIONS
+  const layout = alternative ? ALTERNATIVE_NAVIGATION_LAYOUT : undefined
   const camera = useThree((state) => state.camera)
   const elapsed = useRef(0)
   const lastPrompt = useRef<string | null>(null)
@@ -170,7 +180,7 @@ function Scene01InteractionProbe({
     if (mode === 'walking' && openingComplete && !conversationComplete) {
       if (
         conversationDistance <= SCENE01_INTERACTION_RANGE &&
-        getFayidInteriorFloorAt(camera.position.x, camera.position.z)?.id === 'ADMIN-01' &&
+        getFayidInteriorFloorAt(camera.position.x, camera.position.z, layout)?.id === 'ADMIN-01' &&
         !arrivalHandled.current
       ) {
         arrivalHandled.current = true
@@ -206,12 +216,12 @@ function Scene01InteractionProbe({
 
     let prompt: string | null = null
     if (mode === 'walking' && openingComplete && activeSequence === null && !sceneReady) {
-      const doorway = getFayidDoorAt(camera.position.x, camera.position.z)
+      const doorway = getFayidDoorAt(camera.position.x, camera.position.z, layout)
       if (doorway) {
         prompt = openDoorIds.has(doorway.id)
           ? `E — اضغط لإغلاق باب ${doorway.label}`
           : `E — اضغط لفتح باب ${doorway.label}`
-      } else if (isNearScene01Vehicle(camera.position.x, camera.position.z)) {
+      } else if ((alternative ? isNearAlternativeSceneVehicle : isNearScene01Vehicle)(camera.position.x, camera.position.z)) {
         prompt = SCENE01_VEHICLE_ENTER_PROMPT
       } else if (conversationComplete) {
         const talkTargets = [
@@ -240,10 +250,10 @@ function Scene01InteractionProbe({
         ) {
           prompt = nearestTalkTarget.prompt
         } else {
-          const target = inspectionTargets.find(
+          const target = getInspectionTargets(alternative).find(
             ({ id, position }) =>
               !inspectedTargets.includes(id) &&
-              getFayidInteriorFloorAt(camera.position.x, camera.position.z)?.id === 'COMMS-01' &&
+              getFayidInteriorFloorAt(camera.position.x, camera.position.z, layout)?.id === (alternative ? 'ADMIN-01' : 'COMMS-01') &&
               distanceXZ(camera.position, position) <= SCENE01_INTERACTION_RANGE,
           )
           prompt = target?.prompt ?? null
@@ -286,9 +296,11 @@ function sampleRoute(path: readonly Scene01PlanarPoint[], distance: number) {
 }
 
 function Scene01RouteGuide({
+  alternative,
   progress,
   groundHeightAt,
 }: {
+  alternative: boolean
   progress: Scene01RouteProgress
   groundHeightAt: (x: number, z: number) => number
 }) {
@@ -300,7 +312,7 @@ function Scene01RouteGuide({
 
   useFrame(() => {
     const playerPosition: Scene01PlanarPoint = [camera.position.x, camera.position.z]
-    const target = getScene01RouteTarget(playerPosition, progress)
+    const target = alternative ? getAlternativeSceneRouteTarget(playerPosition, progress) : getScene01RouteTarget(playerPosition, progress)
     if (!target) {
       setArrowLines((current) => current.length ? [] : current)
       path.current = []
@@ -321,7 +333,7 @@ function Scene01RouteGuide({
 
     if (!targetChanged && !playerMoved) return
 
-    path.current = findScene01Path(playerPosition, targetPosition)
+    path.current = alternative ? [playerPosition, targetPosition] : findScene01Path(playerPosition, targetPosition)
     lastPlayerPosition.current = playerPosition
     lastTarget.current = targetPosition
 
@@ -355,8 +367,12 @@ function Scene01RouteGuide({
       const perpendicularX = -directionZ
       const perpendicularZ = directionX
       const [x, z] = sample.position
-      if (isFayidPositionBlocked(x, z, undefined, getFayidInteriorFocus(x, z))) continue
-      const height = (getFayidInteriorFloorHeight(x, z, groundHeightAt) ?? groundHeightAt(x, z)) + 0.08
+      const layout = alternative ? ALTERNATIVE_NAVIGATION_LAYOUT : undefined
+      if (isFayidPositionBlocked(x, z, undefined, getFayidInteriorFocus(x, z, layout), undefined, layout)) continue
+      const floorHeight = getFayidInteriorFloorHeight(x, z, groundHeightAt, layout)
+      const height = floorHeight === null
+        ? groundHeightAt(x, z) + (alternative ? 0.25 : 0.08)
+        : floorHeight + 0.08
       const pointAt = (forward: number, sideways = 0): RouteLinePoint => [
         sample.position[0] + directionX * forward + perpendicularX * sideways,
         height,
@@ -390,6 +406,7 @@ function Scene01RouteGuide({
 }
 
 function SceneBlockout({
+  alternative,
   routeProgress,
   groundField,
   groundMaps,
@@ -399,7 +416,9 @@ function SceneBlockout({
   vehicleModel,
   aircraftModels,
   onWallTextureError,
+  onWorldReady,
 }: {
+  alternative: boolean
   routeProgress: Scene01RouteProgress
   groundField: Scene01GroundField
   groundMaps: Scene01GroundMaps
@@ -407,9 +426,13 @@ function SceneBlockout({
   activeInteriorId: FayidAccessibleBuildingId | null
   openDoorIds: ReadonlySet<string>
   vehicleModel: Scene01VehicleModel
-  aircraftModels: Scene01AircraftModels
+  aircraftModels: Scene01AircraftModels | null
   onWallTextureError: (message: string) => void
+  onWorldReady: () => void
 }) {
+  const SCENE01_POSITIONS = alternative ? ALTERNATIVE_SCENE_POSITIONS : ORIGINAL_POSITIONS
+  const SCENE01_ROUTE_TRANSFORM = alternative ? ALTERNATIVE_SCENE_TRANSFORM : ORIGINAL_TRANSFORM
+  const layout = alternative ? ALTERNATIVE_NAVIGATION_LAYOUT : undefined
   const terrainGeometry = useMemo(() => buildScene01GroundGeometry(groundField), [groundField])
   useEffect(() => () => terrainGeometry.dispose(), [terrainGeometry])
   const groundRepeatX = groundField.halfExtent[0] * 2 / SCENE01_SAND_TEXTURE_TILE_METRES
@@ -434,7 +457,13 @@ function SceneBlockout({
       <mesh geometry={terrainGeometry} receiveShadow>
         <Scene01GroundMaterial maps={groundMaps} repeatX={groundRepeatX} repeatY={groundRepeatY} />
       </mesh>
-      <FayidAirBase
+      {alternative ? (
+        <FayidAlternativeWorldBoundary onError={onWallTextureError}>
+          <Suspense fallback={null}>
+            <FayidAlternativeWorld groundHeightAt={groundHeightAt} activeInteriorId={activeInteriorId} openDoorIds={openDoorIds} onError={onWallTextureError} onReady={onWorldReady} showLabels={false} />
+          </Suspense>
+        </FayidAlternativeWorldBoundary>
+      ) : <FayidAirBase
         origin={[
           0,
           groundHeightAt(SCENE01_ROUTE_TRANSFORM.origin[0], SCENE01_ROUTE_TRANSFORM.origin[2]),
@@ -446,10 +475,16 @@ function SceneBlockout({
         activeInteriorId={activeInteriorId}
         openDoorIds={openDoorIds}
         onWallTextureError={onWallTextureError}
-      />
-      <Scene01Aircraft models={aircraftModels} groundHeightAt={groundHeightAt} />
-      <ParticleEmitter position={messSmokePosition} preset={EMITTER_PRESETS.smoke} />
-      <Scene01RouteGuide progress={routeProgress} groundHeightAt={groundHeightAt} />
+      />}
+      {!alternative && aircraftModels && <Scene01Aircraft models={aircraftModels} groundHeightAt={groundHeightAt} />}
+      {!alternative && <ParticleEmitter position={messSmokePosition} preset={EMITTER_PRESETS.smoke} />}
+      {alternative && (
+        <group position={[ALTERNATIVE_SCENE_POSITIONS.radioDevice[0], groundHeightAt(10, 240) + 1.22, ALTERNATIVE_SCENE_POSITIONS.radioDevice[2]]}>
+          <mesh><boxGeometry args={[0.7, 0.4, 0.32]} /><meshStandardMaterial color="#454b40" roughness={0.85} /></mesh>
+          <mesh position={[0.18, 0.45, 0]}><cylinderGeometry args={[0.015, 0.015, 0.6, 8]} /><meshStandardMaterial color="#484b44" /></mesh>
+        </group>
+      )}
+      <Scene01RouteGuide alternative={alternative} progress={routeProgress} groundHeightAt={groundHeightAt} />
 
       <group
         position={onGround(SCENE01_ROUTE_TRANSFORM.origin)}
@@ -464,7 +499,7 @@ function SceneBlockout({
             role="soldier"
             position={[
               SCENE01_POSITIONS.mahmoud[0],
-              getFayidInteriorFloorHeight(SCENE01_POSITIONS.mahmoud[0], SCENE01_POSITIONS.mahmoud[2], groundHeightAt) ?? groundHeightAt(SCENE01_POSITIONS.mahmoud[0], SCENE01_POSITIONS.mahmoud[2]),
+              getFayidInteriorFloorHeight(SCENE01_POSITIONS.mahmoud[0], SCENE01_POSITIONS.mahmoud[2], groundHeightAt, layout) ?? groundHeightAt(SCENE01_POSITIONS.mahmoud[0], SCENE01_POSITIONS.mahmoud[2]),
               SCENE01_POSITIONS.mahmoud[2],
             ]}
             motion={npcMotion}
@@ -476,7 +511,7 @@ function SceneBlockout({
             role="soldier"
             position={[
               SCENE01_POSITIONS.fawzy[0],
-              getFayidInteriorFloorHeight(SCENE01_POSITIONS.fawzy[0], SCENE01_POSITIONS.fawzy[2], groundHeightAt) ?? groundHeightAt(SCENE01_POSITIONS.fawzy[0], SCENE01_POSITIONS.fawzy[2]),
+              getFayidInteriorFloorHeight(SCENE01_POSITIONS.fawzy[0], SCENE01_POSITIONS.fawzy[2], groundHeightAt, layout) ?? groundHeightAt(SCENE01_POSITIONS.fawzy[0], SCENE01_POSITIONS.fawzy[2]),
               SCENE01_POSITIONS.fawzy[2],
             ]}
             motion={npcMotion}
@@ -489,7 +524,9 @@ function SceneBlockout({
   )
 }
 
-export function Scene01TheWait() {
+export function Scene01TheWait({ alternative = false }: { alternative?: boolean }) {
+  const SCENE01_POSITIONS = alternative ? ALTERNATIVE_SCENE_POSITIONS : ORIGINAL_POSITIONS
+  const layout = alternative ? ALTERNATIVE_NAVIGATION_LAYOUT : undefined
   const [playerMode, setPlayerMode] = useState<Scene01PlayerMode>('seated')
   const [activeInteriorId, setActiveInteriorId] = useState<FayidAccessibleBuildingId | null>(null)
   const [openDoorIds, setOpenDoorIds] = useState<ReadonlySet<string>>(() => new Set())
@@ -514,6 +551,7 @@ export function Scene01TheWait() {
   const [groundTextureError, setGroundTextureError] = useState<string | null>(null)
   const [skyTextureError, setSkyTextureError] = useState<string | null>(null)
   const [wallTextureError, setWallTextureError] = useState<string | null>(null)
+  const [alternativeWorldReady, setAlternativeWorldReady] = useState(false)
   const [vehicleModel, setVehicleModel] = useState<Scene01VehicleModel | null>(null)
   const [vehicleModelError, setVehicleModelError] = useState<string | null>(null)
   const [aircraftModels, setAircraftModels] = useState<Scene01AircraftModels | null>(null)
@@ -523,6 +561,8 @@ export function Scene01TheWait() {
   const [ambientAudioEnabled, setAmbientAudioEnabled] = useState(false)
   const [ambientAudioBusy, setAmbientAudioBusy] = useState(false)
   const [ambientAudioError, setAmbientAudioError] = useState<string | null>(null)
+  const handleAlternativeWorldReady = useCallback(() => setAlternativeWorldReady(true), [])
+  const worldReady = !alternative || alternativeWorldReady
 
   useEffect(() => {
     const controller = new AbortController()
@@ -573,6 +613,7 @@ export function Scene01TheWait() {
   }, [])
 
   useEffect(() => {
+    if (alternative) return
     let active = true
     let loadedModels: Scene01AircraftModels | null = null
     loadScene01Aircraft().then((models) => {
@@ -589,9 +630,12 @@ export function Scene01TheWait() {
       active = false
       if (loadedModels) disposeScene01Aircraft(loadedModels)
     }
-  }, [])
+  }, [alternative])
 
-  const groundField = useMemo(() => terrain ? createScene01GroundField(terrain) : null, [terrain])
+  const groundField = useMemo(() => terrain ? createScene01GroundField(terrain, alternative ? {
+    facilities: ALTERNATIVE_FACILITIES,
+    routes: [...ALTERNATIVE_ROADS, ALTERNATIVE_TAXIWAY],
+  } : undefined) : null, [terrain, alternative])
   const groundHeightAt = useCallback((x: number, z: number) => {
     if (!groundField) throw new Error('Fayid scene terrain is not loaded.')
     return groundField.heightAt(x, z)
@@ -644,7 +688,7 @@ export function Scene01TheWait() {
   }, [])
 
   useEffect(() => {
-    if (!activeSequence) return
+    if (!activeSequence || !worldReady) return
     const script = dialogueScripts[activeSequence]
     const beat = script[dialogueIndex]
     if (!beat) return
@@ -653,7 +697,7 @@ export function Scene01TheWait() {
       else setDialogueIndex((index) => index + 1)
     }, beat.durationMs)
     return () => window.clearTimeout(timer)
-  }, [activeSequence, dialogueIndex, finishSequence])
+  }, [activeSequence, dialogueIndex, finishSequence, worldReady])
 
   useEffect(() => {
     if (!sceneFeedback) return
@@ -663,7 +707,7 @@ export function Scene01TheWait() {
 
   const handleInteract = useCallback((position: Vector3) => {
     if (!openingComplete || playerMode !== 'walking' || activeSequence) return
-    const doorway = getFayidDoorAt(position.x, position.z)
+    const doorway = getFayidDoorAt(position.x, position.z, layout)
     if (doorway) {
       setOpenDoorIds((current) => {
         const next = new Set(current)
@@ -675,7 +719,7 @@ export function Scene01TheWait() {
     }
     if (
       !conversationComplete &&
-      getFayidInteriorFloorAt(position.x, position.z)?.id === 'ADMIN-01' &&
+      getFayidInteriorFloorAt(position.x, position.z, layout)?.id === 'ADMIN-01' &&
       distanceXZ(position, SCENE01_POSITIONS.conversation) <= SCENE01_INTERACTION_RANGE
     ) {
       setDialogueIndex(0)
@@ -710,10 +754,10 @@ export function Scene01TheWait() {
         setInteractionPrompt(null)
         setActiveSequence(nearestTalkTarget.sequence)
       } else {
-        const target = inspectionTargets.find(
+        const target = getInspectionTargets(alternative).find(
           ({ id, position: targetPosition }) =>
             !inspectedTargets.includes(id) &&
-            getFayidInteriorFloorAt(position.x, position.z)?.id === 'COMMS-01' &&
+            getFayidInteriorFloorAt(position.x, position.z, layout)?.id === (alternative ? 'ADMIN-01' : 'COMMS-01') &&
             distanceXZ(position, targetPosition) <= SCENE01_INTERACTION_RANGE,
         )
         if (target) {
@@ -733,6 +777,9 @@ export function Scene01TheWait() {
     mahmoudComplete,
     openingComplete,
     playerMode,
+    alternative,
+    layout,
+    SCENE01_POSITIONS,
   ])
 
   const endConversationEarly = useCallback(() => {
@@ -787,9 +834,9 @@ export function Scene01TheWait() {
   const objective = !conversationComplete
     ? 'ادخل مبنى الإدارة وقابل محمود وفوزي.'
     : !inspectedTargets.includes('radioRoom')
-      ? 'ادخل مبنى الاتصالات وتفقد غرفة الراديو.'
+      ? alternative ? 'تفقد جهاز الاتصالات داخل الإدارة.' : 'ادخل مبنى الاتصالات وتفقد غرفة الراديو.'
       : !viewpointComplete
-        ? 'اتجه لناحية ساحة الطائرات.'
+        ? alternative ? 'اتجه لنقطة مراقبة المطار.' : 'اتجه لناحية ساحة الطائرات.'
         : 'ارجع للعربية واستنى التعليمات.'
 
   return (
@@ -912,7 +959,7 @@ export function Scene01TheWait() {
           The locality point is not a verified camp coordinate; the approved layout remains a fictional reconstruction.
         </div>
         <div>
-          Explore the airport within the perimeter; buildings and other obstacles remain solid.
+          Explore the airport within the perimeter; buildings and selected obstacles have collision.
         </div>
         <div>
           Terrain patch: {terrain
@@ -920,7 +967,7 @@ export function Scene01TheWait() {
             : 'loading'}; modern Copernicus-derived DEM at {terrain ? `${terrain.sourceSpacingX.toFixed(1)} × ${terrain.sourceSpacingZ.toFixed(1)}` : '56.8 × 56.7'} m source spacing. Heights are relative to the approximate locality point.
         </div>
         <div>Ground surface: Poly Haven Sand 01 PBR detail (CC0) over broad Dirt Aerial 03 color variation (CC0); artistic reference only, not evidence of Fayid or 1967 ground. Landsat 1973 remains regional context only.</div>
-        <div>Route: vehicle → administration → communications → apron → vehicle.</div>
+        <div>{alternative ? 'Route: vehicle → administration and radio → observation point → vehicle.' : 'Route: vehicle → administration → communications → apron → vehicle.'}</div>
         <div>
           Vehicle exterior: <a href="https://poly.pizza/m/Ebryot9iKM" style={{ color: '#9bd7ff' }}>Humvee</a>
           {' '}by madtrollstudio, <a href="https://creativecommons.org/licenses/by/3.0/" style={{ color: '#9bd7ff' }}>CC BY 3.0</a>;
@@ -928,9 +975,8 @@ export function Scene01TheWait() {
         </div>
         <div>
           Aircraft: <a href="https://blendswap.com/blend/20994" style={{ color: '#9bd7ff' }}>MiG-21</a> (CC0)
-          and <a href="https://blendswap.com/blend/20816" style={{ color: '#9bd7ff' }}>MiG-15</a> by DaSergant
-          (<a href="https://creativecommons.org/licenses/by/3.0/" style={{ color: '#9bd7ff' }}>CC BY 3.0</a>);
-          converted, rescaled and recolored.
+          {alternative ? ' by DaSergant; rescaled.' : <> and <a href="https://blendswap.com/blend/20816" style={{ color: '#9bd7ff' }}>MiG-15</a> by DaSergant
+          (<a href="https://creativecommons.org/licenses/by/3.0/" style={{ color: '#9bd7ff' }}>CC BY 3.0</a>); converted, rescaled and recolored.</>}
         </div>
         <div>Story characters remain fictional; dialogue is unchanged.</div>
         <div>Fictional geometry only · local coordinates are not historical placements.</div>
@@ -1075,9 +1121,15 @@ export function Scene01TheWait() {
           {skyTextureError || wallTextureError}
         </div>
       )}
-      {terrain && groundField && groundMaps && vehicleModel && aircraftModels ? (
+      {alternative && terrain && groundField && groundMaps && vehicleModel && !worldReady && !wallTextureError && (
+        <div role="status" dir="rtl" style={{ position: 'absolute', zIndex: 3, top: '45%', left: '40%', padding: 10, background: '#fff9e9', color: '#241f18' }}>
+          جاري تحميل المطار الجديد…
+        </div>
+      )}
+      {terrain && groundField && groundMaps && vehicleModel && (alternative || aircraftModels) ? (
         <Canvas
           shadows="percentage"
+          gl={{ toneMappingExposure: alternative ? 1.25 : 1 }}
           style={{ touchAction: 'none' }}
           camera={{
             position: [
@@ -1091,11 +1143,13 @@ export function Scene01TheWait() {
           }}
         >
           <DustyDaylight showSky={false} />
+          {alternative && <ambientLight intensity={0.65} />}
           <Scene01HDRIEnvironment onLoadError={setSkyTextureError} />
           <AmbientDust count={90} box={[1400, 0, 1400]} height={[3, 40]} size={[90, 260]} opacity={0.05} seed={11} />
           <AmbientDust count={240} box={[110, 0, 110]} height={[0.2, 3.2]} size={[0.8, 3.2]} opacity={0.1} windScale={1.6} seed={23} />
           <FayidAudioListener soundscape={ambientAudio} />
           <SceneBlockout
+            alternative={alternative}
             routeProgress={{
               playerMode,
               openingComplete,
@@ -1113,14 +1167,19 @@ export function Scene01TheWait() {
             vehicleModel={vehicleModel}
             aircraftModels={aircraftModels}
             onWallTextureError={setWallTextureError}
+            onWorldReady={handleAlternativeWorldReady}
           />
           <Scene01PlayerController
+            positions={SCENE01_POSITIONS}
+            vehicleRotation={alternative ? ALTERNATIVE_SCENE_TRANSFORM.rotationY : ORIGINAL_TRANSFORM.rotationY}
+            navigationLayout={layout}
+            isSceneObstacleBlocked={alternative ? isAlternativeScenePositionBlocked : undefined}
             onModeChange={setPlayerMode}
             onInteriorFocusChange={setActiveInteriorId}
-            canExit={openingComplete && activeSequence === null && !sceneReady}
+            canExit={worldReady && openingComplete && activeSequence === null && !sceneReady}
             canEnter={interactionPrompt === SCENE01_VEHICLE_ENTER_PROMPT && !sceneReady}
-            canInteract={openingComplete && playerMode === 'walking' && activeSequence === null && !sceneReady}
-            canMove={!sceneReady}
+            canInteract={worldReady && openingComplete && playerMode === 'walking' && activeSequence === null && !sceneReady}
+            canMove={worldReady && !sceneReady}
             openDoorIds={openDoorIds}
             groundHeightAt={groundHeightAt}
             onPointerLockChange={handlePointerLockChange}
@@ -1131,6 +1190,7 @@ export function Scene01TheWait() {
             onFootstep={handleFootstep}
           />
           <Scene01InteractionProbe
+            alternative={alternative}
             mode={playerMode}
             openingComplete={openingComplete}
             conversationComplete={conversationComplete}

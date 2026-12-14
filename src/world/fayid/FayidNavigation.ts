@@ -2,6 +2,7 @@ import {
   FAYID_FACILITIES,
   FAYID_WALK_BOUNDS,
 } from './FayidMasterplan'
+import type { FayidBounds, FayidFacility } from './FayidMasterplan'
 import {
   FAYID_ADMIN_INTERIOR_LAYOUT,
   getFayidAdminWallSegments,
@@ -22,6 +23,16 @@ export const FAYID_ACCESSIBLE_BUILDING_IDS = [
 ] as const
 
 export type FayidAccessibleBuildingId = (typeof FAYID_ACCESSIBLE_BUILDING_IDS)[number]
+
+export type FayidNavigationLayout = {
+  facilities: readonly FayidFacility[]
+  bounds: FayidBounds
+}
+
+const DEFAULT_NAVIGATION_LAYOUT: FayidNavigationLayout = {
+  facilities: FAYID_FACILITIES,
+  bounds: FAYID_WALK_BOUNDS,
+}
 
 const INTERIOR_FOCUS_MARGIN = 1.25
 
@@ -116,8 +127,8 @@ function circleIntersectsRectangle(
   return (x - nearestX) ** 2 + (z - nearestZ) ** 2 < radius ** 2
 }
 
-function getLocalPosition(x: number, z: number, buildingId: FayidAccessibleBuildingId) {
-  const facility = FAYID_FACILITIES.find(({ id }) => id === buildingId)
+function getLocalPosition(x: number, z: number, buildingId: FayidAccessibleBuildingId, layout: FayidNavigationLayout) {
+  const facility = layout.facilities.find(({ id }) => id === buildingId)
   if (!facility) throw new Error(`Missing accessible Fayid facility ${buildingId}.`)
   const dx = x - facility.center[0]
   const dz = z - facility.center[1]
@@ -135,55 +146,58 @@ function isNearDoorway(
   doorway: FayidDoorwayLayout,
   radius: number,
   normalMargin: number,
+  layout: FayidNavigationLayout,
 ) {
-  const local = getLocalPosition(x, z, doorway.buildingId)
+  const local = getLocalPosition(x, z, doorway.buildingId, layout)
   const along = doorway.axis === 'x' ? local.x : local.z
   const across = doorway.axis === 'x' ? local.z : local.x
   return Math.abs(along - doorway.center) <= doorway.width / 2 + radius &&
     Math.abs(across - doorway.face) <= normalMargin
 }
 
-export function getFayidDoorAt(x: number, z: number): FayidDoorway | null {
+export function getFayidDoorAt(x: number, z: number, layout = DEFAULT_NAVIGATION_LAYOUT): FayidDoorway | null {
   if (!Number.isFinite(x) || !Number.isFinite(z)) {
     throw new Error('Invalid Fayid doorway position.')
   }
   return FAYID_DOORWAY_LAYOUTS.find((doorway) =>
-    isNearDoorway(x, z, doorway, FAYID_PLAYER_RADIUS, INTERIOR_FOCUS_MARGIN),
+    isNearDoorway(x, z, doorway, FAYID_PLAYER_RADIUS, INTERIOR_FOCUS_MARGIN, layout),
   ) ?? null
 }
 
-export function getFayidInteriorFocus(x: number, z: number): FayidAccessibleBuildingId | null {
+export function getFayidInteriorFocus(x: number, z: number, layout = DEFAULT_NAVIGATION_LAYOUT): FayidAccessibleBuildingId | null {
   if (!Number.isFinite(x) || !Number.isFinite(z)) {
     throw new Error('Invalid Fayid interior focus position.')
   }
 
-  const floor = getFayidInteriorFloorAt(x, z)
+  const floor = getFayidInteriorFloorAt(x, z, layout)
   if (floor) return floor.id
 
-  return getFayidDoorAt(x, z)?.buildingId ?? null
+  return getFayidDoorAt(x, z, layout)?.buildingId ?? null
 }
 
 export function getFayidInteriorPassageAccessId(
   x: number,
   z: number,
   openDoorIds: ReadonlySet<string>,
+  layout = DEFAULT_NAVIGATION_LAYOUT,
 ): FayidAccessibleBuildingId | null {
-  const floor = getFayidInteriorFloorAt(x, z)
+  const floor = getFayidInteriorFloorAt(x, z, layout)
   if (floor) return floor.id
-  const doorway = getFayidDoorAt(x, z)
+  const doorway = getFayidDoorAt(x, z, layout)
   return doorway && openDoorIds.has(doorway.id) ? doorway.buildingId : null
 }
 
 export function getFayidInteriorFloorAt(
   x: number,
   z: number,
+  layout = DEFAULT_NAVIGATION_LAYOUT,
 ): { id: FayidAccessibleBuildingId; center: readonly [number, number]; topY: number } | null {
   if (!Number.isFinite(x) || !Number.isFinite(z)) {
     throw new Error('Invalid Fayid interior floor position.')
   }
 
   for (const id of FAYID_ACCESSIBLE_BUILDING_IDS) {
-    const facility = FAYID_FACILITIES.find(({ id: facilityId }) => facilityId === id)
+    const facility = layout.facilities.find(({ id: facilityId }) => facilityId === id)
     if (!facility) throw new Error(`Missing accessible Fayid facility ${id}.`)
     const dx = x - facility.center[0]
     const dz = z - facility.center[1]
@@ -212,8 +226,9 @@ export function getFayidInteriorFloorHeight(
   x: number,
   z: number,
   groundHeightAt: (x: number, z: number) => number,
+  layout = DEFAULT_NAVIGATION_LAYOUT,
 ): number | null {
-  const floor = getFayidInteriorFloorAt(x, z)
+  const floor = getFayidInteriorFloorAt(x, z, layout)
   return floor ? groundHeightAt(floor.center[0], floor.center[1]) + floor.topY : null
 }
 
@@ -418,26 +433,27 @@ export function isFayidPositionBlocked(
   radius = FAYID_PLAYER_RADIUS,
   activeInteriorId: FayidAccessibleBuildingId | null = null,
   openDoorIds?: ReadonlySet<string>,
+  layout = DEFAULT_NAVIGATION_LAYOUT,
 ): boolean {
   if (![x, z, radius].every(Number.isFinite) || radius < 0) {
     throw new Error('Invalid Fayid movement position.')
   }
   if (
-    x - radius < FAYID_WALK_BOUNDS.minX ||
-    x + radius > FAYID_WALK_BOUNDS.maxX ||
-    z - radius < FAYID_WALK_BOUNDS.minZ ||
-    z + radius > FAYID_WALK_BOUNDS.maxZ
+    x - radius < layout.bounds.minX ||
+    x + radius > layout.bounds.maxX ||
+    z - radius < layout.bounds.minZ ||
+    z + radius > layout.bounds.maxZ
   ) return true
 
   if (openDoorIds) {
     const closedDoor = FAYID_DOORWAY_LAYOUTS.some((doorway) =>
       !openDoorIds.has(doorway.id) &&
-      isNearDoorway(x, z, doorway, radius, radius + 0.1),
+      isNearDoorway(x, z, doorway, radius, radius + 0.1, layout),
     )
     if (closedDoor) return true
   }
 
-  return FAYID_FACILITIES.some((facility) => {
+  return layout.facilities.some((facility) => {
     if (!facility.collidable) return false
     const dx = x - facility.center[0]
     const dz = z - facility.center[1]

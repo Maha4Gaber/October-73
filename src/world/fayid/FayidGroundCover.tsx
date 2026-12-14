@@ -184,15 +184,20 @@ function FayidGrassPartInstances({
 
 export function FayidGroundCover({
   groundHeightAt,
+  instances: suppliedInstances,
+  onLoadError,
 }: {
   groundHeightAt?: FayidSurfaceHeightAt
+  instances?: FayidGroundCoverInstance[]
+  onLoadError?: (message: string) => void
 }) {
   const renderer = useThree((state) => state.gl)
   const [parts, setParts] = useState<Scene01GrassPart[] | null>(null)
-  const instances = useMemo(
+  const defaultInstances = useMemo(
     () => buildFayidGroundCoverInstances(groundHeightAt),
     [groundHeightAt],
   )
+  const instances = suppliedInstances ?? defaultInstances
 
   useEffect(() => {
     if (instances.length === 0) return
@@ -209,7 +214,10 @@ export function FayidGroundCover({
       loadedParts = modelParts
       setParts(modelParts)
     }).catch((error: unknown) => {
-      if (active) console.error('Unable to load the approved Fayid perimeter grass model.', error)
+      if (active) {
+        console.error('Unable to load the approved Fayid grass model.', error)
+        onLoadError?.(error instanceof Error ? error.message : String(error))
+      }
     })
 
     return () => {
@@ -217,7 +225,7 @@ export function FayidGroundCover({
       if (loadedParts) disposeScene01GrassParts(loadedParts)
       loader.dispose()
     }
-  }, [instances.length, renderer])
+  }, [instances.length, renderer, onLoadError])
 
   if (!parts || instances.length === 0) return null
 
