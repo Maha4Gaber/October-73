@@ -1,55 +1,34 @@
-You are now taking responsibility for implementing the first playable scene of OCTOBER 73 as a Senior Game Developer, Technical Architect, Gameplay Programmer, and Narrative Implementation Specialist.
+You are now responsible for implementing Scene 02 of OCTOBER 73.
 
-I have attached the complete production specification:
+Read the complete file "OCTOBER_73_CH01_SC02_The_First_Strike.md" before making any changes.
 
-October_73_Chapter_01_Scene_01_Complete_Plan.md
+Your task is to implement the entire scene inside the existing game repository.
 
-Read the entire document before making changes.
+IMPORTANT INSTRUCTIONS:
 
-Your mission
+1. Inspect the existing project architecture and understand how Scene 01 is implemented.
+2. Continue directly from Scene 01. Do not recreate the opening or duplicate the operations building.
+3. Reuse existing player controls, interactions, dialogue, UI, NPC systems, environment assets, and audio systems.
+4. Implement every sequence, objective, interaction, NPC behavior, environmental effect, and transition described in the scene document.
+5. Maintain historical accuracy and clearly distinguish fictional dialogue from historical facts.
+6. Ensure all Arabic dialogue and UI text display correctly from right to left.
+7. Connect Scene 02 to Scene 01 and prepare its transition to Scene 03.
+8. Do not leave essential functionality as placeholders or TODOs.
+9. Do not delete existing working features or perform unrelated refactoring.
+10. Do not ask me questions or wait for approval. Make reasonable technical decisions independently and document assumptions.
+11. Run the available tests, type checks, lint, and production build. Fix any errors caused by your changes.
+12. Verify the complete scene flow and ensure there are no softlocks.
 
-Implement Chapter 01, Scene 01, from scratch according to the attached specification.
+DELIVERABLES:
 
-The game must start inside the Fayid Airport Operations Building on 5 June 1967.
+- Fully implemented and playable Scene 02.
+- Correct transition from Scene 01.
+- Working gameplay objectives and interactions.
+- Functional NPC behaviors and environmental effects.
+- Arabic dialogue and subtitles.
+- Successful validation wherever supported by the project.
+- A concise implementation report listing modified files, completed features, test results, and remaining issues.
 
-There is no previous scene, no airport arrival, no vehicle sequence, and no introductory gameplay before this location.
+Do not respond with a plan only. Do not stop after inspecting the repository.
 
-How you must work
-
-1. Inspect the entire existing repository and understand its architecture.
-2. Identify the existing game systems, assets, player controller, interactions, dialogue, audio, NPCs, and scene management.
-3. Reuse existing systems wherever possible.
-4. Implement the complete scene described in the attached document.
-5. Create or adapt all required environment elements, characters, interactions, dialogue, events, objectives, and transitions.
-6. Use placeholders when final assets are unavailable, and document them.
-7. Follow the historical accuracy rules in the document.
-8. Run the available tests, type checks, linting, and production build.
-9. Fix errors caused by your implementation.
-10. Document all changes and actual test results.
-
-Important instructions
-
-- Do not stop after analyzing the repository.
-- Do not return only recommendations or an implementation plan.
-- Do not ask me questions.
-- Do not wait for my approval between implementation steps.
-- Do not leave essential scene functionality unfinished.
-- Do not delete or break existing working systems.
-- Do not invent historical facts or present fictional dialogue as authentic historical records.
-- Make technically reasonable decisions independently when details are missing, and document your assumptions.
-
-Final deliverables
-
-I expect:
-
-- A complete playable Scene 01.
-- All necessary code and assets or documented placeholders.
-- Working player movement and interactions.
-- Working Arabic dialogue and subtitles.
-- Working NPC behavior and scene events.
-- Working mission objectives and scene transition.
-- Successful build and tests wherever the existing project permits.
-- Updated technical documentation.
-- A final report listing files created or modified, implemented features, remaining limitations, and actual test results.
-
-Start working immediately. Complete the implementation autonomously.
+Start implementing Scene 02 immediately and continue autonomously until the scene is complete and validated.
