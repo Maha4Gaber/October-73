@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { selectScene01Mp4MimeType } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01ScreenRecorder'
+import { selectScene01Mp4MimeType } from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01ScreenRecorder'
 
 describe('SC01 MP4 recording', () => {
   it('prefers the MP4 H.264/AAC format when supported', () => {

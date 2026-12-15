@@ -1,9 +1,9 @@
-import { loadRegionalTile, regionalTileAt } from '../../../../../world/regionalTiles'
-import type { RegionalTile } from '../../../../../world/regionalTiles'
-import { sampleTerrainHeight } from '../../../../../world/terrain'
-import type { TerrainGrid } from '../../../../../world/terrain'
-import { utmToWorld } from '../../../../../world/worldGrid'
-import { SCENE01_FAYID_ANCHOR } from '../../../../../world/sceneSiteAnchors'
+import { loadRegionalTile, regionalTileAt } from '../../../../../../world/regionalTiles'
+import type { RegionalTile } from '../../../../../../world/regionalTiles'
+import { sampleTerrainHeight } from '../../../../../../world/terrain'
+import type { TerrainGrid } from '../../../../../../world/terrain'
+import { utmToWorld } from '../../../../../../world/worldGrid'
+import { SCENE01_FAYID_ANCHOR } from '../../../../../../world/sceneSiteAnchors'
 
 const TERRAIN_GRID_SIZE = 79
 const TERRAIN_NO_DATA = -9999

@@ -13,8 +13,8 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
 import {
   disposeScene01GrassParts,
   loadScene01GrassModel,
-} from '../../game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundCover'
-import type { Scene01GrassPart } from '../../game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundCover'
+} from '../../archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundCover'
+import type { Scene01GrassPart } from '../../archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundCover'
 import type { FayidSurfaceHeightAt } from './FayidSurfaceMaterials'
 
 export type FayidGroundCoverInstance = {

@@ -3,14 +3,14 @@ import {
   SCENE01_POSITIONS,
   SCENE01_ROUTE_TRANSFORM,
   transformScene01Point,
-} from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Config'
-import type { Scene01RouteProgress } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Navigation'
+} from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Config'
+import type { Scene01RouteProgress } from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Navigation'
 import {
   findScene01Path,
   getScene01RouteTarget,
   isNearScene01Vehicle,
   isScene01PositionBlocked,
-} from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Navigation'
+} from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Navigation'
 import { getFayidInteriorFocus, isFayidPositionBlocked } from '../src/world/fayid/FayidNavigation'
 import { ALTERNATIVE_NAVIGATION_LAYOUT } from '../src/world/fayid/FayidAlternativeNavigation'
 import {
@@ -19,7 +19,7 @@ import {
   getAlternativeSceneRouteTarget,
   isAlternativeScenePositionBlocked,
   isNearAlternativeSceneVehicle,
-} from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01AlternativeConfig'
+} from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01AlternativeConfig'
 
 const planar = ([x, , z]: [number, number, number]) => [x, z] as const
 

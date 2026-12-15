@@ -1,7 +1,7 @@
 import { Box3, Mesh, Vector3 } from 'three'
 import type { Object3D } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { disposeGlbAsset } from '../../../../../world/assets/glbAsset'
+import { disposeGlbAsset } from '../../../../../../world/assets/glbAsset'
 
 export type Scene01VehicleModel = {
   scene: Object3D

@@ -3,9 +3,9 @@ import {
   clampScene01PlayerPosition,
   getScene01MovementInput,
   getScene01MovementSpeed,
-} from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01PlayerController'
+} from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01PlayerController'
 import { FAYID_WALK_BOUNDS } from '../src/world/fayid/FayidMasterplan'
-import { SCENE01_PLAYER_RADIUS } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Navigation'
+import { SCENE01_PLAYER_RADIUS } from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Navigation'
 import { ALTERNATIVE_NAVIGATION_LAYOUT } from '../src/world/fayid/FayidAlternativeNavigation'
 
 describe('SC01 player movement keys', () => {

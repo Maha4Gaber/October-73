@@ -44,8 +44,8 @@ import { FayidGroundCover } from './FayidGroundCover'
 import {
   disposeScene01GroundMaps,
   loadScene01GroundMaps,
-} from '../../game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundMaterial'
-import type { Scene01GroundMaps } from '../../game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundMaterial'
+} from '../../archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundMaterial'
+import type { Scene01GroundMaps } from '../../archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundMaterial'
 import {
   buildFayidConcreteJointGeometry,
   buildFayidConcreteWearGeometry,

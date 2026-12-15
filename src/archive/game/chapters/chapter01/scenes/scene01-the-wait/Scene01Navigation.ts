@@ -5,7 +5,7 @@ import {
   transformScene01Point,
 } from './Scene01Config'
 import type { Scene01Point } from './Scene01Config'
-import { getFayidInteriorFocus } from '../../../../../world/fayid/FayidNavigation'
+import { getFayidInteriorFocus } from '../../../../../../world/fayid/FayidNavigation'
 
 export type Scene01PlanarPoint = readonly [number, number]
 export type Scene01RouteProgress = {

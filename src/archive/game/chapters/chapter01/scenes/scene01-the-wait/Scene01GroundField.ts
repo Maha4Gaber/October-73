@@ -1,8 +1,8 @@
 import { Float32BufferAttribute, BufferGeometry, Uint32BufferAttribute } from 'three'
-import { computeTerrainNormals } from '../../../../../world/terrain'
-import { FAYID_FACILITIES, FAYID_ROUTES } from '../../../../../world/fayid/FayidMasterplan'
-import type { FayidFacility, FayidRoute } from '../../../../../world/fayid/FayidMasterplan'
-import { WIND_DIRECTION } from '../../../../../world/wind'
+import { computeTerrainNormals } from '../../../../../../world/terrain'
+import { FAYID_FACILITIES, FAYID_ROUTES } from '../../../../../../world/fayid/FayidMasterplan'
+import type { FayidFacility, FayidRoute } from '../../../../../../world/fayid/FayidMasterplan'
+import { WIND_DIRECTION } from '../../../../../../world/wind'
 import { scene01GroundHeightAt } from './Scene01Terrain'
 import type { Scene01TerrainData } from './Scene01Terrain'
 

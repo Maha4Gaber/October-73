@@ -4,7 +4,7 @@ import {
   configureScene01GroundTextureSampling,
   createScene01GroundSurfaceMaterial,
   type Scene01GroundMaps,
-} from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundMaterial'
+} from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundMaterial'
 
 describe('SC01 ground material', () => {
   it('uses the broad aerial image once while retaining tiled PBR detail maps', () => {

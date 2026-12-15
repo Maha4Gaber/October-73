@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { SCENE01_POSITIONS, SCENE01_WAYPOINTS } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Config'
+import { SCENE01_POSITIONS, SCENE01_WAYPOINTS } from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Config'
 import {
   buildScene01GrassInstances,
   scene01GrassPathCenterClearance,
-} from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01GrassPlacement'
+} from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01GrassPlacement'
 
 function distanceToSegment(
   x: number,

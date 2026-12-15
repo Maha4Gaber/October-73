@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { SCENE01_FAYID_ANCHOR } from '../src/world/sceneSiteAnchors'
 import type { RegionalTile } from '../src/world/regionalTiles'
-import { buildScene01Terrain, scene01GroundHeightAt } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Terrain'
+import { buildScene01Terrain, scene01GroundHeightAt } from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Terrain'
 
 describe('SC01 Fayid terrain patch', () => {
   function makePlaneTile(): RegionalTile {

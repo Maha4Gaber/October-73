@@ -1,10 +1,10 @@
-import { ALTERNATIVE_EQUIPMENT, ALTERNATIVE_NATURE } from '../../../../../world/fayid/FayidAlternativeDressingPlan'
-import { ALTERNATIVE_NAVIGATION_LAYOUT } from '../../../../../world/fayid/FayidAlternativeNavigation'
-import { ALTERNATIVE_AIRCRAFT_POSITIONS, ALTERNATIVE_VEHICLE_OFFSETS, alternativeFacility } from '../../../../../world/fayid/FayidAlternativePlan'
+import { ALTERNATIVE_EQUIPMENT, ALTERNATIVE_NATURE } from '../../../../../../world/fayid/FayidAlternativeDressingPlan'
+import { ALTERNATIVE_NAVIGATION_LAYOUT } from '../../../../../../world/fayid/FayidAlternativeNavigation'
+import { ALTERNATIVE_AIRCRAFT_POSITIONS, ALTERNATIVE_VEHICLE_OFFSETS, alternativeFacility } from '../../../../../../world/fayid/FayidAlternativePlan'
 import type { Scene01Point } from './Scene01Config'
 import type { Scene01RouteProgress } from './Scene01Navigation'
 import { SCENE01_PLAYER_RADIUS } from './Scene01Navigation'
-import { getFayidInteriorFocus } from '../../../../../world/fayid/FayidNavigation'
+import { getFayidInteriorFocus } from '../../../../../../world/fayid/FayidNavigation'
 
 export const ALTERNATIVE_SCENE_TRANSFORM = {
   origin: [40, 0, 253] as Scene01Point,

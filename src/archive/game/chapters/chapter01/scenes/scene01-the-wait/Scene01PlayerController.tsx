@@ -1,8 +1,8 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { Euler, MathUtils, Quaternion, Vector3 } from 'three'
-import { FAYID_WALK_BOUNDS } from '../../../../../world/fayid/FayidMasterplan'
-import type { FayidBounds } from '../../../../../world/fayid/FayidMasterplan'
+import { FAYID_WALK_BOUNDS } from '../../../../../../world/fayid/FayidMasterplan'
+import type { FayidBounds } from '../../../../../../world/fayid/FayidMasterplan'
 import {
   FAYID_PLAYER_RADIUS,
   getFayidInteriorFocus,
@@ -11,7 +11,7 @@ import {
   isFayidPositionBlocked,
   type FayidAccessibleBuildingId,
   type FayidNavigationLayout,
-} from '../../../../../world/fayid/FayidNavigation'
+} from '../../../../../../world/fayid/FayidNavigation'
 import {
   SCENE01_POSITIONS,
   SCENE01_ROUTE_TRANSFORM,

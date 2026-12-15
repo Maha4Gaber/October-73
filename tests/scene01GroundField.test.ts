@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { SCENE01_FAYID_ANCHOR } from '../src/world/sceneSiteAnchors'
 import type { RegionalTile } from '../src/world/regionalTiles'
-import { buildScene01Terrain, scene01GroundHeightAt } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Terrain'
+import { buildScene01Terrain, scene01GroundHeightAt } from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Terrain'
 import {
   buildScene01GroundGeometry,
   createScene01GroundField,
-} from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundField'
+} from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01GroundField'
 import { WIND_BASE_SPEED, getWindAt } from '../src/world/wind'
 import { ALTERNATIVE_FACILITIES, ALTERNATIVE_ROADS, ALTERNATIVE_TAXIWAY } from '../src/world/fayid/FayidAlternativePlan'
 

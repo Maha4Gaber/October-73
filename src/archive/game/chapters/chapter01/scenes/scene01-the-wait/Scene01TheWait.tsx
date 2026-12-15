@@ -8,12 +8,12 @@ import {
   getFayidInteriorFloorHeight,
   getFayidInteriorFocus,
   isFayidPositionBlocked,
-} from '../../../../../world/fayid/FayidNavigation'
-import type { FayidAccessibleBuildingId } from '../../../../../world/fayid/FayidNavigation'
-import { FayidAmbientAudio } from '../../../../../world/fayid/FayidAmbientAudio'
-import { FayidAudioListener } from '../../../../../world/fayid/FayidAudioListener'
-import { DustyDaylight } from '../../../../../world/fayid/FayidDustyAtmosphere'
-import { AmbientDust, EMITTER_PRESETS, ParticleEmitter } from '../../../../../world/effects/ParticleEffects'
+} from '../../../../../../world/fayid/FayidNavigation'
+import type { FayidAccessibleBuildingId } from '../../../../../../world/fayid/FayidNavigation'
+import { FayidAmbientAudio } from '../../../../../../world/fayid/FayidAmbientAudio'
+import { FayidAudioListener } from '../../../../../../world/fayid/FayidAudioListener'
+import { DustyDaylight } from '../../../../../../world/fayid/FayidDustyAtmosphere'
+import { AmbientDust, EMITTER_PRESETS, ParticleEmitter } from '../../../../../../world/effects/ParticleEffects'
 import {
   SCENE01_APPROACH_CONVERSATION_RANGE,
   SCENE01_FAYID_ANCHOR,
@@ -47,7 +47,7 @@ import {
 } from './Scene01VehicleModel'
 import type { Scene01VehicleModel } from './Scene01VehicleModel'
 import type { Scene01AircraftModels } from './Scene01Aircraft'
-import { FayidNpcAssetsProvider, FayidNpcCharacter } from '../../../../../world/fayid/FayidNpcPopulation'
+import { FayidNpcAssetsProvider, FayidNpcCharacter } from '../../../../../../world/fayid/FayidNpcPopulation'
 import {
   disposeScene01GroundMaps,
   loadScene01GroundMaps,
@@ -61,9 +61,9 @@ import { loadScene01Terrain } from './Scene01Terrain'
 import type { Scene01TerrainData } from './Scene01Terrain'
 import { buildScene01GroundGeometry, createScene01GroundField } from './Scene01GroundField'
 import type { Scene01GroundField } from './Scene01GroundField'
-import { FayidAlternativeWorld, FayidAlternativeWorldBoundary } from '../../../../../world/fayid/FayidAlternativePreview'
-import { ALTERNATIVE_NAVIGATION_LAYOUT } from '../../../../../world/fayid/FayidAlternativeNavigation'
-import { ALTERNATIVE_FACILITIES, ALTERNATIVE_ROADS, ALTERNATIVE_TAXIWAY } from '../../../../../world/fayid/FayidAlternativePlan'
+import { FayidAlternativeWorld, FayidAlternativeWorldBoundary } from '../../../../../../world/fayid/FayidAlternativePreview'
+import { ALTERNATIVE_NAVIGATION_LAYOUT } from '../../../../../../world/fayid/FayidAlternativeNavigation'
+import { ALTERNATIVE_FACILITIES, ALTERNATIVE_ROADS, ALTERNATIVE_TAXIWAY } from '../../../../../../world/fayid/FayidAlternativePlan'
 import { ALTERNATIVE_SCENE_POSITIONS, ALTERNATIVE_SCENE_TRANSFORM, getAlternativeSceneRouteTarget, isAlternativeScenePositionBlocked, isNearAlternativeSceneVehicle } from './Scene01AlternativeConfig'
 
 type Point = Scene01Point
@@ -78,7 +78,7 @@ type DialogueSequence =
   | null
 type InspectionTargetId = 'radioRoom'
 
-const FayidAirBase = lazy(() => import('../../../../../world/fayid/FayidAirBase').then((module) => ({ default: module.FayidAirBase })))
+const FayidAirBase = lazy(() => import('../../../../../../world/fayid/FayidAirBase').then((module) => ({ default: module.FayidAirBase })))
 const Scene01Aircraft = lazy(() => import('./Scene01Aircraft').then((module) => ({ default: module.Scene01Aircraft })))
 
 function getInspectionTargets(alternative: boolean): {

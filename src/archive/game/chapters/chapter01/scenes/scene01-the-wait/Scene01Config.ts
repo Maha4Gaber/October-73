@@ -1,5 +1,5 @@
-import { SCENE01_FAYID_ANCHOR } from '../../../../../world/sceneSiteAnchors'
-import { FAYID_FACILITIES } from '../../../../../world/fayid/FayidMasterplan'
+import { SCENE01_FAYID_ANCHOR } from '../../../../../../world/sceneSiteAnchors'
+import { FAYID_FACILITIES } from '../../../../../../world/fayid/FayidMasterplan'
 
 export type Scene01Point = [number, number, number]
 

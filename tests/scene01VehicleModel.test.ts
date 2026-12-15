@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial } from 'three'
-import { loadScene01VehicleModel, disposeScene01VehicleModel } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01VehicleModel'
-import { disposeScene01Aircraft, loadScene01Aircraft } from '../src/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Aircraft'
+import { loadScene01VehicleModel, disposeScene01VehicleModel } from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01VehicleModel'
+import { disposeScene01Aircraft, loadScene01Aircraft } from '../src/archive/game/chapters/chapter01/scenes/scene01-the-wait/Scene01Aircraft'
 
 const loader = vi.hoisted(() => ({ loadAsync: vi.fn() }))
 vi.mock('three/addons/loaders/GLTFLoader.js', () => ({

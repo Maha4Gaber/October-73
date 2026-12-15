@@ -72,3 +72,8 @@
 
 - On 2026-12-14 the user approved the newer playable scene and requested removal of the old scene and road-review views from normal gameplay, while preserving the old files as an archive. The root entry and existing hash URLs now all open the approved scene. Road geometry and in-game navigation arrows remain.
 - Legacy source files remain in their original locations, alongside shared components and assets; they are not a separate packaged archive. Legacy airbase and aircraft rendering are separate lazy-loaded chunks, so the approved scene does not request them. Development review pages are no longer linked or routed from the application. This is a scene decision, not approval of Sprint 11's outstanding historical research.
+
+## Scene 01 reset
+
+- On 2026-12-15 the user requested that the current playable scene be archived and that work restart from the supplied Scene 01 plan. The complete prior scene source is moved to `src/archive/game/chapters/chapter01/scenes/scene01-the-wait/`; its assets are preserved. The app no longer routes to that scene and displays a temporary Arabic reset notice until the replacement scene is implemented.
+- Existing environment components and tests that still use archived modules now import them from the archive path. This archival change does not alter Sprint 11's `BLOCKED` status or imply historical validation.
