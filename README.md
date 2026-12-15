@@ -20,6 +20,9 @@ Status: Sprint 1 complete and approved (`docs/sprint-reports/SPRINT-01.md`). Spr
 | `npm run build` | Type-check + production build |
 | `npm run check` | All of the above |
 
+## Character animation test
+Start the dev server and open `http://localhost:5173/?character-test`. The separate viewer loads the user-provided Desert Sentry GLB and lists its available animation clips. Drag to orbit, use the mouse wheel to zoom, and use the controls to select, pause, seek and adjust playback speed. This is a local technical preview, not historical or production approval; the model's licence and redistribution rights remain unverified.
+
 ## Documentation
 See `docs/`: `MASTER_PLAN.md`, `ARCHITECTURE.md`, `WORLD_SCOPE.md`, `HISTORICAL_SOURCES.md`, `HISTORICAL_VALIDATION_LOG.md`, `ASSET_REGISTER.md`, `TEST_PLAN.md`, `sprint-reports/`, `VERSIONS.md`.
 

@@ -1,0 +1,29 @@
+.character-test {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 20px;
+  background: #171d21;
+  color: #f1eee5;
+  font-family: system-ui, sans-serif;
+}
+
+.character-test * { box-sizing: border-box; }
+.character-test header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.character-test h1 { margin: 0; font-size: 1.6rem; }
+.character-test p { line-height: 1.6; }
+.character-test a { color: #e6c88d; }
+.character-test-layout { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 16px; }
+.character-test-canvas { grid-column: 2; grid-row: 1; height: calc(100vh - 130px); min-height: 420px; overflow: hidden; border-radius: 12px; }
+.character-test-controls { grid-column: 1; grid-row: 1; padding: 20px; border-radius: 12px; background: #293138; }
+.character-test-controls h2 { margin-top: 0; }
+.character-test-controls label { display: block; margin-top: 18px; margin-bottom: 8px; }
+.character-test-controls select, .character-test-controls input { width: 100%; }
+.character-test-controls select, .character-test-controls button { padding: 10px; border: 1px solid #87939a; border-radius: 6px; background: #1c2429; color: #fff; font: inherit; }
+.character-test-controls button { cursor: pointer; }
+.character-test-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.character-test-note { color: #d3c09d; font-size: 0.9rem; }
+@media (max-width: 700px) {
+  .character-test header { align-items: flex-start; flex-direction: column; }
+  .character-test-layout { display: flex; flex-direction: column; }
+  .character-test-canvas { height: 55vh; min-height: 320px; }
+}
