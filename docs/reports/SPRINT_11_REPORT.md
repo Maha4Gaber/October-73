@@ -2,7 +2,7 @@
 
 ## Objective and status
 
-- **Sprint:** 11, game roadmap. **Status:** `BLOCKED`; not approved.
+- **Sprint:** 11, game roadmap. **Status:** `APPROVED` by explicit user approval on 2026-12-15, despite the historical-source and GIS gaps listed below.
 - **Objective:** Develop and verify movement corridors with documented provenance and compare them with appropriate historical sources.
 - This iteration builds a technical review of the **fictional** SC01 Fayid layout. It does not establish historical roads or complete the QGIS/source-comparison requirements.
 
@@ -60,7 +60,7 @@
 - No suitable historical road map, verified historical coordinates, QGIS digitization, georeferenced export or source-overlay comparison is delivered.
 - The map is a review of planning centre lines, not exact collision geometry or proof of walkability. Full in-game walking and actual browser file saving are unverified.
 - Source gathering, rights checks, GIS alignment and review against a suitable dated map are required to unblock the historical portion. Sprint 09 historical/MP4 review and Sprint 10 redistribution restrictions remain open.
-- **Final status: `BLOCKED`**. Do not start Sprint 12 or treat Sprint 11 as approved without explicit user approval.
+- **Final status: `APPROVED` by the user on 2026-12-15.** This approval does not resolve the historical-source, QGIS digitization, or source-comparison gaps. Do not claim those deliverables are complete.
 
 ## Follow-up — playable fictional alternative
 
@@ -71,7 +71,7 @@
 - Browser walkthrough: opening dialogue, exiting the vehicle, opening the administration door, conversation, radio inspection, observation monologue, vehicle re-entry and the final ready message all occurred. The original route also loaded and displayed its opening. A deliberately blocked tree-model request produced a visible load error; this was a simulated test, not a missing asset.
 - The browser run followed one story route; it does not establish that all decorative obstacles, remote locations or terrain/building edges are visually correct. Some decorations lack collision; the fuel and airfield layout is not a safety assessment. No new preview image was saved.
 - للمراجعة: افتحي `#scene-01-alternative`، وانتظري انتهاء التحميل وحديث البداية، ثم اضغطي `E` للخروج. اتبعي الأسهم للإدارة، وافتحي بابها بـ `E`، ثم تفقدي جهاز الاتصالات، واذهبي لنقطة المراقبة وارجعي للعربية. راجعي شكل المباني والطرق والأرض، وخصوصًا التصاقها ببعضها. استخدمي `#scene-01` للمقارنة بالنسخة القديمة.
-- **Status remains `BLOCKED`**: historical source research and QGIS comparison remain unresolved, and the user has not approved Sprint 11.
+- **Sprint 11 status: `APPROVED`** by the user on 2026-12-15. Historical source research and QGIS comparison remain unresolved; the approval does not complete or validate those requirements.
 
 ## Follow-up — approved scene and archived views
 
@@ -83,4 +83,4 @@
 - Two full `npm run test` runs each passed 139 tests; the existing old-layout route-width test exceeded its 5-second timeout in both runs. The alternative scene navigation tests passed in both. PowerShell could not start (`OpenThread failed: Access is denied`); the existing VS Code tasks were used.
 - `npm run lint`: zero errors, with two existing warnings in `TerrainPrototype.tsx` and `FayidAirBase.tsx`.
 - للمراجعة: افتحي الصفحة الرئيسية وراجعي إن اللعبة تبدأ بالمشهد الجديد، ثم اخرجي من العربية وتأكدي من وجود الطرق والأسهم.
-- **Status remains `BLOCKED`** pending the historical source and QGIS comparison; approving the scene does not approve Sprint 11.
+- **Sprint 11 status remains `APPROVED`**. The historical source and QGIS comparison remain unresolved; approval of Sprint 11 does not imply they are complete.

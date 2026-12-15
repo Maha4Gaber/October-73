@@ -33,7 +33,7 @@ const NPC_POSITIONS = {
   youngAirman: [2.4, 0, -1.55] as const,
 }
 
-function OperationsRoom({ activeTarget }: { activeTarget: Scene01OperationsInteractableId | null }) {
+export function OperationsRoom({ activeTarget }: { activeTarget: Scene01OperationsInteractableId | null }) {
   return (
     <group>
       <mesh position={[0, -0.12, 0]} receiveShadow>
@@ -476,7 +476,7 @@ function FocusPulse({ active, children }: { active: boolean; children: ReactNode
   return <group ref={group}>{children}</group>
 }
 
-function RoomLighting() {
+export function RoomLighting() {
   return (
     <>
       <color attach="background" args={['#c7b995']} />
@@ -493,18 +493,35 @@ function RoomLighting() {
   )
 }
 
-function FirstPersonController({
+export type ScenePositionResolver = (
+  x: number,
+  z: number,
+  deltaX: number,
+  deltaZ: number,
+) => readonly [number, number]
+
+export function FirstPersonController({
   onInteract,
   onPointerLock,
   onPointerLockError,
   activateAudio,
   canMove,
+  initialPosition = SCENE01_OPERATIONS_START,
+  positionResolver = moveScene01OperationsPosition,
+  movementScale = 1,
+  cameraShakeToken = 0,
+  cameraDipToken = 0,
 }: {
   onInteract: (x: number, z: number) => void
   onPointerLock: (locked: boolean) => void
   onPointerLockError: (message: string) => void
   activateAudio: () => Promise<void>
   canMove: boolean
+  initialPosition?: readonly [number, number]
+  positionResolver?: ScenePositionResolver
+  movementScale?: number
+  cameraShakeToken?: number
+  cameraDipToken?: number
 }) {
   const camera = useThree((state) => state.camera)
   const cameraRef = useRef(camera)
@@ -514,6 +531,8 @@ function FirstPersonController({
   const right = useRef(new Vector3())
   const up = useRef(new Vector3(0, 1, 0))
   const movement = useRef(new Vector3())
+  const shakeStartedAt = useRef<number | null>(null)
+  const dipStartedAt = useRef<number | null>(null)
 
   useEffect(() => {
     cameraRef.current = camera
@@ -521,11 +540,21 @@ function FirstPersonController({
     activeCamera.rotation.order = 'YXZ'
     activeCamera.rotation.set(0, 0, 0)
     activeCamera.position.set(
-      SCENE01_OPERATIONS_START[0],
+      initialPosition[0],
       SCENE01_OPERATIONS_EYE_HEIGHT,
-      SCENE01_OPERATIONS_START[1],
+      initialPosition[1],
     )
-  }, [camera, cameraRef])
+  }, [camera, cameraRef, initialPosition])
+
+  useEffect(() => {
+    if (cameraShakeToken === 0) return
+    shakeStartedAt.current = window.performance.now()
+  }, [cameraShakeToken])
+
+  useEffect(() => {
+    if (cameraDipToken === 0) return
+    dipStartedAt.current = window.performance.now()
+  }, [cameraDipToken])
 
   useEffect(() => {
     const requestLock = async () => {
@@ -587,13 +616,21 @@ function FirstPersonController({
     }
   }, [activateAudio, canvas, onInteract, onPointerLock, onPointerLockError, cameraRef])
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     const activeCamera = cameraRef.current
     const forwardVector = forward.current
     const rightVector = right.current
     const movementVector = movement.current
+    activeCamera.position.y = SCENE01_OPERATIONS_EYE_HEIGHT
+    if (dipStartedAt.current !== null) {
+      const elapsed = (window.performance.now() - dipStartedAt.current) / 1000
+      const progress = elapsed < 0.45 ? elapsed / 0.45 : 1 - (elapsed - 0.45) / 1.15
+      activeCamera.position.y -= 0.28 * MathUtils.clamp(progress, 0, 1)
+      if (elapsed >= 1.6) dipStartedAt.current = null
+    }
     if (canMove) {
-      const speed = keys.current.has('ShiftLeft') || keys.current.has('ShiftRight') ? 4.4 : 2.7
+      const speed = (keys.current.has('ShiftLeft') || keys.current.has('ShiftRight') ? 4.4 : 2.7) *
+        movementScale
       activeCamera.getWorldDirection(forwardVector)
       forwardVector.y = 0
       if (forwardVector.lengthSq() > 0) forwardVector.normalize()
@@ -607,7 +644,7 @@ function FirstPersonController({
         movementVector.addScaledVector(forwardVector, forwardInput)
         movementVector.addScaledVector(rightVector, sideInput)
         movementVector.normalize().multiplyScalar(speed * Math.min(delta, 0.05))
-        const [x, z] = moveScene01OperationsPosition(
+        const [x, z] = positionResolver(
           activeCamera.position.x,
           activeCamera.position.z,
           movementVector.x,
@@ -616,7 +653,15 @@ function FirstPersonController({
         activeCamera.position.x = x
         activeCamera.position.z = z
       }
-      activeCamera.position.y = SCENE01_OPERATIONS_EYE_HEIGHT
+    }
+    if (shakeStartedAt.current !== null) {
+      const elapsed = (window.performance.now() - shakeStartedAt.current) / 1000
+      const intensity = Math.max(0, 1 - elapsed / 0.9)
+      activeCamera.position.y += Math.sin(clock.elapsedTime * 43) * 0.045 * intensity
+      activeCamera.rotation.z = Math.sin(clock.elapsedTime * 37) * 0.0035 * intensity
+      if (intensity === 0) shakeStartedAt.current = null
+    } else {
+      activeCamera.rotation.z = 0
     }
   })
 
@@ -849,7 +894,11 @@ const ui: Record<string, CSSProperties> = {
   },
 }
 
-export function Scene01Operations() {
+export function Scene01Operations({
+  onContinueToScene02,
+}: {
+  onContinueToScene02?: () => void
+} = {}) {
   const [flow, setFlow] = useState(createScene01OperationsState)
   const [runId, setRunId] = useState(0)
   const [dialogue, setDialogue] = useState<readonly Scene01OperationsDialogueLine[] | null>(null)
@@ -1051,7 +1100,12 @@ export function Scene01Operations() {
       {flow.phase === 'complete' && !dialogue && (
         <section style={ui.endScreen} aria-live="polite">
           <h1>انتهى المشهد الأول</h1>
-          <p>يتوقف هذا المشهد هنا. لم يتم بدء أي مشهد لاحق.</p>
+          <p>انتهى المشهد داخل الممر. يمكنك المتابعة إلى المشهد التالي.</p>
+          {onContinueToScene02 && (
+            <button type="button" style={ui.restartButton} onClick={onContinueToScene02}>
+              متابعة — الضربة الأولى
+            </button>
+          )}
           <button type="button" style={ui.restartButton} onClick={resetScene}>إعادة المشهد</button>
         </section>
       )}

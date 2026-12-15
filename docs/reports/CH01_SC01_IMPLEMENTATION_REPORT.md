@@ -42,7 +42,7 @@
 - `docs/MASTER_PLAN.md` — current scene implementation status and outstanding review items.
 - `docs/DECISIONS.md` — replacement scene decision and archive status.
 
-`docs/SPRINT_STATUS.md` was not changed. Sprint 11 remains `BLOCKED` because its historical source and GIS requirements are separate and unresolved.
+`docs/SPRINT_STATUS.md` was not changed during the Scene 01 implementation. Sprint 11 was later approved by the user on 2026-12-15 despite its historical-source and GIS requirements remaining unresolved.
 
 ## Historical integrity and placeholders
 
@@ -80,4 +80,4 @@ Additional runtime notices observed: the browser refused pointer lock and the sc
 4. The route-footprint test has timed out in some earlier parallel runs but passed in the latest full test run; continue monitoring its runtime.
 5. Complete Fayid-specific historical research before presenting the reconstruction as an exact location or its events as documented fact.
 
-The scene stops at its corridor ending; no later scene is started. Sprint 11 remains `BLOCKED`.
+The scene stops at its corridor ending; no later scene is started. Sprint 11 was later approved despite its separate historical-source and GIS gaps.
