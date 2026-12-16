@@ -1,126 +1,242 @@
-I need you to revise the existing implementation of Chapter 01, Scene 02 according to the following updated creative direction.
+OCTOBER 73 — Scene 02 Visual, Gameplay Flow & Scene Selection Improvements
 
-IMPORTANT: Do not rebuild Scene 02 from scratch. Modify the existing implementation while preserving all working gameplay, interactions, dialogue, tests, and systems.
+Act as a senior game developer, technical artist, UI/UX designer, and gameplay systems engineer.
 
-CHANGE 1 — THE ENTIRE CHAPTER TAKES PLACE AT FAYID AIRBASE
+Inspect the existing repository and implement the improvements below. Work autonomously: do not stop to ask questions or wait for approval. Preserve existing working functionality and modify the current implementation rather than rebuilding systems unnecessarily.
 
-The complete Chapter 01 must take place within the existing Fayid Airbase environment already created in the project.
+1. Use the Correct Modern Fayid Airbase Environment
 
-The airport environment is already available and must be reused throughout all Chapter 01 scenes.
+The project already contains more than one version of the Fayid Airbase environment.
 
-Requirements:
+- Identify and use the newer, modern Fayid Airbase environment that was created for the project.
+- Do not use the older/first airport environment shown in the current Scene 02 result.
+- Inspect the existing environment assets, scene configuration, and references to determine which version is the intended modern airport.
+- Reuse the existing modern environment across Chapter 01.
+- Do not create a duplicate airport, replace the modern environment, or introduce a different airport.
+- Ensure Scene 02 starts in the correct location and remains geographically consistent with Scene 01.
 
-- Reuse the existing airport environment.
-- Allow the player to move between its existing areas whenever the narrative requires.
-- Use the existing operations building, exterior areas, airfield, runways, and aircraft areas where available.
-- Do not create a second airport.
-- Do not replace or duplicate the existing environment.
-- Do not move Chapter 01 to unrelated locations.
-- Preserve continuity of geography and player position between scenes.
-- Add only the missing props, interactions, and effects required by the story.
+If there is ambiguity between environment assets, inspect their usage and project history before choosing. Document which environment was selected and why.
 
-CHANGE 2 — REPLACE THE OPENING OF SCENE 02
+2. Remove Building Textures Where Appropriate
 
-The new opening must work as follows:
+Review the airport buildings and their materials.
 
-Step 1: Salah exits the operations building
+- Remove the current building texture maps where they create the dark, noisy, dirty appearance seen in the screenshot.
+- Prefer clean, carefully selected materials with appropriate base colors, roughness, and subtle surface variation.
+- Preserve building geometry, windows, doors, architectural details, and lighting interactions.
+- Do not make buildings look completely untextured or artificially flat.
+- Avoid unnecessary texture removal from aircraft, ground surfaces, props, and other assets unless there is a clear visual reason.
 
-Scene 02 begins with Salah leaving the operations building.
+The goal is a cleaner and more readable environment, not a loss of visual detail.
 
-He is now outside in the existing Fayid Airbase environment.
+3. Use Existing Aircraft Models
 
-The player remains in first-person perspective and has control of movement.
+The project already contains aircraft models in its assets/models directories.
 
-Step 2: He hears aircraft overhead
+- Search the existing model assets and identify aircraft suitable for the Scene 02 cinematic.
+- Use the actual existing aircraft models instead of the primitive or custom placeholder aircraft currently being used.
+- Reuse the existing models and their materials.
+- Do not create replacement aircraft if suitable models already exist.
+- Verify scale, orientation, placement, lighting, and visibility.
+- Make sure aircraft are visually recognizable from the player's camera and from the cinematic camera.
+- Avoid displaying aircraft at an excessively small scale or placing them where they are difficult to see.
 
-While walking outside, Salah begins hearing aircraft engines in the sky.
+Keep the cinematic generic and historically responsible. Do not introduce unverified aircraft specifications or tactical details.
 
-The sound gradually becomes more noticeable.
+4. Improve and Increase Smoke Effects
 
-Nearby personnel start reacting to the sound.
+The current scene appears to have only one visible smoke location.
 
-One or two soldiers look upward.
+Improve the airfield atmosphere:
 
-Salah stops and raises his head toward the sky.
+- Add multiple smoke sources across appropriate areas of the airfield.
+- Use the existing particle/effect system if available.
+- Create variation in smoke density, height, size, opacity, and movement.
+- Avoid making every smoke source identical.
+- Ensure smoke is visible from the player's normal camera position.
+- Use performance-conscious particle counts and reuse existing effect infrastructure.
+- Avoid excessive smoke that obscures navigation, objectives, characters, or important scene elements.
 
-Step 3: Cinematic aircraft reveal
+The result should communicate that the airfield is under attack without turning the entire screen into smoke.
 
-Trigger a short cinematic sequence.
+5. Make the Objective HUD Dynamic and Sequence-Aware
 
-Show enemy aircraft flying over the airbase and attacking Egyptian aircraft on the airfield.
+The objective text currently appears in the top-right corner. Keep its general placement and visual identity, but make it work properly for every player objective, not just the main objective.
 
-The sequence must communicate the surprise and scale of the attack without inventing precise historical aircraft models, weapons, flight paths, attack timings, or tactical details.
+Every time the player receives a new task:
 
-Use generic, historically appropriate aircraft visuals if exact models have not been verified.
+- Update the objective HUD immediately.
+- Display the current task clearly in Arabic.
+- Show only the active objective as the primary instruction.
+- Update the text when the player completes an interaction or reaches a required location.
+- Do not leave an old objective visible after it has been completed.
+- Ensure objective transitions are connected to actual gameplay conditions, not arbitrary timers.
 
-The cinematic should:
+Scene 02 objective sequence
 
-- Establish that the aircraft are attacking Fayid Airbase.
-- Show the danger to aircraft on the ground.
-- Use believable environmental effects and sound.
-- Avoid exaggerated Hollywood action.
-- Avoid presenting invented tactical details as historical fact.
+Inspect the existing narrative and gameplay implementation, then organize the tasks in the correct logical order.
 
-After the cinematic, return control to the first-person player.
+For example, if Salah must inspect the papers before answering the telephone, the player must be instructed to inspect the papers first. The telephone objective must appear only when the story reaches that step.
 
-Step 4: Return to the human experience
+Likewise:
 
-After the attack becomes visible, Salah hears explosions and people shouting.
+- Clearly instruct the player when to speak to a character.
+- Clearly instruct the player when to inspect an object.
+- Clearly instruct the player when to use the telephone or radio.
+- Clearly instruct the player when to help the injured soldier.
+- Clearly instruct the player when to leave a building or regroup.
 
-He sees smoke and confusion around the airbase.
+Do not invent new story events or change the approved narrative. Preserve the intended story and make its existing sequence understandable through gameplay objectives.
 
-He must return toward the operations building to help the people inside.
+Navigation markers
 
-This return must be physically consistent with the existing airport layout.
+When the player needs to move to a specific location outside buildings:
 
-Step 5: Continue the existing Scene 02
+- Show a clear directional marker or waypoint leading to the destination.
+- Make the destination recognizable from normal gameplay.
+- Update or remove the marker when the objective changes or is completed.
+- Prevent the marker from pointing to an incorrect or outdated destination.
 
-Keep the existing implemented gameplay wherever possible:
+When the player is inside a building, do not show an outdoor route line or an intrusive navigation path. Use the objective text and contextual interaction indicators instead.
 
-- Help the injured soldier.
-- Encounter communication failure.
-- Interact with the radio operator.
-- Navigate the damaged building.
-- Help personnel.
-- Exit the building.
-- Reach the exterior regrouping point.
-- Play the existing final dialogue.
-- Transition to Scene 03.
+Navigation must be optional guidance, not a replacement for the environment or exploration.
 
-Do not remove working features simply because the opening has changed.
+6. Improve the Overall Game Color Grading and Lighting
 
-IMPORTANT IMPLEMENTATION RULES
+This is a game-wide visual improvement, not a Scene 02-only adjustment.
 
-1. Inspect the existing Scene02FirstStrike.tsx and App.tsx before editing.
-2. Inspect the actual existing Fayid Airbase environment and reuse it.
-3. Preserve all working systems and interactions.
-4. Ensure the player can physically move between the exterior and operations building.
-5. The cinematic must not permanently take control away from the player.
-6. Restore first-person control correctly after the cinematic.
-7. Avoid camera clipping and sudden camera-position jumps.
-8. Make sure the scene can be completed without softlocks.
-9. Keep Arabic dialogue and subtitles working correctly.
-10. Update the scene documentation and implementation report.
-11. Run tests, TypeScript checks, lint, and production build.
-12. Fix any new errors introduced by your changes.
+The screenshot currently looks excessively dark, muddy, and brown.
 
-FINAL ACCEPTANCE CRITERIA
+Inspect the project's global lighting, tone mapping, color management, fog, materials, and post-processing.
 
-The revised Scene 02 must follow this exact narrative order:
+Improve the overall visual presentation while preserving the historical atmosphere:
 
-1. Salah exits the operations building.
-2. He hears aircraft overhead.
-3. He looks toward the sky.
-4. A cinematic shows enemy aircraft attacking Egyptian aircraft at Fayid Airbase.
-5. Control returns to the player.
-6. Salah reacts to the attack and returns to help people inside the operations building.
-7. The existing injured-soldier sequence continues.
-8. The communications sequence continues.
-9. Salah exits and reaches the regrouping point.
-10. The existing dialogue and transition to Scene 03 play correctly.
+- Increase readability of buildings, characters, aircraft, and important objects.
+- Improve exposure and ambient lighting.
+- Balance shadows so they retain depth without hiding important details.
+- Adjust overly dark brown/black materials.
+- Improve color separation between the sky, ground, buildings, and characters.
+- Keep the environment visually coherent and historically appropriate.
+- Avoid oversaturated colors, unrealistic brightness, or a cartoon appearance.
 
-The entire scene must use the existing Fayid Airbase environment.
+Apply changes through shared/global rendering settings or reusable environment configuration wherever appropriate.
 
-Do not stop after analysis. Implement the changes, validate them, and provide a report describing exactly what changed.
+Do not solve the issue by applying a temporary brightness boost to Scene 02 only.
 
-Work autonomously. Do not ask me for approval.
+Check other existing scenes to ensure the global changes improve consistency without damaging their visual appearance.
+
+7. Add a Scene Selection Dropdown for Testing
+
+I need to test individual scenes without replaying the entire chapter from the beginning.
+
+Implement a scene selection dropdown or compact scene selector on the side of the game interface.
+
+Required behavior
+
+Default mode: Play All Scenes
+
+- When the game starts normally, the default selection must be Play All Scenes.
+- In this mode, Chapter 01 scenes play sequentially.
+- Scene transitions must happen automatically.
+- Do not stop at a scene-completion screen or require the player to manually press Continue between scenes unless the existing narrative explicitly requires player interaction.
+
+Individual scene testing
+
+The selector must also allow me to choose a specific scene directly, such as:
+
+- Scene 01 — The Waiting Room
+- Scene 02 — The First Strike
+- Scene 03 — No Clear Orders
+- Other implemented Chapter 01 scenes as they become available.
+
+When an individual scene is selected:
+
+- Start that scene directly.
+- Initialize the correct scene state, player position, camera, objectives, NPCs, audio, and required environment.
+- Do not require the player to complete previous scenes.
+- Ensure the scene can be tested repeatedly without stale state from a previous run.
+
+When the selector is set to Play All Scenes, preserve the normal sequential chapter flow.
+
+UI requirements
+
+- Keep the selector compact and visually unobtrusive.
+- It should not obstruct gameplay or important HUD elements.
+- Make it accessible during development/testing.
+- If the project already has a debug/development UI, integrate the selector into it instead of creating a duplicate system.
+- Ensure the default behavior remains Play All Scenes in the normal game launch.
+
+Do not make individual-scene testing dependent on manually editing source code.
+
+8. Investigate the Scene 02 Audio Disposal Warning
+
+The screenshot displays a warning similar to:
+
+"Scene 02 audio has already been disposed."
+
+Investigate the audio lifecycle and scene transition logic.
+
+- Find the source of the warning.
+- Check whether audio resources are being disposed more than once.
+- Check whether React component cleanup, scene transitions, and audio manager cleanup are conflicting.
+- Ensure audio can start, stop, and transition correctly.
+- Prevent duplicate disposal and stale audio references.
+- Preserve proper cleanup when leaving a scene.
+- Verify that replaying Scene 02 works correctly.
+
+Do not simply hide or suppress the warning. Fix the underlying lifecycle issue.
+
+9. Technical and Quality Requirements
+
+- Inspect the current architecture before modifying files.
+- Reuse existing systems, models, materials, and components wherever possible.
+- Avoid unnecessary dependencies.
+- Preserve first-person controls and interactions.
+- Preserve Arabic RTL dialogue and objective presentation.
+- Avoid camera jumps, clipping, broken collisions, and inaccessible objectives.
+- Ensure scene transitions do not reset the player incorrectly.
+- Keep performance stable, especially with multiple smoke effects.
+- Do not remove existing functionality that is unrelated to these changes.
+
+10. Validation and Reporting
+
+After implementation:
+
+1. Run the relevant automated tests.
+2. Run TypeScript checks.
+3. Run ESLint.
+4. Run the production build.
+5. Fix regressions introduced by these changes.
+6. Inspect the scene visually if browser/runtime access is available.
+7. Test Scene 02 directly through the scene selector.
+8. Test Play All Scenes from the beginning.
+9. Verify that transitions between scenes happen automatically.
+10. Verify that objectives update in the correct order.
+11. Verify that navigation markers appear outdoors and are absent indoors.
+12. Verify that aircraft and multiple smoke sources are visible.
+13. Verify that the audio disposal warning is fixed.
+
+Do not claim visual validation if you could not actually run and inspect the scene.
+
+Required final report
+
+Create or update:
+
+"CH01_SC02_VISUAL_AND_GAMEPLAY_IMPROVEMENTS_REPORT.md"
+
+Include:
+
+- Files changed.
+- Which modern Fayid Airbase environment was selected.
+- Which existing aircraft models were reused.
+- How smoke effects were improved.
+- How the objective sequence works.
+- How outdoor navigation markers work.
+- Which global lighting/color settings were changed.
+- How the scene selector works and its default mode.
+- The root cause and fix for the audio disposal warning.
+- Test, TypeScript, ESLint, and build results.
+- Any remaining limitations.
+- Whether an actual visual/browser review was completed.
+
+Work autonomously until implementation and validation are complete. Do not stop after writing a plan or report; implement the changes in the existing project.
