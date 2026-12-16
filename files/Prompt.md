@@ -1,201 +1,208 @@
-OCTOBER 73 — Scene 02 Visual, Gameplay Flow & Scene Selection Improvements
+Worked for 15s
 
-Act as a senior game developer, technical artist, UI/UX designer, and gameplay systems engineer.
+آه، كده فهمت قصدك بالضبط. إنتِ مش عايزة تعملي Navigation API integration بشكل عام؛ إنتِ عايزة تفهمي Liferay نفسه بيوصل بيانات الصفحات الجديدة للـ Angular Custom Fragment إزاي، وهل ممكن نستقبلها من الـ Theme Object بدل ما نعمل API Request.
 
-Inspect the existing repository and implement the improvements below. Work autonomously: do not stop to ask questions or wait for approval. Preserve existing working functionality and modify the current implementation rather than rebuilding systems unnecessarily.
+خليني أوضحلك العلاقة بين التلاتة:
 
-1. Use the Correct Modern Fayid Airbase Environment
+* Liferay Pages / Navigation: المكان اللي بتنشئي فيه الصفحات وبتحددي الـ Parent والـ Child.
 
-The project already contains more than one version of the Fayid Airbase environment.
+* Liferay Theme Object (`themeDisplay`): بيوفر معلومات عن الصفحة الحالية والـ Site والـ User والـ Portal.
 
-- Identify and use the newer, modern Fayid Airbase environment that was created for the project.
-- Do not use the older/first airport environment shown in the current Scene 02 result.
-- Inspect the existing environment assets, scene configuration, and references to determine which version is the intended modern airport.
-- Reuse the existing modern environment across Chapter 01.
-- Do not create a duplicate airport, replace the modern environment, or introduce a different airport.
-- Ensure Scene 02 starts in the correct location and remains geographically consistent with Scene 01.
+* Angular Custom Fragment: بيستقبل البيانات المتاحة له من Liferay ويستخدمها في رسم الـ Navbar.
 
-If there is ambiguity between environment assets, inspect their usage and project history before choosing. Document which environment was selected and why.
+وأهم نقطة هنا: مش كل البيانات اللي Liferay عنده بتكون موجودة تلقائيًا داخل Theme Object.
 
-2. Remove Building Textures Where Appropriate
+### 1\. إيه اللي موجود فعلًا داخل ThemeDisplay؟
 
-Review the airport buildings and their materials.
+في Liferay عندنا اسمين لازم نفرّق بينهم:
 
-- Remove the current building texture maps where they create the dark, noisy, dirty appearance seen in the screenshot.
-- Prefer clean, carefully selected materials with appropriate base colors, roughness, and subtle surface variation.
-- Preserve building geometry, windows, doors, architectural details, and lighting interactions.
-- Do not make buildings look completely untextured or artificially flat.
-- Avoid unnecessary texture removal from aircraft, ground surfaces, props, and other assets unless there is a clear visual reason.
+* `ThemeDisplay` Java Object: موجود في الـ Server Side.
 
-The goal is a cleaner and more readable environment, not a loss of visual detail.
+* `Liferay.ThemeDisplay`: النسخة المتاحة في JavaScript داخل المتصفح.
 
-3. Use Existing Aircraft Models
+الـ ThemeDisplay بيوفر معلومات زي:
 
-The project already contains aircraft models in its assets/models directories.
+| Method              | البيانات                     |
+| ------------------- | ---------------------------- |
+| getSiteGroupId()    | ID الخاص بالـ Site           |
+| getLayoutId()       | ID الصفحة الحالية            |
+| getParentLayoutId() | ID الـ Parent للصفحة الحالية |
+| getLayoutURL()      | URL الصفحة الحالية           |
+| getScopeGroupId()   | Group ID للـ Current Scope   |
+| getUserId()         | ID المستخدم الحالي           |
+| getLanguageId()     | اللغة الحالية                |
 
-- Search the existing model assets and identify aircraft suitable for the Scene 02 cinematic.
-- Use the actual existing aircraft models instead of the primitive or custom placeholder aircraft currently being used.
-- Reuse the existing models and their materials.
-- Do not create replacement aircraft if suitable models already exist.
-- Verify scale, orientation, placement, lighting, and visibility.
-- Make sure aircraft are visually recognizable from the player's camera and from the cinematic camera.
-- Avoid displaying aircraft at an excessively small scale or placing them where they are difficult to see.
+يعني لو الـ Angular Fragment شغال داخل Liferay، يقدر يستفيد من معلومات الـ Site والصفحة الحالية من خلال JavaScript ThemeDisplay. Liferay Learn +1
 
-Keep the cinematic generic and historically responsible. Do not introduce unverified aircraft specifications or tactical details.
+### هل ThemeDisplay بيرجع كل صفحات الموقع؟
 
-4. Improve and Increase Smoke Effects
+هنا الإجابة المهمة:
 
-The current scene appears to have only one visible smoke location.
+مش بشكل مباشر من JavaScript ThemeDisplay.
 
-Improve the airfield atmosphere:
+في Java ThemeDisplay فيه Method اسمها `getLayouts()`، لكنها بترجع الـ Top-Level Pages الخاصة بالموقع، مش بالضرورة الشجرة الكاملة بكل المستويات. Javadoc
 
-- Add multiple smoke sources across appropriate areas of the airfield.
-- Use the existing particle/effect system if available.
-- Create variation in smoke density, height, size, opacity, and movement.
-- Avoid making every smoke source identical.
-- Ensure smoke is visible from the player's normal camera position.
-- Use performance-conscious particle counts and reuse existing effect infrastructure.
-- Avoid excessive smoke that obscures navigation, objectives, characters, or important scene elements.
+بالتالي:
 
-The result should communicate that the airfield is under attack without turning the entire screen into smoke.
+* `getLayoutId()` يعرفك إنتِ واقفة على أنهي صفحة.
 
-5. Make the Objective HUD Dynamic and Sequence-Aware
+* `getParentLayoutId()` يعرفك الصفحة الحالية تابعة لمين.
 
-The objective text currently appears in the top-right corner. Keep its general placement and visual identity, but make it work properly for every player objective, not just the main objective.
+* `getSiteGroupId()` يعرفك إنتِ بتشتغلي على أنهي Site.
 
-Every time the player receives a new task:
+* لكن مش معنى كده إن عندك كل صفحات الموقع والـ Children جاهزين في JavaScript.
 
-- Update the objective HUD immediately.
-- Display the current task clearly in Arabic.
-- Show only the active objective as the primary instruction.
-- Update the text when the player completes an interaction or reaches a required location.
-- Do not leave an old objective visible after it has been completed.
-- Ensure objective transitions are connected to actual gameplay conditions, not arbitrary timers.
+وده الفرق الأساسي اللي لازم يكون واضح قبل ما نختار طريقة استقبال البيانات.
 
-Scene 02 objective sequence
+### 2\. طيب الصفحات الجديدة بتوصل للـ Angular إزاي؟
 
-Inspect the existing narrative and gameplay implementation, then organize the tasks in the correct logical order.
+خلينا نمثل الموضوع:
 
-For example, if Salah must inspect the papers before answering the telephone, the player must be instructed to inspect the papers first. The telephone objective must appear only when the story reaches that step.
+Liferay Site Builder
 
-Likewise:
+المسؤول عن إنشاء الصفحات وتحديد مستوياتها
 
-- Clearly instruct the player when to speak to a character.
-- Clearly instruct the player when to inspect an object.
-- Clearly instruct the player when to use the telephone or radio.
-- Clearly instruct the player when to help the injured soldier.
-- Clearly instruct the player when to leave a building or regroup.
+Home
 
-Do not invent new story events or change the approved narrative. Preserve the intended story and make its existing sequence understandable through gameplay objectives.
+About
 
-Navigation markers
+History
 
-When the player needs to move to a specific location outside buildings:
+New Page
 
-- Show a clear directional marker or waypoint leading to the destination.
-- Make the destination recognizable from normal gameplay.
-- Update or remove the marker when the objective changes or is completed.
-- Prevent the marker from pointing to an incorrect or outdated destination.
+ThemeDisplay
 
-When the player is inside a building, do not show an outdoor route line or an intrusive navigation path. Use the objective text and contextual interaction indicators instead.
+يوفر Site ID وCurrent Page ID وParent ID وغيرها
 
-Navigation must be optional guidance, not a replacement for the environment or exploration.
+Navigation Data
 
-6. Improve the Overall Game Color Grading and Lighting
+المكان اللي بنحصل منه على القائمة كاملة ومستوياتها
 
-This is a game-wide visual improvement, not a Scene 02-only adjustment.
+Angular Fragment
 
-The screenshot currently looks excessively dark, muddy, and brown.
+يستقبل القائمة ويعرضها في الـ Navbar
 
-Inspect the project's global lighting, tone mapping, color management, fog, materials, and post-processing.
+فيه طريقتين مهمين للحصول على Navigation Data:
 
-Improve the overall visual presentation while preserving the historical atmosphere:
+الطريقة الأولى: Liferay Menu Display
 
-- Increase readability of buildings, characters, aircraft, and important objects.
-- Improve exposure and ambient lighting.
-- Balance shadows so they retain depth without hiding important details.
-- Adjust overly dark brown/black materials.
-- Improve color separation between the sky, ground, buildings, and characters.
-- Keep the environment visually coherent and historically appropriate.
-- Avoid oversaturated colors, unrealistic brightness, or a cartoon appearance.
+Liferay عنده Fragment جاهز اسمه Menu Display، وبيسمحلك تختاري `Pages Hierarchy` كمصدر للـ Navigation.
 
-Apply changes through shared/global rendering settings or reusable environment configuration wherever appropriate.
+يعني Liferay نفسه بيكوّن القائمة من شجرة الصفحات.
 
-Do not solve the issue by applying a temporary brightness boost to Scene 02 only.
+الطريقة الثانية: Custom Angular Fragment
 
-Check other existing scenes to ensure the global changes improve consistency without damaging their visual appearance.
+تستخدمي ThemeDisplay للحصول على معلومات السياق، وتستخدمي مصدر بيانات منفصل للحصول على الشجرة الكاملة.
 
-7. Add a Scene Selection Dropdown for Testing
+ممكن يكون مصدر البيانات REST API، أو بيانات يجهزها Liferay على الـ Server Side باستخدام FreeMarker قبل ما توصل للمتصفح.
 
-I need to test individual scenes without replaying the entire chapter from the beginning.
+التوثيق الرسمي بيوضح إن Menu Display يقدر يعرض Page Hierarchy، وإن الـ Custom Fragments تقدر تستخدم FreeMarker وJavaScript. Liferay Learn +2
 
-Implement a scene selection dropdown or compact scene selector on the side of the game interface.
+### 3\. هل ممكن نستقبل الصفحات عن طريق FreeMarker داخل الـ Fragment؟
 
-Required behavior
+أيوه، ودي نقطة تستحق نفهمها.
 
-Default mode: Play All Scenes
+Liferay Fragment مش مجرد HTML ثابت؛ عندك إمكانية استخدام FreeMarker في HTML، وJavaScript في الـ Fragment يقدر يتعامل مع بعض القيم الناتجة من الـ FreeMarker Context.
 
-- When the game starts normally, the default selection must be Play All Scenes.
-- In this mode, Chapter 01 scenes play sequentially.
-- Scene transitions must happen automatically.
-- Do not stop at a scene-completion screen or require the player to manually press Continue between scenes unless the existing narrative explicitly requires player interaction.
+فمعماريًا عندك اختيارين:
 
-Individual scene testing
+| الاختيار     | بيحصل إيه؟                                               |
+| ------------ | -------------------------------------------------------- |
+| ThemeDisplay | يجيب معلومات الصفحة والـ Site الحالي                     |
+| FreeMarker   | يقدر يجهز بيانات من الـ Server Side قبل عرض الـ Fragment |
 
-The selector must also allow me to choose a specific scene directly, such as:
+لكن فيه فرق: وجود ThemeDisplay لا يعني إن كل الـ Layouts والـ Children متاحة تلقائيًا في الـ Fragment Context. ولازم نتحقق من الـ Objects والـ Methods المتاحة فعلًا في إصدارك.
 
-- Scene 01 — The Waiting Room
-- Scene 02 — The First Strike
-- Scene 03 — No Clear Orders
-- Other implemented Chapter 01 scenes as they become available.
+كمان `getLayouts()` في Java ThemeDisplay بيرجع الصفحات الرئيسية فقط؛ مش هنعتبره مصدرًا كاملًا للـ Navigation Tree.
 
-When an individual scene is selected:
+### 4\. إيه اللي يحصل لما تعملي صفحة جديدة؟
 
-- Start that scene directly.
-- Initialize the correct scene state, player position, camera, objectives, NPCs, audio, and required environment.
-- Do not require the player to complete previous scenes.
-- Ensure the scene can be tested repeatedly without stale state from a previous run.
+خلينا نفترض إن عندك:
 
-When the selector is set to Play All Scenes, preserve the normal sequential chapter flow.
+* Home
 
-UI requirements
+* About
 
-- Keep the selector compact and visually unobtrusive.
-- It should not obstruct gameplay or important HUD elements.
-- Make it accessible during development/testing.
-- If the project already has a debug/development UI, integrate the selector into it instead of creating a duplicate system.
-- Ensure the default behavior remains Play All Scenes in the normal game launch.
+    * History
 
-Do not make individual-scene testing dependent on manually editing source code.
+    * Team
 
-8. Investigate the Scene 02 Audio Disposal Warning
+وعملتي صفحة جديدة اسمها Vision تحت About.
 
-The screenshot displays a warning similar to:
+اللي بيحصل:
 
-"Scene 02 audio has already been disposed."
+* Liferay يحفظ الصفحة وعلاقتها بالـ Parent.
 
-Investigate the audio lifecycle and scene transition logic.
+* تتحدث Pages Hierarchy.
 
-- Find the source of the warning.
-- Check whether audio resources are being disposed more than once.
-- Check whether React component cleanup, scene transitions, and audio manager cleanup are conflicting.
-- Ensure audio can start, stop, and transition correctly.
-- Prevent duplicate disposal and stale audio references.
-- Preserve proper cleanup when leaving a scene.
-- Verify that replaying Scene 02 works correctly.
+* عند تحميل الصفحة، Angular يحصل على Navigation Data المحدثة.
 
-Do not simply hide or suppress the warning. Fix the underlying lifecycle issue.
+* Angular يعرض Vision تحت About.
 
-9. Technical and Quality Requirements
+* مش محتاجة تعملي Build أو Deploy للـ Angular مرة تانية.
 
-- Inspect the current architecture before modifying files.
-- Reuse existing systems, models, materials, and components wherever possible.
-- Avoid unnecessary dependencies.
-- Preserve first-person controls and interactions.
-- Preserve Arabic RTL dialogue and objective presentation.
-- Avoid camera jumps, clipping, broken collisions, and inaccessible objectives.
-- Ensure scene transitions do not reset the player incorrectly.
-- Keep performance stable, especially with multiple smoke effects.
+ملحوظة: التحديث مش Push تلقائي للـ Angular بمجرد إنشاء الصفحة. لازم يحصل تحميل أو إعادة قراءة للبيانات، ومراعاة الـ Cache لو موجود.
+
+### 5\. الـ Architecture اللي أرشحها لمشروعك
+
+Architecture Decision
+
+أنا أرشح الآتي:
+
+Liferay
+
+Pages Hierarchy — مصدر الحقيقة
+
+ThemeDisplay
+
+الحصول على Site Context والصفحة الحالية
+
+Navigation Data Provider
+
+الحصول على الصفحات ومستوياتها من Liferay
+
+Angular Navigation Service
+
+إدارة البيانات
+
+Your Existing Angular Navbar
+
+عرض القائمة والـ Dropdowns
+
+مش عايزين نغير تصميم الـ Navbar اللي عملتيه، ولا نعيد بناء الـ Fragment. إحنا بس هنحدد مصدر البيانات وطريقة وصولها.
+
+### 6\. خلينا نعمل Investigation عملي قبل أي كود
+
+عايزة نتحقق من 3 حاجات في Liferay عندك:
+
+* هل `Liferay.ThemeDisplay` متاح في Angular Fragment وقت التشغيل؟
+
+* هل الـ Fragment يقدر يستفيد من FreeMarker Context لتجهيز بيانات الصفحة؟
+
+* إيه الـ REST Resource المتاحة في GA132 اللي ترجع Pages Hierarchy كاملة؟
+
+ممكن تراجعي كمان التوثيق:
+
+* [ThemeDisplay Java API](https://resources.learn.liferay.com/reference/latest/en/dxp/javadocs/portal-kernel/com/liferay/portal/kernel/theme/ThemeDisplay.html?utm_source=chatgpt.com)
+
+* [Page Fragment Editor](https://learn.liferay.com/w/dxp/development/developing-page-fragments/reference/page-fragment-editor-interface-reference?utm_source=chatgpt.com)
+
+* [Menu Display Configuration](https://learn.liferay.com/pt/w/dxp/sites/site-navigation/configuring-menu-displays?utm_source=chatgpt.com)
+
+### سؤال مهم عشان نحدد نقطة البداية
+
+إنتِ لما بتقولي عملتِ Angular Navbar كـ Custom Fragment، تقصدي أنهي حالة؟
+
+عملت Angular Build، وخدت ملفات JS وCSS وحطيتها داخل Liferay Fragment.
+
+عملت Angular Element / Web Component، وبستدعيه من داخل الـ Fragment.
+
+حولت تصميم Angular إلى HTML وCSS وJavaScript عادي داخل الـ Fragment Editor.
+
+تأكيد طريقة التنفيذ
+
+عايزة نبدأ من طريقة التنفيذ الحالية فعلًا، لأن مش عايزة أقترح عليكِ حل يفترض إن الـ Navbar تطبيق Angular منفصل، بينما هو بالفعل جزء من Liferay Fragment.
+ stable, especially with multiple smoke effects.
 - Do not remove existing functionality that is unrelated to these changes.
 
 10. Validation and Reporting
