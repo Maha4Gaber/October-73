@@ -1,249 +1,262 @@
-Worked for 15s
+OCTOBER 73 — Scene 02: Aircraft Animation, Airbase Scale & Cinematic Survival Gameplay
 
-آه، كده فهمت قصدك بالضبط. إنتِ مش عايزة تعملي Navigation API integration بشكل عام؛ إنتِ عايزة تفهمي Liferay نفسه بيوصل بيانات الصفحات الجديدة للـ Angular Custom Fragment إزاي، وهل ممكن نستقبلها من الـ Theme Object بدل ما نعمل API Request.
+Act as a senior gameplay engineer, cinematic designer, AI/animation developer, and technical director.
 
-خليني أوضحلك العلاقة بين التلاتة:
+Implement the following improvements in the existing Scene 02. Work autonomously. Inspect the current architecture and reuse existing systems wherever possible. Do not stop after writing a plan: implement, test, and document the changes.
 
-* Liferay Pages / Navigation: المكان اللي بتنشئي فيه الصفحات وبتحددي الـ Parent والـ Child.
+Preserve the existing narrative, Arabic dialogue, modern Fayid Airbase environment, player controls, scene selector, and Play All behavior.
 
-* Liferay Theme Object (`themeDisplay`): بيوفر معلومات عن الصفحة الحالية والـ Site والـ User والـ Portal.
+1. Fix Aircraft That Remain Frozen in the Sky
 
-* Angular Custom Fragment: بيستقبل البيانات المتاحة له من Liferay ويستخدمها في رسم الـ Navbar.
+The current screenshot shows an aircraft suspended in the air without meaningful movement.
 
-وأهم نقطة هنا: مش كل البيانات اللي Liferay عنده بتكون موجودة تلقائيًا داخل Theme Object.
+Investigate the existing aircraft animation and cinematic implementation.
 
-### 1\. إيه اللي موجود فعلًا داخل ThemeDisplay؟
+Requirements:
 
-في Liferay عندنا اسمين لازم نفرّق بينهم:
+- Aircraft must move continuously and smoothly while visible.
+- Do not leave aircraft frozen at a fixed position after their cinematic appearance.
+- Use the existing aircraft models from the project.
+- Add appropriate movement animation using the existing animation or scene-update architecture.
+- Ensure aircraft movement remains consistent with the cinematic camera and normal gameplay camera.
+- Avoid sudden teleportation, rotation jumps, or unnatural changes in direction.
+- When an aircraft leaves the visible cinematic area, handle its exit cleanly.
+- Ensure aircraft animations do not stop unexpectedly when the player regains control.
+- Avoid creating unnecessary aircraft instances or memory leaks.
 
-* `ThemeDisplay` Java Object: موجود في الـ Server Side.
+If the project uses React Three Fiber, implement animation through the appropriate frame-update mechanism and avoid unnecessary React state updates on every frame.
 
-* `Liferay.ThemeDisplay`: النسخة المتاحة في JavaScript داخل المتصفح.
+The cinematic should communicate an ongoing attack through broad visual storytelling. Do not attempt to recreate precise historical aircraft routes, attack choreography, or tactical positioning.
 
-الـ ThemeDisplay بيوفر معلومات زي:
+2. Review and Reduce the Fayid Airbase World Scale
 
-| Method              | البيانات                     |
-| ------------------- | ---------------------------- |
-| getSiteGroupId()    | ID الخاص بالـ Site           |
-| getLayoutId()       | ID الصفحة الحالية            |
-| getParentLayoutId() | ID الـ Parent للصفحة الحالية |
-| getLayoutURL()      | URL الصفحة الحالية           |
-| getScopeGroupId()   | Group ID للـ Current Scope   |
-| getUserId()         | ID المستخدم الحالي           |
-| getLanguageId()     | اللغة الحالية                |
+The screenshot shows a distance of approximately 668 meters to the communications building, even after the player has already moved.
 
-يعني لو الـ Angular Fragment شغال داخل Liferay، يقدر يستفيد من معلومات الـ Site والصفحة الحالية من خلال JavaScript ThemeDisplay. Liferay Learn +1
+This distance feels excessive for the intended gameplay section.
 
-### هل ThemeDisplay بيرجع كل صفحات الموقع؟
+Before changing the environment:
 
-هنا الإجابة المهمة:
+1. Inspect the current world-unit scale.
+2. Inspect the actual positions of the player and communications building.
+3. Inspect how the objective distance is calculated.
+4. Check whether meters are being calculated correctly from world units.
+5. Determine whether the problem is caused by the environment scale, incorrect target coordinates, or distance-conversion logic.
 
-مش بشكل مباشر من JavaScript ThemeDisplay.
+Then implement the appropriate correction.
 
-في Java ThemeDisplay فيه Method اسمها `getLayouts()`، لكنها بترجع الـ Top-Level Pages الخاصة بالموقع، مش بالضرورة الشجرة الكاملة بكل المستويات. Javadoc
+World-scale requirements
 
-بالتالي:
+- Reduce unnecessary walking distances across the playable airport.
+- Preserve enough environmental space to make the airport feel believable.
+- Maintain recognizable airport proportions and spatial relationships.
+- Preserve the relative placement of buildings, aircraft, roads, runways, and landmarks.
+- Update collisions, navigation, character movement, interaction ranges, and waypoint calculations consistently if the world scale changes.
+- Do not shrink only the visible environment while leaving collision geometry and gameplay coordinates unchanged.
+- Do not make the airport so small that it feels like a miniature model.
 
-* `getLayoutId()` يعرفك إنتِ واقفة على أنهي صفحة.
+The player should experience a believable walk to the communications building without excessive empty travel.
 
-* `getParentLayoutId()` يعرفك الصفحة الحالية تابعة لمين.
+Distance display
 
-* `getSiteGroupId()` يعرفك إنتِ بتشتغلي على أنهي Site.
+- Ensure the distance shown in the HUD is accurate.
+- Display a reasonable rounded distance in meters.
+- Update it as the player moves.
+- Ensure it reaches zero or disappears when the destination is reached.
+- Confirm that the waypoint and displayed distance refer to the same destination.
 
-* لكن مش معنى كده إن عندك كل صفحات الموقع والـ Children جاهزين في JavaScript.
+Do not simply hide or hardcode the distance to make it look smaller.
 
-وده الفرق الأساسي اللي لازم يكون واضح قبل ما نختار طريقة استقبال البيانات.
+3. Expand Scene 02 Into a Cinematic Survival Sequence
 
-### 2\. طيب الصفحات الجديدة بتوصل للـ Angular إزاي؟
+The current Scene 02 should become a more immersive playable sequence.
 
-خلينا نمثل الموضوع:
+The player is Salah. He must move toward the communications building while the airfield remains in a state of attack and disruption.
 
-Liferay Site Builder
+The sequence should combine:
 
-المسؤول عن إنشاء الصفحات وتحديد مستوياتها
+- Normal first-person movement.
+- Background cinematic events.
+- Environmental danger.
+- Player decision-making.
+- Health and damage feedback.
+- A fair restart system.
 
-Home
+3.1 Cinematic atmosphere while moving
 
-About
+As the player moves toward the communications building:
 
-History
+- Keep the existing modern Fayid Airbase environment.
+- Show the ongoing effects of the attack in the surrounding airfield.
+- Use existing aircraft models and continuous aircraft animation.
+- Include multiple smoke sources and environmental effects.
+- Allow distant explosions and visual effects to occur in the background.
+- Keep the player in control during the playable part of the sequence.
+- Use short cinematic camera moments only when they genuinely improve storytelling.
+- Return control to the player smoothly after each cinematic moment.
 
-New Page
+The environment should feel active rather than static.
 
-ThemeDisplay
+Do not turn the whole sequence into a long cutscene. The player should remain involved.
 
-يوفر Site ID وCurrent Page ID وParent ID وغيرها
+3.2 Environmental danger and avoidance
 
-Navigation Data
+Introduce gameplay danger zones around the environment.
 
-المكان اللي بنحصل منه على القائمة كاملة ومستوياتها
+- The player should be able to recognize when an area is dangerous.
+- Use visual and audio cues to communicate nearby danger.
+- The player should have a reasonable opportunity to move away from danger.
+- Avoid unavoidable damage that gives the player no chance to react.
+- Do not make the entire route dangerous at the same time.
+- Keep the route to the communications building achievable.
+- Do not block the objective with an unavoidable explosion or collision.
 
-Angular Fragment
+Use the existing environment and gameplay systems. Do not invent historically precise attack positions or a documentary reconstruction of the attack's tactical sequence.
 
-يستقبل القائمة ويعرضها في الـ Navbar
+3.3 Explosion proximity and player damage
 
-فيه طريقتين مهمين للحصول على Navigation Data:
+When the player is sufficiently close to an environmental explosion:
 
-الطريقة الأولى: Liferay Menu Display
+- Apply damage based on proximity and the configured gameplay rules.
+- Make damage fall off with distance.
+- Avoid applying repeated damage every frame for the same explosion.
+- Use a brief visual/audio feedback effect when the player is hurt.
+- Ensure the health system is synchronized with the HUD.
+- Prevent damage from occurring through walls or unrelated geometry when the existing collision architecture can support that check.
 
-Liferay عنده Fragment جاهز اسمه Menu Display، وبيسمحلك تختاري `Pages Hierarchy` كمصدر للـ Navigation.
+The player must not lose all health from a single distant or unavoidable effect.
 
-يعني Liferay نفسه بيكوّن القائمة من شجرة الصفحات.
+3.4 Health HUD
 
-الطريقة الثانية: Custom Angular Fragment
+Add a clear health indicator to the gameplay HUD.
 
-تستخدمي ThemeDisplay للحصول على معلومات السياق، وتستخدمي مصدر بيانات منفصل للحصول على الشجرة الكاملة.
+Requirements:
 
-ممكن يكون مصدر البيانات REST API، أو بيانات يجهزها Liferay على الـ Server Side باستخدام FreeMarker قبل ما توصل للمتصفح.
+- Display the player's current health.
+- Start the scene with full health.
+- Update immediately after damage.
+- Make low health visually noticeable without obscuring the game.
+- Keep the visual style consistent with the existing HUD.
+- Support Arabic RTL layout.
+- Avoid covering the objective text or scene selector.
 
-التوثيق الرسمي بيوضح إن Menu Display يقدر يعرض Page Hierarchy، وإن الـ Custom Fragments تقدر تستخدم FreeMarker وJavaScript. Liferay Learn +2
+Use a simple, readable health bar or equivalent indicator.
 
-### 3\. هل ممكن نستقبل الصفحات عن طريق FreeMarker داخل الـ Fragment؟
+3.5 Death and restart behavior
 
-أيوه، ودي نقطة تستحق نفهمها.
+If health reaches zero:
 
-Liferay Fragment مش مجرد HTML ثابت؛ عندك إمكانية استخدام FreeMarker في HTML، وJavaScript في الـ Fragment يقدر يتعامل مع بعض القيم الناتجة من الـ FreeMarker Context.
+- Trigger a clear death/failure state.
+- Briefly communicate that Salah has been incapacitated.
+- Restart Scene 02 from its beginning.
+- Reset player position, health, objective sequence, cinematic state, aircraft state, damage zones, audio, and scene-specific events.
+- Ensure no duplicate NPCs, aircraft, smoke systems, or audio instances remain after restarting.
+- Do not restart the entire Chapter 01.
+- Preserve the selected scene-testing mode.
 
-فمعماريًا عندك اختيارين:
+The restart must be reliable even after several consecutive attempts.
 
-| الاختيار     | بيحصل إيه؟                                               |
-| ------------ | -------------------------------------------------------- |
-| ThemeDisplay | يجيب معلومات الصفحة والـ Site الحالي                     |
-| FreeMarker   | يقدر يجهز بيانات من الـ Server Side قبل عرض الـ Fragment |
+3.6 Fair difficulty and playability
 
-لكن فيه فرق: وجود ThemeDisplay لا يعني إن كل الـ Layouts والـ Children متاحة تلقائيًا في الـ Fragment Context. ولازم نتحقق من الـ Objects والـ Methods المتاحة فعلًا في إصدارك.
+The sequence should feel tense but remain completable.
 
-كمان `getLayouts()` في Java ThemeDisplay بيرجع الصفحات الرئيسية فقط؛ مش هنعتبره مصدرًا كاملًا للـ Navigation Tree.
+- Tune explosion damage and danger frequency through centralized configuration.
+- Avoid excessive damage.
+- Avoid situations where the player cannot survive regardless of their decisions.
+- Provide a viable path toward the communications building.
+- Ensure the player can understand why damage occurred.
+- Test the complete route multiple times.
+- Adjust the difficulty based on actual gameplay testing.
 
-### 4\. إيه اللي يحصل لما تعملي صفحة جديدة؟
+Do not make the experience artificially easy, but do not make survival depend on luck.
 
-خلينا نفترض إن عندك:
+4. Preserve the Objective Sequence and Navigation
 
-* Home
+Keep the existing objective system.
 
-* About
+The active objective must guide the player toward the communications building.
 
-    * History
+- Keep the waypoint visible when the destination is outdoors.
+- Update the waypoint if the destination changes.
+- Keep the displayed distance accurate.
+- Remove or update the waypoint after reaching the destination.
+- Do not show outdoor route lines inside buildings.
+- Preserve the existing Arabic objective text and interaction instructions.
 
-    * Team
+The new survival mechanics must not interrupt or break the objective sequence.
 
-وعملتي صفحة جديدة اسمها Vision تحت About.
+5. Historical Presentation Guardrails
 
-اللي بيحصل:
+This is a historical educational game, not a claim to reproduce every operational detail of the historical attack.
 
-* Liferay يحفظ الصفحة وعلاقتها بالـ Parent.
+Use broad environmental storytelling and clearly dramatized gameplay events.
 
-* تتحدث Pages Hierarchy.
+Do not invent precise historical aircraft routes, attack timings, tactical positions, weapon specifications, or a documented sequence of individual strikes.
 
-* عند تحميل الصفحة، Angular يحصل على Navigation Data المحدثة.
+Keep fictional gameplay events distinct from verified historical events. Do not present invented events or dialogue as historical testimony.
 
-* Angular يعرض Vision تحت About.
+6. Performance and Technical Requirements
 
-* مش محتاجة تعملي Build أو Deploy للـ Angular مرة تانية.
+- Reuse existing aircraft models, particle systems, audio infrastructure, and environment assets.
+- Avoid unnecessary dependencies.
+- Avoid per-frame React state updates for continuous animations.
+- Prevent duplicate animation loops.
+- Clean up event listeners, timers, audio, particles, and scene resources correctly.
+- Ensure restarting Scene 02 does not cause resource-disposal errors.
+- Preserve the modern Fayid Airbase environment.
+- Preserve the individual-scene selector and Play All default.
+- Maintain first-person controls and existing interactions.
+- Keep the scene playable at stable performance with multiple smoke and explosion effects.
 
-ملحوظة: التحديث مش Push تلقائي للـ Angular بمجرد إنشاء الصفحة. لازم يحصل تحميل أو إعادة قراءة للبيانات، ومراعاة الـ Cache لو موجود.
+7. Required Testing
 
-### 5\. الـ Architecture اللي أرشحها لمشروعك
+After implementation, perform these checks:
 
-Architecture Decision
+1. Confirm aircraft move continuously and never remain frozen in the air.
+2. Confirm aircraft models are reused from the existing project assets.
+3. Verify the actual distance to the communications building.
+4. Confirm the HUD distance decreases correctly as the player moves.
+5. Confirm the world scale and collision geometry remain consistent.
+6. Test movement from the Scene 02 starting point to the communications building.
+7. Confirm environmental danger is readable and avoidable.
+8. Confirm explosion proximity causes appropriate damage.
+9. Confirm health decreases and the HUD updates correctly.
+10. Confirm health reaching zero restarts Scene 02 correctly.
+11. Repeat the restart test several times.
+12. Confirm audio, aircraft, smoke, and NPCs are not duplicated after restarting.
+13. Confirm the objective sequence still works.
+14. Confirm the player can complete the sequence.
+15. Confirm Play All and direct Scene 02 testing both still work.
 
-أنا أرشح الآتي:
+Run the relevant project checks:
 
-Liferay
+- Tests
+- TypeScript
+- ESLint
+- Production build
 
-Pages Hierarchy — مصدر الحقيقة
+If browser/runtime access is available, visually inspect the scene and perform a real gameplay test. Do not claim that visual or gameplay testing was completed unless it was actually performed.
 
-ThemeDisplay
+8. Required Report
 
-الحصول على Site Context والصفحة الحالية
+Create:
 
-Navigation Data Provider
-
-الحصول على الصفحات ومستوياتها من Liferay
-
-Angular Navigation Service
-
-إدارة البيانات
-
-Your Existing Angular Navbar
-
-عرض القائمة والـ Dropdowns
-
-مش عايزين نغير تصميم الـ Navbar اللي عملتيه، ولا نعيد بناء الـ Fragment. إحنا بس هنحدد مصدر البيانات وطريقة وصولها.
-
-### 6\. خلينا نعمل Investigation عملي قبل أي كود
-
-عايزة نتحقق من 3 حاجات في Liferay عندك:
-
-* هل `Liferay.ThemeDisplay` متاح في Angular Fragment وقت التشغيل؟
-
-* هل الـ Fragment يقدر يستفيد من FreeMarker Context لتجهيز بيانات الصفحة؟
-
-* إيه الـ REST Resource المتاحة في GA132 اللي ترجع Pages Hierarchy كاملة؟
-
-ممكن تراجعي كمان التوثيق:
-
-* [ThemeDisplay Java API](https://resources.learn.liferay.com/reference/latest/en/dxp/javadocs/portal-kernel/com/liferay/portal/kernel/theme/ThemeDisplay.html?utm_source=chatgpt.com)
-
-* [Page Fragment Editor](https://learn.liferay.com/w/dxp/development/developing-page-fragments/reference/page-fragment-editor-interface-reference?utm_source=chatgpt.com)
-
-* [Menu Display Configuration](https://learn.liferay.com/pt/w/dxp/sites/site-navigation/configuring-menu-displays?utm_source=chatgpt.com)
-
-### سؤال مهم عشان نحدد نقطة البداية
-
-إنتِ لما بتقولي عملتِ Angular Navbar كـ Custom Fragment، تقصدي أنهي حالة؟
-
-عملت Angular Build، وخدت ملفات JS وCSS وحطيتها داخل Liferay Fragment.
-
-عملت Angular Element / Web Component، وبستدعيه من داخل الـ Fragment.
-
-حولت تصميم Angular إلى HTML وCSS وJavaScript عادي داخل الـ Fragment Editor.
-
-تأكيد طريقة التنفيذ
-
-عايزة نبدأ من طريقة التنفيذ الحالية فعلًا، لأن مش عايزة أقترح عليكِ حل يفترض إن الـ Navbar تطبيق Angular منفصل، بينما هو بالفعل جزء من Liferay Fragment.
- stable, especially with multiple smoke effects.
-- Do not remove existing functionality that is unrelated to these changes.
-
-10. Validation and Reporting
-
-After implementation:
-
-1. Run the relevant automated tests.
-2. Run TypeScript checks.
-3. Run ESLint.
-4. Run the production build.
-5. Fix regressions introduced by these changes.
-6. Inspect the scene visually if browser/runtime access is available.
-7. Test Scene 02 directly through the scene selector.
-8. Test Play All Scenes from the beginning.
-9. Verify that transitions between scenes happen automatically.
-10. Verify that objectives update in the correct order.
-11. Verify that navigation markers appear outdoors and are absent indoors.
-12. Verify that aircraft and multiple smoke sources are visible.
-13. Verify that the audio disposal warning is fixed.
-
-Do not claim visual validation if you could not actually run and inspect the scene.
-
-Required final report
-
-Create or update:
-
-"CH01_SC02_VISUAL_AND_GAMEPLAY_IMPROVEMENTS_REPORT.md"
+"CH01_SC02_CINEMATIC_SURVIVAL_AND_SCALE_REPORT.md"
 
 Include:
 
-- Files changed.
-- Which modern Fayid Airbase environment was selected.
-- Which existing aircraft models were reused.
-- How smoke effects were improved.
-- How the objective sequence works.
-- How outdoor navigation markers work.
-- Which global lighting/color settings were changed.
-- How the scene selector works and its default mode.
-- The root cause and fix for the audio disposal warning.
-- Test, TypeScript, ESLint, and build results.
-- Any remaining limitations.
-- Whether an actual visual/browser review was completed.
+- Root cause of the frozen aircraft.
+- Aircraft models reused.
+- How aircraft animation was implemented.
+- Root cause of the excessive displayed distance.
+- Whether world scale or distance calculation was corrected.
+- Any changes to airport dimensions and gameplay coordinates.
+- How environmental danger works.
+- How explosion proximity damage works.
+- Health HUD implementation.
+- Death and restart implementation.
+- Difficulty configuration.
+- Test results.
+- Actual gameplay/visual validation status.
+- Remaining limitations.
 
-Work autonomously until implementation and validation are complete. Do not stop after writing a plan or report; implement the changes in the existing project.
+Implement the complete feature set. Do not stop after creating the report.
