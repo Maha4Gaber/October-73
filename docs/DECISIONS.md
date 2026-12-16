@@ -84,3 +84,10 @@
 - On 2026-12-15 the user requested a less intense focus effect that fades on the target component rather than appearing as a separate frame, correction of an implausible wall shadow, a line-drawn Sinai on the map, and improved filing boxes. The frame is replaced by a subtle pulsing material tint on the focused object, room walls and open door leaf no longer cast hard shadows, a simplified Sinai outline is drawn directly on the placeholder map, and the cabinets are smaller four-drawer steel-style units with collision adjusted to their new footprint. The illustration is schematic and not a verified period map or Fayid interior reference.
 - The user further requested that the cabinets face the player with their backs to the wall. Both units now sit against the right interior wall with drawer fronts facing into the room; their placement and collision bounds are updated together.
 - On 2026-12-15 the user explicitly approved Sprint 11 despite the remaining historical-source, QGIS digitization and source-comparison gaps, and selected the current Fayid Operations Scene 01 as Scene 02's predecessor. The Scene 02 plan's older “The Waiting Room” label is superseded for continuity; its playable start must continue from the current operations-building scene without replaying the opening. Approval does not resolve or validate the historical gaps.
+
+## Chapter 01 Scene 02
+
+- Implement Scene 02 as the continuation of the current Fayid Operations Scene 01, not the superseded “The Waiting Room” opening. Reuse the operations room, first-person controller, NPC system and particle effects.
+- Treat all Scene 02 dialogue as fictional dramatization. Use runtime-synthesized effects and project-authored greybox damage/smoke; do not imply historical recordings or verified building details.
+- At completion, emit the handoff event to `CH01_SC03_NO_CLEAR_ORDERS`. Until a Scene 03 specification is available, show a neutral handoff screen and do not invent Scene 03 gameplay.
+- Scene 02 automated type-check, tests, lint and production-build results are recorded in `docs/reports/CH01_SC02_IMPLEMENTATION_REPORT.md`. Manual browser visual review remains outstanding.

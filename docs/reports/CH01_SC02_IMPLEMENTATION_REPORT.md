@@ -35,7 +35,6 @@ Implement `CH01_SC02_FIRST_STRIKE` as the playable continuation of the current F
 
 - `src/app/App.tsx`
 - `src/game/chapters/chapter01/scenes/scene01-fayid-operations/Scene01Operations.tsx`
-- `src/game/chapters/chapter01/scenes/scene02-first-strike/scene02FirstStrikeState.ts`
 - `docs/DECISIONS.md`
 - `docs/MASTER_PLAN.md`
 - `docs/reports/CH01_SC01_IMPLEMENTATION_REPORT.md`
@@ -45,11 +44,10 @@ The Sprint 11 status remains `APPROVED` as previously authorized by the user. It
 
 ## Commands and validation
 
-- `npm run check` — passed after the final code changes:
-  - TypeScript type-check: passed.
-  - ESLint: zero errors; two existing React Hooks warnings remain in `src/world/TerrainPrototype.tsx` and `src/world/fayid/FayidAirBase.tsx`.
-  - Vitest: 151 tests passed across 30 files, including all 5 new Scene 02 tests.
-  - Production build: passed; Vite reported the existing large-chunk warning (1,209.33 kB main JavaScript chunk). Three.js emitted its existing CommonJS deprecation warning during tests.
+- `npm run check` — TypeScript and ESLint passed. One combined run then hit 5-second timeouts in two existing, expensive terrain/layout tests under load, so its build stage did not run.
+- `npm run test` — passed: 151 tests across 30 files, including all 5 new Scene 02 tests.
+- `npm run build` — passed after the final code changes; TypeScript passed again. Vite reported the existing large-chunk warning (1,209.65 kB main JavaScript chunk).
+- ESLint reported zero errors; two existing React Hooks warnings remain in `src/world/TerrainPrototype.tsx` and `src/world/fayid/FayidAirBase.tsx`. Three.js emitted its existing CommonJS deprecation warning during tests.
 - The first Scene 02 test run exposed that the reducer accepted a safe-position event before the first impact. The reducer was corrected; the final full test run passed.
 - Browser walkthrough was not completed. The existing VS Code preview task could not acquire a terminal, and the local PowerShell preview command could not resume its process (`OpenThread failed: Access is denied`). No preview image or visual-pass claim is made.
 
@@ -57,7 +55,7 @@ The Sprint 11 status remains `APPROVED` as previously authorized by the user. It
 
 1. افتحي اللعبة وكمّلي المشهد الأول حتى تظهر شاشة نهايته، ثم اختاري **متابعة — الضربة الأولى**. يجب أن يبدأ المشهد في الممر، لا في افتتاح جديد.
 2. انتظري لحظة الانفجار الأولى، ثم تحركي إلى الجزء المحمي من الممر باستخدام `W A S D`. يجب أن يظهر الهدف التالي بعد الوصول إليه.
-3. اقتربي من الجندي الجالس واضغطي `E`. أثناء المرافقة تحركي ببطء عائدًة إلى الموضع الآمن قرب الباب.
+3. اقتربي من الجندي الجالس واضغطي `E`. أثناء المرافقة تحركي ببطء عائدةً إلى الموضع الآمن قرب الباب.
 4. اتجهي إلى عامل الاتصالات. لا يلزم تفقد اللاسلكي لإكمال المشهد؛ تفقده اختياري.
 5. افتحي باب الخروج بـ `E`، اخرجي إلى الساحة، ثم اقتربي من مجموعة الأفراد حتى يبدأ حوار النهاية.
 6. تحققي من ظهور شاشة التسليم إلى `CH01_SC03_NO_CLEAR_ORDERS`، ومن عدم بدء محتوى Scene 03.
