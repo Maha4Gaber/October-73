@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { Color, Group, MathUtils, Mesh, MeshStandardMaterial, Vector3 } from 'three'
 import type { Material } from 'three'
+import { Chapter01FayidEnvironment } from '../../../../../world/fayid/Chapter01FayidEnvironment'
+import { FAYID_RENDERER_SETTINGS } from '../../../../../world/fayid/FayidRenderSettings'
 import {
   SCENE01_OPERATIONS_DIALOGUE,
   SCENE01_OPERATIONS_INSPECTION_LINES,
@@ -27,25 +29,65 @@ import type {
   Scene01OperationsInteractableId,
   Scene01OperationsState,
 } from './scene01OperationsState'
+import {
+  CH01_ADMIN_NORTH_DOOR_ID,
+  CH01_OPERATIONS_BUILDING_ORIGIN,
+  CH01_OPERATIONS_BUILDING_START,
+  CH01_WORLD_SCALE,
+  fromChapter01WorldPoint,
+  resolveChapter01WorldMovement,
+  toChapter01WorldHeight,
+  toChapter01WorldPoint,
+} from '../../chapter01FayidSpace'
+
+const SCENE01_OPEN_DOORS = new Set([CH01_ADMIN_NORTH_DOOR_ID])
+const SCENE01_WORLD_START = toChapter01WorldPoint(...CH01_OPERATIONS_BUILDING_START)
+const SCENE01_WORLD_START_HEIGHT = toChapter01WorldHeight(
+  CH01_OPERATIONS_BUILDING_ORIGIN[1] + SCENE01_OPERATIONS_EYE_HEIGHT,
+)
+
+function moveScene01WorldPosition(
+  worldX: number,
+  worldZ: number,
+  worldDeltaX: number,
+  worldDeltaZ: number,
+): readonly [number, number] {
+  const [originX, , originZ] = CH01_OPERATIONS_BUILDING_ORIGIN
+  return resolveChapter01WorldMovement(
+    worldX,
+    worldZ,
+    worldDeltaX,
+    worldDeltaZ,
+    (x, z, deltaX, deltaZ) => {
+      const [localX, localZ] = moveScene01OperationsPosition(
+        x - originX,
+        z - originZ,
+        deltaX,
+        deltaZ,
+      )
+      return [localX + originX, localZ + originZ]
+    },
+  )
+}
 
 const NPC_POSITIONS = {
   dutyOfficer: [-2.2, 0, -2.45] as const,
   youngAirman: [2.4, 0, -1.55] as const,
 }
 
+const scene01EyeHeight = () =>
+  toChapter01WorldHeight(CH01_OPERATIONS_BUILDING_ORIGIN[1] + SCENE01_OPERATIONS_EYE_HEIGHT)
+const defaultEyeHeightResolver = () => toChapter01WorldHeight(SCENE01_OPERATIONS_EYE_HEIGHT)
+
 export function OperationsRoom({ activeTarget }: { activeTarget: Scene01OperationsInteractableId | null }) {
   return (
     <group>
-      <mesh position={[0, -0.12, 0]} receiveShadow>
+      <mesh position={[0, -0.1, 0]} receiveShadow>
         <boxGeometry args={[12, 0.24, 8]} />
         <meshStandardMaterial color="#8f8067" roughness={0.92} />
       </mesh>
-      <mesh position={[0, -0.12, -7.2]} receiveShadow>
-        <boxGeometry args={[2.3, 0.24, 6.4]} />
-        <meshStandardMaterial color="#8f8067" roughness={0.92} />
-      </mesh>
-      <mesh position={[0, -0.12, -12.2]} receiveShadow>
-        <boxGeometry args={[3.4, 0.24, 3.6]} />
+      <mesh position={[0, -0.1, -5.5]} receiveShadow>
+        <boxGeometry args={[2.3, 0.24, 3]} />
         <meshStandardMaterial color="#8f8067" roughness={0.92} />
       </mesh>
 
@@ -55,15 +97,15 @@ export function OperationsRoom({ activeTarget }: { activeTarget: Scene01Operatio
       <Wall position={[-3.55, 1.55, -3.8]} size={[4.9, 3.1, 0.2]} />
       <Wall position={[3.55, 1.55, -3.8]} size={[4.9, 3.1, 0.2]} />
       <Wall position={[0, 2.8, -3.8]} size={[2.2, 0.6, 0.2]} />
-      <Wall position={[-1.2, 1.55, -6.9]} size={[0.2, 3.1, 6.3]} />
-      <Wall position={[1.2, 1.55, -6.9]} size={[0.2, 3.1, 6.3]} />
+      <Wall position={[-1.2, 1.55, -5.4]} size={[0.2, 3.1, 3.2]} />
+      <Wall position={[1.2, 1.55, -5.4]} size={[0.2, 3.1, 3.2]} />
 
       <mesh position={[0, 3.12, 0.1]} receiveShadow>
         <boxGeometry args={[12, 0.16, 7.8]} />
         <meshStandardMaterial color="#c4b79e" roughness={0.95} />
       </mesh>
-      <mesh position={[0, 3.12, -6.9]} receiveShadow>
-        <boxGeometry args={[2.2, 0.16, 6.3]} />
+      <mesh position={[0, 3.12, -5.4]} receiveShadow>
+        <boxGeometry args={[2.2, 0.16, 3.2]} />
         <meshStandardMaterial color="#c4b79e" roughness={0.95} />
       </mesh>
 
@@ -72,7 +114,6 @@ export function OperationsRoom({ activeTarget }: { activeTarget: Scene01Operatio
       <CeilingLight position={[-2.8, 2.96, 0.4]} />
       <CeilingLight position={[2.8, 2.96, -2.5]} />
       <DoorFrame />
-      <CorridorExitFrame />
       <DutyDesk activeTarget={activeTarget} />
       <FilingCabinet position={[5.59, 0, -2.95]} />
       <FilingCabinet position={[5.59, 0, 1.1]} />
@@ -146,25 +187,6 @@ function DoorFrame() {
           <meshStandardMaterial color="#80613e" roughness={0.88} />
         </mesh>
       </group>
-    </group>
-  )
-}
-
-function CorridorExitFrame() {
-  return (
-    <group position={[0, 0, -8.95]}>
-      <mesh position={[-1.05, 1.45, 0]}>
-        <boxGeometry args={[0.12, 2.9, 0.16]} />
-        <meshStandardMaterial color="#6f5135" roughness={0.86} />
-      </mesh>
-      <mesh position={[1.05, 1.45, 0]}>
-        <boxGeometry args={[0.12, 2.9, 0.16]} />
-        <meshStandardMaterial color="#6f5135" roughness={0.86} />
-      </mesh>
-      <mesh position={[0, 2.9, 0]}>
-        <boxGeometry args={[2.2, 0.14, 0.16]} />
-        <meshStandardMaterial color="#6f5135" roughness={0.86} />
-      </mesh>
     </group>
   )
 }
@@ -476,7 +498,10 @@ function FocusPulse({ active, children }: { active: boolean; children: ReactNode
   return <group ref={group}>{children}</group>
 }
 
-export function RoomLighting() {
+export function RoomLighting({ fogNear = 13, fogFar = 30 }: {
+  fogNear?: number
+  fogFar?: number
+} = {}) {
   return (
     <>
       <color attach="background" args={['#c7b995']} />
@@ -488,7 +513,7 @@ export function RoomLighting() {
         castShadow
         shadow-mapSize={[1024, 1024]}
       />
-      <fog attach="fog" args={['#c7b995', 13, 30]} />
+      <fog attach="fog" args={['#c7b995', fogNear, fogFar]} />
     </>
   )
 }
@@ -506,8 +531,10 @@ export function FirstPersonController({
   onPointerLockError,
   activateAudio,
   canMove,
+  canLook = true,
   initialPosition = SCENE01_OPERATIONS_START,
   positionResolver = moveScene01OperationsPosition,
+  eyeHeightResolver = defaultEyeHeightResolver,
   movementScale = 1,
   cameraShakeToken = 0,
   cameraDipToken = 0,
@@ -517,8 +544,10 @@ export function FirstPersonController({
   onPointerLockError: (message: string) => void
   activateAudio: () => Promise<void>
   canMove: boolean
+  canLook?: boolean
   initialPosition?: readonly [number, number]
   positionResolver?: ScenePositionResolver
+  eyeHeightResolver?: (x: number, z: number) => number
   movementScale?: number
   cameraShakeToken?: number
   cameraDipToken?: number
@@ -541,10 +570,10 @@ export function FirstPersonController({
     activeCamera.rotation.set(0, 0, 0)
     activeCamera.position.set(
       initialPosition[0],
-      SCENE01_OPERATIONS_EYE_HEIGHT,
+      eyeHeightResolver(initialPosition[0], initialPosition[1]),
       initialPosition[1],
     )
-  }, [camera, cameraRef, initialPosition])
+  }, [camera, cameraRef, eyeHeightResolver, initialPosition])
 
   useEffect(() => {
     if (cameraShakeToken === 0) return
@@ -557,7 +586,14 @@ export function FirstPersonController({
   }, [cameraDipToken])
 
   useEffect(() => {
+    if (canLook) return
+    if (document.pointerLockElement === canvas) document.exitPointerLock()
+    onPointerLock(false)
+  }, [canLook, canvas, onPointerLock])
+
+  useEffect(() => {
     const requestLock = async () => {
+      if (!canLook) return
       try {
         await activateAudio()
         const request = canvas.requestPointerLock()
@@ -568,12 +604,12 @@ export function FirstPersonController({
       }
     }
     const onCanvasClick = () => {
-      if (document.pointerLockElement !== canvas) void requestLock()
+      if (canLook && document.pointerLockElement !== canvas) void requestLock()
     }
     const onPointerLockChange = () => onPointerLock(document.pointerLockElement === canvas)
     const onPointerLockFailure = () => onPointerLockError('رفض المتصفح قفل المؤشر. انقر داخل المشهد للمحاولة مجددًا.')
     const onMouseMove = (event: MouseEvent) => {
-      if (document.pointerLockElement !== canvas) return
+      if (!canLook || document.pointerLockElement !== canvas) return
       const activeCamera = cameraRef.current
       activeCamera.rotation.y -= event.movementX * 0.0022
       activeCamera.rotation.x = MathUtils.clamp(
@@ -614,14 +650,20 @@ export function FirstPersonController({
       window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('blur', onBlur)
     }
-  }, [activateAudio, canvas, onInteract, onPointerLock, onPointerLockError, cameraRef])
+  }, [activateAudio, canLook, canvas, onInteract, onPointerLock, onPointerLockError, cameraRef])
 
   useFrame(({ clock }, delta) => {
     const activeCamera = cameraRef.current
     const forwardVector = forward.current
     const rightVector = right.current
     const movementVector = movement.current
-    activeCamera.position.y = SCENE01_OPERATIONS_EYE_HEIGHT
+    const targetEyeHeight = eyeHeightResolver(activeCamera.position.x, activeCamera.position.z)
+    activeCamera.position.y = MathUtils.damp(
+      activeCamera.position.y,
+      targetEyeHeight,
+      12,
+      Math.min(delta, 0.05),
+    )
     if (dipStartedAt.current !== null) {
       const elapsed = (window.performance.now() - dipStartedAt.current) / 1000
       const progress = elapsed < 0.45 ? elapsed / 0.45 : 1 - (elapsed - 0.45) / 1.15
@@ -692,8 +734,14 @@ function InteractionAndExitProbe({
     if (elapsed.current < 0.12) return
     elapsed.current = 0
 
+    const [logicalX, logicalZ] = fromChapter01WorldPoint(
+      camera.position.x,
+      camera.position.z,
+    )
+    const localX = logicalX - CH01_OPERATIONS_BUILDING_ORIGIN[0]
+    const localZ = logicalZ - CH01_OPERATIONS_BUILDING_ORIGIN[2]
     if (!endingTriggered.current && state.phase === 'move-to-corridor' &&
-      camera.position.z <= SCENE01_OPERATIONS_EXIT_Z) {
+      localZ <= SCENE01_OPERATIONS_EXIT_Z) {
       endingTriggered.current = true
       currentPrompt.current = null
       currentTarget.current = null
@@ -705,7 +753,7 @@ function InteractionAndExitProbe({
 
     const next = dialogueActive
       ? null
-      : getScene01OperationsInteraction(camera.position.x, camera.position.z, state)
+      : getScene01OperationsInteraction(localX, localZ, state)
     const prompt = next ? `E — ${next.prompt}` : null
     const target = next?.id ?? null
     if (prompt !== currentPrompt.current) {
@@ -758,16 +806,23 @@ function SceneActors({
 function SceneWorld({
   speaker,
   activeTarget,
+  onEnvironmentError,
 }: {
   speaker: Scene01OperationsDialogueLine['speaker'] | null
   activeTarget: Scene01OperationsInteractableId | null
+  onEnvironmentError: (message: string) => void
 }) {
   return (
-    <>
-      <RoomLighting />
-      <OperationsRoom activeTarget={activeTarget} />
-      <SceneActors speaker={speaker} activeTarget={activeTarget} />
-    </>
+    <group scale={CH01_WORLD_SCALE}>
+      <Chapter01FayidEnvironment
+        openDoorIds={SCENE01_OPEN_DOORS}
+        onError={onEnvironmentError}
+      />
+      <group position={CH01_OPERATIONS_BUILDING_ORIGIN}>
+        <OperationsRoom activeTarget={activeTarget} />
+        <SceneActors speaker={speaker} activeTarget={activeTarget} />
+      </group>
+    </group>
   )
 }
 
@@ -896,8 +951,10 @@ const ui: Record<string, CSSProperties> = {
 
 export function Scene01Operations({
   onContinueToScene02,
+  autoAdvanceToScene02 = false,
 }: {
   onContinueToScene02?: () => void
+  autoAdvanceToScene02?: boolean
 } = {}) {
   const [flow, setFlow] = useState(createScene01OperationsState)
   const [runId, setRunId] = useState(0)
@@ -908,12 +965,25 @@ export function Scene01Operations({
   const [pointerLocked, setPointerLocked] = useState(false)
   const [pointerError, setPointerError] = useState<string | null>(null)
   const [audioError, setAudioError] = useState<string | null>(null)
+  const [environmentError, setEnvironmentError] = useState<string | null>(null)
   const audio = useRef<Scene01OperationsAudio | null>(null)
   const completion = useRef<(() => void) | null>(null)
+  const autoAdvanceStarted = useRef(false)
   const activeLine = dialogue?.[dialogueIndex] ?? null
   const dispatch = useCallback((event: Scene01OperationsEvent) => {
     setFlow((current) => reduceScene01OperationsState(current, event))
   }, [])
+
+  useEffect(() => {
+    if (
+      flow.phase !== 'complete' ||
+      !autoAdvanceToScene02 ||
+      !onContinueToScene02 ||
+      autoAdvanceStarted.current
+    ) return
+    autoAdvanceStarted.current = true
+    onContinueToScene02()
+  }, [autoAdvanceToScene02, flow.phase, onContinueToScene02])
 
   const activateAudio = useCallback(async () => {
     if (audio.current) {
@@ -962,6 +1032,7 @@ export function Scene01Operations({
       }
       const onComplete = completion.current
       completion.current = null
+      autoAdvanceStarted.current = false
       setDialogue(null)
       setDialogueIndex(0)
       onComplete?.()
@@ -971,7 +1042,12 @@ export function Scene01Operations({
 
   const interact = useCallback((x: number, z: number) => {
     if (dialogue) return
-    const target = getScene01OperationsInteraction(x, z, flow)
+    const [logicalX, logicalZ] = fromChapter01WorldPoint(x, z)
+    const target = getScene01OperationsInteraction(
+      logicalX - CH01_OPERATIONS_BUILDING_ORIGIN[0],
+      logicalZ - CH01_OPERATIONS_BUILDING_ORIGIN[2],
+      flow,
+    )
     if (!target) return
 
     if (target.id === 'dutyOfficer') {
@@ -1034,6 +1110,7 @@ export function Scene01Operations({
     setActiveTarget(null)
     setPointerError(null)
     setAudioError(null)
+    setEnvironmentError(null)
   }, [])
 
   const dialogueSpeaker = activeLine?.speaker ?? null
@@ -1045,20 +1122,34 @@ export function Scene01Operations({
     if (locked) setPointerError(null)
   }, [])
   const onPointerLockError = useCallback((message: string) => setPointerError(message), [])
+  const onEnvironmentError = useCallback((message: string) => setEnvironmentError(message), [])
 
   return (
     <main lang="ar" dir="rtl" style={ui.root}>
       <Canvas
         shadows
-        camera={{ fov: 72, near: 0.05, far: 60 }}
+        camera={{
+          fov: 72,
+          near: 0.05,
+          far: 5000,
+          position: [
+            SCENE01_WORLD_START[0],
+            SCENE01_WORLD_START_HEIGHT,
+            SCENE01_WORLD_START[1],
+          ],
+        }}
         dpr={[1, 1.5]}
         style={{
           ...ui.canvas,
           pointerEvents: flow.phase === 'complete' ? 'none' : 'auto',
         }}
-        gl={{ antialias: true, alpha: false }}
+        gl={{ antialias: true, alpha: false, ...FAYID_RENDERER_SETTINGS }}
       >
-        <SceneWorld speaker={dialogueSpeaker} activeTarget={activeTarget} />
+        <SceneWorld
+          speaker={dialogueSpeaker}
+          activeTarget={activeTarget}
+          onEnvironmentError={onEnvironmentError}
+        />
         <FirstPersonController
           key={`controller-${runId}`}
           onInteract={interact}
@@ -1066,6 +1157,9 @@ export function Scene01Operations({
           onPointerLockError={onPointerLockError}
           activateAudio={activateAudio}
           canMove={canMove}
+          initialPosition={SCENE01_WORLD_START}
+          positionResolver={moveScene01WorldPosition}
+          eyeHeightResolver={scene01EyeHeight}
         />
         <InteractionAndExitProbe
           key={`probe-${runId}`}
@@ -1092,12 +1186,12 @@ export function Scene01Operations({
           <p style={ui.subtitleText}>{activeLine.arabic}</p>
         </section>
       )}
-      {(pointerError || audioError) && (
+      {(pointerError || audioError || environmentError) && (
         <div style={ui.error} role="status">
-          {pointerError ?? audioError}
+          {pointerError ?? audioError ?? environmentError}
         </div>
       )}
-      {flow.phase === 'complete' && !dialogue && (
+      {flow.phase === 'complete' && !dialogue && !autoAdvanceToScene02 && (
         <section style={ui.endScreen} aria-live="polite">
           <h1>انتهى المشهد الأول</h1>
           <p>انتهى المشهد داخل الممر. يمكنك المتابعة إلى المشهد التالي.</p>

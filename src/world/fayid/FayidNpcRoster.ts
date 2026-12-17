@@ -34,6 +34,7 @@ export type FayidNpcDefinition = {
   variation: number
   interactive: boolean
   carry: FayidNpcCarryItem
+  lookUp?: boolean
   path?: readonly [FayidPoint, FayidPoint]
   partnerId?: string
 }

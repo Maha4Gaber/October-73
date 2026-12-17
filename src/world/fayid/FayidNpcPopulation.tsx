@@ -143,7 +143,7 @@ function poseNpc(
   rightThigh: Group,
   leftShin: Group,
   rightShin: Group,
-  actor: Pick<FayidNpcDefinition, 'position' | 'motion' | 'path' | 'facing' | 'variation'>,
+  actor: Pick<FayidNpcDefinition, 'position' | 'motion' | 'path' | 'facing' | 'variation' | 'lookUp'>,
   elapsed: number,
   groundHeightAt?: FayidSurfaceHeightAt,
   baseGroundY = 0,
@@ -176,7 +176,7 @@ function poseNpc(
   const usingRadio = actor.motion === 'radio'
   torso.position.y = sitting ? -0.28 : 0
   torso.rotation.x = working ? 0.16 + Math.sin(time * 1.6) * 0.06 : 0
-  head.rotation.x = talking ? Math.sin(time * 2.2) * 0.06 : usingRadio ? -0.08 : 0
+  head.rotation.x = actor.lookUp ? 0.38 : talking ? Math.sin(time * 2.2) * 0.06 : usingRadio ? -0.08 : 0
   head.rotation.y = Math.sin(time * (talking ? 1.4 : 0.35)) * (talking ? 0.12 : 0.04)
 
   leftArm.rotation.x = walking
@@ -354,6 +354,7 @@ export function FayidNpcCharacter({
   facing = 0,
   variation = 0,
   carry = null,
+  lookUp = false,
 }: {
   id: string
   role: FayidNpcRole
@@ -362,6 +363,7 @@ export function FayidNpcCharacter({
   facing?: number
   variation?: number
   carry?: FayidNpcDefinition['carry']
+  lookUp?: boolean
 }) {
   const actor: FayidNpcDefinition = {
     id,
@@ -373,6 +375,7 @@ export function FayidNpcCharacter({
     variation,
     interactive: true,
     carry,
+    lookUp,
   }
   return <FayidNpcFigure actor={actor} tier="L0" baseGroundY={position[1]} />
 }

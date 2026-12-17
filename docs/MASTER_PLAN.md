@@ -65,6 +65,15 @@ An incomplete surroundings pass adds sparse reused grass, simple service props, 
 - The end-screen pointer handling and player-camera reset have been corrected in code. A full browser re-test of mouse restart after the latest correction remains outstanding; browser pointer-lock refusal is reported in-game and keyboard movement remains available.
 - Complete historical/source review, final asset replacement, performance review and manual visual approval remain outstanding. See `docs/reports/CH01_SC01_IMPLEMENTATION_REPORT.md`. Sprint 11 was approved by the user on 2026-12-15 despite its separate historical-source and GIS gaps; this scene work does not validate those gaps or start Sprint 12.
 
+### Chapter 01 Scene 02 — revised Fayid opening
+
+- Scene 02 begins at the same operations-building exit used by Scene 01 and renders the selected `FayidAlternativeWorld` rather than a second airport. The shared coordinates are project-authored continuity values, not historically surveyed measurements.
+- Its revised opening stages the player's exit, growing aircraft-engine audio, NPC reactions, a short camera reveal of generic aircraft silhouettes and a restrained ground-impact effect, then restores first-person control and directs Salah back into the operations building.
+- The existing injured-person, communications, return-to-exterior, regroup and Scene 03 handoff flow is retained. Dialogue remains fictional; aircraft identity, tactics, paths and timing are not asserted as historical.
+- Chapter 01 playable geometry uses a shared uniform 0.65 gameplay-scale transform. Movement, collision, interactions, waypoint destinations and height are converted consistently; the comms-door straight-line distance is reduced from about 673 m to about 438 m at the Scene 02 spawn. The layout is fictional, not a historically surveyed map.
+- Existing aircraft models move across repeated cinematic passes, then remain hidden during turnaround instead of freezing at the end of a pass. Scene 02 adds warned, avoidable one-shot blast zones, distance-falloff damage, health HUD and a Scene-02-only restart with fresh audio.
+- The scene report distinguishes prior baseline checks from validation of this revision. Do not claim automated or full browser/gameplay validation where the current report says it could not be completed.
+
 ## Non-goals (MVP)
 No backend, database, multiplayer, complex AI, online accounts, combat, or gore. No modern imagery/roads/buildings presented as 1973 conditions. No unlicensed assets. No large raw DEM/imagery in Git.
 

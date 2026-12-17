@@ -1,44 +1,88 @@
+import {
+  CH01_ADMIN_NORTH_DOOR_POSITION,
+  CH01_COMMS_DOOR_POSITION,
+  CH01_COMMS_RADIO_POSITION,
+  CH01_ADMIN_NORTH_DOOR_ID,
+  CH01_OPERATIONS_BUILDING_ORIGIN,
+  CH01_REGROUP_POSITION,
+  CH01_SCENE02_START,
+} from '../../chapter01FayidSpace'
+import { ALTERNATIVE_NAVIGATION_LAYOUT } from '../../../../../world/fayid/FayidAlternativeNavigation'
+import {
+  FAYID_PLAYER_RADIUS,
+  getFayidInteriorFocus,
+  getFayidInteriorFloorAt,
+  isFayidPositionBlocked,
+} from '../../../../../world/fayid/FayidNavigation'
 import { isScene01OperationsPositionBlocked } from '../scene01-fayid-operations/scene01OperationsNavigation'
 
 export type Scene02Phase =
-  | 'react-to-strike'
+  | 'leave-building'
+  | 'aircraft-approach'
+  | 'cinematic'
+  | 'return-to-building'
   | 'help-injured'
   | 'communications'
+  | 'return-to-operations'
   | 'exit-building'
   | 'regroup'
   | 'complete'
 
 export type Scene02Objective =
-  | 'move-away-windows'
+  | 'exit-operations'
+  | 'listen-for-aircraft'
+  | 'look-at-aircraft'
+  | 'return-to-building'
   | 'help-injured'
   | 'check-communications'
+  | 'use-radio'
   | 'exit-building'
   | 'regroup'
   | 'complete'
 
-export type Scene02InteractableId = 'injured-soldier' | 'radio' | 'exit-door'
+export type Scene02InteractableId =
+  | 'injured-soldier'
+  | 'radio'
+  | 'operations-door'
+  | 'exit-door'
 
 export type Scene02State = {
   phase: Scene02Phase
   objective: Scene02Objective
+  buildingExited: boolean
+  aircraftHeard: boolean
+  cinematicStarted: boolean
+  cinematicComplete: boolean
   impactTriggered: boolean
   secondaryImpactTriggered: boolean
+  airfieldImpactTriggered: boolean
+  returnedToBuilding: boolean
+  returnedToOperations: boolean
   assistingSoldier: boolean
   injuredSoldierSafe: boolean
   communicationsVisited: boolean
   radioInspected: boolean
+  operationsDoorOpen: boolean
   exitDoorOpen: boolean
   exteriorReached: boolean
 }
 
 export type Scene02Event =
+  | { type: 'building-exited' }
+  | { type: 'aircraft-heard' }
+  | { type: 'cinematic-started' }
+  | { type: 'airfield-impact' }
   | { type: 'first-impact' }
+  | { type: 'cinematic-completed' }
   | { type: 'secondary-impact' }
-  | { type: 'safe-position-reached' }
+  | { type: 'operations-door-opened' }
+  | { type: 'returned-to-building' }
   | { type: 'assist-started' }
   | { type: 'injured-soldier-secured' }
   | { type: 'communications-reached' }
   | { type: 'radio-inspected' }
+  | { type: 'returned-to-operations' }
+  | { type: 'operations-door-closed' }
   | { type: 'exit-door-opened' }
   | { type: 'exterior-reached' }
   | { type: 'regrouped' }
@@ -52,14 +96,22 @@ export type Scene02Interaction = {
 
 export function createScene02State(): Scene02State {
   return {
-    phase: 'react-to-strike',
-    objective: 'move-away-windows',
+    phase: 'leave-building',
+    objective: 'exit-operations',
+    buildingExited: false,
+    aircraftHeard: false,
+    cinematicStarted: false,
+    cinematicComplete: false,
     impactTriggered: false,
     secondaryImpactTriggered: false,
+    airfieldImpactTriggered: false,
+    returnedToBuilding: false,
+    returnedToOperations: false,
     assistingSoldier: false,
     injuredSoldierSafe: false,
     communicationsVisited: false,
     radioInspected: false,
+    operationsDoorOpen: true,
     exitDoorOpen: false,
     exteriorReached: false,
   }
@@ -67,17 +119,59 @@ export function createScene02State(): Scene02State {
 
 export function reduceScene02State(state: Scene02State, event: Scene02Event): Scene02State {
   switch (event.type) {
+    case 'building-exited':
+      if (state.phase !== 'leave-building' || state.buildingExited) return state
+      return {
+        ...state,
+        phase: 'aircraft-approach',
+        objective: 'listen-for-aircraft',
+        buildingExited: true,
+        operationsDoorOpen: false,
+      }
+    case 'aircraft-heard':
+      if (state.phase !== 'aircraft-approach' || state.aircraftHeard) return state
+      return { ...state, aircraftHeard: true, objective: 'look-at-aircraft' }
+    case 'cinematic-started':
+      if (state.phase !== 'aircraft-approach' || !state.aircraftHeard) return state
+      return {
+        ...state,
+        phase: 'cinematic',
+        objective: 'look-at-aircraft',
+        cinematicStarted: true,
+      }
+    case 'airfield-impact':
+      if (state.phase !== 'cinematic' || state.airfieldImpactTriggered) return state
+      return { ...state, airfieldImpactTriggered: true }
     case 'first-impact':
-      if (state.impactTriggered || state.phase === 'complete') return state
+      if (state.phase !== 'cinematic' || state.impactTriggered) return state
       return { ...state, impactTriggered: true }
+    case 'cinematic-completed':
+      if (state.phase !== 'cinematic' || !state.impactTriggered) return state
+      return {
+        ...state,
+        phase: 'return-to-building',
+        objective: 'return-to-building',
+        cinematicComplete: true,
+      }
     case 'secondary-impact':
-      if (!state.impactTriggered || state.secondaryImpactTriggered || state.phase === 'complete') return state
+      if (!state.cinematicComplete || state.secondaryImpactTriggered || state.phase === 'complete') return state
       return { ...state, secondaryImpactTriggered: true }
-    case 'safe-position-reached':
-      if (state.phase !== 'react-to-strike' || !state.impactTriggered) return state
-      return { ...state, phase: 'help-injured', objective: 'help-injured' }
+    case 'operations-door-opened':
+      if (
+        !['return-to-building', 'return-to-operations'].includes(state.phase) ||
+        state.operationsDoorOpen
+      ) return state
+      return { ...state, operationsDoorOpen: true }
+    case 'returned-to-building':
+      if (state.phase !== 'return-to-building' || !state.operationsDoorOpen) return state
+      return {
+        ...state,
+        phase: 'help-injured',
+        objective: 'help-injured',
+        returnedToBuilding: true,
+      }
     case 'assist-started':
-      if (state.phase !== 'help-injured' || state.assistingSoldier) return state
+      if (state.phase !== 'help-injured' || state.assistingSoldier || state.injuredSoldierSafe) return state
       return { ...state, assistingSoldier: true }
     case 'injured-soldier-secured':
       if (state.phase !== 'help-injured' || !state.assistingSoldier) return state
@@ -92,16 +186,40 @@ export function reduceScene02State(state: Scene02State, event: Scene02Event): Sc
       if (state.phase !== 'communications') return state
       return {
         ...state,
-        phase: 'exit-building',
-        objective: 'exit-building',
+        objective: 'use-radio',
         communicationsVisited: true,
       }
     case 'radio-inspected':
-      if (state.radioInspected || state.phase === 'complete') return state
-      return { ...state, radioInspected: true }
+      if (
+        state.radioInspected ||
+        state.phase !== 'communications' ||
+        !state.communicationsVisited
+      ) return state
+      return {
+        ...state,
+        phase: 'return-to-operations',
+        objective: 'return-to-building',
+        radioInspected: true,
+        operationsDoorOpen: false,
+      }
+    case 'returned-to-operations':
+      if (state.phase !== 'return-to-operations' || !state.operationsDoorOpen) return state
+      return {
+        ...state,
+        phase: 'exit-building',
+        objective: 'exit-building',
+        returnedToOperations: true,
+      }
+    case 'operations-door-closed':
+      if (
+        state.phase !== 'exit-building' ||
+        !state.operationsDoorOpen ||
+        state.exitDoorOpen
+      ) return state
+      return { ...state, operationsDoorOpen: false }
     case 'exit-door-opened':
-      if (state.phase !== 'exit-building' || state.exitDoorOpen) return state
-      return { ...state, exitDoorOpen: true }
+      if (state.phase !== 'exit-building' || state.operationsDoorOpen || state.exitDoorOpen) return state
+      return { ...state, exitDoorOpen: true, operationsDoorOpen: true }
     case 'exterior-reached':
       if (state.phase !== 'exit-building' || !state.exitDoorOpen) return state
       return {
@@ -116,12 +234,37 @@ export function reduceScene02State(state: Scene02State, event: Scene02Event): Sc
   }
 }
 
+const [operationsX, , operationsZ] = CH01_OPERATIONS_BUILDING_ORIGIN
+
 export const SCENE02_INTERACTION_POSITIONS = {
-  injuredSoldier: [0, -6.25],
-  radio: [3.65, -1.15],
-  exitDoor: [0, -8.8],
-  regroup: [2.4, -15.2],
+  injuredSoldier: [operationsX, operationsZ - 6.25],
+  radio: CH01_COMMS_RADIO_POSITION,
+  operationsDoor: CH01_ADMIN_NORTH_DOOR_POSITION,
+  exitDoor: CH01_ADMIN_NORTH_DOOR_POSITION,
+  regroup: CH01_REGROUP_POSITION,
 } as const
+
+export type Scene02NavigationTarget = {
+  label: string
+  position: readonly [number, number]
+}
+
+export function getScene02NavigationTarget(
+  objective: Scene02Objective,
+  insideBuilding: boolean,
+): Scene02NavigationTarget | null {
+  if (insideBuilding) return null
+  switch (objective) {
+    case 'return-to-building':
+      return { label: 'مبنى العمليات', position: SCENE02_INTERACTION_POSITIONS.operationsDoor }
+    case 'check-communications':
+      return { label: 'مبنى الاتصالات', position: CH01_COMMS_DOOR_POSITION }
+    case 'regroup':
+      return { label: 'نقطة التجمع', position: SCENE02_INTERACTION_POSITIONS.regroup }
+    default:
+      return null
+  }
+}
 
 export function getScene02Interaction(
   x: number,
@@ -144,11 +287,17 @@ export function getScene02Interaction(
   if (state.phase === 'help-injured' && !state.injuredSoldierSafe) {
     add('injured-soldier', 'ساعد الجندي المصاب', SCENE02_INTERACTION_POSITIONS.injuredSoldier, 2.5)
   }
-  if (!state.radioInspected && state.phase !== 'regroup') {
-    add('radio', 'استمع إلى اللاسلكي', SCENE02_INTERACTION_POSITIONS.radio, 2.2)
+  if (state.phase === 'communications' && state.communicationsVisited && !state.radioInspected) {
+    add('radio', 'استخدم جهاز اللاسلكي', SCENE02_INTERACTION_POSITIONS.radio, 2.2)
   }
-  if (state.phase === 'exit-building' && !state.exitDoorOpen) {
-    add('exit-door', 'افتح الممر — E', SCENE02_INTERACTION_POSITIONS.exitDoor, 2.1)
+  if (
+    ['return-to-building', 'return-to-operations'].includes(state.phase) &&
+    !state.operationsDoorOpen
+  ) {
+    add('operations-door', 'افتح باب مبنى العمليات', SCENE02_INTERACTION_POSITIONS.operationsDoor, 2.2)
+  }
+  if (state.phase === 'exit-building' && !state.operationsDoorOpen) {
+    add('exit-door', 'افتح باب الخروج', SCENE02_INTERACTION_POSITIONS.exitDoor, 2.2)
   }
 
   candidates.sort((left, right) => left.distance - right.distance)
@@ -156,7 +305,7 @@ export function getScene02Interaction(
 }
 
 type Scene02MovementOptions = {
-  exitDoorOpen: boolean
+  operationsDoorOpen: boolean
   radius?: number
 }
 
@@ -175,17 +324,10 @@ const CORRIDOR_DEBRIS: Rectangle = {
 }
 
 const EXIT_DOOR: Rectangle = {
-  minX: -0.98,
-  maxX: 0.98,
-  minZ: -9.2,
-  maxZ: -8.95,
-}
-
-const RADIO_STATION: Rectangle = {
-  minX: 2.76,
-  maxX: 4.34,
-  minZ: -1.68,
-  maxZ: -0.62,
+  minX: -0.58,
+  maxX: 0.58,
+  minZ: -7.12,
+  maxZ: -6.88,
 }
 
 function overlapsCircle(x: number, z: number, rectangle: Rectangle, radius: number) {
@@ -194,13 +336,12 @@ function overlapsCircle(x: number, z: number, rectangle: Rectangle, radius: numb
   return Math.hypot(x - nearestX, z - nearestZ) < radius
 }
 
-export function isScene02PositionBlocked(
+function isOperationsRoomPositionBlocked(
   x: number,
   z: number,
-  { exitDoorOpen, radius = 0.24 }: Scene02MovementOptions,
+  options: Scene02MovementOptions,
+  radius: number,
 ) {
-  if (!Number.isFinite(x) || !Number.isFinite(z) || !Number.isFinite(radius) || radius < 0) return true
-
   const inScene01Interior = !isScene01OperationsPositionBlocked(x, z, radius)
   const inDoorPassage =
     x >= -1.15 + radius &&
@@ -215,9 +356,43 @@ export function isScene02PositionBlocked(
 
   if (!inScene01Interior && !inDoorPassage && !inExterior) return true
   if (inScene01Interior && overlapsCircle(x, z, CORRIDOR_DEBRIS, radius)) return true
-  if (inScene01Interior && overlapsCircle(x, z, RADIO_STATION, radius)) return true
-  if (!exitDoorOpen && overlapsCircle(x, z, EXIT_DOOR, radius)) return true
+  if (!options.operationsDoorOpen && overlapsCircle(x, z, EXIT_DOOR, radius)) return true
   return false
+}
+
+function isInsideScene02OperationsNavigation(x: number, z: number) {
+  const localX = x - operationsX
+  const localZ = z - operationsZ
+  return localX >= -7.5 && localX <= 7.5 && localZ >= -17.5 && localZ <= 3.5
+}
+
+export function isScene02PositionBlocked(
+  x: number,
+  z: number,
+  options: Scene02MovementOptions,
+) {
+  const radius = options.radius ?? FAYID_PLAYER_RADIUS
+  if (![x, z, radius].every(Number.isFinite) || radius < 0) return true
+
+  if (isInsideScene02OperationsNavigation(x, z)) {
+    return isOperationsRoomPositionBlocked(
+      x - operationsX,
+      z - operationsZ,
+      options,
+      radius,
+    )
+  }
+
+  const openDoors = new Set<string>(['COMMS-01-WEST'])
+  if (options.operationsDoorOpen) openDoors.add(CH01_ADMIN_NORTH_DOOR_ID)
+  return isFayidPositionBlocked(
+    x,
+    z,
+    radius,
+    getFayidInteriorFocus(x, z, ALTERNATIVE_NAVIGATION_LAYOUT),
+    openDoors,
+    ALTERNATIVE_NAVIGATION_LAYOUT,
+  )
 }
 
 export function moveScene02Position(
@@ -228,14 +403,33 @@ export function moveScene02Position(
   options: Scene02MovementOptions,
 ): readonly [number, number] {
   const nextX = x + deltaX
-  const nextZ = z + deltaZ
   const movedX = isScene02PositionBlocked(nextX, z, options) ? x : nextX
+  const nextZ = z + deltaZ
   const movedZ = isScene02PositionBlocked(movedX, nextZ, options) ? z : nextZ
   return [movedX, movedZ]
 }
 
 export function isScene02SafeCorridorPosition(x: number, z: number) {
-  return Number.isFinite(x) && Number.isFinite(z) && z < -3.75 && z >= -7.35 && Math.abs(x) < 1.05
+  return Number.isFinite(x) &&
+    Number.isFinite(z) &&
+    Math.abs(x - operationsX) < 1.05 &&
+    z < operationsZ - 3.75 &&
+    z >= operationsZ - 7.35
+}
+
+export function hasExitedOperationsBuilding(x: number, z: number) {
+  return Number.isFinite(x) &&
+    Number.isFinite(z) &&
+    Math.abs(x - operationsX) <= 3 &&
+    z < operationsZ - 11.6
+}
+
+export function hasLookedTowardSky(pitch: number) {
+  return Number.isFinite(pitch) && pitch >= Math.PI / 12
+}
+
+export function hasReturnedToOperations(x: number, z: number) {
+  return   getFayidInteriorFloorAt(x, z, ALTERNATIVE_NAVIGATION_LAYOUT)?.id === 'ADMIN-01'
 }
 
 export function hasReachedScene02Radio(x: number, z: number) {
@@ -246,16 +440,22 @@ export function hasReachedScene02Radio(x: number, z: number) {
 }
 
 export function hasReachedScene02Exterior(x: number, z: number) {
-  return Number.isFinite(x) && Number.isFinite(z) && z < -9.55
+  return Number.isFinite(x) &&
+    Number.isFinite(z) &&
+    Math.abs(x - operationsX) <= 2.5 &&
+    z < CH01_SCENE02_START[1] - 1
 }
 
 export function hasReachedScene02Regroup(x: number, z: number) {
   return Math.hypot(
     x - SCENE02_INTERACTION_POSITIONS.regroup[0],
     z - SCENE02_INTERACTION_POSITIONS.regroup[1],
-  ) <= 1.8
+  ) <= 2
 }
 
-export function hasReachedInjuredSoldierSafePosition(z: number) {
-  return Number.isFinite(z) && z <= -8
+export function hasReachedInjuredSoldierSafePosition(x: number, z: number) {
+  return Number.isFinite(x) &&
+    Number.isFinite(z) &&
+    Math.abs(x - operationsX) < 1.05 &&
+    z <= CH01_SCENE02_START[1] + 0.2
 }

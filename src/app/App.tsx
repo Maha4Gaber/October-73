@@ -1,4 +1,5 @@
-import { lazy, Suspense, useCallback, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import type { ChangeEvent } from 'react'
 import { Scene01Operations } from '../game/chapters/chapter01/scenes/scene01-fayid-operations/Scene01Operations'
 import {
   Scene02FirstStrike,
@@ -8,6 +9,52 @@ import { createScene02FirstStrikeAudio } from '../game/chapters/chapter01/scenes
 import type { Scene02Audio } from '../game/chapters/chapter01/scenes/scene02-first-strike/scene02FirstStrikeAudio'
 
 const CharacterTestPage = lazy(() => import('../character-test/CharacterTestPage'))
+
+type SceneSelection = 'play-all' | 'scene01' | 'scene02'
+type ActiveScene = 'scene01' | 'scene02' | 'scene03-handoff'
+
+const appStyle = {
+  height: '100dvh',
+  position: 'relative',
+  width: '100vw',
+} as const
+
+const selectorStyle = {
+  alignItems: 'center',
+  background: 'rgba(24, 22, 18, 0.88)',
+  border: '1px solid rgba(193, 165, 111, 0.62)',
+  color: '#f1eadb',
+  display: 'flex',
+  gap: 7,
+  left: 18,
+  padding: '7px 9px',
+  position: 'fixed',
+  top: 82,
+  zIndex: 20,
+} as const
+
+const selectorLabelStyle = {
+  color: '#d8c49b',
+  font: '12px Tahoma, Arial, sans-serif',
+} as const
+
+const selectStyle = {
+  background: '#25221b',
+  border: '1px solid #73664e',
+  color: '#f1eadb',
+  font: '12px Tahoma, Arial, sans-serif',
+  maxWidth: 188,
+  padding: '5px 7px',
+} as const
+
+const restartStyle = {
+  background: 'transparent',
+  border: '1px solid #73664e',
+  color: '#f1eadb',
+  cursor: 'pointer',
+  font: '12px Tahoma, Arial, sans-serif',
+  padding: '5px 7px',
+} as const
 
 const handoffStyle = {
   alignItems: 'center',
@@ -22,64 +69,127 @@ const handoffStyle = {
   textAlign: 'center',
 } as const
 
-const buttonStyle = {
-  background: 'transparent',
-  border: '1px solid #c1a56f',
-  color: '#f1eadb',
-  cursor: 'pointer',
-  font: 'inherit',
-  marginTop: 24,
-  padding: '10px 20px',
-} as const
-
 export function App() {
-  const [activeScene, setActiveScene] = useState<'scene01' | 'scene02' | 'scene03-handoff'>('scene01')
+  const [selectedMode, setSelectedMode] = useState<SceneSelection>('play-all')
+  const [activeScene, setActiveScene] = useState<ActiveScene>('scene01')
   const [scene02Audio, setScene02Audio] = useState<Scene02Audio | null>(null)
   const [audioError, setAudioError] = useState<string | null>(null)
+  const [runId, setRunId] = useState(0)
+  const scene02AudioRef = useRef<Scene02Audio | null>(null)
 
-  const startScene02 = useCallback(() => {
-    const audio = createScene02FirstStrikeAudio()
-    setScene02Audio(audio)
-    setAudioError(null)
-    void audio.activate()
-      .then(() => audio.playRoomAmbience())
-      .catch((reason: unknown) => {
-        const message = reason instanceof Error ? reason.message : String(reason)
-        setAudioError(`تعذر تشغيل الصوت: ${message}`)
-      })
-    setActiveScene('scene02')
+  const releaseScene02Audio = useCallback(() => {
+    const audio = scene02AudioRef.current
+    scene02AudioRef.current = null
+    if (audio) {
+      audio.stopAircraftApproach()
+      audio.dispose()
+    }
+    setScene02Audio(null)
   }, [])
 
+  const startScene01 = useCallback(() => {
+    releaseScene02Audio()
+    setAudioError(null)
+    setRunId((id) => id + 1)
+    setActiveScene('scene01')
+  }, [releaseScene02Audio])
+
+  const startScene02 = useCallback(() => {
+    releaseScene02Audio()
+    const audio = createScene02FirstStrikeAudio()
+    scene02AudioRef.current = audio
+    setScene02Audio(audio)
+    setAudioError(null)
+    setRunId((id) => id + 1)
+    setActiveScene('scene02')
+  }, [releaseScene02Audio])
+
+  const launchSelection = useCallback((selection: SceneSelection) => {
+    if (selection === 'scene02') {
+      startScene02()
+    } else {
+      startScene01()
+    }
+  }, [startScene01, startScene02])
+
+  const onSelectionChange = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
+    const selection = event.currentTarget.value
+    if (selection !== 'play-all' && selection !== 'scene01' && selection !== 'scene02') return
+    setSelectedMode(selection)
+    launchSelection(selection)
+  }, [launchSelection])
+
   const finishScene02 = useCallback(() => {
-    setScene02Audio(null)
+    releaseScene02Audio()
     setActiveScene('scene03-handoff')
+  }, [releaseScene02Audio])
+
+  useEffect(() => () => {
+    const audio = scene02AudioRef.current
+    scene02AudioRef.current = null
+    if (audio) {
+      audio.stopAircraftApproach()
+      audio.dispose()
+    }
   }, [])
 
   if (new URLSearchParams(window.location.search).has('character-test')) {
     return <Suspense fallback={<p>Loading character test…</p>}><CharacterTestPage /></Suspense>
   }
-  if (activeScene === 'scene02' && scene02Audio) {
-    return (
-      <Scene02FirstStrike
-        audio={scene02Audio}
-        audioError={audioError}
-        onAudioErrorChange={setAudioError}
-        onComplete={finishScene02}
-      />
-    )
-  }
-  if (activeScene === 'scene03-handoff') {
-    return (
-      <main lang="ar" dir="rtl" style={handoffStyle}>
-        <p dir="ltr" style={{ color: '#d8c49b', letterSpacing: 1.5 }}>
-          CH01_SC02_COMPLETE → {CH01_SC03_TRANSITION_TARGET}
-        </p>
-        <h1>انتهى المشهد الثاني</h1>
-        <p>نقطة الانتقال جاهزة إلى المشهد الثالث: «لا أوامر واضحة».</p>
-        <p>لم يبدأ محتوى المشهد الثالث؛ يحتاج إلى مواصفته الخاصة قبل تنفيذه.</p>
-        <button type="button" style={buttonStyle} onClick={startScene02}>إعادة المشهد الثاني</button>
-      </main>
-    )
-  }
-  return <Scene01Operations onContinueToScene02={startScene02} />
+
+  return (
+    <div style={appStyle}>
+      {activeScene === 'scene01' && (
+        <Scene01Operations
+          key={`scene01-${runId}`}
+          onContinueToScene02={startScene02}
+          autoAdvanceToScene02={selectedMode === 'play-all'}
+        />
+      )}
+      {activeScene === 'scene02' && scene02Audio && (
+        <Scene02FirstStrike
+          key={`scene02-${runId}`}
+          audio={scene02Audio}
+          audioError={audioError}
+          onAudioErrorChange={setAudioError}
+          onComplete={finishScene02}
+          onRestart={startScene02}
+        />
+      )}
+      {activeScene === 'scene03-handoff' && (
+        <main lang="ar" dir="rtl" style={handoffStyle}>
+          <p dir="ltr" style={{ color: '#d8c49b', letterSpacing: 1.5 }}>
+            CH01_SC02_COMPLETE → {CH01_SC03_TRANSITION_TARGET}
+          </p>
+          <h1>انتهى المشهد الثاني</h1>
+          <p>نقطة الانتقال جاهزة إلى المشهد الثالث: «لا أوامر واضحة».</p>
+          <p>محتوى المشهد الثالث غير متاح للاختبار حتى يكتمل تنفيذه.</p>
+        </main>
+      )}
+      <div style={selectorStyle}>
+        <label htmlFor="chapter01-scene-selector" style={selectorLabelStyle}>
+          اختبار المشهد
+        </label>
+        <select
+          id="chapter01-scene-selector"
+          value={selectedMode}
+          onChange={onSelectionChange}
+          style={selectStyle}
+        >
+          <option value="play-all">تشغيل كل المشاهد — Play All</option>
+          <option value="scene01">المشهد 01 — غرفة الانتظار</option>
+          <option value="scene02">المشهد 02 — الضربة الأولى</option>
+          <option value="scene03" disabled>المشهد 03 — لا أوامر واضحة (غير منفذ)</option>
+        </select>
+        <button
+          type="button"
+          style={restartStyle}
+          onClick={() => launchSelection(selectedMode)}
+          aria-label="إعادة بدء الاختيار الحالي"
+        >
+          إعادة
+        </button>
+      </div>
+    </div>
+  )
 }

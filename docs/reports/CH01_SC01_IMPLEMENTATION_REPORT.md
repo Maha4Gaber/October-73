@@ -36,6 +36,7 @@
 
 - `src/app/App.tsx` — new scene is the application entry.
 - `src/game/chapters/chapter01/scenes/scene01-fayid-operations/Scene01Operations.tsx` — visual layout and focused interaction feedback.
+- `src/game/chapters/chapter01/chapter01FayidSpace.ts` — shared project-authored operations-building origin used for Chapter 01 continuity.
 - `src/game/chapters/chapter01/scenes/scene01-fayid-operations/scene01OperationsState.ts` — relocated map interaction target.
 - `src/game/chapters/chapter01/scenes/scene01-fayid-operations/scene01OperationsNavigation.ts` — chair and resized filing-cabinet collision bounds.
 - `tests/scene01Operations.test.ts` — side-wall map, chair/exit, and resized filing-cabinet collision bounds.
@@ -71,6 +72,10 @@
 | Restart after latest code correction | Not fully re-verified in the browser. The previous mouse click was intercepted before the pointer-events correction; keyboard activation reset state but exposed that the camera did not reset. Camera remount/spawn reset is now implemented, but a full mouse-driven replay remains required. |
 
 Additional runtime notices observed: the browser refused pointer lock and the scene displayed its retry message; Three.js reported its existing `THREE.Clock` and `PCFSoftShadowMap` deprecation notices. No test claim is made for visual correctness, frame rate or historical accuracy.
+
+## Chapter 01 continuity update
+
+Scene 01 now embeds the existing `FayidAirBase` environment and uses the shared operations-building coordinates defined in `chapter01FayidSpace.ts`. Scene 02 begins at the same authored exit location. This establishes playable continuity between scenes; it does not assert surveyed historical coordinates. Scene 02's revised code and its separate validation status are documented in `CH01_SC02_IMPLEMENTATION_REPORT.md`.
 
 ## Known limitations and manual review
 

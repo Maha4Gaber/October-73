@@ -2,7 +2,12 @@ export type Scene02Audio = {
   activate: () => Promise<void>
   playFirstImpact: () => void
   playSecondaryImpact: () => void
+  playDangerWarning: () => void
+  playPlayerDamage: () => void
   playRoomAmbience: () => void
+  playAircraftApproach: () => void
+  stopAircraftApproach: () => void
+  playDistantShouts: () => void
   playRadioStatic: () => void
   dispose: () => void
 }
@@ -12,6 +17,8 @@ export function createScene02FirstStrikeAudio(): Scene02Audio {
   let master: GainNode | null = null
   let noiseBuffer: AudioBuffer | null = null
   let ambienceGain: GainNode | null = null
+  let aircraftEngineGain: GainNode | null = null
+  let aircraftEngineSources: AudioScheduledSourceNode[] = []
   let disposed = false
   const sources = new Set<AudioScheduledSourceNode>()
 
@@ -81,6 +88,42 @@ export function createScene02FirstStrikeAudio(): Scene02Audio {
     noise.stop(startAt + 0.85)
   }
 
+  const playTone = (
+    frequency: number,
+    duration: number,
+    volume: number,
+    type: OscillatorType,
+  ) => {
+    const activeContext = context
+    const destination = master
+    if (disposed || activeContext?.state !== 'running' || !destination) return
+    const startAt = activeContext.currentTime + 0.02
+    const oscillator = activeContext.createOscillator()
+    const gain = activeContext.createGain()
+    oscillator.type = type
+    oscillator.frequency.setValueAtTime(frequency, startAt)
+    gain.gain.setValueAtTime(0.0001, startAt)
+    gain.gain.linearRampToValueAtTime(volume, startAt + 0.025)
+    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration)
+    oscillator.connect(gain)
+    gain.connect(destination)
+    track(oscillator)
+    oscillator.start(startAt)
+    oscillator.stop(startAt + duration + 0.02)
+  }
+
+  const stopAircraftApproach = () => {
+    const activeContext = context
+    const gain = aircraftEngineGain
+    if (!activeContext || !gain) return
+    const stopAt = activeContext.currentTime + 1
+    gain.gain.cancelScheduledValues(activeContext.currentTime)
+    gain.gain.setTargetAtTime(0.0001, activeContext.currentTime, 0.18)
+    aircraftEngineSources.forEach((source) => source.stop(stopAt))
+    aircraftEngineSources = []
+    aircraftEngineGain = null
+  }
+
   return {
     activate: async () => {
       const activeContext = ensureContext()
@@ -88,6 +131,8 @@ export function createScene02FirstStrikeAudio(): Scene02Audio {
     },
     playFirstImpact: () => playImpact(false),
     playSecondaryImpact: () => playImpact(true),
+    playDangerWarning: () => playTone(680, 0.24, 0.025, 'sine'),
+    playPlayerDamage: () => playTone(78, 0.32, 0.055, 'triangle'),
     playRoomAmbience: () => {
       const activeContext = context
       const destination = master
@@ -107,6 +152,63 @@ export function createScene02FirstStrikeAudio(): Scene02Audio {
       ambienceGain = gain
       track(source)
       source.start()
+    },
+    playAircraftApproach: () => {
+      const activeContext = context
+      const destination = master
+      if (disposed || activeContext?.state !== 'running' || !destination || !noiseBuffer || aircraftEngineGain) return
+      const startAt = activeContext.currentTime + 0.03
+      const engineGain = activeContext.createGain()
+      engineGain.gain.setValueAtTime(0.0001, startAt)
+      engineGain.gain.linearRampToValueAtTime(0.07, startAt + 4)
+      engineGain.connect(destination)
+
+      const noise = activeContext.createBufferSource()
+      const filter = activeContext.createBiquadFilter()
+      noise.buffer = noiseBuffer
+      noise.loop = true
+      filter.type = 'lowpass'
+      filter.frequency.value = 360
+      noise.connect(filter)
+      filter.connect(engineGain)
+
+      const engineTone = activeContext.createOscillator()
+      const toneGain = activeContext.createGain()
+      engineTone.type = 'sawtooth'
+      engineTone.frequency.setValueAtTime(62, startAt)
+      engineTone.frequency.linearRampToValueAtTime(84, startAt + 4)
+      toneGain.gain.value = 0.16
+      engineTone.connect(toneGain)
+      toneGain.connect(engineGain)
+
+      aircraftEngineGain = engineGain
+      aircraftEngineSources = [noise, engineTone]
+      aircraftEngineSources.forEach(track)
+      noise.start(startAt)
+      engineTone.start(startAt)
+    },
+    stopAircraftApproach,
+    playDistantShouts: () => {
+      const activeContext = context
+      const destination = master
+      if (disposed || activeContext?.state !== 'running' || !destination || !noiseBuffer) return
+      const startAt = activeContext.currentTime + 0.03
+      const source = activeContext.createBufferSource()
+      const filter = activeContext.createBiquadFilter()
+      const gain = activeContext.createGain()
+      source.buffer = noiseBuffer
+      filter.type = 'bandpass'
+      filter.frequency.value = 520
+      filter.Q.value = 0.55
+      gain.gain.setValueAtTime(0.0001, startAt)
+      gain.gain.linearRampToValueAtTime(0.012, startAt + 0.16)
+      gain.gain.linearRampToValueAtTime(0.0001, startAt + 1.1)
+      source.connect(filter)
+      filter.connect(gain)
+      gain.connect(destination)
+      track(source)
+      source.start(startAt)
+      source.stop(startAt + 1.12)
     },
     playRadioStatic: () => {
       const activeContext = context
@@ -136,12 +238,15 @@ export function createScene02FirstStrikeAudio(): Scene02Audio {
       sources.forEach((source) => source.stop())
       sources.clear()
       ambienceGain?.disconnect()
+      aircraftEngineGain?.disconnect()
       master?.disconnect()
       const activeContext = context
       context = null
       master = null
       noiseBuffer = null
       ambienceGain = null
+      aircraftEngineGain = null
+      aircraftEngineSources = []
       if (activeContext && activeContext.state !== 'closed') void activeContext.close()
     },
   }

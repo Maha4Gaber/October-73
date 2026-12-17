@@ -25,6 +25,13 @@ function line(
 }
 
 export const SCENE02_FIRST_STRIKE_DIALOGUE = {
+  aircraftApproach: [
+    line('CH01_SC02_DLG_021', 'soldier', 'صوت المحركات بيقرب... بصوا فوق!', 'The engines are getting closer... look up!', 1500),
+  ],
+  attackReaction: [
+    line('CH01_SC02_DLG_022', 'soldier', 'في دخان عند الطائرات!', 'There is smoke near the aircraft!'),
+    line('CH01_SC02_DLG_023', 'officer', 'ارجعوا لمبنى العمليات. لسه في ناس جوه!', 'Return to the operations building. People are still inside!'),
+  ],
   firstImpact: [
     line('CH01_SC02_DLG_001', 'soldier', 'إيه الصوت ده؟', 'What was that sound?'),
     line('CH01_SC02_DLG_002', 'soldier', 'انبطحوا! انبطحوا!', 'Get down! Get down!'),

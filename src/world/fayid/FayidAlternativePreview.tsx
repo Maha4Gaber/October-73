@@ -2,9 +2,8 @@ import { Html, Line, OrbitControls } from '@react-three/drei'
 import { Canvas, useLoader, useThree } from '@react-three/fiber'
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Box3, CanvasTexture, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
+import { CanvasTexture, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three'
 import type { Group, MeshStandardMaterial, Texture } from 'three'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { FayidAdminBuilding } from './FayidAdminBuilding'
 import { FayidBarracksBuilding } from './FayidBarracksBuilding'
 import { FayidClinicBuilding } from './FayidClinicBuilding'
@@ -16,6 +15,8 @@ import { FayidStoreBuilding } from './FayidStoreBuilding'
 import { FayidWorkshopBuilding } from './FayidWorkshopBuilding'
 import { FayidGuardPost, FayidWaterTower } from './FayidSupportBuildings'
 import { FayidDaylight } from './FayidAtmosphere'
+import { FayidAircraftModel } from './FayidAircraftModel'
+import { FAYID_RENDERER_SETTINGS } from './FayidRenderSettings'
 import { FayidAlternativeDressing } from './FayidAlternativeDressing'
 import { applyFayidBuildingWallMaps, disposeFayidBuildingWallMaps, loadFayidBuildingWallMaps } from './FayidBuildingWallTextures'
 import { ALTERNATIVE_AIRCRAFT_POSITIONS, ALTERNATIVE_FACILITIES, ALTERNATIVE_GUARDS, ALTERNATIVE_ROADS, ALTERNATIVE_TAXIWAY, ALTERNATIVE_VEHICLE_OFFSETS, alternativeFacility } from './FayidAlternativePlan'
@@ -77,7 +78,7 @@ function Road({ route, material, groundHeightAt }: { route: FayidRoute; material
   return <mesh geometry={geometry} material={material} />
 }
 
-function Desert() {
+export function FayidAlternativeDesert() {
   const source = useLoader(TextureLoader, `${import.meta.env.BASE_URL}assets/textures/scene01/sand_01_diff_2k.jpg`)
   const texture = useMemo(() => {
     const copy = source.clone()
@@ -130,27 +131,15 @@ function FacilityBuilding({ facility, activeInteriorId, openDoorIds }: {
 }
 
 function ParkedAircraft({ groundHeightAt }: { groundHeightAt?: FayidSurfaceHeightAt }) {
-  const gltf = useLoader(GLTFLoader, `${import.meta.env.BASE_URL}assets/models/vehicles/mig21.glb`)
-  const aircraft = useMemo(() => {
-    gltf.scene.updateMatrixWorld(true)
-    const bounds = new Box3().setFromObject(gltf.scene)
-    const size = bounds.getSize(new Vector3())
-    if (bounds.isEmpty() || ![size.x, size.y, size.z].every((value) => Number.isFinite(value) && value > 0)) {
-      throw new Error('Invalid aircraft model bounds.')
-    }
-    const center = bounds.getCenter(new Vector3())
-    return ALTERNATIVE_AIRCRAFT_POSITIONS.map(([x, z]) => {
-      const scene = gltf.scene.clone(true)
-      scene.position.set(-center.x, -bounds.min.y, -center.z)
-      return { x, z, scene, scale: [7.15 / size.x, 4.12 / size.y, 15.76 / size.z] as [number, number, number] }
-    })
-  }, [gltf])
   return (
-    <group dispose={null}>
-      {aircraft.map(({ x, z, scene, scale }) => (
-        <group key={`${x}-${z}`} position={[x, 0.1 + (groundHeightAt?.(x, z) ?? 0), z]} scale={scale}><primitive object={scene} /></group>
+    <>
+      {ALTERNATIVE_AIRCRAFT_POSITIONS.map(([x, z]) => (
+        <FayidAircraftModel
+          key={`${x}-${z}`}
+          position={[x, 0.1 + (groundHeightAt?.(x, z) ?? 0), z]}
+        />
       ))}
-    </group>
+    </>
   )
 }
 
@@ -349,7 +338,7 @@ function AlternativeScene({ selected, onError, onReady }: { selected: string; on
     <>
       <FayidDaylight />
       <ambientLight intensity={1} />
-      <Desert />
+      <FayidAlternativeDesert />
       <FayidAlternativeWorld onError={onError} onReady={onReady} />
       <PreviewCamera selected={selected} />
       <OrbitControls key={selected || 'overview'} makeDefault target={[target[0], 0, target[1]]} minDistance={15} maxDistance={2800} />
@@ -395,7 +384,7 @@ export function FayidAlternativePreview() {
       </aside>
       {loading && <p dir="rtl" style={{ position: 'absolute', top: '45%', left: '40%', zIndex: 2, background: '#fff9e9', padding: 10 }}>جاري تحميل النسخة التجريبية…</p>}
       <PreviewErrorBoundary>
-        <Canvas gl={{ toneMappingExposure: 1.25 }} camera={{ position: [600, 800, 900], fov: 45, near: 1, far: 7000 }} style={{ display: 'block', touchAction: 'none' }}>
+        <Canvas gl={FAYID_RENDERER_SETTINGS} camera={{ position: [600, 800, 900], fov: 45, near: 1, far: 7000 }} style={{ display: 'block', touchAction: 'none' }}>
           <Suspense fallback={null}><AlternativeScene selected={selected} onError={setError} onReady={() => setLoading(false)} /></Suspense>
         </Canvas>
       </PreviewErrorBoundary>

@@ -1,73 +1,79 @@
-# Chapter 01 — Scene 02 Implementation Report
+# CH01_SC02 Implementation Report
 
-## Objective
+> Superseded for the current Scene 02 implementation by [CH01_SC02_VISUAL_AND_GAMEPLAY_IMPROVEMENTS_REPORT.md](./CH01_SC02_VISUAL_AND_GAMEPLAY_IMPROVEMENTS_REPORT.md). This report records the earlier opening revision only.
 
-Implement `CH01_SC02_FIRST_STRIKE` as the playable continuation of the current Fayid Operations Scene 01, without replaying Scene 01's opening or adding an airport-arrival sequence.
+## Revision objective
 
-## Delivered
+Revise the existing Chapter 01 Scene 02 opening to continue outside the existing Fayid Airbase from Scene 01, stage a restrained aircraft-attack reveal, and preserve the existing rescue, communications, regroup and Scene 03 handoff gameplay. This is an update to the existing scene, not a rebuild.
 
-- Added a Continue action to the Scene 01 ending. It starts Scene 02 at the existing operations-building corridor exit.
-- Reused the Scene 01 operations room, first-person controller, Fayid NPC system, and particle emitters.
-- Added a timed first impact and a later nearby impact with synthesized low-frequency effects, brief camera shake, falling debris, dust, smoke, and emergency-light flicker. These are authored game effects, not historical recordings.
-- Added collision-aware navigation through the corridor, around debris, through a door that must be opened, and into a small exterior regroup area.
-- Added the safe-position objective, an injured fictional soldier, a short assisted-movement sequence with slower player movement and a camera dip, and a supporting NPC who moves to help.
-- Added a radio operator, fictional Arabic dialogue/subtitles, optional radio inspection/static, the exit interaction, and a final regroup conversation.
-- Added a scene-transition event from `CH01_SC02_FIRST_STRIKE` to `CH01_SC03_NO_CLEAR_ORDERS`. The app shows a handoff screen; Scene 03 content itself is not implemented.
-- Added flow, optional-radio, door, collision-route, subtitle-ID, and fictional-dialogue tests.
+## Implemented
 
-## Historical and asset notes
-
-- Scene dialogue is fictional dramatization and is explicitly labelled as such in subtitles and dialogue data. No line is presented as an authentic recording or historical order.
-- No precise attack time, aircraft model, weapon, casualty count, or operational sequence was added.
-- The room and exterior are a project-authored greybox, not a verified reconstruction of the Fayid building. NPCs reuse the existing simplified procedural Fayid character models. Debris, smoke, radio props, and the distant vehicle block are placeholders.
-- No external assets, packages, or audio recordings were added. There are no new third-party licensing obligations.
+- Shared the existing `FayidAirBase` world between Scene 01 and Scene 02, with a common operations-building origin and a matching scene handoff/start position. No second airport or duplicate operations building was added.
+- Reworked the opening order: Salah exits the operations building under player control, aircraft-engine audio grows, nearby personnel react and look upward, and a short reveal plays before first-person control is restored.
+- Added generic, unmarked aircraft silhouettes, a restrained impact/dust/smoke event, and runtime-synthesized audio. These are authored dramatic placeholders, not identified aircraft, verified flight paths, weapons, timings or historical tactics.
+- Routed the player back to the existing operations building after the reveal and retained the injured-soldier, radio/communications, damaged-building navigation, exterior exit, regroup dialogue and Scene 03 handoff.
+- Reused the existing communications-building area and Fayid NPC population; kept Arabic subtitles/dialogue labelled as fictional dramatization.
+- Replaced Scene 02 state and navigation tests to cover the revised event order, interactions, and travel between the operations building, communications area and regroup point.
 
 ## Files created
 
-- `src/game/chapters/chapter01/scenes/scene02-first-strike/Scene02FirstStrike.tsx`
-- `src/game/chapters/chapter01/scenes/scene02-first-strike/scene02FirstStrikeAudio.ts`
-- `src/game/chapters/chapter01/scenes/scene02-first-strike/scene02FirstStrikeDialogue.ts`
-- `src/game/chapters/chapter01/scenes/scene02-first-strike/scene02FirstStrikeState.ts`
-- `tests/scene02FirstStrike.test.ts`
-- `docs/reports/CH01_SC02_IMPLEMENTATION_REPORT.md`
+- `src/game/chapters/chapter01/chapter01FayidSpace.ts` — shared project-authored operations-building origin and Scene 02 start location.
 
 ## Files modified
 
-- `src/app/App.tsx`
-- `src/game/chapters/chapter01/scenes/scene01-fayid-operations/Scene01Operations.tsx`
-- `docs/DECISIONS.md`
-- `docs/MASTER_PLAN.md`
-- `docs/reports/CH01_SC01_IMPLEMENTATION_REPORT.md`
-- `docs/reports/SPRINT_11_REPORT.md`
+- `src/game/chapters/chapter01/scenes/scene01-fayid-operations/Scene01Operations.tsx` — reuses the shared Fayid base and operations-building coordinates.
+- `src/game/chapters/chapter01/scenes/scene02-first-strike/Scene02FirstStrike.tsx` — uses the existing base, revised opening/cinematic, movement and retained gameplay.
+- `src/game/chapters/chapter01/scenes/scene02-first-strike/scene02FirstStrikeState.ts` — revised phases, doors, interactions and world navigation.
+- `src/game/chapters/chapter01/scenes/scene02-first-strike/scene02FirstStrikeAudio.ts` — engine approach and distant non-verbal effects.
+- `src/game/chapters/chapter01/scenes/scene02-first-strike/scene02FirstStrikeDialogue.ts` — fictional opening reactions and existing scene dialogue.
+- `src/world/fayid/FayidNpcPopulation.tsx` and `src/world/fayid/FayidNpcRoster.ts` — NPC look-up reaction support.
+- `tests/scene02FirstStrike.test.ts` — revised flow and navigation coverage.
+- `docs/DECISIONS.md`, `docs/MASTER_PLAN.md`, `docs/reports/CH01_SC01_IMPLEMENTATION_REPORT.md`, and this report.
 
-The Sprint 11 status remains `APPROVED` as previously authorized by the user. Its historical-source, QGIS, and source-comparison gaps remain open; this implementation does not validate or close them.
+`src/app/App.tsx` was inspected and left unchanged: its existing transition into Scene 02 and Scene 03 handoff already fit this revision.
 
-## Commands and validation
+## Historical integrity and assets
 
-- `npm run check` — TypeScript and ESLint passed. One combined run then hit 5-second timeouts in two existing, expensive terrain/layout tests under load, so its build stage did not run.
-- `npm run test` — passed: 151 tests across 30 files, including all 5 new Scene 02 tests.
-- `npm run build` — passed after the final code changes; TypeScript passed again. Vite reported the existing large-chunk warning (1,209.65 kB main JavaScript chunk).
-- ESLint reported zero errors; two existing React Hooks warnings remain in `src/world/TerrainPrototype.tsx` and `src/world/fayid/FayidAirBase.tsx`. Three.js emitted its existing CommonJS deprecation warning during tests.
-- The first Scene 02 test run exposed that the reducer accepted a safe-position event before the first impact. The reducer was corrected; the final full test run passed.
-- Browser walkthrough was not completed. The existing VS Code preview task could not acquire a terminal, and the local PowerShell preview command could not resume its process (`OpenThread failed: Access is denied`). No preview image or visual-pass claim is made.
+- The attack reveal is a visual dramatization, not a reconstruction of verified attack details. The aircraft are generic and unmarked.
+- No precise aircraft model, weapon, flight path, attack timing or tactical claim is made.
+- Scene dialogue, NPC actions and synthesized audio are fictional. No external asset or licensed historical recording was added.
+- Shared layout coordinates are authored scene-continuity values, not GIS-surveyed historical measurements.
+- Environment and aircraft visuals remain placeholders requiring artistic and historical review.
+
+## Validation for this revision
+
+| Validation | Result |
+|---|---|
+| Focused Scene 02 tests | Not verified. `runTests` found no VS Code test items for this file; VS Code task `CONTROL-01 tests` could not start because no terminal was available. |
+| TypeScript check | Not verified. `npm run check` could not be read because the PowerShell runner failed to resume its child process (`OpenThread failed: Access is denied`). |
+| ESLint | Not verified for this revision; the combined check did not return usable output. |
+| Production build | Not verified for this revision; the combined check did not return usable output. |
+| Editor diagnostics | `problems` reported no errors in the modified TypeScript/TSX files. This is not a substitute for the TypeScript compiler or ESLint. |
+| Browser walkthrough / visual review | Not completed. |
+
+### Commands and attempts
+
+- `npm.cmd run test -- tests/scene02FirstStrike.test.ts` — attempted asynchronously; the runner could not resume the suspended child process, so no test result was obtained.
+- `npm.cmd run check` — attempted asynchronously; the runner could not resume the suspended child process, so type-check, lint, test and build results are unknown.
+- VS Code task `CONTROL-01 tests` — could not start because no terminal was found.
+- VS Code `runTests` for `tests/scene02FirstStrike.test.ts` — completed discovery but found no matching VS Code test items.
+- Targeted `problems` diagnostics — no errors found in the changed TypeScript/TSX files.
+
+Previously reported checks apply only to the earlier Scene 02 opening and do not validate this revision. Do not claim the revised scene is fully validated until the checks above are rerun.
 
 ## Manual review checklist
 
-1. افتحي اللعبة وكمّلي المشهد الأول حتى تظهر شاشة نهايته، ثم اختاري **متابعة — الضربة الأولى**. يجب أن يبدأ المشهد في الممر، لا في افتتاح جديد.
-2. انتظري لحظة الانفجار الأولى، ثم تحركي إلى الجزء المحمي من الممر باستخدام `W A S D`. يجب أن يظهر الهدف التالي بعد الوصول إليه.
-3. اقتربي من الجندي الجالس واضغطي `E`. أثناء المرافقة تحركي ببطء عائدةً إلى الموضع الآمن قرب الباب.
-4. اتجهي إلى عامل الاتصالات. لا يلزم تفقد اللاسلكي لإكمال المشهد؛ تفقده اختياري.
-5. افتحي باب الخروج بـ `E`، اخرجي إلى الساحة، ثم اقتربي من مجموعة الأفراد حتى يبدأ حوار النهاية.
-6. تحققي من ظهور شاشة التسليم إلى `CH01_SC03_NO_CLEAR_ORDERS`، ومن عدم بدء محتوى Scene 03.
-7. راجعي شكل المبنى، مواضع الحطام، إضاءة الطوارئ، الدخان، وحركة الشخصيات بصريًا. هذه العناصر ما تزال placeholders وتحتاج مراجعة فنية.
+1. Continue from Scene 01 and confirm Scene 02 starts outside the same operations building at a continuous position.
+2. Walk away from the building; confirm the aircraft sound grows gradually, personnel look up, and the short reveal does not permanently take control or abruptly move the camera.
+3. Confirm generic aircraft and ground-impact effects read clearly without suggesting precise historical models or tactics.
+4. Confirm control returns and the player can physically return through the operations entrance.
+5. Complete the injured-soldier and communications sequences, then leave the building for the regroup point.
+6. Confirm Arabic RTL subtitles and the existing Scene 03 handoff work, and that no objective can be softlocked.
+7. Review collision/door transitions, camera clipping, NPC placement, aircraft visibility, smoke density and sound levels.
 
-## Known limitations
+## Known limitations and status
 
-- لا يوجد نموذج نهائي موثق لمبنى العمليات أو منطقة التجمع، ولا حركة بشرية نهائية أو رسوم متحركة مخصصة لمرافقة المصاب.
-- الأصوات مولدة وقت التشغيل من Web Audio؛ لا توجد تسجيلات ممثلين أو مؤثرات تاريخية مرخصة.
-- لا يوجد محتوى Scene 03 في هذه الحزمة؛ نقطة الانتقال جاهزة فقط.
-- يلزم إجراء المراجعة البصرية اليدوية أعلاه عند توفر تشغيل المعاينة.
-
-## Status
-
-Scene 02 gameplay, transition event, type-check, tests, lint, and production build are implemented/verified as listed. Manual browser review remains outstanding; no approval status is asserted.
+- Scene 03 remains a neutral handoff; its gameplay is not implemented here.
+- Aircraft, impact effects, character motions and synthesized audio are placeholders.
+- Manual visual review and this revision's automated validation remain outstanding.
+- This report does not change any sprint approval status or begin another sprint.
