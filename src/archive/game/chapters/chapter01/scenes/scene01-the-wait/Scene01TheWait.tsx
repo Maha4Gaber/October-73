@@ -494,6 +494,7 @@ function SceneBlockout({
           <FayidNpcCharacter
             id="SCENE01-MAHMOUD"
             role="soldier"
+            visualCategory="soldier"
             position={[
               SCENE01_POSITIONS.mahmoud[0],
               getFayidInteriorFloorHeight(SCENE01_POSITIONS.mahmoud[0], SCENE01_POSITIONS.mahmoud[2], groundHeightAt, layout) ?? groundHeightAt(SCENE01_POSITIONS.mahmoud[0], SCENE01_POSITIONS.mahmoud[2]),
@@ -506,6 +507,7 @@ function SceneBlockout({
           <FayidNpcCharacter
             id="SCENE01-FAWZY"
             role="soldier"
+            visualCategory="soldier"
             position={[
               SCENE01_POSITIONS.fawzy[0],
               getFayidInteriorFloorHeight(SCENE01_POSITIONS.fawzy[0], SCENE01_POSITIONS.fawzy[2], groundHeightAt, layout) ?? groundHeightAt(SCENE01_POSITIONS.fawzy[0], SCENE01_POSITIONS.fawzy[2]),

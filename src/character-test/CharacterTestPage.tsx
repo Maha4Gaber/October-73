@@ -1,135 +1,349 @@
-import { Bounds, OrbitControls } from '@react-three/drei'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { AnimationMixer } from 'three'
-import type { AnimationAction, AnimationClip, Group } from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { Bounds, Html, OrbitControls } from '@react-three/drei'
+import { Canvas, useLoader } from '@react-three/fiber'
+import { Component, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import type { ErrorInfo, ReactNode } from 'react'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { CharacterFactory } from '../game/characters/CharacterFactory'
+import {
+  CHARACTER_REGISTRY,
+  inspectCharacterAsset,
+  resolveCharacterClipName,
+} from '../game/characters/CharacterRegistry'
+import { getCharacterModelTransform } from '../game/characters/CharacterModel'
+import type {
+  CharacterAnimationAction,
+  CharacterAssetReport,
+  CharacterModelTransform,
+  CharacterVisualCategory,
+} from '../game/characters/characterTypes'
 import './character-test.css'
 
-const MODEL_URL = `${import.meta.env.BASE_URL}assets/models/Characters/Meshy_AI_Desert_Sentry_20261215_animate.glb`
+type TestView = 'single' | 'multiple'
 
-function AnimatedModel({ scene, mixer, playing, speed, onTick }: {
-  scene: Group
-  mixer: AnimationMixer
-  playing: boolean
-  speed: number
-  onTick: () => void
-}) {
-  useFrame((_, delta) => {
-    if (playing) mixer.update(delta * speed)
-    onTick()
-  })
+const categories: CharacterVisualCategory[] = ['soldier', 'officer']
+const actions: CharacterAnimationAction[] = ['idle', 'walk', 'run', 'turn', 'gesture', 'hit']
 
-  return <primitive object={scene} />
+type CharacterPreviewProps = {
+  actorId: string
+  category: CharacterVisualCategory
+  action: CharacterAnimationAction
+  clipName?: string
+  position: readonly [number, number, number]
+  onAssetReport: (category: CharacterVisualCategory, report: CharacterAssetReport) => void
+  onModelTransform: (category: CharacterVisualCategory, transform: CharacterModelTransform) => void
 }
 
-function Viewer({ model }: { model: GLTF }) {
-  const [selected, setSelected] = useState(0)
-  const [playing, setPlaying] = useState(true)
-  const [speed, setSpeed] = useState(1)
-  const mixer = useMemo(() => new AnimationMixer(model.scene), [model.scene])
-  const action = useRef<AnimationAction | null>(null)
-  const progress = useRef<HTMLInputElement>(null)
-  const timeLabel = useRef<HTMLOutputElement>(null)
-  const clip: AnimationClip | undefined = model.animations[selected]
+function CharacterPreview({
+  actorId,
+  category,
+  action,
+  clipName,
+  position,
+  onAssetReport,
+  onModelTransform,
+}: CharacterPreviewProps) {
+  const definition = CHARACTER_REGISTRY[category]
+  const gltf = useLoader(GLTFLoader, definition.modelUrl)
+  const report = useMemo(
+    () => inspectCharacterAsset(gltf.scene, gltf.animations),
+    [gltf],
+  )
+  const transform = useMemo(
+    () => getCharacterModelTransform(gltf.scene, definition.targetHeight),
+    [definition.targetHeight, gltf.scene],
+  )
 
   useEffect(() => {
-    if (!clip) return
-    const current = mixer.clipAction(clip)
-    action.current = current
-    current.reset().play()
-    mixer.update(0)
-    return () => {
-      current.stop()
-      action.current = null
-    }
-  }, [clip, mixer])
+    onAssetReport(category, report)
+    onModelTransform(category, transform)
+  }, [category, onAssetReport, onModelTransform, report, transform])
 
-  function seek(value: number) {
-    if (!action.current) return
-    action.current.time = value
-    mixer.update(0)
+  return (
+    <group position={position}>
+      <CharacterFactory
+        actorId={actorId}
+        category={category}
+        action={action}
+        clipName={clipName}
+        animate
+      />
+    </group>
+  )
+}
+
+class CharacterTestErrorBoundary extends Component<
+  { children: ReactNode },
+  { error: Error | null }
+> {
+  state = { error: null as Error | null }
+
+  static getDerivedStateFromError(error: Error) {
+    return { error }
   }
 
-  function updateProgress() {
-    if (action.current && progress.current && timeLabel.current) {
-      progress.current.value = String(action.current.time)
-      timeLabel.current.value = `${action.current.time.toFixed(2)} / ${action.current.getClip().duration.toFixed(2)} s`
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('Character test viewer failed:', error, info)
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <Html center>
+          <div role="alert" style={{ background: '#2b1111', color: '#fff', padding: 12 }}>
+            تعذر عرض ملف الشخصية: {this.state.error.message}
+          </div>
+        </Html>
+      )
     }
+    return this.props.children
+  }
+}
+
+function AssetReport({
+  category,
+  report,
+  transform,
+  action,
+}: {
+  category: CharacterVisualCategory
+  report: CharacterAssetReport | undefined
+  transform: CharacterModelTransform | undefined
+  action: CharacterAnimationAction
+}) {
+  const definition = CHARACTER_REGISTRY[category]
+  const available = new Set(
+    report?.animations
+      .filter((clip) => clip.unresolvedTracks.length === 0)
+      .map((clip) => clip.name) ?? [],
+  )
+  const resolvedClip = resolveCharacterClipName(category, action, available)
+
+  return (
+    <section>
+      <h2>{category === 'soldier' ? 'الجندي' : 'الضابط'}</h2>
+      <p dir="ltr">{definition.modelUrl}</p>
+      {!report ? (
+        <p role="status">جارٍ تحميل وفحص GLB…</p>
+      ) : (
+        <>
+          <p>
+            Meshes: {report.meshCount}; Skinned meshes: {report.skinnedMeshCount};
+            bones: {report.boneHierarchy.length}/{definition.expectedBoneCount};
+            materials: {report.materialCount}; textures: {report.textureCount}
+          </p>
+          <p>
+            الارتفاع الخام: {transform?.rawHeight.toFixed(3) ?? '—'} m؛
+            أدنى Y: {transform?.rawMinY.toFixed(3) ?? '—'} m؛
+            مقياس العرض: {transform?.scale.toFixed(3) ?? '—'}؛
+            إزاحة الأرض: {transform?.groundOffset.toFixed(3) ?? '—'} m؛
+            ارتفاع التشغيل: {definition.targetHeight.toFixed(2)} m؛
+            تصحيح اتجاه Y: {definition.yawOffset.toFixed(3)} rad؛
+            الحركة المحددة {action}: {resolvedClip ?? 'غير متاحة؛ وضعية الربط الثابتة'}
+          </p>
+          <details>
+            <summary>هيكل العظام ({report.boneHierarchy.length})</summary>
+            <ul dir="ltr">
+              {report.boneHierarchy.map((bone) => (
+                <li key={`${bone.name}-${bone.parentName ?? 'root'}`}>
+                  {bone.name}{bone.parentName ? ` ← ${bone.parentName}` : ' (root)'}
+                </li>
+              ))}
+            </ul>
+          </details>
+          <details>
+            <summary>الحركات المضمنة ({report.animations.length})</summary>
+            <ul dir="ltr">
+              {report.animations.map((clip) => (
+                <li key={clip.name}>
+                  {clip.name}: {clip.duration.toFixed(3)}s, {clip.trackCount} tracks
+                  {clip.unresolvedTracks.length > 0
+                    ? ` — unresolved: ${clip.unresolvedTracks.join(', ')}`
+                    : ''}
+                  {clip.potentialRootMotionTracks.length > 0
+                    ? ` — root translation candidates: ${clip.potentialRootMotionTracks.join(', ')}`
+                    : ''}
+                </li>
+              ))}
+            </ul>
+          </details>
+        </>
+      )}
+    </section>
+  )
+}
+
+export default function CharacterTestPage() {
+  const [category, setCategory] = useState<CharacterVisualCategory>('soldier')
+  const [view, setView] = useState<TestView>('single')
+  const [action, setAction] = useState<CharacterAnimationAction>('idle')
+  const [clipName, setClipName] = useState('')
+  const [reports, setReports] = useState<
+    Partial<Record<CharacterVisualCategory, CharacterAssetReport>>
+  >({})
+  const [transforms, setTransforms] = useState<
+    Partial<Record<CharacterVisualCategory, CharacterModelTransform>>
+  >({})
+  const onAssetReport = useCallback((
+    assetCategory: CharacterVisualCategory,
+    report: CharacterAssetReport,
+  ) => {
+    setReports((current) => current[assetCategory] === report
+      ? current
+      : { ...current, [assetCategory]: report })
+  }, [])
+  const onModelTransform = useCallback((
+    assetCategory: CharacterVisualCategory,
+    transform: CharacterModelTransform,
+  ) => {
+    setTransforms((current) => current[assetCategory]?.scale === transform.scale &&
+      current[assetCategory]?.groundOffset === transform.groundOffset
+      ? current
+      : { ...current, [assetCategory]: transform })
+  }, [])
+  const selectedReport = reports[category]
+  const usableClips = selectedReport?.animations.filter((clip) => clip.unresolvedTracks.length === 0) ?? []
+
+  function changeCategory(value: string) {
+    if (value !== 'soldier' && value !== 'officer') return
+    setCategory(value)
+    setClipName('')
+  }
+
+  function changeAction(value: string) {
+    if (!actions.includes(value as CharacterAnimationAction)) return
+    setAction(value as CharacterAnimationAction)
+    setClipName('')
   }
 
   return (
     <main className="character-test" dir="rtl">
       <header>
         <div>
-          <h1>اختبار الشخصية والحركات</h1>
+          <h1>فحص نماذج الشخصيات والحركات</h1>
           <p>اسحبي لتدوير العرض، واستخدمي عجلة الفأرة للتقريب.</p>
         </div>
         <a href={import.meta.env.BASE_URL}>العودة إلى اللعبة</a>
       </header>
       <div className="character-test-layout">
+        <aside className="character-test-controls">
+          <label htmlFor="character-category">فئة الشخصية</label>
+          <select id="character-category" value={category} onChange={(event) => changeCategory(event.target.value)}>
+            <option value="soldier">جندي</option>
+            <option value="officer">ضابط</option>
+          </select>
+
+          <label htmlFor="character-view">طريقة العرض</label>
+          <select id="character-view" value={view} onChange={(event) => setView(event.target.value as TestView)}>
+            <option value="single">شخصية واحدة</option>
+            <option value="multiple">أربع نسخ مستقلة متحركة</option>
+          </select>
+
+          <label htmlFor="character-action">حالة الحركة</label>
+          <select id="character-action" value={action} onChange={(event) => changeAction(event.target.value)}>
+            {actions.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+
+          <label htmlFor="character-clip">اختبار مقطع مضمّن</label>
+          <select
+            id="character-clip"
+            value={clipName}
+            onChange={(event) => setClipName(event.target.value)}
+            disabled={view !== 'single' || !selectedReport}
+          >
+            <option value="">استخدم خريطة الحالة أعلاه</option>
+            {usableClips.map((clip) => (
+              <option key={clip.name} value={clip.name}>
+                {clip.name} ({clip.duration.toFixed(2)} s)
+              </option>
+            ))}
+          </select>
+
+          <p className="character-test-note">
+            {category === 'soldier'
+              ? 'لا يحتوي ملف الجندي على مقطع Idle؛ لذلك يستخدم وضعية الربط عند السكون.'
+              : 'يتضمن ملف الضابط مقطع Idle مضمّنًا.'}
+            {' '}لا تُضاف حركات غير موجودة في GLB.
+          </p>
+          <AssetReport
+            category={category}
+            report={selectedReport}
+            transform={transforms[category]}
+            action={action}
+          />
+          {view === 'multiple' && categories.map((item) => (
+            <AssetReport
+              key={item}
+              category={item}
+              report={reports[item]}
+              transform={transforms[item]}
+              action="walk"
+            />
+          ))}
+        </aside>
+
         <section className="character-test-canvas" aria-label="عرض الشخصية ثلاثي الأبعاد">
-          <Canvas camera={{ position: [3, 2, 3], fov: 40 }} dpr={[1, 2]}>
+          <Canvas shadows camera={{ position: [3, 2.2, 4], fov: 40 }} dpr={[1, 2]}>
             <color attach="background" args={['#272c31']} />
             <ambientLight intensity={1.5} />
-            <directionalLight position={[4, 8, 5]} intensity={3} />
+            <directionalLight position={[4, 8, 5]} intensity={3} castShadow />
             <directionalLight position={[-4, 3, -5]} intensity={1.5} />
-            <Bounds fit clip observe margin={1.35}>
-              <AnimatedModel scene={model.scene} mixer={mixer} playing={playing} speed={speed} onTick={updateProgress} />
-            </Bounds>
+            <CharacterTestErrorBoundary key={`${category}-${view}`}>
+              <Suspense fallback={null}>
+                <Bounds fit clip observe margin={1.35}>
+                  {view === 'single' ? (
+                    <CharacterPreview
+                      actorId={`TEST-${category.toUpperCase()}`}
+                      category={category}
+                      action={action}
+                      clipName={clipName || undefined}
+                      position={[0, 0, 0]}
+                      onAssetReport={onAssetReport}
+                      onModelTransform={onModelTransform}
+                    />
+                  ) : (
+                    <>
+                      <CharacterPreview
+                        actorId="TEST-SOLDIER-WALK"
+                        category="soldier"
+                        action="walk"
+                        position={[-1.4, 0, 0]}
+                        onAssetReport={onAssetReport}
+                        onModelTransform={onModelTransform}
+                      />
+                      <CharacterPreview
+                        actorId="TEST-SOLDIER-RUN"
+                        category="soldier"
+                        action="run"
+                        position={[-0.45, 0, 0]}
+                        onAssetReport={onAssetReport}
+                        onModelTransform={onModelTransform}
+                      />
+                      <CharacterPreview
+                        actorId="TEST-OFFICER-WALK"
+                        category="officer"
+                        action="walk"
+                        position={[0.45, 0, 0]}
+                        onAssetReport={onAssetReport}
+                        onModelTransform={onModelTransform}
+                      />
+                      <CharacterPreview
+                        actorId="TEST-OFFICER-RUN"
+                        category="officer"
+                        action="run"
+                        position={[1.4, 0, 0]}
+                        onAssetReport={onAssetReport}
+                        onModelTransform={onModelTransform}
+                      />
+                    </>
+                  )}
+                </Bounds>
+                <gridHelper args={[10, 10, '#7c858b', '#4b5359']} />
+              </Suspense>
+            </CharacterTestErrorBoundary>
             <OrbitControls makeDefault />
-            <gridHelper args={[10, 10, '#7c858b', '#4b5359']} />
           </Canvas>
         </section>
-        <aside className="character-test-controls">
-          <h2>الحركات ({model.animations.length})</h2>
-          {clip ? (
-            <>
-              <label htmlFor="clip">اختاري الحركة</label>
-              <select id="clip" value={selected} onChange={(event) => setSelected(Number(event.target.value))}>
-                {model.animations.map((item, index) => (
-                  <option value={index} key={item.uuid}>{index + 1}. {item.name || `Clip ${index + 1}`} ({item.duration.toFixed(2)} s)</option>
-                ))}
-              </select>
-              <div className="character-test-buttons">
-                <button type="button" onClick={() => setPlaying(!playing)}>{playing ? 'إيقاف مؤقت' : 'تشغيل'}</button>
-                <button type="button" onClick={() => seek(0)}>إعادة للبداية</button>
-              </div>
-              <label htmlFor="progress">موضع الحركة</label>
-              <input ref={progress} id="progress" type="range" min="0" max={clip.duration} step="0.001" defaultValue="0" onChange={(event) => seek(Number(event.target.value))} />
-              <output ref={timeLabel} htmlFor="progress" dir="ltr">0.00 / {clip.duration.toFixed(2)} s</output>
-              <label htmlFor="speed">السرعة: {speed.toFixed(2)}×</label>
-              <input id="speed" type="range" min="0.25" max="2" step="0.25" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} />
-              <p>تتكرر الحركة تلقائيًا. يمكن إيقافها مؤقتًا وتحريك شريط الوقت لفحص الوضعيات.</p>
-            </>
-          ) : <p role="status">لا توجد حركات في الملف.</p>}
-          <p className="character-test-note">عرض محلي للاختبار فقط. الترخيص والدقة التاريخية غير متحققين؛ لا يثبت العرض جاهزية النموذج للإنتاج.</p>
-        </aside>
       </div>
     </main>
   )
-}
-
-export default function CharacterTestPage() {
-  const [model, setModel] = useState<GLTF | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    let active = true
-    new GLTFLoader().load(
-      MODEL_URL,
-      (loaded) => { if (active) setModel(loaded) },
-      undefined,
-      (failure) => {
-        console.error('Character GLB failed to load:', failure)
-        if (active) setError(failure instanceof Error ? failure.message : String(failure))
-      },
-    )
-    return () => { active = false }
-  }, [])
-
-  if (error) return <main className="character-test" dir="rtl"><h1>تعذر تحميل ملف الشخصية</h1><p role="alert">{error}</p><p>{MODEL_URL}</p><a href={import.meta.env.BASE_URL}>العودة إلى اللعبة</a></main>
-  if (!model) return <main className="character-test" dir="rtl"><p role="status">جارٍ تحميل ملف الشخصية…</p></main>
-  return <Viewer model={model} />
 }

@@ -782,6 +782,7 @@ function SceneActors({
         <FayidNpcCharacter
           id="CH01-SC01-DUTY-OFFICER"
           role="officer"
+          visualCategory="officer"
           position={NPC_POSITIONS.dutyOfficer}
           facing={0}
           variation={1}
@@ -792,6 +793,7 @@ function SceneActors({
         <FayidNpcCharacter
           id="CH01-SC01-YOUNG-AIRMAN"
           role="soldier"
+          visualCategory="soldier"
           position={NPC_POSITIONS.youngAirman}
           facing={0}
           variation={3}

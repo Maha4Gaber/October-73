@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import {
@@ -6,12 +6,9 @@ import {
   CylinderGeometry,
   Frustum,
   Group,
-  InstancedMesh,
   Matrix4,
   MeshStandardMaterial,
-  Quaternion,
   Sphere,
-  SphereGeometry,
   Vector3,
 } from 'three'
 import type {
@@ -25,32 +22,20 @@ import {
   getFayidNpcGroundHeight,
   getFayidNpcTier,
 } from './FayidNpcRoster'
+import { CharacterFactory } from '../../game/characters/CharacterFactory'
+import type { CharacterAnimationAction } from '../../game/characters/characterTypes'
 import type { FayidSurfaceHeightAt } from './FayidSurfaceMaterials'
 import type { FayidWorldOrigin } from './FayidAirBase'
 
 type NpcGeometries = {
-  torso: BoxGeometry
-  head: SphereGeometry
-  arm: BoxGeometry
-  thigh: BoxGeometry
-  shin: BoxGeometry
-  boot: BoxGeometry
-  belt: BoxGeometry
-  eye: SphereGeometry
-  nose: BoxGeometry
   prop: BoxGeometry
   aerial: CylinderGeometry
-  distantBody: BoxGeometry
 }
 
 type NpcMaterials = {
-  uniforms: MeshStandardMaterial[]
-  skin: MeshStandardMaterial[]
   belt: MeshStandardMaterial
-  eye: MeshStandardMaterial
   prop: MeshStandardMaterial
   radio: MeshStandardMaterial
-  distantBody: MeshStandardMaterial
 }
 
 type NpcAssets = {
@@ -60,44 +45,16 @@ type NpcAssets = {
 
 const FayidNpcAssetsContext = createContext<NpcAssets | null>(null)
 
-const uniformColors = ['#706f50', '#797456', '#827960', '#656a4f', '#777c5c', '#89826d']
-const skinColors = ['#9b795d', '#a88364', '#b08b6a', '#8e6d55']
-const roleUniformOffset: Record<FayidNpcRole, number> = {
-  officer: 1,
-  soldier: 0,
-  driver: 2,
-  'aircraft-technician': 3,
-  'radio-operator': 1,
-  storekeeper: 4,
-  'medical-staff': 5,
-  guard: 0,
-  'mess-staff': 4,
-}
-
 function createNpcAssets(): NpcAssets {
   return {
     geometries: {
-      torso: new BoxGeometry(0.42, 0.62, 0.25),
-      head: new SphereGeometry(0.14, 10, 8),
-      arm: new BoxGeometry(0.14, 0.42, 0.14),
-      thigh: new BoxGeometry(0.17, 0.38, 0.18),
-      shin: new BoxGeometry(0.14, 0.34, 0.15),
-      boot: new BoxGeometry(0.17, 0.1, 0.25),
-      belt: new BoxGeometry(0.43, 0.08, 0.27),
-      eye: new SphereGeometry(0.018, 6, 4),
-      nose: new BoxGeometry(0.035, 0.055, 0.055),
       prop: new BoxGeometry(0.18, 0.2, 0.08),
       aerial: new CylinderGeometry(0.009, 0.009, 0.2, 5),
-      distantBody: new BoxGeometry(0.32, 1.02, 0.19),
     },
     materials: {
-      uniforms: uniformColors.map((color) => new MeshStandardMaterial({ color, roughness: 1 })),
-      skin: skinColors.map((color) => new MeshStandardMaterial({ color, roughness: 1 })),
       belt: new MeshStandardMaterial({ color: '#554f3e', roughness: 0.98 }),
-      eye: new MeshStandardMaterial({ color: '#28251f', roughness: 1 }),
       prop: new MeshStandardMaterial({ color: '#75664b', roughness: 0.98 }),
       radio: new MeshStandardMaterial({ color: '#464a40', roughness: 0.9 }),
-      distantBody: new MeshStandardMaterial({ color: '#ffffff', roughness: 1 }),
     },
   }
 }
@@ -105,15 +62,7 @@ function createNpcAssets(): NpcAssets {
 function disposeNpcAssets(assets: NpcAssets) {
   Object.values(assets.geometries).forEach((geometry) => geometry.dispose())
   const { materials } = assets
-  const allMaterials = [
-    ...materials.uniforms,
-    ...materials.skin,
-    materials.belt,
-    materials.eye,
-    materials.prop,
-    materials.radio,
-    materials.distantBody,
-  ]
+  const allMaterials = [materials.belt, materials.prop, materials.radio]
   allMaterials.forEach((material) => material.dispose())
 }
 
@@ -129,28 +78,14 @@ function useNpcAssets() {
   return assets
 }
 
-function uniformFor(assets: NpcAssets, role: FayidNpcRole, variation: number) {
-  return assets.materials.uniforms[(variation + roleUniformOffset[role]) % assets.materials.uniforms.length]
-}
-
-function poseNpc(
+function updateNpcRoot(
   root: Group,
-  torso: Group,
-  head: Group,
-  leftArm: Group,
-  rightArm: Group,
-  leftThigh: Group,
-  rightThigh: Group,
-  leftShin: Group,
-  rightShin: Group,
-  actor: Pick<FayidNpcDefinition, 'position' | 'motion' | 'path' | 'facing' | 'variation' | 'lookUp'>,
+  actor: FayidNpcDefinition,
   elapsed: number,
   groundHeightAt?: FayidSurfaceHeightAt,
   baseGroundY = 0,
 ) {
   const time = elapsed * 1.3 + actor.variation * 0.73
-  const walking = actor.motion === 'walk'
-  const swing = walking ? Math.sin(time * 5.2) * 0.42 : 0
   root.position.set(actor.position[0], 0, actor.position[1])
 
   if (actor.path) {
@@ -168,46 +103,7 @@ function poseNpc(
     root.position.x,
     root.position.z,
     baseGroundY,
-  ) + (walking ? Math.abs(Math.sin(time * 5.2)) * 0.025 : 0)
-
-  const sitting = actor.motion === 'sit'
-  const talking = actor.motion === 'talk'
-  const working = actor.motion === 'work'
-  const usingRadio = actor.motion === 'radio'
-  torso.position.y = sitting ? -0.28 : 0
-  torso.rotation.x = working ? 0.16 + Math.sin(time * 1.6) * 0.06 : 0
-  head.rotation.x = actor.lookUp ? 0.38 : talking ? Math.sin(time * 2.2) * 0.06 : usingRadio ? -0.08 : 0
-  head.rotation.y = Math.sin(time * (talking ? 1.4 : 0.35)) * (talking ? 0.12 : 0.04)
-
-  leftArm.rotation.x = walking
-    ? swing * 0.7
-    : talking
-      ? -0.2 - Math.max(0, Math.sin(time * 2)) * 0.42
-      : working
-        ? -0.3 - Math.sin(time * 2.8) * 0.28
-        : usingRadio
-          ? 0.25
-          : sitting
-            ? -0.68
-            : 0
-  rightArm.rotation.x = walking
-    ? -swing * 0.7
-    : talking
-      ? -0.18 - Math.max(0, Math.sin(time * 1.7 + 1)) * 0.36
-      : working
-        ? -0.25 + Math.sin(time * 2.8) * 0.28
-        : usingRadio
-          ? -1.1
-          : sitting
-            ? -0.68
-            : 0
-  leftArm.rotation.z = Math.sin(time * 1.4) * (working ? 0.16 : 0)
-  rightArm.rotation.z = Math.sin(time * 1.7) * (talking ? 0.12 : 0)
-
-  leftThigh.rotation.x = sitting ? -1.08 : swing
-  rightThigh.rotation.x = sitting ? -1.08 : -swing
-  leftShin.rotation.x = sitting ? 1.08 : 0
-  rightShin.rotation.x = sitting ? 1.08 : 0
+  )
 }
 
 function CarryProp({ actor, assets }: { actor: FayidNpcDefinition; assets: NpcAssets }) {
@@ -240,6 +136,12 @@ function CarryProp({ actor, assets }: { actor: FayidNpcDefinition; assets: NpcAs
   )
 }
 
+function animationActionForMotion(motion: FayidNpcMotion): CharacterAnimationAction {
+  if (motion === 'walk') return 'walk'
+  if (motion === 'turn') return 'turn'
+  return 'idle'
+}
+
 function FayidNpcFigure({
   actor,
   tier,
@@ -253,47 +155,11 @@ function FayidNpcFigure({
 }) {
   const assets = useNpcAssets()
   const root = useRef<Group>(null)
-  const torso = useRef<Group>(null)
-  const head = useRef<Group>(null)
-  const leftArm = useRef<Group>(null)
-  const rightArm = useRef<Group>(null)
-  const leftThigh = useRef<Group>(null)
-  const rightThigh = useRef<Group>(null)
-  const leftShin = useRef<Group>(null)
-  const rightShin = useRef<Group>(null)
-  const uniform = uniformFor(assets, actor.role, actor.variation)
-  const skin = assets.materials.skin[actor.variation % assets.materials.skin.length]
-  const detailed = tier === 'L0'
 
   useFrame(({ clock }) => {
     const target = root.current
-    const torsoTarget = torso.current
-    const headTarget = head.current
-    const leftArmTarget = leftArm.current
-    const rightArmTarget = rightArm.current
-    const leftThighTarget = leftThigh.current
-    const rightThighTarget = rightThigh.current
-    const leftShinTarget = leftShin.current
-    const rightShinTarget = rightShin.current
-    if (
-      !target || !torsoTarget || !headTarget || !leftArmTarget || !rightArmTarget ||
-      !leftThighTarget || !rightThighTarget || !leftShinTarget || !rightShinTarget
-    ) return
-    poseNpc(
-      target,
-      torsoTarget,
-      headTarget,
-      leftArmTarget,
-      rightArmTarget,
-      leftThighTarget,
-      rightThighTarget,
-      leftShinTarget,
-      rightShinTarget,
-      actor,
-      clock.elapsedTime,
-      groundHeightAt,
-      baseGroundY,
-    )
+    if (!target || tier === 'L2') return
+    updateNpcRoot(target, actor, clock.elapsedTime, groundHeightAt, baseGroundY)
   })
 
   return (
@@ -305,43 +171,16 @@ function FayidNpcFigure({
         getFayidNpcGroundHeight(groundHeightAt, actor.position[0], actor.position[1], baseGroundY),
         actor.position[1],
       ]}
+      rotation={[0, actor.facing, 0]}
       dispose={null}
     >
-      <group ref={torso}>
-        <mesh geometry={assets.geometries.torso} material={uniform} position={[0, 1.13, 0]} />
-        <mesh geometry={assets.geometries.head} material={skin} position={[0, 1.62, 0.015]} />
-        <group ref={leftArm} position={[-0.27, 1.39, 0]}>
-          <mesh geometry={assets.geometries.arm} material={uniform} position={[0, -0.2, 0]} />
-          {detailed && <mesh geometry={assets.geometries.head} material={skin} scale={0.28} position={[0, -0.4, 0]} />}
-        </group>
-        <group ref={rightArm} position={[0.27, 1.39, 0]}>
-          <mesh geometry={assets.geometries.arm} material={uniform} position={[0, -0.2, 0]} />
-          {detailed && <mesh geometry={assets.geometries.head} material={skin} scale={0.28} position={[0, -0.4, 0]} />}
-        </group>
-        {detailed && (
-          <>
-            <mesh geometry={assets.geometries.belt} material={assets.materials.belt} position={[0, 0.82, 0]} />
-            <mesh geometry={assets.geometries.eye} material={assets.materials.eye} position={[-0.05, 1.64, 0.145]} />
-            <mesh geometry={assets.geometries.eye} material={assets.materials.eye} position={[0.05, 1.64, 0.145]} />
-            <mesh geometry={assets.geometries.nose} material={skin} position={[0, 1.6, 0.15]} />
-          </>
-        )}
-        {actor.carry && <CarryProp actor={actor} assets={assets} />}
-      </group>
-      <group ref={leftThigh} position={[-0.11, 0.81, 0]}>
-        <mesh geometry={assets.geometries.thigh} material={uniform} position={[0, -0.19, 0]} />
-        <group ref={leftShin} position={[0, -0.37, 0]}>
-          <mesh geometry={assets.geometries.shin} material={uniform} position={[0, -0.17, 0]} />
-          <mesh geometry={assets.geometries.boot} material={assets.materials.belt} position={[0, -0.36, 0.055]} />
-        </group>
-      </group>
-      <group ref={rightThigh} position={[0.11, 0.81, 0]}>
-        <mesh geometry={assets.geometries.thigh} material={uniform} position={[0, -0.19, 0]} />
-        <group ref={rightShin} position={[0, -0.37, 0]}>
-          <mesh geometry={assets.geometries.shin} material={uniform} position={[0, -0.17, 0]} />
-          <mesh geometry={assets.geometries.boot} material={assets.materials.belt} position={[0, -0.36, 0.055]} />
-        </group>
-      </group>
+      <CharacterFactory
+        actorId={actor.id}
+        category={actor.visualCategory}
+        action={tier === 'L2' ? null : animationActionForMotion(actor.motion)}
+        animate={tier !== 'L2'}
+      />
+      {actor.carry && <CarryProp actor={actor} assets={assets} />}
     </group>
   )
 }
@@ -349,6 +188,7 @@ function FayidNpcFigure({
 export function FayidNpcCharacter({
   id,
   role,
+  visualCategory,
   position,
   motion = 'idle',
   facing = 0,
@@ -358,6 +198,7 @@ export function FayidNpcCharacter({
 }: {
   id: string
   role: FayidNpcRole
+  visualCategory: FayidNpcDefinition['visualCategory']
   position: readonly [x: number, y: number, z: number]
   motion?: FayidNpcMotion
   facing?: number
@@ -368,6 +209,7 @@ export function FayidNpcCharacter({
   const actor: FayidNpcDefinition = {
     id,
     role,
+    visualCategory,
     area: 'background',
     position: [position[0], position[2]],
     facing,
@@ -378,71 +220,6 @@ export function FayidNpcCharacter({
     lookUp,
   }
   return <FayidNpcFigure actor={actor} tier="L0" baseGroundY={position[1]} />
-}
-
-function DistantNpcInstances({
-  actors,
-  groundHeightAt,
-}: {
-  actors: readonly FayidNpcDefinition[]
-  groundHeightAt?: FayidSurfaceHeightAt
-}) {
-  const assets = useNpcAssets()
-  const bodyMesh = useRef<InstancedMesh>(null)
-  const headMesh = useRef<InstancedMesh>(null)
-  const transform = useMemo(() => new Matrix4(), [])
-  const bodyPosition = useMemo(() => new Vector3(), [])
-  const bodyScale = useMemo(() => new Vector3(), [])
-  const rotation = useMemo(() => new Quaternion(), [])
-  const yAxis = useMemo(() => new Vector3(0, 1, 0), [])
-
-  useLayoutEffect(() => {
-    const body = bodyMesh.current
-    const heads = headMesh.current
-    if (!body || !heads) return
-    actors.forEach((actor, index) => {
-      const seated = actor.motion === 'sit'
-      const groundY = getFayidNpcGroundHeight(groundHeightAt, actor.position[0], actor.position[1])
-      bodyPosition.set(actor.position[0], groundY + (seated ? 0.5 : 0.68), actor.position[1])
-      bodyScale.set(1, seated ? 0.7 : 1, 1)
-      rotation.setFromAxisAngle(yAxis, actor.facing)
-      transform.compose(bodyPosition, rotation, bodyScale)
-      body.setMatrixAt(index, transform)
-      body.setColorAt(index, uniformFor(assets, actor.role, actor.variation).color)
-
-      bodyPosition.set(actor.position[0], groundY + (seated ? 1.15 : 1.55), actor.position[1])
-      bodyScale.set(1, 1, 1)
-      transform.compose(bodyPosition, rotation, bodyScale)
-      heads.setMatrixAt(index, transform)
-      heads.setColorAt(index, assets.materials.skin[actor.variation % assets.materials.skin.length].color)
-    })
-    body.instanceMatrix.needsUpdate = true
-    heads.instanceMatrix.needsUpdate = true
-    if (body.instanceColor) body.instanceColor.needsUpdate = true
-    if (heads.instanceColor) heads.instanceColor.needsUpdate = true
-    body.computeBoundingSphere()
-    heads.computeBoundingSphere()
-  }, [actors, assets, bodyPosition, bodyScale, groundHeightAt, rotation, transform, yAxis])
-
-  if (actors.length === 0) return null
-  return (
-    <>
-      <instancedMesh
-        ref={bodyMesh}
-        args={[assets.geometries.distantBody, assets.materials.distantBody, actors.length]}
-        castShadow={false}
-        receiveShadow={false}
-        dispose={null}
-      />
-      <instancedMesh
-        ref={headMesh}
-        args={[assets.geometries.head, assets.materials.distantBody, actors.length]}
-        castShadow={false}
-        receiveShadow={false}
-        dispose={null}
-      />
-    </>
-  )
 }
 
 export type FayidNpcPerformanceMetrics = {
@@ -540,30 +317,17 @@ export function FayidNpcPopulation({
     }
   })
 
-  const highDetailActors = useMemo(
-    () => FAYID_NPC_ROSTER.filter((_, index) => tiers[index] !== 'L2'),
-    [tiers],
-  )
-  const distantActors = useMemo(() => {
-    const visible: FayidNpcDefinition[] = []
-    FAYID_NPC_ROSTER.forEach((actor, index) => {
-      if (tiers[index] === 'L2') visible.push(actor)
-    })
-    return visible
-  }, [tiers])
-
   return (
     <FayidNpcAssetsContext.Provider value={assets}>
       <group name="FAYID-NPC-POPULATION" position={origin} dispose={null}>
-        {highDetailActors.map((actor) => (
+        {FAYID_NPC_ROSTER.map((actor, index) => (
           <FayidNpcFigure
             key={actor.id}
             actor={actor}
-            tier={tiers[FAYID_NPC_ROSTER.indexOf(actor)]}
+            tier={tiers[index]}
             groundHeightAt={groundHeightAt}
           />
         ))}
-        <DistantNpcInstances actors={distantActors} groundHeightAt={groundHeightAt} />
       </group>
     </FayidNpcAssetsContext.Provider>
   )

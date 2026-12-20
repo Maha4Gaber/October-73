@@ -532,6 +532,7 @@ function Scene02Actors({
         <FayidNpcCharacter
           id="CH01-SC02-DUTY-OFFICER"
           role="officer"
+          visualCategory="officer"
           position={[-2.2, 0, -2.45]}
           facing={0}
           variation={1}
@@ -541,6 +542,7 @@ function Scene02Actors({
           <FayidNpcCharacter
             id="CH01-SC02-INJURED-SOLDIER"
             role="soldier"
+            visualCategory="soldier"
             position={[0, 0, 0]}
             facing={Math.PI}
             variation={4}
@@ -551,6 +553,7 @@ function Scene02Actors({
           <FayidNpcCharacter
             id="CH01-SC02-HELPING-SOLDIER"
             role="soldier"
+            visualCategory="soldier"
             position={[0, 0, 0]}
             facing={Math.PI}
             variation={3}
@@ -561,6 +564,7 @@ function Scene02Actors({
       <FayidNpcCharacter
         id="CH01-SC02-COMMS-OPERATOR"
         role="radio-operator"
+        visualCategory="soldier"
         position={[
           CH01_COMMS_RADIO_POSITION[0] + 1.4,
           0.25,
@@ -574,6 +578,7 @@ function Scene02Actors({
       <FayidNpcCharacter
         id="CH01-SC02-OUTSIDE-SOLDIER-1"
         role="soldier"
+        visualCategory="soldier"
         position={[
           OPERATIONS_ORIGIN[0] - 2,
           0.04,
@@ -587,6 +592,7 @@ function Scene02Actors({
       <FayidNpcCharacter
         id="CH01-SC02-OUTSIDE-SOLDIER-2"
         role="soldier"
+        visualCategory="soldier"
         position={[
           OPERATIONS_ORIGIN[0] + 2.4,
           0.04,
@@ -600,6 +606,7 @@ function Scene02Actors({
       <FayidNpcCharacter
         id="CH01-SC02-REGROUP-OFFICER"
         role="officer"
+        visualCategory="officer"
         position={[
           CH01_REGROUP_POSITION[0] - 1.4,
           0.04,
@@ -612,6 +619,7 @@ function Scene02Actors({
       <FayidNpcCharacter
         id="CH01-SC02-REGROUP-SOLDIER"
         role="soldier"
+        visualCategory="soldier"
         position={[
           CH01_REGROUP_POSITION[0] + 1.2,
           0.04,
@@ -624,6 +632,7 @@ function Scene02Actors({
       <FayidNpcCharacter
         id="CH01-SC02-REGROUP-SOLDIER-2"
         role="soldier"
+        visualCategory="soldier"
         position={[
           CH01_REGROUP_POSITION[0] + 2.8,
           0.04,

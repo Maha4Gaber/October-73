@@ -6,6 +6,7 @@ import {
   FAYID_NPC_ROSTER,
   getFayidNpcGroundHeight,
   getFayidNpcTier,
+  getFayidNpcVisualCategory,
 } from '../src/world/fayid/FayidNpcRoster'
 
 describe('Fayid NPC population', () => {
@@ -26,6 +27,11 @@ describe('Fayid NPC population', () => {
       'guard',
       'mess-staff',
     ]))
+    expect(FAYID_NPC_ROSTER.every(({ role, visualCategory }) =>
+      visualCategory === getFayidNpcVisualCategory(role),
+    )).toBe(true)
+    expect(getFayidNpcVisualCategory('officer')).toBe('officer')
+    expect(getFayidNpcVisualCategory('soldier')).toBe('soldier')
   })
 
   it('covers the required ambient actions, carried objects, and interaction-ready roles', () => {

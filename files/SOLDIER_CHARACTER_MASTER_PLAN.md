@@ -1112,3 +1112,23 @@ It must include:
 * QA reports.
 
 **Production rule: One sprint at a time. One approval at a time. Never sacrifice quality or source integrity to rush the project.**
+
+# 12. GAME RUNTIME INTEGRATION ADDENDUM
+
+This addendum connects the character asset pipeline to the OCTOBER 73 game. It does not merge the two roadmaps, add a sprint, change sprint status, or approve any production deliverable.
+
+## Shared runtime visual categories
+
+- `soldier` uses `egyptian_soldier.glb`.
+- `officer` uses `egyptian_officer.glb`.
+- The model category is visual data only. Character identity, rank, dialogue, behavior, and scene role remain explicit game data and are not inferred from a GLB filename.
+- The shared registry/model/animation system is implemented in `src/game/characters/` and is used by active Chapter 01 Scene 01, Scene 02, and the 42-entry Fayid NPC population.
+- The game architecture and integration findings are maintained in [`../CHARACTER_SYSTEM_ARCHITECTURE_AND_PLAN.md`](../CHARACTER_SYSTEM_ARCHITECTURE_AND_PLAN.md); actual test and limitation details are in [`../CHARACTER_MODELS_INTEGRATION_AND_TEST_REPORT.md`](../CHARACTER_MODELS_INTEGRATION_AND_TEST_REPORT.md).
+
+## Runtime and validation constraints
+
+The integration preserves the game-owned scene/NPC behavior and extends its existing renderer through one shared registry/model/animation layer. Cached GLTF sources load once per URL, `SkeletonUtils.clone` creates independent rig instances, each animated clone owns a mixer, and cached geometry/materials/textures are not disposed by actor unmounts. The browser has verified the GLTFLoader path, rig counts, embedded clips and target resolution, materials/textures, wrapper scale/ground bounds, active Scene 01/02 rendering, and four simultaneous animated instances. Performance, detailed deformation quality, sustained root motion, and cleanup under long sessions still need review.
+
+The supplied soldier has no named `Idle` or generic turn clip; idle uses its bind pose, and no animation is fabricated. The officer includes `Idle`, but its weapon-specific turn clip is not used as a generic turn. Both models have different skeleton joint counts and are treated as separate rigs; no cross-rig retargeting is performed. Scene-specific talk, work, sit, and look-up poses are not fully represented by available mappings.
+
+The user's supplied originals were created with Meshy AI, but the applicable plan and commercial/redistribution terms are not yet documented. Production distribution remains blocked until licensing is verified. The current Chapter 01 story is set in 1967, while this character production plan targets 1973; per-scene costume and equipment suitability remains unverified. These restrictions do not alter this plan's established historical-accuracy or source-preservation requirements. This integration does not add a sprint or alter `docs/SPRINT_STATUS.md`.

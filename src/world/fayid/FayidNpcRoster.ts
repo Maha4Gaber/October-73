@@ -1,5 +1,6 @@
 import type { FayidPoint } from './FayidMasterplan'
 import type { FayidSurfaceHeightAt } from './FayidSurfaceMaterials'
+import type { CharacterVisualCategory } from '../../game/characters/characterTypes'
 
 export type FayidNpcRole =
   | 'officer'
@@ -27,6 +28,7 @@ export type FayidNpcArea =
 export type FayidNpcDefinition = {
   id: string
   role: FayidNpcRole
+  visualCategory: CharacterVisualCategory
   area: FayidNpcArea
   position: FayidPoint
   facing: number
@@ -61,6 +63,22 @@ export function getFayidNpcGroundHeight(
   return height
 }
 
+const visualCategoryByRole: Record<FayidNpcRole, CharacterVisualCategory> = {
+  officer: 'officer',
+  soldier: 'soldier',
+  driver: 'soldier',
+  'aircraft-technician': 'soldier',
+  'radio-operator': 'soldier',
+  storekeeper: 'soldier',
+  'medical-staff': 'soldier',
+  guard: 'soldier',
+  'mess-staff': 'soldier',
+}
+
+export function getFayidNpcVisualCategory(role: FayidNpcRole): CharacterVisualCategory {
+  return visualCategoryByRole[role]
+}
+
 function npc(
   id: string,
   role: FayidNpcRole,
@@ -72,6 +90,7 @@ function npc(
   return {
     id,
     role,
+    visualCategory: getFayidNpcVisualCategory(role),
     area,
     position,
     motion,

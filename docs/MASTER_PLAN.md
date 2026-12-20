@@ -74,6 +74,16 @@ An incomplete surroundings pass adds sparse reused grass, simple service props, 
 - Existing aircraft models move across repeated cinematic passes, then remain hidden during turnaround instead of freezing at the end of a pass. Scene 02 adds warned, avoidable one-shot blast zones, distance-falloff damage, health HUD and a Scene-02-only restart with fresh audio.
 - The scene report distinguishes prior baseline checks from validation of this revision. Do not claim automated or full browser/gameplay validation where the current report says it could not be completed.
 
+## Shared character model architecture
+
+The supplied `egyptian_soldier.glb` and `egyptian_officer.glb` are integrated as the shared soldier/officer visual categories for active Chapter 01 Scene 01 and Scene 02 NPCs. The architecture and current implementation findings are documented in [`CHARACTER_SYSTEM_ARCHITECTURE_AND_PLAN.md`](../CHARACTER_SYSTEM_ARCHITECTURE_AND_PLAN.md); test details and screenshots are in [`CHARACTER_MODELS_INTEGRATION_AND_TEST_REPORT.md`](../CHARACTER_MODELS_INTEGRATION_AND_TEST_REPORT.md).
+
+This is a shared visual layer for the existing NPC and scene systems, not a second behavior or identity system. Actor IDs, rank, dialogue, movement, interactions, collision, and scene timing remain in their current owning systems. Each scene actor and roster entry selects a visual category explicitly. The active 42-entry Fayid population and 11 named Scene 01/02 NPC placements use the centralized loader, skeleton-aware cloning, and per-instance animation controller. Scene 03 remains a non-playable handoff.
+
+Both models loaded and rendered in the browser with their embedded materials/textures, valid skinned meshes, and 10 embedded clips each. The soldier has 46 bones, normalizes from 1.90 m to 1.75 m, and has no named idle/general turn clip; idle therefore uses the bind pose. The officer has 65 bones, a 1.75 m runtime height, and an `Idle` clip. No animation clips are invented or shared across the two rigs. The game roadmap's active Chapter 01 story is set in 1967, while the separate character-production plan targets 1973; period fit is unverified. The officer model is not a likeness of a named historical person. Meshy AI licence terms remain unverified, so production distribution remains blocked; see the asset register.
+
+The production build remains blocked by five TypeScript errors in the existing Scene 02 survival implementation/tests; the affected lines were not changed in the character integration. Scene 01/02 browser screenshots are available in `docs/reports/`; full details and other outstanding validation are in the integration report.
+
 ## Non-goals (MVP)
 No backend, database, multiplayer, complex AI, online accounts, combat, or gore. No modern imagery/roads/buildings presented as 1973 conditions. No unlicensed assets. No large raw DEM/imagery in Git.
 

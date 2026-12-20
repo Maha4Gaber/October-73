@@ -105,3 +105,20 @@
 - Aircraft passes reuse the existing GLB models. Each pass moves along its authored broad cinematic path, exits the visible area, remains hidden during a turnaround pause, and repeats without resetting while visible. This is staged dramatization, not a historical flight path.
 - Scene 02 danger areas warn before a one-time blast; proximity damage falls off by distance, has a per-event cap, and checks collision-based occlusion. Three route zones permit player choice; health is reset by remounting only Scene 02 with a fresh audio instance when Salah is incapacitated.
 - Hazard positions, their event order and damage configuration are gameplay design, not verified historical attack locations, tactics or timing. See `docs/reports/CH01_SC02_CINEMATIC_SURVIVAL_AND_SCALE_REPORT.md` for validation limitations.
+
+## Shared character model architecture
+
+- The user designated the supplied `egyptian_soldier.glb` and `egyptian_officer.glb` as the shared soldier and officer visual categories. The centralized model/animation layer is integrated into the existing active Scene 01 and Scene 02 NPC systems; it does not replace their ownership of identity, dialogue, behavior, placement, collision, interactions, or scene flow.
+- Keep each actor's identity, rank, narrative role, behavior, and dialogue separate from the model category. Scene data must assign a visual category explicitly; a filename must never determine a named identity or historical person.
+- The character-asset production roadmap and the game roadmap remain separate plans with an explicit runtime integration point. This decision does not start a production sprint or authorize replacing scene actors.
+- The current character production target is a 1973 infantry asset, whereas active Chapter 01 material specifies a 5 June 1967 setting. The models' period fit is unverified; do not assign them to a dated scene as historically accurate until appearance/equipment is reviewed against dated evidence. The generic officer model is not a verified historical likeness.
+- The user identifies both files as original Meshy AI creations. Applicable generation-plan and distribution terms are not recorded; production distribution remains blocked pending verification in `docs/ASSET_REGISTER.md`.
+- The existing canonical path is `public/assets/models/Characters/` (capital `C`); the registry uses that exact spelling. Do not create duplicate lowercase copies. Recheck case on a case-sensitive production build.
+- Browser GLTFLoader tests confirmed both rigs and all clip targets load; Scene 01 and Scene 02 were visually inspected and screenshots saved. A build remains blocked by unrelated Scene 02 TypeScript errors; performance, full dialogue/gameplay completion, foot-slide measurement, historical fit, and licensing review remain open. See `CHARACTER_MODELS_INTEGRATION_AND_TEST_REPORT.md`.
+
+## Fayid 500 m environment planning baseline
+
+- On 2026-12-20 the owner approved transforming the existing Fayid environment, preserving its assets and systems, into an independent 500 x 500 m environment using one Three.js unit per metre. This is planning approval only; no implementation or sprint is authorized.
+- The transformed environment will use a new runway approximately 440 m long, not the existing 650 m runway. The original runway and legacy files remain intact. This is a fictional design target, not a historical measurement or operational aviation specification.
+- Do not change the existing Chapter 01 0.65 scale during the planning update. Any later scene integration must explicitly address coordinates, character and camera scale, collision, interactions, gameplay distances and scene effects.
+- The updated inventory, preservation matrix, proposed layout, production workflow, integration and test plan are in [Fayid 500 m Environment Transformation Plan](world/fayid/FAYID_500_ENVIRONMENT_TRANSFORMATION_PLAN.md). Exact layout and all runtime/visual checks remain open; the recorded older build errors have not been rechecked for this update.
