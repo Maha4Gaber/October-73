@@ -1,0 +1,21 @@
+{
+  "phase": 10,
+  "mission": "مهمة الاستطلاع الأولية",
+  "sequence": [
+    "intro",
+    "briefing",
+    "reach-admin",
+    "interact-admin",
+    "reach-hangar",
+    "interact-hangar",
+    "dialogue-hangar",
+    "complete"
+  ],
+  "intro_verified": true,
+  "briefing_verified": true,
+  "admin_objective_verified": true,
+  "hangar_objective_verified": true,
+  "mission_completion_verified": true,
+  "restart_verified": true,
+  "legacy_return_verified": true
+}

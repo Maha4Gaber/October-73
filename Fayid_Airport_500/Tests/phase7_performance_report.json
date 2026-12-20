@@ -1,0 +1,29 @@
+{
+  "phase": 7,
+  "measurements": {
+    "initial_glb_loading_time_ms": "15 ms browser resource timing on local run",
+    "scene_initialization_time_ms": "unavailable until browser preview",
+    "mesh_count": 338,
+    "triangle_count": 14011,
+    "gpu_memory_bytes": "unavailable",
+    "frame_rate": "unavailable",
+    "draw_calls": "unavailable"
+  },
+  "quality_profiles": {
+    "High": {
+      "lod": "LOD0/LOD1/LOD2 available",
+      "shadows": "medium-high",
+      "effects": "none"
+    },
+    "Medium": {
+      "lod": "LOD1 after 150 m",
+      "shadows": "1024",
+      "effects": "none"
+    },
+    "Low": {
+      "lod": "LOD2 after 350 m",
+      "shadows": "512",
+      "effects": "none"
+    }
+  }
+}

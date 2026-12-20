@@ -1,0 +1,18 @@
+{
+  "phase": 9,
+  "spawn": [-100, 0, 170],
+  "soldier_model": "egyptian_soldier.glb",
+  "character_animation": {
+    "idle": "bind pose or available null action",
+    "walk": "Walking",
+    "run": "Running",
+    "browser_loaded": true
+  },
+  "browser_movement": {
+    "tested": true,
+    "spawn_to_admin": true,
+    "walking": true,
+    "running": true,
+    "camera_relative_movement": true
+  }
+}

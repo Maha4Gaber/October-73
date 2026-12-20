@@ -1,0 +1,16 @@
+{
+  "phase": 7,
+  "original_phase6_glb": "E:\\Games\\October-73\\Fayid_Airport_500\\Exports\\Fayid_Airport_500_Phase6_Environment.glb",
+  "optimized_phase7_glb": "E:\\Games\\October-73\\Fayid_Airport_500\\Exports\\Fayid_Airport_500_Phase7_Optimized.glb",
+  "phase6_size_bytes": 843664,
+  "phase7_size_bytes": 1132036,
+  "size_reduction_bytes": -288372,
+  "size_reduction_percent": -34.181,
+  "mesh_count": 338,
+  "vertex_count": 7868,
+  "triangle_count": 14011,
+  "material_count": 36,
+  "animation_actions": 18,
+  "compression": "none",
+  "export_warnings": "Preview-only haze/dust/heat objects excluded; static hierarchy preserved."
+}

@@ -1,0 +1,16 @@
+{
+  "phase": 8,
+  "loaded_wind_animation_count": 18,
+  "active_wind_animation_count_high": 18,
+  "active_wind_animation_count_medium": 18,
+  "active_wind_animation_count_low": 0,
+  "engine": "Three.js AnimationMixer",
+  "playback_verified": true,
+  "pause_supported": true,
+  "cleanup_supported": true,
+  "animation_names_verified": true,
+  "runtime_dust": "quality-dependent lightweight Three.js particles",
+  "dust_disabled_low": true,
+  "heat_shimmer": "preview-only",
+  "haze": "preview-only"
+}

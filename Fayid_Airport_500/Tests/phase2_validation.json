@@ -1,0 +1,68 @@
+{
+  "phase": 2,
+  "blender_version": "3.6.23",
+  "unit_system": "METRIC",
+  "unit_scale": 1.0,
+  "material_library": [
+    "MAT_AIRPORT_CONCRETE",
+    "MAT_COARSE_DESERT_SAND",
+    "MAT_COMPACTED_ROAD",
+    "MAT_COMPACTED_SANDY_SOIL",
+    "MAT_DRY_DUSTY_SOIL",
+    "MAT_FINE_DESERT_SAND",
+    "MAT_GRAVEL_SMALL_STONES",
+    "MAT_RUBBLE_DEBRIS",
+    "MAT_WEATHERED_ASPHALT"
+  ],
+  "terrain_dimensions_m": [
+    500,
+    500
+  ],
+  "terrain_bounds_xy": {
+    "min_x": -250.0,
+    "max_x": 250.0,
+    "min_y": -250.0,
+    "max_y": 250.0
+  },
+  "runway": {
+    "dimensions_m": [
+      440.0,
+      45.0
+    ],
+    "center_xy": [
+      0.0,
+      -200.0
+    ],
+    "flat_z": 0.12,
+    "bounds_xy": [
+      -220.0,
+      220.0,
+      -222.5,
+      -177.5
+    ]
+  },
+  "taxiway": {
+    "dimensions_m": [
+      18.0,
+      35.0
+    ],
+    "flat_z": 0.13
+  },
+  "apron": {
+    "dimensions_m": [
+      140.0,
+      70.0
+    ],
+    "flat_z": 0.13
+  },
+  "validation_errors": [],
+  "working_blend": "E:\\Games\\October-73\\Fayid_Airport_500\\Blender\\Fayid_Airport_500_Phase2_Detailed_Terrain.blend",
+  "phase1_baseline": "E:\\Games\\October-73\\Fayid_Airport_500\\Blender\\Fayid_Airport_500_Terrain_Foundation.blend",
+  "glb_export": "E:\\Games\\October-73\\Fayid_Airport_500\\Exports\\Fayid_Airport_500_Phase2_Terrain.glb",
+  "preview_renders": [
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\full_airport_elevated.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\desert_closeup.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\asphalt_transition_closeup.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\gravel_erosion_closeup.png"
+  ]
+}

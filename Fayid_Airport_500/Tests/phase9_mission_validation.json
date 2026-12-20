@@ -1,0 +1,11 @@
+{
+  "phase": 9,
+  "objective": "Reach designated airport facility",
+  "target": "ADMIN-01",
+  "target_position": [0, 90],
+  "completion_position": [-2.28094, 97.66775],
+  "completion_verified": true,
+  "completion_distance_m": "within 10 m",
+  "cinematic_pause_verified": true,
+  "cinematic_restore_verified": true
+}

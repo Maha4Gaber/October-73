@@ -1,0 +1,14 @@
+{
+  "phase": 9,
+  "legacy_airport_available": true,
+  "legacy_airport_browser_verified": true,
+  "scene_selector_preserved": true,
+  "phase8_scene_preserved": true,
+  "legacy_scale_modified": false,
+  "legacy_scale_065": "unchanged",
+  "test_files": 32,
+  "tests_passed": 163,
+  "type_check": "passed",
+  "lint_errors": 0,
+  "production_build": "passed"
+}

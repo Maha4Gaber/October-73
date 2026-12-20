@@ -1,0 +1,53 @@
+{
+  "phase": 7,
+  "target_stack": [
+    "React",
+    "TypeScript",
+    "Three.js",
+    "React Three Fiber",
+    "Drei"
+  ],
+  "isolated_preview": "Fayid_Airport_500/Preview/phase7_preview.html",
+  "glb_loaded": true,
+  "orientation": "Blender Z-up exported to Three.js convention; recheck in preview",
+  "scale": "1 Blender unit = 1 meter",
+  "legacy_scene_modified": false,
+  "legacy_scale_065_modified": false,
+  "wind_animation_in_glb": "verified: 18 animation clips loaded and played by AnimationMixer in isolated R3F preview",
+  "animation_names": [
+    "PH6_Wind_PH5_DESERT_SHRUB_1",
+    "PH6_Wind_PH5_DESERT_SHRUB_10",
+    "PH6_Wind_PH5_DESERT_SHRUB_12",
+    "PH6_Wind_PH5_DESERT_SHRUB_13",
+    "PH6_Wind_PH5_DESERT_SHRUB_16",
+    "PH6_Wind_PH5_DESERT_SHRUB_17",
+    "PH6_Wind_PH5_DESERT_SHRUB_18",
+    "PH6_Wind_PH5_DESERT_SHRUB_19",
+    "PH6_Wind_PH5_DESERT_SHRUB_2",
+    "PH6_Wind_PH5_DESERT_SHRUB_20",
+    "PH6_Wind_PH5_DESERT_SHRUB_21",
+    "PH6_Wind_PH5_DESERT_SHRUB_23",
+    "PH6_Wind_PH5_DESERT_SHRUB_24",
+    "PH6_Wind_PH5_DESERT_SHRUB_25",
+    "PH6_Wind_PH5_DESERT_SHRUB_26",
+    "PH6_Wind_PH5_DESERT_SHRUB_27",
+    "PH6_Wind_PH5_DESERT_SHRUB_28",
+    "PH6_Wind_PH5_DESERT_SHRUB_29"
+  ],
+  "runtime_dust": "not implemented; Blender preview only",
+  "runtime_heat_shimmer": "not implemented; preview only",
+  "LOD": "engine-readable custom properties plus isolated preview camera-distance visibility",
+  "browser_preview": {
+    "tested": true,
+    "profiles": ["high", "medium", "low"],
+    "loaded_mesh_count": 338,
+    "loaded_triangle_count": 14011,
+    "animation_count": 18,
+    "screenshots": [
+      "Fayid_Airport_500/Preview/phase7_engine_preview_high_final.png",
+      "Fayid_Airport_500/Preview/phase7_engine_preview_medium.png",
+      "Fayid_Airport_500/Preview/phase7_engine_preview_low.png"
+    ],
+    "browser_warnings": "Three.js deprecation/PCFSoft shadow warnings and a React HMR root unmount warning; no GLB or runtime load failure."
+  }
+}

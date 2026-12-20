@@ -10,9 +10,11 @@ import type { Scene02Audio } from '../game/chapters/chapter01/scenes/scene02-fir
 
 const CharacterTestPage = lazy(() => import('../character-test/CharacterTestPage'))
 const Fayid500Preview = lazy(() => import('../world/fayid/Fayid500Preview').then(({ Fayid500Preview: preview }) => ({ default: preview })))
+const FayidAirport500Scene = lazy(() => import('../game/chapters/chapter01/scenes/fayid-airport-500/FayidAirport500Scene')
+  .then(({ FayidAirport500Scene: scene }) => ({ default: scene })))
 
-type SceneSelection = 'play-all' | 'scene01' | 'scene02'
-type ActiveScene = 'scene01' | 'scene02' | 'scene03-handoff'
+type SceneSelection = 'play-all' | 'scene01' | 'scene02' | 'fayid500'
+type ActiveScene = 'scene01' | 'scene02' | 'scene03-handoff' | 'fayid500'
 
 const appStyle = {
   height: '100dvh',
@@ -105,17 +107,26 @@ export function App() {
     setActiveScene('scene02')
   }, [releaseScene02Audio])
 
+  const startFayid500 = useCallback(() => {
+    releaseScene02Audio()
+    setAudioError(null)
+    setRunId((id) => id + 1)
+    setActiveScene('fayid500')
+  }, [releaseScene02Audio])
+
   const launchSelection = useCallback((selection: SceneSelection) => {
     if (selection === 'scene02') {
       startScene02()
+    } else if (selection === 'fayid500') {
+      startFayid500()
     } else {
       startScene01()
     }
-  }, [startScene01, startScene02])
+  }, [startFayid500, startScene01, startScene02])
 
   const onSelectionChange = useCallback((event: ChangeEvent<HTMLSelectElement>) => {
     const selection = event.currentTarget.value
-    if (selection !== 'play-all' && selection !== 'scene01' && selection !== 'scene02') return
+    if (selection !== 'play-all' && selection !== 'scene01' && selection !== 'scene02' && selection !== 'fayid500') return
     setSelectedMode(selection)
     launchSelection(selection)
   }, [launchSelection])
@@ -142,8 +153,17 @@ export function App() {
     return <Suspense fallback={<p lang="ar" dir="rtl">جارٍ تحميل معاينة فايِد…</p>}><Fayid500Preview /></Suspense>
   }
 
+  if (new URLSearchParams(window.location.search).has('fayid500')) {
+    return <Suspense fallback={<p lang="ar" dir="rtl">جارٍ تحميل مطار فايِد 500…</p>}><FayidAirport500Scene /></Suspense>
+  }
+
   return (
     <div style={appStyle}>
+      {activeScene === 'fayid500' && (
+        <Suspense fallback={<p lang="ar" dir="rtl">جارٍ تحميل مطار فايِد 500…</p>}>
+          <FayidAirport500Scene />
+        </Suspense>
+      )}
       {activeScene === 'scene01' && (
         <Scene01Operations
           key={`scene01-${runId}`}
@@ -184,6 +204,7 @@ export function App() {
           <option value="play-all">تشغيل كل المشاهد — Play All</option>
           <option value="scene01">المشهد 01 — غرفة الانتظار</option>
           <option value="scene02">المشهد 02 — الضربة الأولى</option>
+          <option value="fayid500">مطار فايِد 500 — مشهد مستقل</option>
           <option value="scene03" disabled>المشهد 03 — لا أوامر واضحة (غير منفذ)</option>
         </select>
         <button

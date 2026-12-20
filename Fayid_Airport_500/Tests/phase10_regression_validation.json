@@ -1,0 +1,10 @@
+{
+  "phase": 10,
+  "legacy_airport_available": true,
+  "legacy_scale_065_modified": false,
+  "legacy_scene_files_modified": false,
+  "phase9_player_controller_preserved": true,
+  "phase9_camera_modes_preserved": true,
+  "scene_selector_entry_preserved": true,
+  "browser_return_to_legacy_verified": true
+}

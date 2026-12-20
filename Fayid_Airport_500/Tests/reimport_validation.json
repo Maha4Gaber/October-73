@@ -1,0 +1,52 @@
+{
+  "reopened_blend": {
+    "blend_exists": true,
+    "glb_exists": true,
+    "unit_system": "METRIC",
+    "unit_scale": 1.0,
+    "mesh_count": 16,
+    "required_collections": {
+      "TERRAIN_BASE": true,
+      "TERRAIN_SOIL": true,
+      "TERRAIN_FORMATIONS": true,
+      "AIRPORT_RUNWAY": true,
+      "AIRPORT_TAXIWAYS": true,
+      "AIRPORT_APRON": true,
+      "AIRPORT_ROADS": true,
+      "GROUND_DRESSING": true,
+      "REFERENCE_GUIDES": true
+    },
+    "required_objects": {
+      "TERRAIN_500M_BASE": true,
+      "RUNWAY_440M": true,
+      "TAXIWAY_18M": true,
+      "APRON_140M_70M": true,
+      "ROAD_ACCESS_MAIN": true
+    },
+    "terrain_object_exists": true,
+    "terrain_dimensions_m": [
+      500.0,
+      500.0
+    ],
+    "runway_object_exists": true,
+    "runway_dimensions_m": [
+      440.0,
+      45.0
+    ]
+  },
+  "reimported_glb": {
+    "glb_import_succeeded": true,
+    "imported_mesh_count": 9,
+    "imported_objects": [
+      "APRON_140M_70M",
+      "ROAD_ACCESS_MAIN",
+      "ROAD_APRON_CONNECTOR",
+      "ROAD_SERVICE_NORTH_SOUTH",
+      "RUNWAY_440M",
+      "SOIL_APRON_SUBGRADE",
+      "SOIL_RUNWAY_SUBGRADE",
+      "TAXIWAY_18M",
+      "TERRAIN_500M_BASE"
+    ]
+  }
+}

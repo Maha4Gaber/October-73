@@ -1,0 +1,10 @@
+{
+  "phase": 10,
+  "opening_cinematic_verified": true,
+  "camera_control": "existing player camera infrastructure",
+  "intro_camera_position": [420, 420, 520],
+  "hangar_dialogue_camera": [70, 8, -105],
+  "player_control_locked_during_intro": true,
+  "player_control_restored_after_briefing": true,
+  "cinematic_restart_verified": true
+}

@@ -1,0 +1,9 @@
+{
+  "phase": 9,
+  "key": "E",
+  "nearest_building_prompt": "مبنى ADMIN-01",
+  "prompt_verified": true,
+  "admin_interaction": "reachable",
+  "multiple_interactions_guard": "one nearest interactable",
+  "real_interactions_count": 1
+}

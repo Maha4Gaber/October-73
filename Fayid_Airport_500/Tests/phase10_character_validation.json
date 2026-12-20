@@ -1,0 +1,9 @@
+{
+  "phase": 10,
+  "mission_character": "egyptian_officer.glb",
+  "mission_character_position": [0, 0, 99],
+  "period_accuracy": "unverified placeholder",
+  "idle_animation": "Idle",
+  "ground_position_verified": true,
+  "building_intersection_check": "separate visual/ground placement"
+}

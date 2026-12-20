@@ -123,3 +123,9 @@
 - Do not change the existing Chapter 01 0.65 scale during the planning update. Any later scene integration must explicitly address coordinates, character and camera scale, collision, interactions, gameplay distances and scene effects.
 - The updated inventory, preservation matrix, proposed layout, production workflow, integration and test plan are in [Fayid 500 m Environment Transformation Plan](world/fayid/FAYID_500_ENVIRONMENT_TRANSFORMATION_PLAN.md). Exact layout and all runtime/visual checks remain open; the recorded older build errors have not been rechecked for this update.
 - Later on 2026-12-20 the owner authorized implementation and gameplay integration of the transformation, with source assets, the original layouts, existing scene behavior and the legacy scale protected. This authorization supersedes the earlier planning-only restriction; it does not by itself mark a sprint approved or any implementation validated.
+
+## Sprint 12 — Fayid 500 m implementation
+
+- Implementation Sprint 12 is created for the recovered 500 x 500 m Fayid transformation work. Sprint 11 remains approved separately and is not restarted or re-approved.
+- Continue independently of unresolved historical sourcing and QGIS digitization. Any unverified layout, route or feature remains fictional and must not be presented as historical evidence.
+- Preserve the original runway, alternative layout, legacy Chapter 01 0.65 scale and existing scenes. The new 440 m runway and one-unit-per-metre preview are isolated from those legacy definitions until scene integration is explicitly tested.

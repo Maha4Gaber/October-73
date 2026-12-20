@@ -1,0 +1,67 @@
+{
+  "blender_version": "3.6.23",
+  "unit_system": "METRIC",
+  "unit_scale": 1.0,
+  "terrain_dimensions_m": [
+    500,
+    500
+  ],
+  "terrain_bounds_xy": {
+    "min_x": -250.0,
+    "max_x": 250.0,
+    "min_y": -250.0,
+    "max_y": 250.0
+  },
+  "runway": {
+    "object": "RUNWAY_440M",
+    "center_xy": [
+      0,
+      -200
+    ],
+    "dimensions_m": [
+      440.0,
+      45.0
+    ],
+    "bounds_xy": [
+      -220.0,
+      220.0,
+      -222.5,
+      -177.5
+    ]
+  },
+  "taxiway": {
+    "object": "TAXIWAY_18M",
+    "dimensions_m": [
+      18.0,
+      35.0
+    ],
+    "bounds_xy": [
+      -99.0,
+      -81.0,
+      -186.25,
+      -151.25
+    ]
+  },
+  "apron": {
+    "object": "APRON_140M_70M",
+    "dimensions_m": [
+      140.0,
+      70.0
+    ],
+    "bounds_xy": [
+      -125.0,
+      15.0,
+      -160.0,
+      -90.0
+    ]
+  },
+  "planned_airport_surface_overlap_pairs": [
+    "RUNWAY_440M / TAXIWAY_18M",
+    "TAXIWAY_18M / APRON_140M_70M",
+    "APRON_140M_70M / ROAD_APRON_CONNECTOR"
+  ],
+  "validation_errors": [],
+  "blend_file": "E:\\Games\\October-73\\Fayid_Airport_500\\Blender\\Fayid_Airport_500_Terrain_Foundation.blend",
+  "glb_file": "E:\\Games\\October-73\\Fayid_Airport_500\\Exports\\Fayid_Airport_500_Terrain_Foundation.glb",
+  "preview_file": "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\Fayid_Airport_500_Terrain_Foundation.png"
+}

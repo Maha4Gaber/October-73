@@ -1,0 +1,75 @@
+{
+  "phase": 3,
+  "blender_version": "3.6.23",
+  "unit_system": "METRIC",
+  "unit_scale": 1.0,
+  "terrain_dimensions_m": [
+    500,
+    500
+  ],
+  "runway": {
+    "dimensions_m": [
+      440.0,
+      45.0
+    ],
+    "center_xy": [
+      0.0,
+      -200.0
+    ],
+    "flat_z": 0.12,
+    "bounds_xy": [
+      -220.0,
+      220.0,
+      -222.5,
+      -177.5
+    ]
+  },
+  "taxiway": {
+    "dimensions_m": [
+      18.0,
+      35.0
+    ],
+    "center_xy": [
+      -90.0,
+      -168.75
+    ]
+  },
+  "apron": {
+    "dimensions_m": [
+      140.0,
+      70.0
+    ],
+    "center_xy": [
+      -55.0,
+      -125.0
+    ]
+  },
+  "parking_positions": [
+    [
+      -105,
+      -130
+    ],
+    [
+      -55,
+      -130
+    ],
+    [
+      -5,
+      -130
+    ]
+  ],
+  "operational_surface_overlap_pairs": [
+    "RUNWAY_440M / TAXIWAY_18M",
+    "TAXIWAY_18M / APRON_140M_70M"
+  ],
+  "validation_errors": [],
+  "working_blend": "E:\\Games\\October-73\\Fayid_Airport_500\\Blender\\Fayid_Airport_500_Phase3_Airport_Surfaces.blend",
+  "phase2_baseline": "E:\\Games\\October-73\\Fayid_Airport_500\\Blender\\Fayid_Airport_500_Phase2_Detailed_Terrain.blend",
+  "glb_export": "E:\\Games\\October-73\\Fayid_Airport_500\\Exports\\Fayid_Airport_500_Phase3_Airport_Surfaces.glb",
+  "preview_renders": [
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase3_full_elevated.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase3_runway_ground_level.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase3_apron_ground_level.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase3_taxiway_transition.png"
+  ]
+}

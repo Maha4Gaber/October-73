@@ -1,0 +1,11 @@
+{
+  "phase": 9,
+  "building_proxies": true,
+  "perimeter_proxy": true,
+  "ground_height": 0,
+  "bounds": [-249, 249],
+  "admin_collision_position_z": 97.42849999997769,
+  "admin_collision_verified": true,
+  "decorative_object_collision": false,
+  "physics_engine": "not introduced"
+}

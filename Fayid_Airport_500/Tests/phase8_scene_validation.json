@@ -1,0 +1,21 @@
+{
+  "phase": 8,
+  "scene_identity": "FayidAirport500Scene",
+  "glb_asset": "/assets/fayid500/Fayid_Airport_500_Phase7_Optimized.glb",
+  "terrain_dimensions_m": [500, 500],
+  "runway_dimensions_m": [440, 45],
+  "runway_center_xy": [0, -200],
+  "legacy_scale_modified": false,
+  "legacy_scenes_modified": false,
+  "integrated_browser_loaded": true,
+  "aerial_view": true,
+  "ground_view": true,
+  "quality_profiles": ["high", "medium", "low"],
+  "scene_selector_entry": "مطار فايِد 500 — مشهد مستقل",
+  "direct_route": "?fayid500",
+  "glb_load_resource_bytes": 1132336,
+  "browser_warnings": [
+    "THREE.Clock deprecation warning",
+    "THREE.WebGLShadowMap PCFSoftShadowMap warning"
+  ]
+}

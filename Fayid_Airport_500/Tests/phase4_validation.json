@@ -1,0 +1,206 @@
+{
+  "phase": 4,
+  "blender_version": "3.6.23",
+  "unit_system": "METRIC",
+  "unit_scale": 1.0,
+  "terrain_dimensions_m": [
+    500,
+    500
+  ],
+  "buildings": [
+    {
+      "id": "HANGAR-01",
+      "center": [
+        55,
+        -125
+      ],
+      "dimensions": [
+        55,
+        28,
+        8
+      ],
+      "shell": "PH4_HANGAR-01_SHELL",
+      "foundation": "PH4_HANGAR-01_FOUNDATION",
+      "door": "PH4_HANGAR-01_DOOR"
+    },
+    {
+      "id": "CONTROL-01",
+      "center": [
+        110,
+        -105
+      ],
+      "dimensions": [
+        12,
+        9,
+        10
+      ],
+      "shell": "PH4_CONTROL-01_SHELL",
+      "foundation": "PH4_CONTROL-01_FOUNDATION",
+      "door": "PH4_CONTROL-01_DOOR"
+    },
+    {
+      "id": "ADMIN-01",
+      "center": [
+        0,
+        90
+      ],
+      "dimensions": [
+        24,
+        14,
+        6
+      ],
+      "shell": "PH4_ADMIN-01_SHELL",
+      "foundation": "PH4_ADMIN-01_FOUNDATION",
+      "door": "PH4_ADMIN-01_DOOR"
+    },
+    {
+      "id": "COMMS-01",
+      "center": [
+        145,
+        -95
+      ],
+      "dimensions": [
+        9,
+        7,
+        5
+      ],
+      "shell": "PH4_COMMS-01_SHELL",
+      "foundation": "PH4_COMMS-01_FOUNDATION",
+      "door": "PH4_COMMS-01_DOOR"
+    },
+    {
+      "id": "WORKSHOP-01",
+      "center": [
+        125,
+        -55
+      ],
+      "dimensions": [
+        22,
+        12,
+        6
+      ],
+      "shell": "PH4_WORKSHOP-01_SHELL",
+      "foundation": "PH4_WORKSHOP-01_FOUNDATION",
+      "door": "PH4_WORKSHOP-01_DOOR"
+    },
+    {
+      "id": "STORE-01",
+      "center": [
+        155,
+        0
+      ],
+      "dimensions": [
+        16,
+        10,
+        5
+      ],
+      "shell": "PH4_STORE-01_SHELL",
+      "foundation": "PH4_STORE-01_FOUNDATION",
+      "door": "PH4_STORE-01_DOOR"
+    },
+    {
+      "id": "VEHICLE-01",
+      "center": [
+        65,
+        20
+      ],
+      "dimensions": [
+        30,
+        22,
+        5
+      ],
+      "shell": "PH4_VEHICLE-01_SHELL",
+      "foundation": "PH4_VEHICLE-01_FOUNDATION",
+      "door": "PH4_VEHICLE-01_DOOR"
+    },
+    {
+      "id": "FUEL-01",
+      "center": [
+        185,
+        -40
+      ],
+      "dimensions": [
+        45,
+        35,
+        3
+      ],
+      "shell": "PH4_FUEL-01_SHELL",
+      "foundation": "PH4_FUEL-01_FOUNDATION",
+      "door": "PH4_FUEL-01_DOOR"
+    },
+    {
+      "id": "BARRACK-01",
+      "center": [
+        125,
+        120
+      ],
+      "dimensions": [
+        35,
+        18,
+        6
+      ],
+      "shell": "PH4_BARRACK-01_SHELL",
+      "foundation": "PH4_BARRACK-01_FOUNDATION",
+      "door": "PH4_BARRACK-01_DOOR"
+    },
+    {
+      "id": "CLINIC-01",
+      "center": [
+        45,
+        140
+      ],
+      "dimensions": [
+        12,
+        8,
+        5
+      ],
+      "shell": "PH4_CLINIC-01_SHELL",
+      "foundation": "PH4_CLINIC-01_FOUNDATION",
+      "door": "PH4_CLINIC-01_DOOR"
+    },
+    {
+      "id": "MESS-01",
+      "center": [
+        175,
+        160
+      ],
+      "dimensions": [
+        18,
+        12,
+        5
+      ],
+      "shell": "PH4_MESS-01_SHELL",
+      "foundation": "PH4_MESS-01_FOUNDATION",
+      "door": "PH4_MESS-01_DOOR"
+    },
+    {
+      "id": "WATER-01",
+      "center": [
+        -125,
+        120
+      ],
+      "dimensions": [
+        10,
+        10,
+        12
+      ],
+      "shell": "PH4_WATER-01_SHELL",
+      "foundation": "PH4_WATER-01_FOUNDATION",
+      "door": "PH4_WATER-01_DOOR"
+    }
+  ],
+  "building_collection_count": 15,
+  "building_shell_count": 12,
+  "floating_shell_ids": [],
+  "building_operational_surface_overlap_pairs": [],
+  "validation_errors": [],
+  "working_blend": "E:\\Games\\October-73\\Fayid_Airport_500\\Blender\\Fayid_Airport_500_Phase4_Military_Facilities.blend",
+  "phase3_baseline": "E:\\Games\\October-73\\Fayid_Airport_500\\Blender\\Fayid_Airport_500_Phase3_Airport_Surfaces.blend",
+  "glb_export": "E:\\Games\\October-73\\Fayid_Airport_500\\Exports\\Fayid_Airport_500_Phase4_Military_Facilities.glb",
+  "preview_renders": [
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase4_full_elevated.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase4_admin_closeup.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase4_hangar_apron_closeup.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase4_north_facilities_closeup.png"
+  ]
+}

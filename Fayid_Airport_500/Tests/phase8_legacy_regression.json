@@ -1,0 +1,19 @@
+{
+  "phase": 8,
+  "legacy_airport_available": true,
+  "legacy_selector_entry_preserved": true,
+  "scene01_preserved": true,
+  "scene02_preserved": true,
+  "legacy_scale_065_preserved": true,
+  "legacy_scene_files_modified": false,
+  "new_scene_route": "?fayid500",
+  "browser_return_to_legacy_verified": true,
+  "tests": {
+    "test_files": 32,
+    "tests_passed": 163
+  },
+  "type_check": "passed",
+  "lint": "zero errors",
+  "lint_warnings": 2,
+  "production_build": "passed"
+}

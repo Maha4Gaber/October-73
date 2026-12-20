@@ -1,0 +1,13 @@
+{
+  "phase": 9,
+  "first_person": "verified",
+  "third_person": "verified",
+  "camera_switch_key": "V",
+  "camera_position_preserved": true,
+  "cinematic_toggle_key": "C",
+  "browser_screenshots": [
+    "phase9_player_third_person.png",
+    "phase9_first_person.png",
+    "phase9_camera_switch.png"
+  ]
+}

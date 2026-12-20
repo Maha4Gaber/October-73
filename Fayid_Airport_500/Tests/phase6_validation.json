@@ -1,0 +1,89 @@
+{
+  "phase": 6,
+  "blender_version": "3.6.23",
+  "unit_system": "METRIC",
+  "unit_scale": 1.0,
+  "terrain_dimensions_m": [
+    500,
+    500
+  ],
+  "terrain_bounds_xy": {
+    "min_x": -250.0,
+    "max_x": 250.0,
+    "min_y": -250.0,
+    "max_y": 250.0
+  },
+  "runway": {
+    "dimensions_m": [
+      440.0,
+      45.0
+    ],
+    "center_xy": [
+      0.0,
+      -200.0
+    ],
+    "bounds_xy": [
+      -220.0,
+      220.0,
+      -222.5,
+      -177.5
+    ]
+  },
+  "lighting": {
+    "sun_energy": 2.5,
+    "sun_angle_degrees": 4.0,
+    "sun_color": [
+      1.0,
+      0.8199999928474426,
+      0.6399999856948853
+    ],
+    "world_strength": 0.3799999952316284,
+    "exposure": 0.15000000596046448,
+    "gtao": true,
+    "gtao_distance": 3.0,
+    "gtao_factor": 1.100000023841858
+  },
+  "wind": {
+    "animated_vegetation_objects": 18,
+    "frame_range": [
+      1,
+      72
+    ],
+    "amplitude_degrees": "2.0-3.65"
+  },
+  "dust": {
+    "preview_particles": 48,
+    "particle_collection": "PHASE6_DUST_PARTICLES",
+    "operational_surfaces_clear": true
+  },
+  "heat_shimmer": "preview-only; documented limitation",
+  "quality_levels": {
+    "High": {
+      "shadows": "64 TAA samples, GTAO on, 48 dust particles"
+    },
+    "Medium": {
+      "shadows": "32 TAA samples, GTAO on, 24 dust particles"
+    },
+    "Low": {
+      "shadows": "16 TAA samples, GTAO off, 12 dust particles"
+    }
+  },
+  "validation_errors": [],
+  "critical_phase5_assets_checked": {
+    "terrain": true,
+    "runway": true,
+    "taxiway": true,
+    "apron": true,
+    "vegetation_count": 43
+  },
+  "working_blend": "E:\\Games\\October-73\\Fayid_Airport_500\\Blender\\Fayid_Airport_500_Phase6_Atmosphere.blend",
+  "phase5_baseline": "E:\\Games\\October-73\\Fayid_Airport_500\\Blender\\Fayid_Airport_500_Phase5_Vegetation_Props.blend",
+  "glb_export": "E:\\Games\\October-73\\Fayid_Airport_500\\Exports\\Fayid_Airport_500_Phase6_Environment.glb",
+  "preview_renders": [
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase6_full_elevated.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase6_runway_clear_view.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase6_buildings_sunlight.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase6_vegetation_wind_dust.png"
+  ],
+  "comparison": "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase5_phase6_comparison.png"
+}

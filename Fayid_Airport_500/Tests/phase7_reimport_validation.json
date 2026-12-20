@@ -1,0 +1,33 @@
+{
+  "reopened_phase7_blend": {
+    "blend_exists": true,
+    "glb_exists": true,
+    "unit_system": "METRIC",
+    "unit_scale": 1.0,
+    "mesh_count": 338,
+    "lod_tagged_objects": 312,
+    "wind_action_count": 18,
+    "terrain_dimensions_m": [
+      500.0,
+      500.0
+    ],
+    "runway_dimensions_m": [
+      440.0,
+      45.0
+    ]
+  },
+  "reimported_phase7_glb": {
+    "glb_import_succeeded": true,
+    "imported_mesh_count": 338,
+    "required_objects_present": true,
+    "imported_runway_dimensions_m": [
+      440.0,
+      45.0
+    ],
+    "imported_terrain_dimensions_m": [
+      500.0,
+      500.0
+    ],
+    "imported_wind_action_count": 36
+  }
+}

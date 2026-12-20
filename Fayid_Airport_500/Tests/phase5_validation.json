@@ -1,0 +1,40 @@
+{
+  "phase": 5,
+  "blender_version": "3.6.23",
+  "unit_system": "METRIC",
+  "unit_scale": 1.0,
+  "terrain_dimensions_m": [
+    500,
+    500
+  ],
+  "deterministic_seed": 51073,
+  "population_counts": {
+    "desert_shrubs": 43,
+    "dry_grass_patches": 21,
+    "rocks": 34,
+    "gravel_patches": 6,
+    "military_and_supply_props": 10,
+    "sandbags": 15,
+    "ground_service_equipment": 5
+  },
+  "zone_counts": {
+    "RUNWAY_CLEARANCE": 0,
+    "TAXIWAY_CLEARANCE": 0,
+    "APRON_OPERATIONAL": 0,
+    "BUILDING_SURROUNDS": 10,
+    "PERIMETER_SECURITY": 15,
+    "DESERT_OUTSKIRTS": 104
+  },
+  "floating_objects": [],
+  "operational_obstructions": [],
+  "validation_errors": [],
+  "working_blend": "E:\\Games\\October-73\\Fayid_Airport_500\\Blender\\Fayid_Airport_500_Phase5_Vegetation_Props.blend",
+  "phase4_baseline": "E:\\Games\\October-73\\Fayid_Airport_500\\Blender\\Fayid_Airport_500_Phase4_Military_Facilities.blend",
+  "glb_export": "E:\\Games\\October-73\\Fayid_Airport_500\\Exports\\Fayid_Airport_500_Phase5_Vegetation_Props.glb",
+  "preview_renders": [
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase5_full_elevated.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase5_building_props_closeup.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase5_desert_population_closeup.png",
+    "E:\\Games\\October-73\\Fayid_Airport_500\\Preview\\phase5_apron_clearance_closeup.png"
+  ]
+}

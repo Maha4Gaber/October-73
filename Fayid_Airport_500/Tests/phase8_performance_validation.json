@@ -1,0 +1,25 @@
+{
+  "phase": 8,
+  "high": {
+    "shadows": true,
+    "dust": "48 motes",
+    "wind": "18 clips",
+    "lod_switching": "not implemented"
+  },
+  "medium": {
+    "shadows": true,
+    "dust": "24 motes",
+    "wind": "18 clips",
+    "lod_switching": "not implemented"
+  },
+  "low": {
+    "shadows": false,
+    "dust": "disabled",
+    "wind": "disabled",
+    "lod_switching": "not implemented"
+  },
+  "measured_glb_load_resource_ms": 119,
+  "gpu_memory": "unavailable",
+  "sustained_frame_rate": "unavailable",
+  "real_device_mobile_test": "not completed"
+}
