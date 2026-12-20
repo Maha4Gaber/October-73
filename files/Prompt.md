@@ -1,125 +1,180 @@
-خطة تحويل بيئة فايِد — تحليل فقط
-القرار المعتمد: استخدام بيئة فايِد الموجودة أساسًا للتحويل، وليس إنشاء مطار بديل من الصفر.
+OFFICIAL PLAN UPDATE – FAYID AIRPORT ENVIRONMENT TRANSFORMATION
 
-حالة العمل: فحص وتخطيط فقط. لم أعدّل ملفات المشروع، ولم أبدأ تنفيذًا أو سبرنت، ولم أشغّل اختبارات. المستندات الثمانية المطلوبة معروضة أدناه بدل إنشائها داخل المشروع.
+1. Official Approval and Updated Decisions
 
-تنبيه تاريخي: التخطيط الحالي خيالي وغير مساحي. الفصل الحالي مؤرخ في 1967، بينما هدف اللعبة العام أكتوبر 1973؛ لا تُعد المواقع أو المعدات أو الطقس حقائق تاريخية دون مصادر مناسبة للفترة.
+The project owner has officially approved the current Fayid Environment Transformation design direction.
 
-المستند 1 — جرد البيئة الحالية
-نطاق الفحص
-المشهدان الحاليان يستخدمان Chapter01FayidEnvironment.tsx، الذي يعرض البيئة البديلة من FayidAlternativePreview.tsx. الأبعاد التالية مأخوذة من بيانات المخطط قبل تطبيق مقياس الفصل 0.65؛ وهي أبعاد تصميمية وليست قياسات تاريخية.
+The existing Fayid Airport environment remains the foundation of the new environment.
 
-1. المباني والمنشآت
-المواقع والأبعاد من FayidAlternativePlan.ts وFayidMasterplan.ts. أبعاد الجدول هي عرض × عمق × ارتفاع بالمتر المخطَّط؛ الدوران المسجل صفر. قد تتجاوز بعض التفاصيل المرئية حدود البصمة الاسمية.
+We are NOT creating a completely new airport from scratch.
 
-العنصر والمصدر	المركز الحالي (X,Z)	الأبعاد	الحالة والاعتمادية
-RUNWAY-01	(-300,-275)	650×45	سطح إجرائي؛ أطول من عرض المنطقة المستهدفة، وعلاماته موزعة بإحداثيات ثابتة.
-TAXI-01	خط من (-210,-260) إلى (-210,-190)	عرض 18	سطح يتبع خطًا؛ أبعاد السجل الأصلية ليست أبعاد المسار البديل.
-APRON-01	(-155,-140)	285×110	سطح إجرائي؛ مرتبط بمواقع الطائرات والمدرج والحظيرة.
-HANGAR-01 — الحظيرة	(15,-145)	55×28×11	خارج وداخل وأبواب؛ يعتمد على تصادم وفتحات محددة.
-CONTROL-01 — المراقبة	(90,-90)	12×9×5	مبنى إجرائي؛ الداخل غير مثبت كمساحة لعب.
-WORKSHOP-01 — الورشة	(200,-105)	22×12×4	خارج وداخل وأبواب؛ يحتاج الحفاظ على مسارات الدخول.
-STORE-01 — المخزن	(320,-30)	16×10×4.5	مبنى إجرائي؛ يعتمد على طريق وممر للمشاة.
-COMMS-01 — الاتصالات	(440,-290)	9×7×3.4	داخل وباب غربي؛ هدف أساسي في المشهد 02.
-FUEL-01	(500,-120)	45×35 اسميًا	ثلاث خزانات وحاجز محيط إجرائي؛ ليس تصميم سلامة معتمدًا.
-VEHICLE-01	(220,75)	30×22	سطح وأربع مركبات إجرائية مبسطة؛ ليست نماذج مركبات مفصلة.
-ADMIN-01 — الإدارة	(10,240)	24×14×3.8	مرتبط بمشهد العمليات والأبواب والممر وبداية المشهدين.
-CLINIC-01 — العيادة	(90,340)	12×8×3.5	مبنى إجرائي؛ إعادة التموضع ممكنة مع طريقه.
-BARRACK-01 — العنبر	(380,275)	35×18×3.5	مبنى إجرائي؛ له مدخل وطريق وممر ثانوي.
-MESS-01 — المطعم	(510,200)	18×12×3.5	مبنى إجرائي؛ له مدخلان في شبكة الطرق.
-WATER-01 — برج المياه	(-360,160)	بصمة 10×10؛ ارتفاع اسمي 7	منشأة إجرائية؛ بجوارها خزانا مياه صغيران منفصلان.
-GATE-01	(-420,450)	فتحة 25	في البيئة البديلة تظهر فتحة وأعمدة؛ لا أفترض وجود بوابة مفصلة قابلة للفتح.
-GUARD-01 — الحراسة	(-400,425)	5×4×2.8	أربع نقاط حراسة إجمالًا؛ الثلاث الأخرى عند (-630,-430) و(630,-430) و(630,430).
-منشآت إضافية: السور المرئي يمتد من X=-650 إلى 650 ومن Z=-450 إلى 450، مع ثلاث أبراج محيطية بارتفاع 15 ووحدتي اتصالات بارتفاع 35 و20 وحدة. مواضعها ثابتة في FayidAlternativePreview.tsx وتحتاج إعادة ربط بالمخطط الجديد.
+We will preserve and reuse the existing buildings, structures, assets, materials, and technical systems wherever possible, while reorganizing and upgrading the environment.
 
-2. الطرق والمسارات
-في FayidAlternativePlan.ts توجد 19 طريقًا/ممرًا، إضافة إلى Taxiway:
+Official Environment Specifications
 
-access: طريق رئيسي بعرض 10 م.
-water, admin, admin-north, clinic, control, hangar, vehicle, workshop, store, barracks, mess, comms: طرق خدمة بعرض 6 م.
-guard, control-west, workshop-personnel, store-personnel, barracks-secondary, mess-rear: ممرات بعرض 2 م.
-TAXI-01: عرض 18 م.
-الحالة: السطوح مولدة من نقاط وعرض، وليست نظام طرق أو حركة مركبات مثبتًا. يجب إعادة نقاطها ونهاياتها مع المباني؛ لا يوجد دليل على تحقق دوران المركبات أو حركة الطائرات.
+- Environment dimensions: 500 × 500 meters.
+- Total area: 250,000 square meters.
+- Coordinate system: X and Z.
+- Target scale: 1 Three.js unit = 1 meter.
+- Existing Fayid environment: Primary source and foundation.
+- New environment: Independent and modular, with potential future expansion.
 
-3. الأرض والتضاريس
-FayidAlternativePreview.tsx يولد أرضًا تقريبية 2600×1700، وبحرًا/ماءً توضيحيًا منفصلًا 2600×1000 خارج المركز.
-الارتفاعات الإجرائية تظهر أساسًا خارج منطقة المطار الحالية؛ الأرض داخلها شبه مسطحة.
-FayidSurfaceMaterials.ts يوفر أصناف المدرج والساحة والطرق والرمل والتربة والحصى والأساسات، مع إمكانية أخذ ارتفاع من دالة خارجية.
-المشهدان الحاليان لا يمرران groundHeightAt إلى غلاف فايِد؛ لذلك لا أعدّ الأرض الحالية تضاريس GIS متصلة أو تصادمًا تضاريسيًا.
-بيانات التضاريس الإقليمية موجودة منفصلة في assets/terrain، ودقتها الإقليمية غير كافية وحدها لتفاصيل الممرات والأساسات. تحفظ دون تعديل.
-4–6. النباتات والصخور والمعدات
-المواقع الحالية التفصيلية مسجلة في FayidAlternativeDressingPlan.ts:
+2. Important Runway Decision
 
-العنصر	الحالة والحجم المعروف	الاعتماديات والمخاطر
-5 نخيل	ارتفاعات مخططة 6.5–7 م؛ النموذج CC0، نحو 19,602 مثلثًا.	نسخ تشترك في الموارد؛ يحتاج إعادة تموضع وقياس أداء.
-شجرتان	ارتفاع مخطط 5 م؛ النسخة المخفضة نحو 128,665 مثلثًا.	أصل ساحلي توضيحي، وليس دليلًا على نباتات فايِد؛ يحتاج LOD ومراجعة بصرية.
-18 صخرة	حجم أفقي مخطط 2 م؛ الصخرة نحو 14,844 مثلثًا للنسخة.	إعادة التوزيع وLOD أو instancing بعد القياس.
-عشب	نموذج LOD2 مسجل CC0، 256 مثلثًا، يستخدم InstancedMesh.	نموذج عشب حديقة مؤقت لا يثبت نوع نبات صحراوي؛ التحميل يعتمد على KTX2 وMeshopt.
-صناديق وبراميل وخزانات وأكياس رمل	نماذج إجرائية؛ الصندوق 1.2×1.1×1.2، والبرميل ارتفاعه نحو 1.	مواضع مرتبطة بالمرافق؛ بعض التفاصيل ليست لها حدود تصادم مستقلة.
-ثلاث طائرات متوقفة	مواقع (-270,-165) و(-245,-115) و(-165,-110)؛ النموذج الافتراضي MiG-21.	FayidAircraftModel.tsx يضبط أبعاد النموذج إلى 7.15×4.12×15.76 قبل مقياس الفصل؛ النوع والموقع التاريخيان غير مثبتين.
-النخيل والصخرة والشجرة المسجلة مرخصة CC0 وفق سجل فايِد. تبقى الأصول الأصلية كما هي.
+The owner explicitly decided:
 
-7–9. الإضاءة والخامات والأنظمة
-النظام	الموجود فعليًا	الحالة والمخاطر
-السماء والضوء والضباب	FayidAtmosphere.tsx: قبة سماء، ضوء شمسي وظل 2048²، وضباب.	الإعداد الحالي ثابت ومخصص للبيئة، وليس نظام طقس عامًا.
-الغبار	48 جزيئة في مجموعات ذات مواقع ثابتة؛ تتحرك بحساب مستقل.	أغلب مواقعها خارج المخطط المقترح ويجب إعادة موضعتها.
-الرياح والجسيمات	wind.ts وParticleEffects.tsx مستخدمان في مؤثرات المشهد 02.	غبار فايِد الأساسي لا يستخدم مصدر الرياح نفسه، ولا توجد حركة رياح عامة للنباتات.
-الخامات	Sand 01 وDirt Aerial 03 وPlaster Brick 01 المسجلة؛ إعدادات ألوان المواد في FayidSurfaceMaterials.ts.	جدران المشهدين تستخدم حاليًا الخيار دون خرائط الجدران؛ لا نفترض أن كل خرائط السجل فعالة فيهما.
-تحميل النماذج	useLoader(GLTFLoader) للطبيعة والطائرات؛ محمل عشب خاص؛ محمل مباشر منفصل في glbAsset.ts.	ملكية الموارد مختلفة: لا يجوز تحرير موارد useLoader المشتركة عند إزالة نسخة واحدة.
-الحركة والتصادم	FayidNavigation.ts وscene02FirstStrikeState.ts؛ مناطق وبوابات وتصادمات ثنائية الأبعاد.	ليس محرك فيزياء أرض ثلاثية الأبعاد؛ يجب ربط الارتفاع والانحدار والتصادم بالسطح الجديد.
-الشخصيات	المشهدان يستخدمان شخصيات مسماة عبر النظام المشترك. قائمة 42 شخصية تخص نظام FayidNpcPopulation في تركيب فايِد الآخر.	تصحيح لتقريري السابق: لا يعني وجود القائمة أن الـ42 شخصية مركبة في المشهدين الحاليين. حقوق نماذج الجندي والضابط ما زالت BLOCKED للتوزيع وفق سجل الأصول.
-المستند 2 — مصفوفة الحفظ والتعديل
-التصنيف	العناصر	القرار
-KEEP	الأصول الأصلية، بيانات GIS، النماذج المسجلة، نظام الشخصيات، المشهدان الحاليان، حواراتهما وانتقالاتهما.	لا حذف أو كتابة فوق الأصول.
-KEEP	مكونات المباني والداخل والأبواب، خامات السطح، محمل GLB، مؤثرات الجسيمات الموجودة.	إعادة الاستخدام بعد فحص الواجهات والملكية؛ لا تعني أنها بلا عيوب.
-MODIFY	مواقع المرافق السبعة عشر، الحراسة، السور، الطائرات، الدعائم، النباتات، الغبار.	إعادة التموضع في نسخة التخطيط الجديدة؛ الحفاظ على هندسة وأبعاد المباني المحلية أولًا.
-MODIFY	المدرج والساحة والطرق وTaxiway والعلامات.	تقصير/إعادة رسم الأسطح في التخطيط الجديد مع حفظ المصدر؛ مراجعة التقاء السطوح.
-MODIFY	الأرض، أخذ الارتفاع، التصادم، نقاط المشهد والكاميرا والمؤثرات عند الربط.	تعديل متزامن واختبارات تراجع، لا تغيير بصري منفصل عن منطق اللعب.
-MODIFY	الصخرة والنخيل والشجرة والعشب.	نسخ LOD وتوزيع جديد إذا أثبت القياس الحاجة؛ الأصول الأصلية محفوظة.
-REPLACE ONLY IF NECESSARY	لا أوصي الآن باستبدال أي أصل.	يُقترح الاستبدال فقط بعد إثبات أن إصلاح الأصل أو تحسينه غير كافٍ، مع مراجعة الترخيص والبديل.
-ADD NEW	كثبان وتضاريس محلية، شجيرات صحراوية مدعومة بمراجع، مزج خامات، حركة نباتات، إعدادات جودة، ربط ارتفاع بالمشي.	إضافات فوق الأساس الحالي وليست بديلًا عنه؛ تحقق الحقوق والمراجع أولًا.
-المستند 3 — مخطط تحويل 500 × 500 متر
-قاعدة الإحداثيات والمقياس
-الموجود: إحداثيات فايِد الأصلية موصوفة بالمتر، لكن الفصل يضرب الموقع والحجم والارتفاع في 0.65 داخل chapter01FayidSpace.ts.
+Do not preserve the existing 650-meter runway length in the new environment.
 
-مثال: مبنى إدارة عرضه المخطط 24 يظهر بعرض 15.6 وحدة في الفصل. ارتفاع عين اللاعب المنطقي 1.65 يُحوَّل إلى نحو 1.07 وحدة قبل إضافة ارتفاع الأصل. لذلك لا يكفي تغيير ثابت 0.65 وحده: سيتغير حجم الغرفة والشخصيات والكاميرا والمسافات والتفاعلات.
+The new environment must use a shorter runway that fits the approved 500 × 500 meter layout.
 
-المقترح:
+Use approximately 440 meters as the initial planning length, based on the previous proposal.
 
-النسخة الجديدة: X,Z ∈ [-250,+250]، وكل وحدة = متر، وY للارتفاع.
-إبقاء تحويل الفصل القديم كما هو أثناء إعداد النسخة المعزولة؛ لا يتغير أي مشهد حالي تلقائيًا.
-إعادة توزيع مراكز المرافق كلٌّ على حدة. لا نضرب أحجام المباني أو الشخصيات في معامل ضغط للموقع.
-عند الموافقة لاحقًا على دمج النسخة، ننقل المشهدين معًا إلى بيانات المواقع الجديدة ونراجع جميع نقاط البداية، والأبواب، والأهداف، والتصادم، وارتفاع العين، وحجوم الشخصيات والمؤثرات.
-لا يوجد تحويل عالمي واحد يعيد بناء المواضع الجديدة: يُستخدم ربط بمعرّف المرفق مع إزاحة محلية لكل باب ونقطة، وتُراجع النقاط المستقلة يدويًا.
-المدرج: قيد تصميمي يحتاج موافقتك
-المدرج الحالي بطول 650 م لا يسع أفقيًا داخل مربع عرضه 500 م دون تقصير. وضعه قطريًا ممكن هندسيًا داخل قطر المربع نظريًا، لكنه يستهلك مساحة كبيرة ولا يثبت صلاحية أي خلوص.
+This is a design target, not a historically verified runway measurement or an operational aviation specification.
 
-المقترح للمراجعة: الاحتفاظ بسطح المدرج الأصلي وبياناته، وعرض مقطع جديد بطول تقريبي 440 م وعرض 45 م داخل المنطقة، مع إمكان استمرار العالم لاحقًا. هذا مقطع بصري خيالي، وليس مدرجًا تشغيليًا أو قياسًا تاريخيًا. لا يُحذف المدرج الحالي.
+Requirements:
 
-توزيع مبدئي للمرافق الموجودة
-كل مركز أدناه اقتراح غير مختبر؛ تحتفظ المباني بأبعادها المحلية من الجرد، وتُراجع حدود التفاصيل والطرق قبل الاعتماد.
+1. Keep the original runway source and existing project files intact.
+2. Create a new runway layout for the transformed environment.
+3. Reorganize the apron and taxiway around the new runway.
+4. Reposition related markings, aircraft display positions, and airport structures.
+5. Verify that the new runway, apron, and taxiway do not visually overlap or create disconnected surfaces.
+6. Review the runway layout from top view and player-level views.
+7. Do not automatically scale every runway-related object.
+8. Do not claim operational aviation suitability.
 
-العنصر	المركز المقترح (X,Z)
-المدرج RUNWAY-01، مقطع 440×45	(0,-200)
-الساحة APRON-01، مقترح 140×70	(-55,-125)
-TAXI-01	من قرب (-90,-177.5) إلى (-90,-160)، عرض 18 مبدئيًا
-HANGAR-01	(55,-125)
-CONTROL-01	(110,-105)
-WORKSHOP-01	(125,-55)
-COMMS-01	(145,-95)
-FUEL-01	(185,-40)
-STORE-01	(155,0)
-VEHICLE-01	(65,20)
-ADMIN-01	(0,90)
-CLINIC-01	(45,140)
-BARRACK-01	(125,120)
-MESS-01	(175,160)
-WATER-01	(-125,120)
-GATE-01	(-100,220)
-GUARD-01	(-80,210)؛ الثلاث الأخرى تعاد إلى المحيط بعد دراسة المداخل.
-يُختصر طريق access من الجنوب باتجاه الإدارة، ثم تتفرع طرق أقصر إلى المركبات والمنشآت. الاحتفاظ بعروض 10/6/2 متر مبدئيًا؛ لا تُضيّق قبل فحص الحركة والمداخل.
-يُترك اتصال واضح بين الساحة والحظيرة؛ موقعه وتفاصيله يحتاجان فحصًا، وليس هذا المخطط إثباتًا لحركة طائرات آمنة.
-الأرض الجديدة تملأ الفراغات حول المنشآت، مع كثبان وصخور منخفضة على الأطراف وممرات مفتوحة للاتصال المستقبلي.
+The original runway must not be used at its original length in the new environment.
+
+3. Update the Spatial Layout
+
+Use the previous Fayid transformation report as the starting point.
+
+Review and update:
+
+- Runway.
+- Apron.
+- Taxiway.
+- Hangar.
+- Control building.
+- Workshop.
+- Communications building.
+- Fuel area.
+- Storage building.
+- Vehicle area.
+- Administration.
+- Clinic.
+- Barracks.
+- Mess building.
+- Water tower.
+- Main gate.
+- Guard posts.
+- Roads and pedestrian paths.
+- Perimeter structures.
+- Terrain and environmental areas.
+
+The previous proposed locations are planning references. Verify all building footprints, doors, road connections, and scene-related interaction points before declaring the layout complete.
+
+Maintain the original proportions of existing buildings unless a technical reason for modification is documented.
+
+4. Coordinate and Scale Rules
+
+The new environment must use:
+
+- X and Z boundaries: -250 to +250 meters.
+- Y for elevation.
+- 1 world unit = 1 meter.
+
+The existing scenes currently use a 0.65 scale in chapter01FayidSpace.ts.
+
+Do not change this legacy scale as part of the planning update.
+
+The new environment must have its own explicit coordinate and scale strategy.
+
+Document how the new environment will coexist with the existing scenes without changing character dimensions, camera height, interactions, collision, or gameplay distances unintentionally.
+
+5. Updated Implementation Strategy
+
+The implementation should follow this order:
+
+Phase 1 – Baseline and Preparation
+
+- Inspect the existing environment dependencies.
+- Verify the current project build status.
+- Identify existing technical issues before making changes.
+- Confirm asset ownership and reuse restrictions.
+- Prepare a safe isolated environment workflow.
+
+Phase 2 – New Fayid Layout
+
+- Create the new 500 × 500 meter layout.
+- Reposition existing airport structures.
+- Implement the shorter runway.
+- Reorganize roads, apron, taxiway, and service areas.
+- Preserve existing building proportions.
+
+Phase 3 – Terrain and Environment
+
+- Create the terrain foundation.
+- Add sand and ground materials.
+- Develop dunes and rocky areas.
+- Integrate vegetation.
+- Upgrade environmental atmosphere.
+
+Phase 4 – Technical Integration
+
+- Integrate the environment into React Three Fiber.
+- Reuse existing loading and rendering systems.
+- Verify resource ownership and cleanup.
+- Connect terrain height with movement and collision where required.
+
+Phase 5 – Optimization and Testing
+
+- Test on PC.
+- Test on representative Android and iOS devices.
+- Measure performance.
+- Verify scene compatibility.
+- Document all remaining issues.
+
+6. Updated Documentation Deliverables
+
+Update the previous eight deliverables:
+
+1. Fayid Existing Environment Inventory.
+2. Asset Preservation and Modification Matrix.
+3. Updated 500 × 500 Meter Transformation Blueprint.
+4. Blender Transformation Workflow.
+5. Environmental System Upgrade Architecture.
+6. React Three Fiber Integration Plan.
+7. Performance and Compatibility Plan.
+8. Implementation Roadmap.
+
+The updated documents must explicitly reflect the shorter runway decision.
+
+7. Strict Restrictions
+
+- Planning update only.
+- Do not modify game source files.
+- Do not start implementation.
+- Do not create a sprint.
+- Do not delete or overwrite original assets.
+- Do not change existing gameplay scenes.
+- Do not change the legacy 0.65 scale.
+- Do not introduce an unnecessary parallel environment architecture.
+- Do not treat fictional spatial arrangements as historical facts.
+
+8. Final Response
+
+Present the updated official plan and clearly identify:
+
+- What changed from the previous plan.
+- The new runway dimensions and proposed placement.
+- The updated building and road layout.
+- Technical dependencies.
+- Remaining design decisions.
+- The exact first implementation task.
+
+End by waiting for explicit approval to begin implementation.
+
+The approved design direction must be treated as the project's current planning baseline.بلي.
 تُحفظ هوية فايِد من خلال نفس المباني والطائرات والخامات والألوان والعلاقات العامة، مع تقليل المسافات بينها لا تصغير كل شيء.
 السور القديم محفوظ؛ في النسخة الجديدة يعاد تنظيمه حول المنشأة، لا بالضرورة عند حدود العالم الطبيعية.
 نقاط يجب إعادة ربطها قبل أي دمج: باب الإدارة وبداية المشهدين، باب الاتصالات والراديو، نقطة التجمع، وجهة الكاميرا السينمائية ومسارات الطائرات، مواضع الدخان، ومناطق الخطر الثلاث في scene02Survival.tsx. يلزم اختبار الوصول الفعلي للمهمات، لا مجرد فحص الإحداثيات.
