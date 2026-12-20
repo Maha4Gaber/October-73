@@ -1,7 +1,8 @@
 # Fayid 500 x 500 m Environment Transformation Plan
 
-**Status:** Owner-approved design direction; planning only, awaiting explicit
-implementation approval. No sprint has been started.
+**Status:** Design direction and implementation authorized by the owner on
+2026-12-20. The proposal below is not evidence that the transformation has
+been implemented or validated. No transformation sprint has been started.
 
 **Decision date:** 2026-12-20.
 
@@ -90,7 +91,7 @@ that setting is unverified.
 | MODIFY | Facility placements, guard posts, perimeter, signs, aircraft and props | Reposition by stable ID in the new layout; preserve local building proportions. |
 | MODIFY | Runway, apron, taxiway, road and pedestrian surface geometry | Build shorter, connected layout data for the new environment; retain original source and legacy layout. |
 | MODIFY | Ground, vegetation distribution, dust placement, surface heights and LODs | Adapt in a separate working version; test terrain alignment and performance. |
-| MODIFY | Scene anchors, interactions, camera targets and collision, **only if later integration is approved** | Update together from the new layout and test, not by scaling the full old scene. |
+| MODIFY | Scene anchors, interactions, camera targets and collision, when integrating the new layout | Update together from the new layout and test, not by scaling the full old scene. Protect existing scene behavior. |
 | REPLACE ONLY IF NECESSARY | None identified | Recommend a replacement only after demonstrating that improving the existing asset cannot meet a documented requirement; verify rights first. |
 | ADD NEW | Local dunes, rocky terrain, suitable scrub, material blending and quality controls | Add only where needed, after source/license and historical classification review. |
 
@@ -165,10 +166,10 @@ Keep the legacy scale and scene composition unchanged. The new isolated layout
 uses scale 1.0, with its own metre-space positions. Reposition each facility
 by ID, preserving local sizes, and derive its doors/props from local offsets.
 No single affine conversion maps all old positions to the reorganized site.
-If the owner later approves scene integration, migrate the scene anchors,
+For scene integration, migrate the scene anchors,
 camera eye height, actor sizes, collision, interaction ranges, objective
-distances, aircraft flight paths, effects and hazards together. Compare and
-approve any intentional gameplay-distance changes; do not claim identical
+distances, aircraft flight paths, effects and hazards together. Document and
+test any intentional gameplay-distance changes; do not claim identical
 distances after moving facilities closer together.
 
 ## 4. Blender transformation workflow
@@ -219,7 +220,7 @@ Reuse the current Fayid components rather than creating a parallel airport:
    [`FayidNavigation.ts`](../../../src/world/fayid/FayidNavigation.ts);
    test doors, collision, slopes and boundaries. It is not a full 3D physics
    engine, so compatibility must be established rather than assumed.
-5. Before any separately approved scene switch, update and test the operations
+5. Before any scene switch, update and test the operations
    room, comms/radio, start/exit/regroup anchors, first-person and cinematic
    cameras, flight paths, audio, particles, hazards and scene handoff.
 6. Do not add a Third Person system as part of this plan.
@@ -243,37 +244,51 @@ transcoding and its production deployment before depending on it. A future
 desktop package requires its own measurements; Steam compatibility is not
 currently established.
 
-## 8. Implementation roadmap and approval gates
+## 8. Implementation roadmap and validation gates
 
-No phase is a started or approved sprint. The order below is a future
-implementation proposal requiring explicit user approval.
+The owner authorized implementation after the original planning update.
+No phase below is itself a started or approved sprint.
 
 | Phase | Deliverable | Acceptance gate |
 |---|---|---|
 | 1. Baseline and preparation | Dependency, build/test and rights baseline; isolated-preview approach | Record actual command results and existing failures; no source or asset changes to hide failures. |
 | 2. New layout | 500 x 500 layout with approximately 440 m runway and all retained facilities | Check bounds, building footprints, all door approaches, surface continuity and overhead/player-level views. |
 | 3. Terrain and environment | Ground, dunes, rocks, vegetation, materials and atmosphere around retained structures | Ground/road/building alignment and visual review; source assets and historical labels retained. |
-| 4. Technical integration | Isolated R3F preview and, only with separate scene approval, gameplay integration | Test ownership/cleanup, movement, height, collision, camera, actors, objectives and scene transitions. |
+| 4. Technical integration | Isolated R3F preview and gameplay integration | Test ownership/cleanup, movement, height, collision, camera, actors, objectives and scene transitions. |
 | 5. Optimization and testing | Measured PC/mobile results and known-issues report | Compare baseline on representative devices; complete visual, historical, rights and gameplay review. |
 
-**Exact first implementation task after approval:** establish a read-only
-baseline of the existing build/type-check and relevant tests, record their
-actual results and pre-existing errors, verify asset rights, and document the
-isolated-preview dependencies before modifying the environment. The previous
-character report recorded five TypeScript errors; their current status has not
-been rechecked in this planning update.
+**First implementation task:** establish a read-only baseline of the existing
+build/type-check and relevant tests, record their actual results and
+pre-existing errors, verify asset rights, and document the isolated-preview
+dependencies before modifying the environment. See the baseline follow-up
+below for the checks actually performed.
 
 ## Validation and open decisions
 
-This update reviewed project source and records only. No build, test, Blender
-export, visual review, performance measurement or runtime gameplay check was
-performed. Proposed footprints are not verified complete placement bounds.
-The five historical TypeScript errors are prior report findings, not a newly
-confirmed result. Old dated Fayid audits describe earlier project versions.
+The original planning update reviewed project source and records only; it did
+not run a build, test, Blender export, visual review, performance measurement
+or runtime gameplay check. Proposed footprints are not verified complete
+placement bounds. Old dated Fayid audits describe earlier project versions.
 
 Open decisions/reviews: exact road centerlines and runway markings; aircraft
 and guard-post positions; perimeter and gate traversal; terrain and surface
 heights; visual continuity and actual door/collision clearance; approved
-target devices; rights and historical evidence; and whether/when the current
-Chapter 01 scenes should adopt the transformed environment. The approximately
-440 m runway decision itself is approved and is not awaiting re-approval.
+target devices; rights and historical evidence; and the details of migrating
+Chapter 01 scenes. The approximately 440 m runway decision
+and implementation direction are approved and are not awaiting re-approval.
+
+### Baseline follow-up, 2026-12-20
+
+The previous execution attempt ran `npm run test`: 31 test files and 158 tests
+passed, with Three.js CommonJS deprecation warnings. Its build result was
+unknown because the task tool did not return a terminal.
+
+A subsequent `npm run build` using the existing VS Code production-build task
+exited with code 2: TypeScript reported five errors in
+`Scene02FirstStrike.tsx`, `scene02Survival.tsx` and
+`tests/scene02FirstStrike.test.ts`; Vite did not run. These are baseline errors,
+not changes introduced by the Fayid transformation. No mobile-device or
+runtime performance measurements were made.
+
+After this documentation update, `npm run test` again passed 31 files and 158
+tests, with Three.js CommonJS deprecation warnings.

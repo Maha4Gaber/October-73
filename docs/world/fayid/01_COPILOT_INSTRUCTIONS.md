@@ -10,7 +10,11 @@ Target: GitHub Copilot inside VS Code
 Project: Existing Three.js / React Three Fiber game
 Platform: Windows 11
 Shell: Windows CMD only
-Status: Approved production direction — implementation requires staged approval
+Status: Historical Fayid production direction. The later
+FAYID_500_ENVIRONMENT_TRANSFORMATION_PLAN.md and docs/DECISIONS.md record the
+2026-12-20 transformation authorization and current 500 m design. Earlier
+stage-specific approval restrictions below describe that earlier work; sprint
+status and approvals remain governed by the applicable sprint records.
 
 ---
 

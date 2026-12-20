@@ -1,5 +1,11 @@
 # Fayid Air Base Realism Redesign — Phase 0 Baseline
 
+**Historical record:** This report describes an earlier, report-only phase.
+The 2026-12-20 [transformation plan](FAYID_500_ENVIRONMENT_TRANSFORMATION_PLAN.md)
+and [decision log](../../DECISIONS.md) record the later implementation
+authorization and 500 m design. Preserve the findings below as historical
+evidence; they do not establish the current runtime state.
+
 **Status:** Full environment diagnostic, report-only  
 **Decision:** Existing Fayid work is a procedural, provisional local environment integrated into Scene 01. It is not a GIS-generated or terrain-conformed reconstruction. Preserve the existing Sinai/GIS terrain, Fayid layout, buildings, and Scene 01 dialogue until the user reviews and approves the audit findings.
 

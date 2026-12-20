@@ -15,7 +15,7 @@
 | Local route data and provenance | Partial | Export from `#fayid-routes` contains the 10 existing fictional routes and taxiway, widths, IDs, `SC01-FICTIONAL-PLAN`, confidence `fictional` and local axes. It is JSON, not a georeferenced GIS layer, and was not digitized from QGIS. |
 | Terrain-following roads and collision | Existing behavior checked by automated suite | Existing geometry samples the terrain; existing layout, material, ground and navigation tests pass. No new historical route or movement-boundary behavior was introduced. A complete in-game walking comparison is still required. |
 | Centre-line review and validation map | Partial | The new 2D interactive map shows centre lines, approximate facility footprints and the walk envelope. Its selectable route and source ID work. It is not overlaid on a historical map, and does not show all gameplay obstacles or door openings. |
-| Manual review and approval | Outstanding | Review the map and walk the scene; approval was not given. |
+| Manual review and approval | Partial | Map and full scene walkthrough were outstanding at the original review. The user approved Sprint 11 on 2026-12-15 despite the disclosed gaps; approval does not establish that the walkthrough occurred. |
 
 ## Source and licence notes
 

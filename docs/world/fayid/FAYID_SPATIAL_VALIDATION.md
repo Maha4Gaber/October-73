@@ -1,5 +1,9 @@
 # Fayid Air Base — Spatial Validation
 
+**Historical record:** This validation describes an earlier design and project
+state. See the later [500 m transformation plan](FAYID_500_ENVIRONMENT_TRANSFORMATION_PLAN.md)
+and [decision log](../../DECISIONS.md) for the current authorized direction.
+
 **Status:** Design validation; no game-environment changes made  
 **Inputs:** [Fayid technical audit](./FAYID_TECHNICAL_AUDIT.md), [Fayid Air Base masterplan](./02_FAYID_AIR_BASE_MASTERPLAN.md), current world/Scene 01 implementation  
 **Coordinate warning:** All Fayid coordinates and dimensions below are provisional production proposals, not historical survey data.

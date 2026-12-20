@@ -13,7 +13,7 @@
 - The user changed the sky preference from authored 3D cloud puffs to a sky-only Poly Haven Qwantani Sunset Pure Sky HDRI. The active SC01 scene uses that HDRI for the background/environment while retaining its warm haze and directional sunlight; procedural cloud puffs are not rendered.
 - Use Poly Haven Sand 01 PBR at its published 1.5 m tile scale for fine ground detail. Blend broad-scale color from the already registered Dirt Aerial 03 map; keep the runway, apron, and road surfaces distinct.
 - Use the user-provided Poly Haven Plaster Brick 01 PBR maps only on exterior plaster/masonry walls. Its damp/moss detail is an art asset, not historical evidence; inspect the result for fit with the dry visual target.
-- The game-specific work follows the previously user-selected `docs/MASTER_PLAN.md`. `SOLDIER_CHARACTER_MASTER_PLAN.md` is a separate character-asset pipeline and its Sprint 09 is not this game-environment task. `docs/PROJECT_BRIEF.md` is absent; do not invent its contents.
+- The game-specific work follows the previously user-selected `docs/MASTER_PLAN.md`. `files/SOLDIER_CHARACTER_MASTER_PLAN.md` is a separate character-asset pipeline and its Sprint 09 is not this game-environment task. `docs/PROJECT_BRIEF.md` was absent at the time of this decision; the later brief summarizes documented decisions and does not replace their sources.
 
 ## Sprint 09 follow-up visual feedback
 
@@ -118,7 +118,8 @@
 
 ## Fayid 500 m environment planning baseline
 
-- On 2026-12-20 the owner approved transforming the existing Fayid environment, preserving its assets and systems, into an independent 500 x 500 m environment using one Three.js unit per metre. This is planning approval only; no implementation or sprint is authorized.
+- On 2026-12-20 the owner approved transforming the existing Fayid environment, preserving its assets and systems, into an independent 500 x 500 m environment using one Three.js unit per metre. That initial decision authorized planning only.
 - The transformed environment will use a new runway approximately 440 m long, not the existing 650 m runway. The original runway and legacy files remain intact. This is a fictional design target, not a historical measurement or operational aviation specification.
 - Do not change the existing Chapter 01 0.65 scale during the planning update. Any later scene integration must explicitly address coordinates, character and camera scale, collision, interactions, gameplay distances and scene effects.
 - The updated inventory, preservation matrix, proposed layout, production workflow, integration and test plan are in [Fayid 500 m Environment Transformation Plan](world/fayid/FAYID_500_ENVIRONMENT_TRANSFORMATION_PLAN.md). Exact layout and all runtime/visual checks remain open; the recorded older build errors have not been rechecked for this update.
+- Later on 2026-12-20 the owner authorized implementation and gameplay integration of the transformation, with source assets, the original layouts, existing scene behavior and the legacy scale protected. This authorization supersedes the earlier planning-only restriction; it does not by itself mark a sprint approved or any implementation validated.

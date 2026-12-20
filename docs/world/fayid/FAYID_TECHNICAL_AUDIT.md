@@ -1,5 +1,9 @@
 # Fayid Air Base — Technical Audit
 
+**Historical record:** This audit describes a pre-integration project state.
+See the later [500 m transformation plan](FAYID_500_ENVIRONMENT_TRANSFORMATION_PLAN.md)
+and [decision log](../../DECISIONS.md) for the current authorized direction.
+
 **Status:** Read-only technical audit  
 **Scope:** Existing repository and the three Fayid planning documents  
 **Implementation/build/tests:** None performed. No source code or existing world/map assets were changed.
