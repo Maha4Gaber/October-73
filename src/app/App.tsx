@@ -9,6 +9,7 @@ import { createScene02FirstStrikeAudio } from '../game/chapters/chapter01/scenes
 import type { Scene02Audio } from '../game/chapters/chapter01/scenes/scene02-first-strike/scene02FirstStrikeAudio'
 
 const CharacterTestPage = lazy(() => import('../character-test/CharacterTestPage'))
+const Fayid500Preview = lazy(() => import('../world/fayid/Fayid500Preview').then(({ Fayid500Preview: preview }) => ({ default: preview })))
 
 type SceneSelection = 'play-all' | 'scene01' | 'scene02'
 type ActiveScene = 'scene01' | 'scene02' | 'scene03-handoff'
@@ -135,6 +136,10 @@ export function App() {
 
   if (new URLSearchParams(window.location.search).has('character-test')) {
     return <Suspense fallback={<p>Loading character test…</p>}><CharacterTestPage /></Suspense>
+  }
+
+  if (new URLSearchParams(window.location.search).has('fayid-500-preview')) {
+    return <Suspense fallback={<p lang="ar" dir="rtl">جارٍ تحميل معاينة فايِد…</p>}><Fayid500Preview /></Suspense>
   }
 
   return (

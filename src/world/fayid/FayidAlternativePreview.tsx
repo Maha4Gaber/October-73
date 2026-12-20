@@ -19,7 +19,10 @@ import { FayidAircraftModel } from './FayidAircraftModel'
 import { FAYID_RENDERER_SETTINGS } from './FayidRenderSettings'
 import { FayidAlternativeDressing } from './FayidAlternativeDressing'
 import { applyFayidBuildingWallMaps, disposeFayidBuildingWallMaps, loadFayidBuildingWallMaps } from './FayidBuildingWallTextures'
-import { ALTERNATIVE_AIRCRAFT_POSITIONS, ALTERNATIVE_FACILITIES, ALTERNATIVE_GUARDS, ALTERNATIVE_ROADS, ALTERNATIVE_TAXIWAY, ALTERNATIVE_VEHICLE_OFFSETS, alternativeFacility } from './FayidAlternativePlan'
+import { ALTERNATIVE_FACILITIES, ALTERNATIVE_VEHICLE_OFFSETS, ALTERNATIVE_WORLD_LAYOUT, alternativeFacility } from './FayidAlternativePlan'
+import type { FayidEnvironmentLayout } from './FayidAlternativePlan'
+import { ALTERNATIVE_ENVIRONMENT_DRESSING } from './FayidAlternativeDressingPlan'
+import type { FayidEnvironmentDressing } from './FayidAlternativeDressingPlan'
 import { buildFayidPlanarSurfaceGeometry, buildFayidRouteSurfaceGeometry, createFayidSurfaceMaterials } from './FayidSurfaceMaterials'
 import type { FayidFacility, FayidRoute } from './FayidMasterplan'
 import type { FayidAccessibleBuildingId } from './FayidNavigation'
@@ -130,10 +133,10 @@ function FacilityBuilding({ facility, activeInteriorId, openDoorIds }: {
   }
 }
 
-function ParkedAircraft({ groundHeightAt }: { groundHeightAt?: FayidSurfaceHeightAt }) {
+function ParkedAircraft({ positions, groundHeightAt }: { positions: readonly (readonly [number, number])[]; groundHeightAt?: FayidSurfaceHeightAt }) {
   return (
     <>
-      {ALTERNATIVE_AIRCRAFT_POSITIONS.map(([x, z]) => (
+      {positions.map(([x, z]) => (
         <FayidAircraftModel
           key={`${x}-${z}`}
           position={[x, 0.1 + (groundHeightAt?.(x, z) ?? 0), z]}
@@ -143,8 +146,10 @@ function ParkedAircraft({ groundHeightAt }: { groundHeightAt?: FayidSurfaceHeigh
   )
 }
 
-function VehicleParking({ groundHeightAt }: { groundHeightAt?: FayidSurfaceHeightAt }) {
-  const { center } = alternativeFacility('VEHICLE-01')
+function VehicleParking({ groundHeightAt, layout }: { groundHeightAt?: FayidSurfaceHeightAt; layout: FayidEnvironmentLayout }) {
+  const facility = layout.facilities.find(({ id }) => id === 'VEHICLE-01')
+  if (!facility) throw new Error('Missing environment facility VEHICLE-01.')
+  const { center } = facility
   return (
     <group>
       {ALTERNATIVE_VEHICLE_OFFSETS.map((offset) => (
@@ -179,11 +184,14 @@ function Tower({ x, z, height = 28 }: { x: number; z: number; height?: number })
   )
 }
 
-function Perimeter({ groundHeightAt }: { groundHeightAt?: FayidSurfaceHeightAt }) {
+function Perimeter({ layout, groundHeightAt }: { layout: FayidEnvironmentLayout; groundHeightAt?: FayidSurfaceHeightAt }) {
+  const { minX, maxX, minZ, maxZ } = layout.perimeter.bounds
+  const gateStart = layout.perimeter.gateCenterX - layout.perimeter.gateWidth / 2
+  const gateEnd = layout.perimeter.gateCenterX + layout.perimeter.gateWidth / 2
   const edges = [
-    [[-650, -450], [650, -450]], [[650, -450], [650, 450]],
-    [[-650, -450], [-650, 450]], [[-650, 450], [-432.5, 450]],
-    [[-407.5, 450], [650, 450]],
+    [[minX, minZ], [maxX, minZ]], [[maxX, minZ], [maxX, maxZ]],
+    [[minX, minZ], [minX, maxZ]], [[minX, maxZ], [gateStart, maxZ]],
+    [[gateEnd, maxZ], [maxX, maxZ]],
   ] as const
   return (
     <>
@@ -208,11 +216,8 @@ function Perimeter({ groundHeightAt }: { groundHeightAt?: FayidSurfaceHeightAt }
           </group>
         )
       })}
-      {([[-630, -430], [630, -430], [630, 430]] as const).map(([x, z]) => (
-        <group key={`${x}-${z}`} position={[0, groundHeightAt?.(x, z) ?? 0, 0]}><Tower x={x} z={z} height={15} /></group>
-      ))}
-      {[-432.5, -407.5].map((x) => (
-        <mesh key={x} position={[x, 2 + (groundHeightAt?.(x, 450) ?? 0), 450]}><boxGeometry args={[1.5, 4, 2]} /><meshStandardMaterial color="#998b70" /></mesh>
+      {[gateStart, gateEnd].map((x) => (
+        <mesh key={x} position={[x, 2 + (groundHeightAt?.(x, maxZ) ?? 0), maxZ]}><boxGeometry args={[1.5, 4, 2]} /><meshStandardMaterial color="#998b70" /></mesh>
       ))}
     </>
   )
@@ -257,7 +262,7 @@ export class FayidAlternativeWorldBoundary extends Component<{
   }
 }
 
-export function FayidAlternativeWorld({ onError, onReady, activeInteriorId = null, openDoorIds = NO_OPEN_DOORS, groundHeightAt, showLabels = true, showWallTextures = true }: {
+export function FayidAlternativeWorld({ onError, onReady, activeInteriorId = null, openDoorIds = NO_OPEN_DOORS, groundHeightAt, showLabels = true, showWallTextures = true, layout = ALTERNATIVE_WORLD_LAYOUT, dressing = ALTERNATIVE_ENVIRONMENT_DRESSING, windEnabled = false }: {
   onError: (message: string) => void
   onReady: () => void
   activeInteriorId?: FayidAccessibleBuildingId | null
@@ -265,6 +270,9 @@ export function FayidAlternativeWorld({ onError, onReady, activeInteriorId = nul
   groundHeightAt?: FayidSurfaceHeightAt
   showLabels?: boolean
   showWallTextures?: boolean
+  layout?: FayidEnvironmentLayout
+  dressing?: FayidEnvironmentDressing
+  windEnabled?: boolean
 }) {
   const group = useRef<Group>(null)
   const materials = useMemo(() => createFayidSurfaceMaterials(), [])
@@ -294,35 +302,44 @@ export function FayidAlternativeWorld({ onError, onReady, activeInteriorId = nul
     })
     return () => { active = false; dispose?.() }
   }, [onError, showWallTextures])
-  const fuel = alternativeFacility('FUEL-01')
-  const comms = alternativeFacility('COMMS-01')
+  const findFacility = (id: string) => {
+    const facility = layout.facilities.find((item) => item.id === id)
+    if (!facility) throw new Error(`Missing environment facility ${id}.`)
+    return facility
+  }
+  const fuel = findFacility('FUEL-01')
   return (
     <>
       <group key={showWallTextures ? 'textured' : 'plain'} ref={group}>
-        <Perimeter groundHeightAt={groundHeightAt} />
-        <FayidAlternativeDressing onError={onError} groundHeightAt={groundHeightAt} />
-        <Surface facility={alternativeFacility('RUNWAY-01')} kind="runway" material={materials.runway} groundHeightAt={groundHeightAt} />
-        <Surface facility={alternativeFacility('APRON-01')} kind="apron" material={materials.apron} groundHeightAt={groundHeightAt} />
-        <Surface facility={alternativeFacility('VEHICLE-01')} kind="compacted-earth" material={materials['compacted-earth']} groundHeightAt={groundHeightAt} />
-        <VehicleParking groundHeightAt={groundHeightAt} />
-        {ALTERNATIVE_ROADS.map((route) => <Road key={route.id} route={route} material={materials[route.category === 'pedestrian-path' ? 'compacted-earth' : 'vehicle-road']} groundHeightAt={groundHeightAt} />)}
-        <Road route={ALTERNATIVE_TAXIWAY} material={materials.taxiway} groundHeightAt={groundHeightAt} />
-        {Array.from({ length: 19 }, (_, i) => (
-          <mesh key={i} position={[-600 + i * 32, 0.3 + (groundHeightAt?.(-600 + i * 32, -275) ?? 0), -275]} rotation={[-Math.PI / 2, 0, 0]}>
-            <planeGeometry args={[15, 1.2]} /><meshBasicMaterial color="#e9e4d7" />
+        <Perimeter layout={layout} groundHeightAt={groundHeightAt} />
+        <FayidAlternativeDressing onError={onError} groundHeightAt={groundHeightAt} dressing={dressing} windEnabled={windEnabled} />
+        <Surface facility={findFacility('RUNWAY-01')} kind="runway" material={materials.runway} groundHeightAt={groundHeightAt} />
+        <Surface facility={findFacility('APRON-01')} kind="apron" material={materials.apron} groundHeightAt={groundHeightAt} />
+        <Surface facility={findFacility('VEHICLE-01')} kind="compacted-earth" material={materials['compacted-earth']} groundHeightAt={groundHeightAt} />
+        <VehicleParking groundHeightAt={groundHeightAt} layout={layout} />
+        {layout.roads.map((route) => <Road key={route.id} route={route} material={materials[route.category === 'pedestrian-path' ? 'compacted-earth' : 'vehicle-road']} groundHeightAt={groundHeightAt} />)}
+        <Road route={layout.taxiway} material={materials.taxiway} groundHeightAt={groundHeightAt} />
+        {Array.from({ length: layout.runwayMarkings.count }, (_, i) => {
+          const x = layout.runwayMarkings.count === 1
+            ? layout.runwayMarkings.startX
+            : layout.runwayMarkings.startX + (layout.runwayMarkings.endX - layout.runwayMarkings.startX) * i / (layout.runwayMarkings.count - 1)
+          const runway = findFacility('RUNWAY-01')
+          return (
+          <mesh key={i} position={[x, 0.3 + (groundHeightAt?.(x, runway.center[1]) ?? 0), runway.center[1]]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[layout.runwayMarkings.length, layout.runwayMarkings.width]} /><meshBasicMaterial color="#e9e4d7" />
           </mesh>
-        ))}
-        {ALTERNATIVE_FACILITIES.map((facility) => <group key={facility.id} position={[0, groundHeightAt?.(...facility.center) ?? 0, 0]}><FacilityBuilding facility={facility} activeInteriorId={activeInteriorId} openDoorIds={openDoorIds} /></group>)}
-        {ALTERNATIVE_GUARDS.map((facility, index) => <group key={index} position={[0, groundHeightAt?.(...facility.center) ?? 0, 0]}><FayidGuardPost facility={facility} /></group>)}
-        <group position={[0, groundHeightAt?.(comms.center[0] + 14, comms.center[1] - 25) ?? 0, 0]}><Tower x={comms.center[0] + 14} z={comms.center[1] - 25} height={35} /></group>
-        <group position={[0, groundHeightAt?.(comms.center[0] + 24, comms.center[1] + 8) ?? 0, 0]}><Tower x={comms.center[0] + 24} z={comms.center[1] + 8} height={20} /></group>
-        <ParkedAircraft groundHeightAt={groundHeightAt} />
+          )
+        })}
+        {layout.facilities.map((facility) => <group key={facility.id} position={[0, groundHeightAt?.(...facility.center) ?? 0, 0]}><FacilityBuilding facility={facility} activeInteriorId={activeInteriorId} openDoorIds={openDoorIds} /></group>)}
+        {layout.guards.map((facility, index) => <group key={`${facility.id}-${index}`} position={[0, groundHeightAt?.(...facility.center) ?? 0, 0]}><FayidGuardPost facility={facility} /></group>)}
+        {layout.watchtowers.map(({ center: [x, z], height }) => <group key={`${x}-${z}`} position={[0, groundHeightAt?.(x, z) ?? 0, 0]}><Tower x={x} z={z} height={height} /></group>)}
+        <ParkedAircraft positions={layout.aircraftPositions} groundHeightAt={groundHeightAt} />
         {[-12, 0, 12].map((offset) => (
           <mesh key={offset} position={[fuel.center[0] + offset, 3.2 + (groundHeightAt?.(fuel.center[0] + offset, fuel.center[1]) ?? 0), fuel.center[1]]} rotation={[0, 0, Math.PI / 2]}>
             <cylinderGeometry args={[3, 3, 10, 24]} /><meshStandardMaterial color="#aaa99b" roughness={0.8} metalness={0.25} />
           </mesh>
         ))}
-        {showLabels && ALTERNATIVE_FACILITIES.map((facility) => (
+        {showLabels && layout.facilities.map((facility) => (
           <Html key={facility.id} center zIndexRange={[1, 0]} position={[facility.center[0], (groundHeightAt?.(...facility.center) ?? 0) + Math.max(5, facility.height + 5), facility.center[1]]}>
             <div style={{ ...labelStyle, transform: facility.id === 'GUARD-01' ? 'translateY(-28px)' : 'translateY(-10px)' }}>{facility.id}</div>
           </Html>

@@ -11,6 +11,7 @@ import {
   Vector3,
 } from 'three'
 import type { InstancedMesh } from 'three'
+import type { FayidBounds } from './FayidMasterplan'
 
 type DustMote = {
   x: number
@@ -52,15 +53,29 @@ function createSkyGeometry() {
   return geometry
 }
 
-export function buildFayidDustMotes(): DustMote[] {
+export function buildFayidDustMotes(bounds?: FayidBounds, count = 48): DustMote[] {
   let seed = 19670605
   const random = () => {
     seed = (seed * 1664525 + 1013904223) >>> 0
     return seed / 0x100000000
   }
 
-  return DUST_CLUSTERS.flatMap(({ x, z, radius, count }) =>
-    Array.from({ length: count }, () => {
+  if (bounds) {
+    if (![bounds.minX, bounds.maxX, bounds.minZ, bounds.maxZ, count].every(Number.isFinite) ||
+      bounds.minX >= bounds.maxX || bounds.minZ >= bounds.maxZ || count < 0) {
+      throw new Error('Invalid Fayid dust bounds.')
+    }
+    return Array.from({ length: count }, () => ({
+      x: bounds.minX + random() * (bounds.maxX - bounds.minX),
+      y: 0.2 + random() * 2.8,
+      z: bounds.minZ + random() * (bounds.maxZ - bounds.minZ),
+      phase: random() * Math.PI * 2,
+      size: 0.025 + random() * 0.035,
+    }))
+  }
+
+  return DUST_CLUSTERS.flatMap(({ x, z, radius, count: clusterCount }) =>
+    Array.from({ length: clusterCount }, () => {
       const angle = random() * Math.PI * 2
       const distance = Math.sqrt(random()) * radius
       return {
@@ -74,9 +89,9 @@ export function buildFayidDustMotes(): DustMote[] {
   )
 }
 
-export function FayidDustMotes() {
+export function FayidDustMotes({ bounds, count = 48 }: { bounds?: FayidBounds; count?: number } = {}) {
   const mesh = useRef<InstancedMesh>(null)
-  const motes = useMemo(() => buildFayidDustMotes(), [])
+  const motes = useMemo(() => buildFayidDustMotes(bounds, count), [bounds, count])
   const geometry = useMemo(() => new SphereGeometry(1, 5, 4), [])
   const material = useMemo(() => new MeshBasicMaterial({
     color: '#c4b38e',
@@ -137,7 +152,11 @@ export function FayidDustMotes() {
   )
 }
 
-export function FayidDaylight() {
+export function FayidDaylight({ fogNear = 1300, fogFar = 3600, shadowBounds = 700 }: {
+  fogNear?: number
+  fogFar?: number
+  shadowBounds?: number
+} = {}) {
   const skyGeometry = useMemo(() => createSkyGeometry(), [])
   const skyMaterial = useMemo(() => new MeshBasicMaterial({
     side: BackSide,
@@ -164,7 +183,7 @@ export function FayidDaylight() {
         dispose={null}
         name="FAYID-DAYLIGHT-SKY-DOME"
       />
-      <fog attach="fog" args={['#c7d7dc', 1300, 3600]} />
+      <fog attach="fog" args={['#c7d7dc', fogNear, fogFar]} />
       <hemisphereLight args={['#dce8ed', '#81745e', 0.85]} />
       <directionalLight
         castShadow
@@ -172,10 +191,10 @@ export function FayidDaylight() {
         intensity={1.45}
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
-        shadow-camera-left={-700}
-        shadow-camera-right={700}
-        shadow-camera-top={520}
-        shadow-camera-bottom={-520}
+        shadow-camera-left={-shadowBounds}
+        shadow-camera-right={shadowBounds}
+        shadow-camera-top={shadowBounds}
+        shadow-camera-bottom={-shadowBounds}
         shadow-camera-near={1}
         shadow-camera-far={1800}
         shadow-bias={-0.00012}

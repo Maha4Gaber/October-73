@@ -61,6 +61,13 @@ export const ALTERNATIVE_NATURE: readonly {
   })),
 ]
 
+export type FayidEnvironmentDressing = {
+  nature: typeof ALTERNATIVE_NATURE
+  equipment: typeof ALTERNATIVE_EQUIPMENT
+  fuelBund: typeof ALTERNATIVE_FUEL_BUND
+  grassInstances: readonly FayidGroundCoverInstance[]
+}
+
 const LANDSCAPED_FACILITIES = [
   'HANGAR-01', 'CONTROL-01', 'WORKSHOP-01', 'STORE-01', 'COMMS-01',
   'VEHICLE-01', 'ADMIN-01', 'CLINIC-01', 'BARRACK-01', 'MESS-01',
@@ -121,4 +128,11 @@ export function buildAlternativeGrassInstances(): FayidGroundCoverInstance[] {
     }
   }
   return result
+}
+
+export const ALTERNATIVE_ENVIRONMENT_DRESSING: FayidEnvironmentDressing = {
+  nature: ALTERNATIVE_NATURE,
+  equipment: ALTERNATIVE_EQUIPMENT,
+  fuelBund: ALTERNATIVE_FUEL_BUND,
+  grassInstances: buildAlternativeGrassInstances(),
 }

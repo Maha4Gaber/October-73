@@ -31,8 +31,8 @@ type HazardState = {
 
 export function getScene02BlastDamage(
   distanceMeters: number,
-  radiusMeters = SCENE02_SURVIVAL_CONFIG.blastRadiusMeters,
-  maximumDamage = SCENE02_SURVIVAL_CONFIG.maxBlastDamage,
+  radiusMeters: number = SCENE02_SURVIVAL_CONFIG.blastRadiusMeters,
+  maximumDamage: number = SCENE02_SURVIVAL_CONFIG.maxBlastDamage,
 ) {
   if (
     !Number.isFinite(distanceMeters) ||
@@ -123,7 +123,7 @@ export function Scene02HazardSystem({
         return
       }
 
-      const [x, z] = toChapter01WorldPoint(...zone.position)
+      const [x, z] = toChapter01WorldPoint(zone.position[0], zone.position[1])
       const distance = Math.hypot(camera.position.x - x, camera.position.z - z)
       if (distance > SCENE02_SURVIVAL_CONFIG.warningRadiusMeters) {
         hazard.armed = false

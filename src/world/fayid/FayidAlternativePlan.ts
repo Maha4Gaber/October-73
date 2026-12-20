@@ -1,5 +1,6 @@
 import { FAYID_FACILITIES } from './FayidMasterplan'
 import type { FayidFacility, FayidPoint, FayidRoute } from './FayidMasterplan'
+import type { FayidBounds } from './FayidMasterplan'
 
 // An independent visual interpretation, not a survey or a safety design.
 const positions: Record<string, FayidPoint> = {
@@ -50,6 +51,27 @@ export const ALTERNATIVE_AIRCRAFT_POSITIONS: readonly FayidPoint[] = [
 
 export const ALTERNATIVE_VEHICLE_OFFSETS = [-10, -4, 4, 10] as const
 
+export type FayidEnvironmentLayout = {
+  facilities: readonly FayidFacility[]
+  guards: readonly FayidFacility[]
+  aircraftPositions: readonly FayidPoint[]
+  roads: readonly FayidRoute[]
+  taxiway: FayidRoute
+  perimeter: {
+    bounds: FayidBounds
+    gateCenterX: number
+    gateWidth: number
+  }
+  runwayMarkings: {
+    startX: number
+    endX: number
+    count: number
+    length: number
+    width: number
+  }
+  watchtowers: readonly { center: FayidPoint; height: number }[]
+}
+
 export const ALTERNATIVE_TAXIWAY: FayidRoute = {
   id: 'TAXI-01', name: 'Taxiway', category: 'taxiway', width: 18,
   points: [[-210, -260], [-210, -190]],
@@ -98,3 +120,21 @@ export const ALTERNATIVE_ROADS: readonly FayidRoute[] = [
   { id: 'comms', name: 'Communications', category: 'vehicle-road', width: 6,
     points: [[500, 60], [560, 60], [560, -220], [410, -220], [410, -290], [435.1, -290]] },
 ]
+
+export const ALTERNATIVE_WORLD_LAYOUT: FayidEnvironmentLayout = {
+  facilities: ALTERNATIVE_FACILITIES,
+  guards: ALTERNATIVE_GUARDS,
+  aircraftPositions: ALTERNATIVE_AIRCRAFT_POSITIONS,
+  roads: ALTERNATIVE_ROADS,
+  taxiway: ALTERNATIVE_TAXIWAY,
+  perimeter: {
+    bounds: { minX: -650, maxX: 650, minZ: -450, maxZ: 450 },
+    gateCenterX: -420,
+    gateWidth: 25,
+  },
+  runwayMarkings: { startX: -600, endX: -24, count: 19, length: 15, width: 1.2 },
+  watchtowers: [
+    { center: [454, -315], height: 35 },
+    { center: [464, -282], height: 20 },
+  ],
+}

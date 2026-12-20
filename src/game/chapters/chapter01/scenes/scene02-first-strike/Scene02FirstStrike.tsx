@@ -931,7 +931,7 @@ export function Scene02FirstStrike({
   onRestart: () => void
 }) {
   const [state, setState] = useState(createScene02State)
-  const [health, setHealth] = useState(SCENE02_SURVIVAL_CONFIG.initialHealth)
+  const [health, setHealth] = useState<number>(SCENE02_SURVIVAL_CONFIG.initialHealth)
   const [incapacitated, setIncapacitated] = useState(false)
   const [damageFlashToken, setDamageFlashToken] = useState(0)
   const [cameraShakeToken, setCameraShakeToken] = useState(0)
@@ -948,7 +948,7 @@ export function Scene02FirstStrike({
   const [pointerError, setPointerError] = useState<string | null>(null)
   const dialogueBusy = useRef(false)
   const dialogueCompletion = useRef<(() => void) | null>(null)
-  const healthRef = useRef(SCENE02_SURVIVAL_CONFIG.initialHealth)
+  const healthRef = useRef<number>(SCENE02_SURVIVAL_CONFIG.initialHealth)
   const incapacitatedRef = useRef(false)
   const currentLine = dialogue?.[dialogueIndex] ?? null
   const dispatch = useCallback((event: Parameters<typeof reduceScene02State>[1]) => {

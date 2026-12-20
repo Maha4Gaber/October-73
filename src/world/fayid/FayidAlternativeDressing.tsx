@@ -1,10 +1,14 @@
-import { useMemo } from 'react'
-import { useLoader } from '@react-three/fiber'
+import { useMemo, useRef } from 'react'
+import type { ReactNode } from 'react'
+import { useFrame, useLoader } from '@react-three/fiber'
+import type { Group } from 'three'
 import { Box3, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { FayidGroundCover } from './FayidGroundCover'
-import { ALTERNATIVE_EQUIPMENT, ALTERNATIVE_FUEL_BUND, ALTERNATIVE_NATURE, buildAlternativeGrassInstances } from './FayidAlternativeDressingPlan'
+import { ALTERNATIVE_ENVIRONMENT_DRESSING } from './FayidAlternativeDressingPlan'
+import type { FayidEnvironmentDressing } from './FayidAlternativeDressingPlan'
 import type { FayidSurfaceHeightAt } from './FayidSurfaceMaterials'
+import { getWindAt, WIND_DIRECTION } from '../wind'
 
 function Crate() {
   return (
@@ -72,13 +76,30 @@ function Sandbags() {
   )
 }
 
-function Nature({ groundHeightAt }: { groundHeightAt?: FayidSurfaceHeightAt }) {
+function WindSway({ children, phase }: { children: ReactNode; phase: number }) {
+  const group = useRef<Group>(null)
+  useFrame(({ clock }) => {
+    const target = group.current
+    if (!target) return
+    const { gust } = getWindAt(clock.elapsedTime)
+    const sway = Math.sin(clock.elapsedTime * 0.9 + phase) * gust * 0.025
+    target.rotation.x = WIND_DIRECTION[1] * sway
+    target.rotation.z = WIND_DIRECTION[0] * sway
+  })
+  return <group ref={group}>{children}</group>
+}
+
+function Nature({ groundHeightAt, items, windEnabled = false }: {
+  groundHeightAt?: FayidSurfaceHeightAt
+  items: FayidEnvironmentDressing['nature']
+  windEnabled?: boolean
+}) {
   const [palm, rock, tree] = useLoader(GLTFLoader, [
     `${import.meta.env.BASE_URL}assets/models/fayid-alternative/date-palm-tree.glb`,
     `${import.meta.env.BASE_URL}assets/models/fayid-alternative/rock-07/rock_07_2k.gltf`,
     `${import.meta.env.BASE_URL}assets/models/fayid-alternative/island-tree-02-preview.glb`,
   ])
-  const instances = useMemo(() => ALTERNATIVE_NATURE.map((item) => {
+  const instances = useMemo(() => items.map((item) => {
     const source = item.kind === 'palm' ? palm.scene : item.kind === 'rock' ? rock.scene : tree.scene
     source.updateMatrixWorld(true)
     const bounds = new Box3().setFromObject(source)
@@ -93,28 +114,35 @@ function Nature({ groundHeightAt }: { groundHeightAt?: FayidSurfaceHeightAt }) {
     const scene = source.clone(true)
     scene.position.set(-center.x, -bounds.min.y, -center.z)
     return { ...item, scene, scale }
-  }), [palm, rock, tree])
+  }), [items, palm, rock, tree])
   return (
     <group name="ALTERNATIVE-NATURE" dispose={null}>
       {instances.map(({ kind, position, rotation, scene, scale }, index) => (
         <group key={`${kind}-${index}`} position={[position[0], groundHeightAt?.(position[0], position[1]) ?? 0, position[1]]} rotation={[0, rotation, 0]} scale={scale}>
-          <primitive object={scene} />
+          {windEnabled && kind === 'palm'
+            ? <WindSway phase={index * 1.7}><primitive object={scene} /></WindSway>
+            : <primitive object={scene} />}
         </group>
       ))}
     </group>
   )
 }
 
-export function FayidAlternativeDressing({ onError, groundHeightAt }: { onError: (message: string) => void; groundHeightAt?: FayidSurfaceHeightAt }) {
-  const grass = useMemo(() => buildAlternativeGrassInstances().map((instance) => ({
+export function FayidAlternativeDressing({ onError, groundHeightAt, dressing = ALTERNATIVE_ENVIRONMENT_DRESSING, windEnabled = false }: {
+  onError: (message: string) => void
+  groundHeightAt?: FayidSurfaceHeightAt
+  dressing?: FayidEnvironmentDressing
+  windEnabled?: boolean
+}) {
+  const grass = useMemo(() => dressing.grassInstances.map((instance) => ({
     ...instance,
     position: [instance.position[0], instance.position[1] + (groundHeightAt?.(instance.position[0], instance.position[2]) ?? 0), instance.position[2]] as [number, number, number],
-  })), [groundHeightAt])
+  })), [dressing, groundHeightAt])
   return (
     <group name="ALTERNATIVE-ENVIRONMENT-DETAILS">
-      <Nature groundHeightAt={groundHeightAt} />
+      <Nature groundHeightAt={groundHeightAt} items={dressing.nature} windEnabled={windEnabled} />
       <FayidGroundCover instances={grass} onLoadError={onError} />
-      {ALTERNATIVE_EQUIPMENT.map(({ facility, kind, position }, index) => (
+      {dressing.equipment.map(({ facility, kind, position }, index) => (
         <group key={`${facility}-${index}`} name={`${facility}-${kind}`} position={[position[0], groundHeightAt?.(position[0], position[1]) ?? 0, position[1]]}>
           {kind === 'crate' && <Crate />}
           {kind === 'drum' && <Drum />}
@@ -122,7 +150,7 @@ export function FayidAlternativeDressing({ onError, groundHeightAt }: { onError:
           {kind === 'sandbag' && <Sandbags />}
         </group>
       ))}
-      {ALTERNATIVE_FUEL_BUND.map(({ start, end }, index) => {
+      {dressing.fuelBund.map(({ start, end }, index) => {
         const horizontal = start[1] === end[1]
         const length = Math.hypot(end[0] - start[0], end[1] - start[1])
         return (
