@@ -1,6 +1,15 @@
-لم يبدأ تنفيذ التحويل. توقفت لأن خطة المشروع تحتوي فقرة تطلب عدم اعتبار Sprint 11 معتمدًا، بينما يؤكد سجل الحالة وفقرة لاحقة في الخطة موافقتك عليه. كما أن ملف docs\PROJECT_BRIEF.md المطلوب غير موجود.
-
-نجحت الاختبارات الحالية: 158 اختبارًا.
-تعذر الحصول على نتيجة البناء بسبب خطأ في أداة التشغيل؛ حالته غير مؤكدة.
-لم أعدّل ملفات المشروع أو الأصول في هذه المحاولة.
-يلزم تسوية تعارض الوثائق وتحديد السبرنت قبل بدء التنفيذ.
+"accessibility.signals.chatEditModifiedFile": {
+    "sound": "off"
+},
+"accessibility.signals.nextEditSuggestion": {
+    "sound": "off"
+},
+"accessibility.signals.lineHasInlineSuggestion": {
+    "sound": "off"
+},
+"accessibility.signals.chatRequestSent": {
+    "sound": "off"
+},
+"accessibility.signals.chatResponseReceived": {
+    "sound": "off"
+}
