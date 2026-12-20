@@ -1,274 +1,110 @@
-Here is the complete English version, ready to copy and paste into your October War Game project chat.
-
-# October War Game – 3D Environment System Foundation
-## Desert Military Environment – Planning and Development
-
-I want to start a new development phase in the October War Game project: designing and establishing a complete, realistic 3D environment system.
-
-The goal is to create a high-quality desert military environment inspired by modern AAA games such as Battlefield, while keeping the architecture compatible with our existing game technology and supporting PC, web browsers, and mobile devices.
-
----
-
-# 1. Current Project Information
-
-The project currently uses the following technologies and tools:
-
-- Game type: October War military and cinematic game.
-- 3D rendering engine: React Three Fiber + Three.js.
-- 3D modeling and environment creation: Blender.
-- 3D asset formats: GLB / GLTF.
-- Characters: Existing 3D character models in GLB/GLTF format with rigging.
-- Camera system: A combination of First Person, Third Person, and cinematic cameras.
-- Target platforms: PC, web browsers, and mobile devices.
-- Future distribution: Desktop application with the possibility of publishing on Steam.
-
-IMPORTANT: Before making any changes, inspect the existing project architecture and identify which systems and assets can be reused.
-
-# 2. Main Objective
-
-Build a realistic, detailed, and expandable desert military environment with a visual quality target close to modern AAA military games.
-
-The environment must be more than a simple terrain mesh. It should be a complete environmental system containing:
-
-1. Realistic desert terrain.
-2. Sand dunes, hills, slopes, and depressions.
-3. PBR sand, soil, and rock materials.
-4. Palm trees, bushes, grass, and desert vegetation.
-5. Sandy roads and vehicle tire tracks.
-6. Military buildings and installations.
-7. Rocks and environmental details.
-8. A wind system that affects trees and vegetation.
-9. Dust and blowing sand effects.
-10. Realistic sky, lighting, fog, and atmospheric effects.
-11. An environmental asset placement and distribution system.
-12. A scalable graphics and performance optimization system.
-
-The environment should be modular, reusable, and expandable for future game levels.
-
-# 3. First Environment Specifications
-
-Environment Name: October War – Desert Military Environment V1.
-
-- Map dimensions: 500 × 500 meters.
-- Total area: 250,000 square meters.
-- Environment type: A combination of natural desert terrain and a military installation.
-- Visual direction: Realistic Egyptian desert with a military atmosphere.
-- Terrain: Sand dunes, rocky hills, flat areas, and dirt roads.
-- Vegetation: Palm trees, desert bushes, and dry vegetation.
-- Military structures: Buildings, warehouses, observation towers, barriers, and military facilities.
-- Weather: Wind, dust, atmospheric fog, and environmental effects.
-- Lighting: Realistic and adjustable lighting conditions.
-- Camera support: First Person, Third Person, and Cinematic Camera.
-
-The environment must be designed so that it can be expanded with additional areas and connected to future game environments.
-
-# 4. Blender Environment Production
-
-Blender will be our primary tool for creating and preparing environmental assets.
-
-We need a production plan for creating:
-
-- Terrain Mesh.
-- Sand Dunes.
-- Rocky Terrain.
-- Desert Rocks.
-- Palm Trees.
-- Desert Bushes.
-- Grass and Small Vegetation.
-- Military Buildings.
-- Roads and Tire Tracks.
-- Environmental Props.
-
-For each asset, explain:
-
-1. Should we create it from scratch or use an existing asset?
-2. How should it be modeled in Blender?
-3. What level of detail is required?
-4. Which materials and textures are needed?
-5. How should UV mapping be prepared?
-6. How should the asset be exported to GLB/GLTF?
-7. What are the requirements for integrating it into React Three Fiber?
-8. Are multiple LOD versions required?
-
-Keep the asset production workflow organized and optimized for real-time game rendering.
-
-# 5. React Three Fiber Environment Architecture
-
-Design a modular and scalable architecture for the environmental systems.
-
-The architecture should include:
-
-- Terrain System.
-- Material System.
-- Vegetation System.
-- Asset Placement System.
-- Wind System.
-- Weather System.
-- Lighting System.
-- Atmosphere System.
-- Environment Streaming.
-- LOD System.
-- Instancing System.
-- Graphics Quality Manager.
-
-Each system should be independent and reusable.
-
-Keep 3D assets separate from the runtime logic that controls their placement, animation, visibility, and quality settings.
-
-Avoid creating unnecessary systems if equivalent functionality already exists in the project.
-
-# 6. PC, Browser, and Mobile Support
-
-The same environment must support multiple platforms with different graphics quality levels.
-
-Create four initial graphics profiles:
-
-- PC Ultra.
-- PC High.
-- Mobile Medium.
-- Mobile Low.
-
-Develop a performance strategy covering:
-
-- Mesh complexity.
-- Texture resolution.
-- Shadows.
-- Lighting.
-- Particle effects.
-- Vegetation animation.
-- Memory consumption.
-- Asset loading.
-- Frame rate stability.
-- GPU performance.
-
-Use appropriate optimization techniques, including:
-
-- InstancedMesh.
-- Level of Detail (LOD).
-- Frustum Culling.
-- KTX2 / Basis texture compression.
-- GLB optimization.
-- Progressive asset loading.
-- Efficient shadow management.
-- Memory management.
-
-Do not assume that all devices can run the same visual effects.
-
-The goal is to preserve the overall visual identity of the environment while adapting its technical complexity to the capabilities of each device.
-
-# 7. Production Phases
-
-Organize the development process into clearly defined phases.
-
-**Phase 1: Existing Project Analysis**
-
-Inspect the current project structure, existing assets, rendering systems, and environment-related components.
-
-**Phase 2: Terrain Blueprint**
-
-Create a detailed 500 × 500 meter environment layout showing terrain zones, dunes, roads, vegetation, and military installations.
-
-**Phase 3: Asset Production Plan**
-
-Create a complete list of required 3D assets, textures, materials, and environmental effects.
-
-**Phase 4: Terrain Production in Blender**
-
-Create the initial terrain, dunes, elevations, and rocky formations.
-
-**Phase 5: Materials and Environmental Assets**
-
-Create and prepare terrain materials, rocks, vegetation, buildings, and environmental props.
-
-**Phase 6: React Three Fiber Integration**
-
-Import and organize the environmental assets inside the existing game project.
-
-**Phase 7: Wind and Weather Systems**
-
-Implement vegetation animation, wind effects, dust, fog, and environmental particles.
-
-**Phase 8: Lighting and Atmosphere**
-
-Create the final visual atmosphere with realistic lighting, sky, shadows, and atmospheric effects.
-
-**Phase 9: Performance Optimization**
-
-Implement LOD, instancing, texture compression, progressive loading, and platform-specific graphics profiles.
-
-**Phase 10: Final Testing**
-
-Test the environment on PC, browser, Android, and iOS devices where supported.
-
-Each phase must have clear deliverables and acceptance criteria before moving to the next phase.
-
-# 8. Important Development Rules
-
-Follow these rules throughout the project:
-
-- Do not write implementation code before analyzing the existing project.
-- Do not replace or modify existing systems without inspecting them first.
-- Do not recreate functionality that already exists and can be improved.
-- Preserve existing character models, animation systems, movement systems, and camera systems.
-- Maintain compatibility with the existing game architecture.
-- Do not introduce random assets that conflict with the October War visual identity.
-- Use Blender for creating and preparing 3D assets.
-- Use React Three Fiber and Three.js for integrating and rendering the environment.
-- Consider performance from the beginning, not as a final step.
-- Maintain consistent naming conventions and asset organization.
-- Document important technical decisions.
-- Test each major stage before proceeding.
-- Explain the technical concepts and production decisions so I can learn professional game environment development.
-
-# 9. Immediate First Task – Analyze the Existing Game
-
-IMPORTANT: Do not start building the environment or writing code immediately.
-
-Your first task is to inspect and understand the current October War Game project.
-
-Review the following:
-
-1. Existing project folder and file structure.
-2. Current GLB/GLTF asset loading pipeline.
-3. Existing character models and animation systems.
-4. Current First Person and Third Person camera systems.
-5. Existing scene management architecture.
-6. Current lighting and rendering setup.
-7. Existing terrain or environmental assets, if any.
-8. Current performance and optimization systems.
-9. Existing dependencies and rendering libraries.
-10. Any components that can be reused for the new environment.
-
-After completing the inspection, provide a structured technical report covering:
-
-- Current project architecture.
-- Existing systems that can be reused.
-- Systems that need improvement.
-- Missing environmental functionality.
-- Potential compatibility issues.
-- Recommended integration strategy.
-
-Then prepare the detailed environmental development plan based on the actual project structure.
-
-Do not make assumptions about files or systems that you have not inspected.
-
-# 10. Expected First Deliverables
-
-Before implementation, provide the following:
-
-1. Existing Project Architecture Report.
-2. Environment System Architecture Proposal.
-3. Detailed 500 × 500 Meter Terrain Blueprint.
-4. Environmental Asset Inventory.
-5. Blender Production Workflow.
-6. React Three Fiber Integration Plan.
-7. PC and Mobile Optimization Strategy.
-8. Development Roadmap with milestones.
-
-The final objective is to establish a professional, realistic, modular, and expandable desert military environment system for the October War Game.
-
-We want to build a visually impressive environment inspired by AAA military games while preserving the existing game project, supporting multiple platforms, and maintaining a clean, scalable development architecture.
-
-**Start with project analysis and planning only. Wait for my approval before beginning implementation.**
-
-My recommendation: Paste this into the October War Game project chat and let it inspect the existing files first. The most important instruction is at the end: it must analyze and propose the plan before changing any existing game systems.
+قرير تحليل وخطة البيئة
+النتيجة: يمكن إعادة استخدام أجزاء مهمة من المشروع، لكن لا توجد حاليًا منظومة بيئة متكاملة متعددة المنصات. فيما يلي خطة مقترحة فقط؛ لم أعدّل ملفات ولم أبدأ سبرنت أو تنفيذًا.
+
+بناءً على تأكيدك، اعتبرتُ عبارة عدم اعتماد Sprint 11 القديمة غير محدثة، مع الإبقاء على الاعتماد المسجل. كذلك ملف PROJECT_BRIEF.md غير موجود؛ لم أفترض محتواه.
+
+1. تقرير بنية المشروع الحالية
+المجال	ما تحققت منه	التقييم
+التطبيق والمشاهد	App.tsx يدير المشهدين 01 و02، ثم يعرض شاشة انتقال للمشهد 03.	إعادة استخدام إدارة المشاهد، دون استبدالها.
+العرض	React وTypeScript وVite وThree.js وReact Three Fiber وDrei، وفق package.json.	مناسب للبيئة المقترحة.
+تحميل النماذج	توجد مسارات تحميل مختلفة؛ الشخصيات تستخدم useLoader(GLTFLoader) مع مشاركة الموارد ونسخ الهيكل العظمي. انظر CharacterModel.tsx.	إعادة استخدام الأساليب الموجودة مع توحيد واضح لعمر الموارد؛ لا يجوز تحرير موارد مشتركة عند إزالة نسخة واحدة.
+الشخصيات	نموذجا الجندي والضابط متصلان بالمشاهد. لديهما رسوم حركة، لكن بعض الحركات المطلوبة غير متاحة.	نحافظ على النظام الحالي. حقوق توزيع النموذجين ما زالت BLOCKED.
+الكاميرات	اللعب الحالي بمنظور الشخص الأول؛ توجد كاميرا سينمائية في المشهد 02 وOrbitControls للمعاينة. لم أجد نظام لعب Third Person جاهزًا.	إضافة Third Person لاحقًا مهمة مستقلة، مع اختبار ظهور جسم اللاعب والتصادم.
+التحكم	التحكم الحالي يعتمد على لوحة المفاتيح والماوس وPointer Lock في Scene01Operations.tsx.	يلزم تصميم واختبار تحكم لمسي؛ دعم الهاتف ليس مثبتًا.
+البيئة	توجد مبانٍ وطرق ورمال ونباتات وصخور وتأثيرات في FayidAlternativePreview.tsx.	أساس مفيد، لكنه تصميم خيالي خاص بفايِد وليس نظامًا عامًا مكتملًا.
+التضاريس	نموذج GIS إقليمي منفصل يدعم تحميل أجزاء، لكنه خشن بالنسبة لتفاصيل ملعب 500 متر. لا يظهر ربطه مباشرةً بالمشهدين الحاليين.	الاستفادة من أفكار التحميل وأخذ الارتفاعات، لا اعتباره تضاريس لعب جاهزة.
+الإضاءة والغبار	FayidAtmosphere.tsx يوفر سماء وإضاءة وضبابًا و48 جزيئة غبار متحركة.	نقطة بداية، وليس نظام طقس ورياح عامًا.
+الأداء	توجد نباتات باستخدام InstancedMesh، ومستويات نشاط للشخصيات، وقياسات محدودة. مستوى الشخصية البعيد ما زال يرسم النموذج الكامل.	لا يوجد مدير جودة شامل أو LOD هندسي عام مثبت.
+مخاطر مهمة:
+
+المشاهد الحالية مؤرخة في 1967، بينما البيئة الجديدة مستوحاة من 1973؛ لا ننقل المعدات أو التخطيط بين الفترتين باعتبارها حقائق تاريخية.
+المشهدان يستخدمان مقياس 0.65 في chapter01FayidSpace.ts. البيئة الجديدة المقترحة تعتمد مترًا واحدًا لكل وحدة؛ الربط يحتاج تحويلًا صريحًا، لا تصغيرًا إضافيًا غير مقصود.
+تقرير اختبارات الشخصيات يسجل أخطاء TypeScript سابقة منعت البناء، واختبارات لم تُعد بعد آخر تعديل. لم أشغّل الاختبارات في هذا التحليل؛ الحالة الحالية تحتاج إعادة تحقق.
+سجلات الأداء السابقة عينات محدودة، وليست دليلًا على أداء الهاتف أو الأجهزة الأخرى.
+2. معمارية البيئة المقترحة
+
+Terrain: سطح وتضاريس ومصدر ارتفاعات واحد للمشي ووضع العناصر.
+Materials: خامات مشتركة للرمال والتراب والصخر؛ دون تكرار تحميل الصور لكل عنصر.
+Placement / Vegetation: بيانات مواقع منفصلة عن العرض؛ إعادة استخدام قواعد تجنب الطرق من FayidAlternativeDressingPlan.ts بعد فصل ما هو خاص بفايِد.
+Wind / Weather: قيم رياح مشتركة للنبات والغبار؛ مؤثرات قابلة للتخفيض أو التعطيل.
+Lighting / Atmosphere: تطوير إعدادات الإضاءة الموجودة بدل إنشاء إعدادات متعارضة.
+LOD / Instancing: نسخ مبسطة للأصول البعيدة، وInstancedMesh للعناصر المتكررة غير المتحركة فرديًا.
+Streaming: تحميل أجزاء المنطقة عند الحاجة فقط إذا أثبت القياس فائدته؛ عدم نقل نظام GIS الإقليمي كما هو.
+Graphics Quality Manager: يضبط الكثافة والظلال والدقة والمؤثرات، مع اختيار يدوي وعدم الاعتماد على اسم الجهاز وحده.
+3. مخطط مبدئي للتضاريس — 500 × 500 متر
+مقترح فني خيالي، وليس خريطة تاريخية أو تصميمًا هندسيًا عسكريًا. الأصل (0,0) في المركز، وX شرقًا، وZ موجب جنوبًا؛ الحدود من -250 إلى +250 مترًا في كل اتجاه.
+
+
+العنصر	الموقع أو الحدود المقترحة بالمتر
+المنشأة	تقريبًا X=-100..110، Z=-100..100؛ منطقة شبه مستوية.
+الإدارة	مركز (-55,-45)؛ مساحة تقريبية 30×20.
+المخزن	مركز (-55,35)؛ 30×24.
+الورشة	مركز (60,-45)؛ 32×24.
+برج مراقبة	مركز (85,35)؛ مساحة 8×8.
+الساحة	قرب المركز، مع ترك حرم الطريق خاليًا.
+الطريق الرئيسي	خط مركز من (0,250) إلى (0,130) ثم (0,55) و(0,-75) وصولًا إلى (0,-250)؛ عرض مبدئي 8 م.
+الطريق الغربي	من (0,130) إلى (-110,130) ثم (-250,180)؛ عرض 6 م.
+الطريق الشرقي	من (0,55) إلى (115,55) ثم (250,110)؛ عرض 6 م.
+الكثبان	غرب وجنوب غرب؛ ارتفاع مقترح حتى 8–12 م فوق الساحة، مع ممرات رؤية ومشي.
+الصخور	شمال شرق؛ ارتفاع مقترح حتى 12–18 م، مع منع توزيع الصخور على الطرق والأبواب.
+النخيل والشجيرات	مجموعات قليلة قرب المنشأة والحواف؛ مواقعها تفسير فني حتى تتوفر مراجع مؤرخة.
+تُراجع المنحدرات، وتقاطعات الطرق، ومداخل المباني، والتصادم بصريًا داخل Blender ثم داخل اللعبة. حدود المنطقة مصممة للاتصال بمناطق مستقبلية، لا لإخفاء حافة مفاجئة.
+
+4. جرد الأصول
+موجودة ويمكن تقييم إعادة استخدامها
+الأصل	القرار المبدئي
+Sand 01 وDirt Aerial 03	خامات CC0 مسجلة؛ مناسبة كنقطة بداية، وليست دليلًا تاريخيًا.
+النخلة والصخرة والشجرة	مسجلة CC0. الصخرة نحو 14,844 مثلثًا والنسخة المخفضة من الشجرة 128,665 مثلثًا؛ تحتاجان تقييمًا ونسخًا أخف قبل التوسع. الشجرة الساحلية ليست دليلًا على نباتات الصحراء.
+العشب والمبنى العام	أصول CC0 مسجلة؛ العشب نموذج حديقة مؤقت، والمبنى ليس موثقًا تاريخيًا.
+HDRI	سماء CC0 مسجلة؛ خيار فني، لا إثبات للطقس أو توقيت المشهد.
+الطرق، المباني البسيطة، الغبار	كود موجود في منطقة فايِد؛ يعاد استخدام المناسب بعد إزالة الافتراضات الخاصة بالموقع.
+تفاصيل المصدر والترخيص موجودة في سجل أصول فايِد. لا ندمج أصلًا جديدًا قبل التحقق من الترخيص والاستخدام التجاري والتعديل وإعادة التوزيع.
+
+أصول مطلوب إنتاجها أو اختيارها
+تضاريس المنطقة، كثبان وصخور متنوعة، شجيرات صحراوية مناسبة، نخيل محسن، عشب جاف، مبانٍ ووحدات أسوار وبوابات وبرج، طرق وآثار إطارات، صناديق وحواجز، خامات PBR، وغبار وسماء وإضاءة. كل عنصر تاريخي يحتاج مصدرًا وتصنيفًا: VERIFIED / INTERPRETED / UNVERIFIED.
+
+5. سير العمل في Blender
+قاعدة مشتركة لكل الأصول: الاحتفاظ بالأصل ونسخة عمل منفصلة؛ ضبط الحجم والأصل والاتجاه؛ إعداد UV وخامات متوافقة؛ تصدير GLB/GLTF؛ إعادة استيراده إلى مشهد Blender نظيف؛ ثم اختبار الحجم والخامات والإضاءة في React Three Fiber. لا يكفي نجاح التصدير وحده.
+
+الأصل	الإنتاج في Blender والخامات وUV	LOD والتكامل
+Terrain والكثبان	إنشاء سطح بمقاس 500×500 م وتشكيل الارتفاعات، مع توزيع هندسة كافٍ للسيلويت؛ UV مستمر وخامات رمل/تراب.	تقسيم اختياري إلى أجزاء متطابقة الحواف؛ اختبار ارتفاع اللاعب والتصادم. نسخ أبسط للمسافة إن احتاج القياس.
+التلال والصخور	البدء بالصخرة المسجلة أو إعداد صخور جديدة؛ خامات صخرية PBR وUV دون تمدد واضح.	LOD0/1/2 للصخور المتكررة؛ نسخ مجمعة لكل منطقة.
+النخيل والشجيرات والعشب	تقييم الأصول الحالية أو إنشاء بدائل مرخصة؛ UV للأوراق وخامة شفافية مناسبة، مع تثبيت قاعدة النبات.	LOD متعدد، وتقليل كثافة وعرض الظلال؛ اختبار حركة الرياح دون فصل الجذع عن الأرض.
+المباني والمنشآت	استخدام وحدات منفصلة للجدران والأسقف والأبواب، استنادًا إلى مراجع مؤرخة أو بتصنيف خيالي؛ UV وخامات جص ومعدن مناسبة.	تفاصيل قريبة ونسخ أبسط للبعيد؛ ربط الأبواب والتصادم بنظام المشهد الحالي.
+الطرق وآثار الإطارات	تشكيل المسارات على الأرض أو استخدام خامات/طبقات مناسبة؛ ضبط UV وتجنب التداخل البصري مع التضاريس.	عرض مبسط للبعيد؛ اختبار عدم وجود اهتزاز أسطح ووضوح الأثر من منظور اللعب.
+الحواجز والدعائم	إعادة استخدام الملائم أو نمذجة نسخ بسيطة؛ خامات مشتركة وUV منظم.	تجميع العناصر المتكررة؛ LOD عند تأثيرها المقاس على الأداء.
+6. خطة دمج React Three Fiber
+إنشاء معاينة منفصلة بعد الموافقة، دون استبدال مشهدي اللعب.
+ربط التضاريس والطرق والمباني بمقياس واضح: 1 unit = 1 m.
+تحميل GLB باستخدام النمط الموجود، مع إظهار أخطاء التحميل وتنظيف الموارد المملوكة فقط.
+إعادة استخدام مواضع العناصر وInstancedMesh للنباتات المتكررة؛ تقسيم التجميعات مكانيًا كي يعمل الاستبعاد خارج مجال الرؤية.
+اختبار المشي والتصادم والكاميرات قبل ربط البيئة بأي مشهد قصصي.
+استخدام KTX2/Basis فقط بعد إعداد المحوّل ومساره ودعم الجهاز والتحقق من نسخة الإنتاج؛ وجود استخدام KTX2 محدود للعشب لا يعني أن كل الأصول مهيأة له.
+اختبار التحميل التدريجي، إلغاء الطلبات، وإزالة الموارد وإعادة فتح المشهد دون تسرب ظاهر.
+7. استراتيجية PC والهاتف
+الأرقام التالية أهداف أولية للتجربة وليست أداءً مقاسًا أو ضمانًا:
+
+الإعداد	معدل مستهدف	DPR أقصى مبدئي	الظلال	النباتات والمؤثرات
+PC Ultra	60 FPS	2	خريطة 2048–4096 عند القدرة	كثافة كاملة ومؤثرات كاملة ضمن الميزانية.
+PC High	60 FPS	1.5	2048	كثافة متوسطة–مرتفعة.
+Mobile Medium	30 FPS	1.25	1024 أو أقل	نباتات وغبار مخفضان، حركة رياح مبسطة.
+Mobile Low	30 FPS	1	معطلة أو محدودة جدًا	كثافة منخفضة وغبار اختياري.
+أحجام الخامات المقترحة: حتى 2K للعناصر المهمة على PC، و512–1K للهاتف عند ملاءمة الصورة؛ القياس يشمل الذاكرة بعد فك الضغط وليس حجم التنزيل فقط.
+نضع ميزانيات المثلثات وdraw calls والذاكرة بعد قياس خط أساس فعلي؛ لا يمكن استنتاجها من أسماء الأجهزة.
+نختبر مدة دقيقتين على مسار ثابت، مع وقت الإطار المتوسط و95th percentile، وdraw calls، والمثلثات، ووقت التحميل، والذاكرة المتاحة، وحرارة/اختناق الجهاز عند الإمكان.
+اختبارات فعلية على متصفحات PC وAndroid وiOS وأجهزة ممثلة مطلوبة؛ دعم WebGL2 والتحكم اللمسي وتوافر الذاكرة شروط يجب التحقق منها لكل جهاز. توزيع Steam تطبيق مستقل لاحقًا وليس وظيفة موجودة حاليًا.
+8. خريطة التطوير ومعايير القبول
+هذه مراحل مقترحة وليست سبرنتات بدأت الآن. الانتقال بينها يحتاج مراجعة وموافقة، وفق نظام المشروع.
+
+المرحلة	التسليم ومعيار القبول
+1. التحليل	هذا التقرير؛ اعتماد نطاق البيئة ومكانها التاريخي قبل التنفيذ.
+2. مخطط التضاريس	مخطط 500×500 مع الطرق والمداخل والارتفاعات؛ مراجعة القياسات وإمكانية الوصول.
+3. جرد الأصول	قائمة أصول وترخيص ومصدر وتصنيف تاريخي؛ لا أصول مجهولة الحقوق.
+4. تضاريس Blender	نسخة عمل وتصدير مع إعادة استيراد؛ اختبار الأبعاد واتصال الحواف والمشي.
+5. الخامات والأصول	أصول منظمة وUV ونسخ LOD المطلوبة؛ مراجعة بصرية من قرب وبعد.
+6. الدمج	معاينة منفصلة تعمل وتعرض أخطاء التحميل؛ عدم تراجع المشاهد والشخصيات الحالية.
+7. الرياح والطقس	رياح وغبار قابلان للتخفيض؛ اختبار الحركة والتنظيف والأداء.
+8. الإضاءة والجو	مراجعة السماء والظلال والضباب في زوايا ثابتة وعلى إعدادين على الأقل.
+9. التحسين	مقارنة قبل/بعد على الأجهزة المرجعية؛ توثيق الأرقام والذاكرة دون ادعاء أداء غير مقاس.
+10. الاختبار النهائي	بناء واختبارات المشروع، فحص المشاهد والتحكم والتصادم، واختبارات أجهزة ومراجعة بصرية وتاريخية وترخيص.
+بانتظار موافقتك على المخطط والخطة قبل البدء بأي تنفيذ.
