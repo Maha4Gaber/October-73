@@ -1,110 +1,353 @@
-قرير تحليل وخطة البيئة
-النتيجة: يمكن إعادة استخدام أجزاء مهمة من المشروع، لكن لا توجد حاليًا منظومة بيئة متكاملة متعددة المنصات. فيما يلي خطة مقترحة فقط؛ لم أعدّل ملفات ولم أبدأ سبرنت أو تنفيذًا.
+October War Game – Official Fayid Environment Transformation Plan
 
-بناءً على تأكيدك، اعتبرتُ عبارة عدم اعتماد Sprint 11 القديمة غير محدثة، مع الإبقاء على الاعتماد المسجل. كذلك ملف PROJECT_BRIEF.md غير موجود؛ لم أفترض محتواه.
+Project Decision: Officially Approved
 
-1. تقرير بنية المشروع الحالية
-المجال	ما تحققت منه	التقييم
-التطبيق والمشاهد	App.tsx يدير المشهدين 01 و02، ثم يعرض شاشة انتقال للمشهد 03.	إعادة استخدام إدارة المشاهد، دون استبدالها.
-العرض	React وTypeScript وVite وThree.js وReact Three Fiber وDrei، وفق package.json.	مناسب للبيئة المقترحة.
-تحميل النماذج	توجد مسارات تحميل مختلفة؛ الشخصيات تستخدم useLoader(GLTFLoader) مع مشاركة الموارد ونسخ الهيكل العظمي. انظر CharacterModel.tsx.	إعادة استخدام الأساليب الموجودة مع توحيد واضح لعمر الموارد؛ لا يجوز تحرير موارد مشتركة عند إزالة نسخة واحدة.
-الشخصيات	نموذجا الجندي والضابط متصلان بالمشاهد. لديهما رسوم حركة، لكن بعض الحركات المطلوبة غير متاحة.	نحافظ على النظام الحالي. حقوق توزيع النموذجين ما زالت BLOCKED.
-الكاميرات	اللعب الحالي بمنظور الشخص الأول؛ توجد كاميرا سينمائية في المشهد 02 وOrbitControls للمعاينة. لم أجد نظام لعب Third Person جاهزًا.	إضافة Third Person لاحقًا مهمة مستقلة، مع اختبار ظهور جسم اللاعب والتصادم.
-التحكم	التحكم الحالي يعتمد على لوحة المفاتيح والماوس وPointer Lock في Scene01Operations.tsx.	يلزم تصميم واختبار تحكم لمسي؛ دعم الهاتف ليس مثبتًا.
-البيئة	توجد مبانٍ وطرق ورمال ونباتات وصخور وتأثيرات في FayidAlternativePreview.tsx.	أساس مفيد، لكنه تصميم خيالي خاص بفايِد وليس نظامًا عامًا مكتملًا.
-التضاريس	نموذج GIS إقليمي منفصل يدعم تحميل أجزاء، لكنه خشن بالنسبة لتفاصيل ملعب 500 متر. لا يظهر ربطه مباشرةً بالمشهدين الحاليين.	الاستفادة من أفكار التحميل وأخذ الارتفاعات، لا اعتباره تضاريس لعب جاهزة.
-الإضاءة والغبار	FayidAtmosphere.tsx يوفر سماء وإضاءة وضبابًا و48 جزيئة غبار متحركة.	نقطة بداية، وليس نظام طقس ورياح عامًا.
-الأداء	توجد نباتات باستخدام InstancedMesh، ومستويات نشاط للشخصيات، وقياسات محدودة. مستوى الشخصية البعيد ما زال يرسم النموذج الكامل.	لا يوجد مدير جودة شامل أو LOD هندسي عام مثبت.
-مخاطر مهمة:
+We have officially decided to use the existing Fayid Airport environment already implemented in the game project as the foundation for our new environment system.
 
-المشاهد الحالية مؤرخة في 1967، بينما البيئة الجديدة مستوحاة من 1973؛ لا ننقل المعدات أو التخطيط بين الفترتين باعتبارها حقائق تاريخية.
-المشهدان يستخدمان مقياس 0.65 في chapter01FayidSpace.ts. البيئة الجديدة المقترحة تعتمد مترًا واحدًا لكل وحدة؛ الربط يحتاج تحويلًا صريحًا، لا تصغيرًا إضافيًا غير مقصود.
-تقرير اختبارات الشخصيات يسجل أخطاء TypeScript سابقة منعت البناء، واختبارات لم تُعد بعد آخر تعديل. لم أشغّل الاختبارات في هذا التحليل؛ الحالة الحالية تحتاج إعادة تحقق.
-سجلات الأداء السابقة عينات محدودة، وليست دليلًا على أداء الهاتف أو الأجهزة الأخرى.
-2. معمارية البيئة المقترحة
+We are NOT creating a completely new airport environment from scratch.
 
-Terrain: سطح وتضاريس ومصدر ارتفاعات واحد للمشي ووضع العناصر.
-Materials: خامات مشتركة للرمال والتراب والصخر؛ دون تكرار تحميل الصور لكل عنصر.
-Placement / Vegetation: بيانات مواقع منفصلة عن العرض؛ إعادة استخدام قواعد تجنب الطرق من FayidAlternativeDressingPlan.ts بعد فصل ما هو خاص بفايِد.
-Wind / Weather: قيم رياح مشتركة للنبات والغبار؛ مؤثرات قابلة للتخفيض أو التعطيل.
-Lighting / Atmosphere: تطوير إعدادات الإضاءة الموجودة بدل إنشاء إعدادات متعارضة.
-LOD / Instancing: نسخ مبسطة للأصول البعيدة، وInstancedMesh للعناصر المتكررة غير المتحركة فرديًا.
-Streaming: تحميل أجزاء المنطقة عند الحاجة فقط إذا أثبت القياس فائدته؛ عدم نقل نظام GIS الإقليمي كما هو.
-Graphics Quality Manager: يضبط الكثافة والظلال والدقة والمؤثرات، مع اختيار يدوي وعدم الاعتماد على اسم الجهاز وحده.
-3. مخطط مبدئي للتضاريس — 500 × 500 متر
-مقترح فني خيالي، وليس خريطة تاريخية أو تصميمًا هندسيًا عسكريًا. الأصل (0,0) في المركز، وX شرقًا، وZ موجب جنوبًا؛ الحدود من -250 إلى +250 مترًا في كل اتجاه.
+We want to preserve, improve, reorganize, and optimize the existing Fayid environment while transforming it into a more compact, realistic, scalable, and technically advanced environment.
 
+The target environment dimensions are:
 
-العنصر	الموقع أو الحدود المقترحة بالمتر
-المنشأة	تقريبًا X=-100..110، Z=-100..100؛ منطقة شبه مستوية.
-الإدارة	مركز (-55,-45)؛ مساحة تقريبية 30×20.
-المخزن	مركز (-55,35)؛ 30×24.
-الورشة	مركز (60,-45)؛ 32×24.
-برج مراقبة	مركز (85,35)؛ مساحة 8×8.
-الساحة	قرب المركز، مع ترك حرم الطريق خاليًا.
-الطريق الرئيسي	خط مركز من (0,250) إلى (0,130) ثم (0,55) و(0,-75) وصولًا إلى (0,-250)؛ عرض مبدئي 8 م.
-الطريق الغربي	من (0,130) إلى (-110,130) ثم (-250,180)؛ عرض 6 م.
-الطريق الشرقي	من (0,55) إلى (115,55) ثم (250,110)؛ عرض 6 م.
-الكثبان	غرب وجنوب غرب؛ ارتفاع مقترح حتى 8–12 م فوق الساحة، مع ممرات رؤية ومشي.
-الصخور	شمال شرق؛ ارتفاع مقترح حتى 12–18 م، مع منع توزيع الصخور على الطرق والأبواب.
-النخيل والشجيرات	مجموعات قليلة قرب المنشأة والحواف؛ مواقعها تفسير فني حتى تتوفر مراجع مؤرخة.
-تُراجع المنحدرات، وتقاطعات الطرق، ومداخل المباني، والتصادم بصريًا داخل Blender ثم داخل اللعبة. حدود المنطقة مصممة للاتصال بمناطق مستقبلية، لا لإخفاء حافة مفاجئة.
+- Width: 500 meters
+- Length: 500 meters
+- Total Area: 250,000 square meters
+- Coordinate System: X and Z axes
+- World Scale: 1 Three.js unit = 1 meter
 
-4. جرد الأصول
-موجودة ويمكن تقييم إعادة استخدامها
-الأصل	القرار المبدئي
-Sand 01 وDirt Aerial 03	خامات CC0 مسجلة؛ مناسبة كنقطة بداية، وليست دليلًا تاريخيًا.
-النخلة والصخرة والشجرة	مسجلة CC0. الصخرة نحو 14,844 مثلثًا والنسخة المخفضة من الشجرة 128,665 مثلثًا؛ تحتاجان تقييمًا ونسخًا أخف قبل التوسع. الشجرة الساحلية ليست دليلًا على نباتات الصحراء.
-العشب والمبنى العام	أصول CC0 مسجلة؛ العشب نموذج حديقة مؤقت، والمبنى ليس موثقًا تاريخيًا.
-HDRI	سماء CC0 مسجلة؛ خيار فني، لا إثبات للطقس أو توقيت المشهد.
-الطرق، المباني البسيطة، الغبار	كود موجود في منطقة فايِد؛ يعاد استخدام المناسب بعد إزالة الافتراضات الخاصة بالموقع.
-تفاصيل المصدر والترخيص موجودة في سجل أصول فايِد. لا ندمج أصلًا جديدًا قبل التحقق من الترخيص والاستخدام التجاري والتعديل وإعادة التوزيع.
+The new environment should remain independent and modular so it can potentially connect to a larger game world in the future.
 
-أصول مطلوب إنتاجها أو اختيارها
-تضاريس المنطقة، كثبان وصخور متنوعة، شجيرات صحراوية مناسبة، نخيل محسن، عشب جاف، مبانٍ ووحدات أسوار وبوابات وبرج، طرق وآثار إطارات، صناديق وحواجز، خامات PBR، وغبار وسماء وإضاءة. كل عنصر تاريخي يحتاج مصدرًا وتصنيفًا: VERIFIED / INTERPRETED / UNVERIFIED.
+---
 
-5. سير العمل في Blender
-قاعدة مشتركة لكل الأصول: الاحتفاظ بالأصل ونسخة عمل منفصلة؛ ضبط الحجم والأصل والاتجاه؛ إعداد UV وخامات متوافقة؛ تصدير GLB/GLTF؛ إعادة استيراده إلى مشهد Blender نظيف؛ ثم اختبار الحجم والخامات والإضاءة في React Three Fiber. لا يكفي نجاح التصدير وحده.
+1. Your First Task: Inspect the Existing Fayid Environment
 
-الأصل	الإنتاج في Blender والخامات وUV	LOD والتكامل
-Terrain والكثبان	إنشاء سطح بمقاس 500×500 م وتشكيل الارتفاعات، مع توزيع هندسة كافٍ للسيلويت؛ UV مستمر وخامات رمل/تراب.	تقسيم اختياري إلى أجزاء متطابقة الحواف؛ اختبار ارتفاع اللاعب والتصادم. نسخ أبسط للمسافة إن احتاج القياس.
-التلال والصخور	البدء بالصخرة المسجلة أو إعداد صخور جديدة؛ خامات صخرية PBR وUV دون تمدد واضح.	LOD0/1/2 للصخور المتكررة؛ نسخ مجمعة لكل منطقة.
-النخيل والشجيرات والعشب	تقييم الأصول الحالية أو إنشاء بدائل مرخصة؛ UV للأوراق وخامة شفافية مناسبة، مع تثبيت قاعدة النبات.	LOD متعدد، وتقليل كثافة وعرض الظلال؛ اختبار حركة الرياح دون فصل الجذع عن الأرض.
-المباني والمنشآت	استخدام وحدات منفصلة للجدران والأسقف والأبواب، استنادًا إلى مراجع مؤرخة أو بتصنيف خيالي؛ UV وخامات جص ومعدن مناسبة.	تفاصيل قريبة ونسخ أبسط للبعيد؛ ربط الأبواب والتصادم بنظام المشهد الحالي.
-الطرق وآثار الإطارات	تشكيل المسارات على الأرض أو استخدام خامات/طبقات مناسبة؛ ضبط UV وتجنب التداخل البصري مع التضاريس.	عرض مبسط للبعيد؛ اختبار عدم وجود اهتزاز أسطح ووضوح الأثر من منظور اللعب.
-الحواجز والدعائم	إعادة استخدام الملائم أو نمذجة نسخ بسيطة؛ خامات مشتركة وUV منظم.	تجميع العناصر المتكررة؛ LOD عند تأثيرها المقاس على الأداء.
-6. خطة دمج React Three Fiber
-إنشاء معاينة منفصلة بعد الموافقة، دون استبدال مشهدي اللعب.
-ربط التضاريس والطرق والمباني بمقياس واضح: 1 unit = 1 m.
-تحميل GLB باستخدام النمط الموجود، مع إظهار أخطاء التحميل وتنظيف الموارد المملوكة فقط.
-إعادة استخدام مواضع العناصر وInstancedMesh للنباتات المتكررة؛ تقسيم التجميعات مكانيًا كي يعمل الاستبعاد خارج مجال الرؤية.
-اختبار المشي والتصادم والكاميرات قبل ربط البيئة بأي مشهد قصصي.
-استخدام KTX2/Basis فقط بعد إعداد المحوّل ومساره ودعم الجهاز والتحقق من نسخة الإنتاج؛ وجود استخدام KTX2 محدود للعشب لا يعني أن كل الأصول مهيأة له.
-اختبار التحميل التدريجي، إلغاء الطلبات، وإزالة الموارد وإعادة فتح المشهد دون تسرب ظاهر.
-7. استراتيجية PC والهاتف
-الأرقام التالية أهداف أولية للتجربة وليست أداءً مقاسًا أو ضمانًا:
+Before proposing implementation changes, inspect the actual project files and identify everything currently related to Fayid Airport.
 
-الإعداد	معدل مستهدف	DPR أقصى مبدئي	الظلال	النباتات والمؤثرات
-PC Ultra	60 FPS	2	خريطة 2048–4096 عند القدرة	كثافة كاملة ومؤثرات كاملة ضمن الميزانية.
-PC High	60 FPS	1.5	2048	كثافة متوسطة–مرتفعة.
-Mobile Medium	30 FPS	1.25	1024 أو أقل	نباتات وغبار مخفضان، حركة رياح مبسطة.
-Mobile Low	30 FPS	1	معطلة أو محدودة جدًا	كثافة منخفضة وغبار اختياري.
-أحجام الخامات المقترحة: حتى 2K للعناصر المهمة على PC، و512–1K للهاتف عند ملاءمة الصورة؛ القياس يشمل الذاكرة بعد فك الضغط وليس حجم التنزيل فقط.
-نضع ميزانيات المثلثات وdraw calls والذاكرة بعد قياس خط أساس فعلي؛ لا يمكن استنتاجها من أسماء الأجهزة.
-نختبر مدة دقيقتين على مسار ثابت، مع وقت الإطار المتوسط و95th percentile، وdraw calls، والمثلثات، ووقت التحميل، والذاكرة المتاحة، وحرارة/اختناق الجهاز عند الإمكان.
-اختبارات فعلية على متصفحات PC وAndroid وiOS وأجهزة ممثلة مطلوبة؛ دعم WebGL2 والتحكم اللمسي وتوافر الذاكرة شروط يجب التحقق منها لكل جهاز. توزيع Steam تطبيق مستقل لاحقًا وليس وظيفة موجودة حاليًا.
-8. خريطة التطوير ومعايير القبول
-هذه مراحل مقترحة وليست سبرنتات بدأت الآن. الانتقال بينها يحتاج مراجعة وموافقة، وفق نظام المشروع.
+Pay particular attention to:
 
-المرحلة	التسليم ومعيار القبول
-1. التحليل	هذا التقرير؛ اعتماد نطاق البيئة ومكانها التاريخي قبل التنفيذ.
-2. مخطط التضاريس	مخطط 500×500 مع الطرق والمداخل والارتفاعات؛ مراجعة القياسات وإمكانية الوصول.
-3. جرد الأصول	قائمة أصول وترخيص ومصدر وتصنيف تاريخي؛ لا أصول مجهولة الحقوق.
-4. تضاريس Blender	نسخة عمل وتصدير مع إعادة استيراد؛ اختبار الأبعاد واتصال الحواف والمشي.
-5. الخامات والأصول	أصول منظمة وUV ونسخ LOD المطلوبة؛ مراجعة بصرية من قرب وبعد.
-6. الدمج	معاينة منفصلة تعمل وتعرض أخطاء التحميل؛ عدم تراجع المشاهد والشخصيات الحالية.
-7. الرياح والطقس	رياح وغبار قابلان للتخفيض؛ اختبار الحركة والتنظيف والأداء.
-8. الإضاءة والجو	مراجعة السماء والظلال والضباب في زوايا ثابتة وعلى إعدادين على الأقل.
-9. التحسين	مقارنة قبل/بعد على الأجهزة المرجعية؛ توثيق الأرقام والذاكرة دون ادعاء أداء غير مقاس.
-10. الاختبار النهائي	بناء واختبارات المشروع، فحص المشاهد والتحكم والتصادم، واختبارات أجهزة ومراجعة بصرية وتاريخية وترخيص.
-بانتظار موافقتك على المخطط والخطة قبل البدء بأي تنفيذ.
+- FayidAlternativePreview.tsx
+- FayidAtmosphere.tsx
+- FayidAlternativeDressingPlan.ts
+- chapter01FayidSpace.ts
+- Existing terrain, road, building, vegetation, rock, and military asset files.
+- Existing GLB/GLTF models and their loading methods.
+- Existing lighting, atmosphere, particle, and environment systems.
+- Existing scene management and camera integration.
+- Existing collision and player movement systems, if available.
+
+Do not assume these are the only relevant files. Search the project for additional dependencies and related components.
+
+Produce an Existing Environment Inventory
+
+Create a detailed inventory with these categories:
+
+1. Existing buildings and structures.
+2. Existing roads and paths.
+3. Existing terrain and ground surfaces.
+4. Existing vegetation and trees.
+5. Existing rocks and natural objects.
+6. Existing military objects and props.
+7. Existing lighting and atmospheric effects.
+8. Existing reusable materials and textures.
+9. Existing environment-related systems and dependencies.
+
+For each item, report:
+
+- Name and source file.
+- Current dimensions, if available.
+- Current position and scale, if available.
+- Technical condition.
+- Reusability.
+- Required modifications.
+- Dependencies and potential integration risks.
+
+Do not invent dimensions or technical information. Clearly mark anything that cannot be verified.
+
+---
+
+2. Classify Every Existing Asset
+
+Classify the existing Fayid environment assets into four categories:
+
+A. KEEP
+
+Assets that can be reused without significant modifications.
+
+B. MODIFY
+
+Assets that should be preserved but need changes such as:
+
+- Scaling.
+- Repositioning.
+- Geometry improvements.
+- Material improvements.
+- Texture improvements.
+- Optimization.
+- LOD creation.
+
+C. REPLACE ONLY IF NECESSARY
+
+Assets that have technical or visual problems that cannot reasonably be fixed.
+
+Explain why replacement is necessary before recommending it.
+
+D. ADD NEW
+
+Assets and environmental features that do not currently exist but are required for the new environment.
+
+Important:
+
+Do not recommend deleting or replacing an existing asset simply because a new alternative might look better.
+
+Preservation and reuse are the default priorities.
+
+---
+
+3. Transform the Existing Environment into a 500 × 500 Meter World
+
+Prepare a proposed transformation plan based on the existing Fayid environment.
+
+The plan must explain:
+
+- How to fit the current environment into the new dimensions.
+- Which areas should be reduced.
+- Which roads should be shortened or narrowed.
+- Which buildings should maintain their proportions.
+- Which structures should be repositioned.
+- Which areas need new terrain.
+- How to preserve the visual identity of Fayid Airport.
+- How to avoid breaking existing gameplay and scene functionality.
+
+Do not apply one global scale to the entire environment without evaluating the consequences.
+
+In particular, inspect the existing 0.65 scale in chapter01FayidSpace.ts and explain how the current environment scale relates to the new 1 unit = 1 meter standard.
+
+Recommend an explicit coordinate and scale conversion strategy.
+
+Proposed Spatial Organization
+
+Use the following as an initial planning reference, not as a final approved layout:
+
+- Central area: Existing airport facilities and main structures.
+- Surrounding areas: Desert terrain and natural formations.
+- Road network: Existing roads adapted to the smaller environment.
+- Outer boundaries: Natural terrain designed for future expansion.
+- Additional areas: Rocks, vegetation, and environmental details.
+
+Do not discard existing structures to force this layout. Adapt the proposal to the actual environment found in the project.
+
+---
+
+4. Preserve Existing Functionality
+
+The transformation must not break:
+
+- Existing scenes.
+- Existing player movement.
+- First-person camera.
+- Cinematic camera.
+- Existing character models and animations.
+- Existing GLB/GLTF loading.
+- Existing scene transitions.
+- Existing lighting and effects.
+- Existing interactions.
+
+If a system needs modification, explain the dependency and impact before recommending changes.
+
+Do not implement a new Third Person system as part of this task.
+
+---
+
+5. Environmental System Upgrade Plan
+
+After inspecting the existing environment, propose how to upgrade it into a modular environmental system.
+
+The proposed system should cover:
+
+Terrain
+
+- Desert ground.
+- Sand formations.
+- Dunes.
+- Rocky terrain.
+- Ground material blending.
+- Terrain collision and player movement compatibility.
+
+Materials
+
+- Fine sand.
+- Rough sand.
+- Dry soil.
+- Rocky surfaces.
+- Concrete.
+- Roads and tire tracks.
+
+Vegetation
+
+- Existing palm trees.
+- Existing vegetation.
+- Desert bushes.
+- Dry grass.
+- Wind animation compatibility.
+
+Military Environment
+
+- Existing airport structures.
+- Buildings and storage facilities.
+- Military props.
+- Fences and barriers.
+- Existing infrastructure.
+
+Atmosphere
+
+- Sky.
+- Sunlight.
+- Fog.
+- Dust particles.
+- Wind.
+- Environmental lighting.
+
+Optimization
+
+- InstancedMesh.
+- LOD.
+- Frustum culling.
+- Texture optimization.
+- Asset loading management.
+- Quality settings for PC and mobile.
+
+Reuse existing systems whenever technically appropriate.
+
+---
+
+6. Blender Production Plan
+
+Prepare a Blender workflow specifically for transforming the existing Fayid environment.
+
+Explain:
+
+1. Which existing assets should be imported into Blender.
+2. How to verify their dimensions.
+3. How to establish the 500 × 500 meter workspace.
+4. How to reorganize the existing environment.
+5. How to reduce unnecessary geometry.
+6. How to improve materials and UVs.
+7. How to create additional terrain around existing structures.
+8. How to export the updated assets as GLB/GLTF.
+9. How to validate the exported models inside the game.
+
+Preserve source assets and use separate working copies.
+
+Do not assume that every existing model must be rebuilt in Blender.
+
+---
+
+7. Technical Integration Plan
+
+Propose a safe integration strategy for React Three Fiber and Three.js.
+
+The plan must explain:
+
+- How the transformed environment will be loaded.
+- How existing model-loading methods will be reused.
+- How shared geometry and materials will be managed.
+- How resource cleanup will work.
+- How terrain, buildings, roads, and vegetation will be organized.
+- How collision and player movement will interact with the new environment.
+- How the environment will be tested independently before connecting it to existing gameplay scenes.
+
+Avoid introducing duplicate systems when existing systems can be extended.
+
+---
+
+8. Performance and Platform Compatibility
+
+Prepare an optimization strategy for:
+
+- PC.
+- Android.
+- iOS.
+- Future desktop distribution.
+
+Consider:
+
+- Geometry complexity.
+- Texture memory.
+- Draw calls.
+- Shadows.
+- Instancing.
+- LOD.
+- Loading time.
+- GPU and CPU limitations.
+
+Do not claim performance improvements without measurements.
+
+Identify the actual tests needed to establish performance baselines.
+
+---
+
+9. Required Deliverables
+
+After inspecting the project, produce these documents:
+
+Deliverable 1 – Fayid Existing Environment Inventory
+
+A complete inventory of the current environment and its assets.
+
+Deliverable 2 – Asset Preservation and Modification Matrix
+
+A KEEP / MODIFY / REPLACE / ADD classification for every relevant asset.
+
+Deliverable 3 – 500 × 500 Meter Transformation Blueprint
+
+A proposed spatial transformation based on the actual existing environment.
+
+Deliverable 4 – Blender Transformation Workflow
+
+A practical production plan for modifying and expanding the existing environment.
+
+Deliverable 5 – Environmental System Upgrade Architecture
+
+A modular technical proposal that reuses existing systems.
+
+Deliverable 6 – React Three Fiber Integration Plan
+
+A safe integration strategy that preserves existing gameplay.
+
+Deliverable 7 – Performance and Compatibility Plan
+
+A measurable optimization and testing strategy for PC and mobile.
+
+Deliverable 8 – Implementation Roadmap
+
+A sequence of small, reviewable implementation stages with clear acceptance criteria.
+
+---
+
+10. Strict Development Rules
+
+These rules are mandatory:
+
+1. Do not modify any project files during this analysis.
+2. Do not start implementation or create a sprint.
+3. Do not delete existing assets.
+4. Do not replace existing systems without technical justification.
+5. Do not create duplicate environment systems unnecessarily.
+6. Do not assume that unverified assets or dimensions are correct.
+7. Do not treat fictional environmental arrangements as historically verified.
+8. Preserve existing project conventions and architecture.
+9. Identify technical risks and dependencies before proposing changes.
+10. Clearly distinguish verified findings from assumptions and recommendations.
+
+Final Objective
+
+Our goal is to transform the existing Fayid Airport environment into a high-quality, realistic, modular desert military environment measuring 500 × 500 meters.
+
+We want to preserve the existing project work, improve its visual quality, introduce a scalable environmental system, and prepare it for future expansion.
+
+The existing Fayid environment is the foundation. The new environmental system must be built around it, not by discarding it.
+
+For now, perform inspection and planning only.
+
+At the end, present your findings and wait for my explicit approval before modifying any files or starting implementation.
