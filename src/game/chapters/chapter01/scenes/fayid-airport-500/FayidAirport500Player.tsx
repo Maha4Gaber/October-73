@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Group, MathUtils, Vector3 } from 'three'
 import { CharacterModel } from '../../../../characters/CharacterModel'
 import { FAYID_500_FACILITIES, FAYID_500_BOUNDS } from '../../../../../world/fayid/Fayid500Plan'
+import type { Fayid500InteractionTarget } from './FayidAirport500Interactions'
 
 export type Fayid500CameraMode = 'first-person' | 'third-person'
 
@@ -12,7 +13,8 @@ type PlayerProps = {
   cameraMode: Fayid500CameraMode
   onCameraModeChange: (mode: Fayid500CameraMode) => void
   onInteraction: (nearbyId: string | null) => void
-  onMissionComplete: () => void
+  onNearbyChange: (nearbyId: string | null) => void
+  interactionTargets: readonly Fayid500InteractionTarget[]
   cinematicActive: boolean
   onCinematicChange: (active: boolean) => void
   onPositionChange?: (x: number, z: number) => void
@@ -57,12 +59,14 @@ function MissionAndInteractionHud({
   cinematicActive,
   cameraMode,
   objective,
+  onRestoreCheckpoint,
 }: {
   nearby: string | null
   missionComplete: boolean
   cinematicActive: boolean
   cameraMode: Fayid500CameraMode
   objective?: string
+  onRestoreCheckpoint?: () => void
 }) {
   return (
     <aside
@@ -84,7 +88,7 @@ function MissionAndInteractionHud({
       {cinematicActive
         ? <div>جولة عرض: السيطرة مؤقتًا متوقفة</div>
         : missionComplete
-          ? <div>تم إكمال الهدف: الوصول إلى مبنى الإدارة</div>
+          ? <div>اكتملت المهمة الحالية.</div>
           : <div>{objective ?? 'الهدف: توجّه إلى مبنى الإدارة في (0, 90)'}</div>}
       {nearby && <div>اضغط E للتفاعل: {nearby}</div>}
       <div>WASD للحركة — Shift للجري — Esc لتحرير المؤشر</div>
@@ -94,6 +98,11 @@ function MissionAndInteractionHud({
         <button type="button" aria-label="move backward" onPointerDown={() => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyS' }))} onPointerUp={() => window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyS' }))}>S</button>
         <button type="button" aria-label="move right" onPointerDown={() => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyD' }))} onPointerUp={() => window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyD' }))}>D</button>
       </div>
+      {onRestoreCheckpoint && !missionComplete && (
+        <button type="button" onClick={onRestoreCheckpoint} style={{ marginTop: 8 }}>
+          استعادة نقطة التقدم
+        </button>
+      )}
     </aside>
   )
 }
@@ -106,7 +115,8 @@ export function FayidAirport500Player({
   cameraMode,
   onCameraModeChange,
   onInteraction,
-  onMissionComplete,
+  onNearbyChange,
+  interactionTargets,
   cinematicActive,
   onCinematicChange,
   onPositionChange,
@@ -119,6 +129,7 @@ export function FayidAirport500Player({
   const playerYaw = useRef(0)
   const characterGroup = useRef<Group>(null)
   const keys = useRef(new Set<string>())
+  const previousNearby = useRef<string | null>(null)
   const [movingAction, setMovingAction] = useState<'idle' | 'walk' | 'run'>('idle')
   const [nearby, setNearby] = useState<string | null>(null)
   const forward = useMemo(() => new Vector3(), [])
@@ -218,19 +229,24 @@ export function FayidAirport500Player({
     }
 
     player.current.y = 0
-    const nearest = CONTROLLED_BUILDINGS
-      .map((facility) => ({
-        id: facility.id,
-        distance: Math.hypot(player.current.x - facility.center[0], player.current.z - facility.center[1]),
+    const nearest = interactionTargets
+      .map((target) => ({
+        id: target.id,
+        distance: Math.hypot(
+          player.current.x - target.position[0],
+          player.current.z - target.position[1],
+        ),
+        radius: target.radius,
       }))
+      .filter((target) => target.distance <= target.radius)
       .sort((a, b) => a.distance - b.distance)[0]
-    const nextNearby = nearest && nearest.distance < 18 ? `مبنى ${nearest.id}` : null
+    const nextNearby = nearest?.id ?? null
     setNearby((current) => current === nextNearby ? current : nextNearby)
-
-    if (!cinematicActive &&
-      Math.hypot(player.current.x, player.current.z - 90) < 10) {
-      onMissionComplete()
+    if (previousNearby.current !== nextNearby) {
+      previousNearby.current = nextNearby
+      onNearbyChange(nextNearby)
     }
+
     onPositionChange?.(player.current.x, player.current.z)
 
     ;(window as unknown as { __phase9PlayerDiagnostics: unknown }).__phase9PlayerDiagnostics = {

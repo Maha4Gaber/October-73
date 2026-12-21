@@ -2,7 +2,7 @@ import { useGLTF } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { AnimationMixer, Mesh, Vector3 } from 'three'
+import { AnimationMixer, InstancedMesh, Object3D, Vector3 } from 'three'
 import { FAYID_500_BOUNDS } from '../../../../../world/fayid/Fayid500Plan'
 import { buildFayidDustMotes } from '../../../../../world/fayid/FayidAtmosphere'
 import { FAYID_RENDERER_SETTINGS } from '../../../../../world/fayid/FayidRenderSettings'
@@ -13,13 +13,20 @@ import {
 import type { Fayid500CameraMode } from './FayidAirport500Player'
 import { CharacterModel } from '../../../../characters/CharacterModel'
 import {
-  completeFayid500AdminInteraction,
-  completeFayid500HangarInteraction,
+  advanceFayid500Mission,
   createFayid500MissionState,
-  startFayid500Mission,
-  startFayid500MissionBriefing,
+  FAYID_500_MISSION_REGISTRY,
+  getFayid500MissionObjective,
+  restartFayid500Mission,
+  restoreFayid500MissionCheckpoint,
+  selectFayid500Mission,
+  showFayid500MissionSelection,
+  startSelectedFayid500Mission,
 } from './FayidAirport500Mission'
-import type { Fayid500MissionState } from './FayidAirport500Mission'
+import type { Fayid500MissionId, Fayid500MissionState } from './FayidAirport500Mission'
+import { getFayid500InteractionTargets } from './FayidAirport500Interactions'
+import { FAYID_500_NPC_PLANS } from './FayidAirport500AI'
+import { FayidAirport500Npc } from './FayidAirport500Npc'
 
 export type Fayid500Quality = 'high' | 'medium' | 'low'
 
@@ -30,33 +37,36 @@ const GROUND_VIEW = new Vector3(260, 38, -320)
 const CAMERA_TARGET = new Vector3(0, 0, -80)
 
 function RuntimeDust({ quality }: { quality: Fayid500Quality }) {
-  const motes = useMemo(() => buildFayidDustMotes(FAYID_500_BOUNDS, quality === 'high' ? 48 : quality === 'medium' ? 24 : 12), [quality])
-  const refs = useRef<Map<number, Mesh>>(new Map())
+  const motes = useMemo(
+    () => buildFayidDustMotes(FAYID_500_BOUNDS, quality === 'high' ? 48 : quality === 'medium' ? 24 : 12),
+    [quality],
+  )
+  const mesh = useRef<InstancedMesh>(null)
+  const instance = useMemo(() => new Object3D(), [])
   useFrame((state) => {
+    if (!mesh.current) return
     motes.forEach((mote, index) => {
-      const mesh = refs.current.get(index)
-      if (!mesh) return
-      mesh.position.set(
+      instance.position.set(
         mote.x + Math.sin(state.clock.elapsedTime * 0.08 + mote.phase) * 1.2,
         mote.y,
         mote.z + Math.cos(state.clock.elapsedTime * 0.05 + mote.phase) * 0.8,
       )
+      instance.scale.setScalar(mote.size)
+      instance.updateMatrix()
+      mesh.current?.setMatrixAt(index, instance.matrix)
     })
+    mesh.current.instanceMatrix.needsUpdate = true
   })
   return (
     <group name="FAYID-500-RUNTIME-DUST">
-      {motes.map((mote, index) => (
-        <mesh
-          key={index}
-          ref={(node) => {
-            if (node) refs.current.set(index, node)
-          }}
-          position={[mote.x, mote.y, mote.z]}
-        >
-          <sphereGeometry args={[mote.size, 5, 4]} />
-          <meshBasicMaterial color="#c9b896" transparent opacity={0.28} depthWrite={false} />
-        </mesh>
-      ))}
+      <instancedMesh
+        ref={mesh}
+        args={[undefined, undefined, motes.length]}
+        frustumCulled={false}
+      >
+        <sphereGeometry args={[1, 5, 4]} />
+        <meshBasicMaterial color="#c9b896" transparent opacity={0.28} depthWrite={false} />
+      </instancedMesh>
     </group>
   )
 }
@@ -167,11 +177,15 @@ function MissionUi({
   state,
   onStart,
   onRestart,
+  onSelect,
+  onChooseMission,
   onDialogueNext,
 }: {
   state: Fayid500MissionState
   onStart: () => void
   onRestart: () => void
+  onSelect: () => void
+  onChooseMission: (missionId: Fayid500MissionId) => void
   onDialogueNext: () => void
 }) {
   const phase = state.phase
@@ -180,28 +194,60 @@ function MissionUi({
       <div style={missionOverlayStyle}>
         <div style={missionCardStyle}>
           <p style={{ letterSpacing: 3, margin: 0 }}>FAYID AIRPORT 500</p>
-          <h1 style={{ margin: '12px 0 6px' }}>مهمة الاستطلاع الأولية</h1>
-          <p>لقاء إداري قصير داخل قاعدة فايِد — سينمائي افتتاحي</p>
+          <h1 style={{ margin: '12px 0 6px' }}>مركز العمليات</h1>
+          <p>جارٍ تجهيز إحاطة المهام في قاعدة فايِد.</p>
+        </div>
+      </div>
+    )
+  }
+  if (phase === 'mission-select') {
+    return (
+      <div style={missionOverlayStyle}>
+        <div style={missionCardStyle}>
+          <h1 style={{ marginTop: 0 }}>اختيار المهمة</h1>
+          <p>تُفتح مهمة فحص الإمداد بعد إكمال مهمة الاستطلاع.</p>
+          {Object.values(FAYID_500_MISSION_REGISTRY).map((mission) => {
+            const available = mission.prerequisites.every((id) => state.completedMissionIds.includes(id))
+            return (
+              <section key={mission.id} style={{ borderTop: '1px solid #665b46', paddingTop: 10 }}>
+                <h2 style={{ fontSize: 18, margin: '8px 0' }}>{mission.title}</h2>
+                <p>{mission.shortDescription}</p>
+                <button
+                  type="button"
+                  disabled={!available}
+                  data-mission-id={mission.id}
+                  onClick={() => onChooseMission(mission.id)}
+                  style={available ? missionButtonStyle : missionButtonDisabledStyle}
+                >
+                  {available ? 'عرض الإحاطة' : 'مقفلة — أكمل المهمة السابقة'}
+                </button>
+              </section>
+            )
+          })}
         </div>
       </div>
     )
   }
   if (phase === 'briefing') {
+    const mission = state.missionId ? FAYID_500_MISSION_REGISTRY[state.missionId] : null
+    if (!mission) return null
     return (
       <div style={missionOverlayStyle}>
         <div style={missionCardStyle}>
-          <h1 style={{ marginTop: 0 }}>مهمة: الوصول للمبنى الإداري</h1>
-          <p>يلتقي اللاعب بضابط المهمة قبل الانتقال إلى نقطة مراقبة الهنجار.</p>
-          <p><strong>الهدف الأساسي:</strong> تواصل مع ضابط المطار عند مبنى الإدارة.</p>
-          <p><strong>الهدف الاختياري:</strong> استكشف الطريقين الجانبيين للمبنى دون مغادرة البيئة.</p>
+          <h1 style={{ marginTop: 0 }}>مهمة: {mission.title}</h1>
+          <p>{mission.briefing}</p>
+          <p><strong>المتطلبات:</strong> {mission.prerequisites.length === 0
+            ? 'لا توجد متطلبات سابقة.'
+            : mission.prerequisites.map((id) => FAYID_500_MISSION_REGISTRY[id].title).join('، ')}</p>
           <button type="button" onClick={onStart} style={missionButtonStyle}>بدء المهمة</button>
+          <button type="button" onClick={onSelect} style={missionSecondaryButtonStyle}>العودة لاختيار المهمة</button>
         </div>
       </div>
     )
   }
   if (phase === 'dialogue-hangar') {
     return (
-      <div style={{ ...missionOverlayStyle, alignItems: 'flex-end', paddingBottom: 100 }}>
+      <div style={{ ...missionOverlayStyle, alignItems: 'flex-end', padding: '20px 20px 100px' }}>
         <div style={{ ...missionCardStyle, maxWidth: 520 }}>
           <strong>ضابط نقطة المراقبة</strong>
           <p>تمت مراجعة نقطة الدخول. ارجع إلى شاشة المهمة لتأكيد اكتمال الاستطلاع.</p>
@@ -211,12 +257,14 @@ function MissionUi({
     )
   }
   if (phase === 'complete') {
+    const mission = state.missionId ? FAYID_500_MISSION_REGISTRY[state.missionId] : null
     return (
       <div style={missionOverlayStyle}>
         <div style={missionCardStyle}>
           <h1 style={{ marginTop: 0 }}>اكتملت المهمة</h1>
-          <p>تم الوصول إلى مبنى الإدارة ونقطة المراقبة الهنجار.</p>
+          <p>{mission?.completionText}</p>
           <button type="button" onClick={onRestart} style={missionButtonStyle}>إعادة المهمة</button>
+          <button type="button" onClick={onSelect} style={missionSecondaryButtonStyle}>اختيار مهمة أخرى</button>
         </div>
       </div>
     )
@@ -257,16 +305,35 @@ const missionButtonStyle = {
   font: '14px Tahoma, Arial, sans-serif',
 } as const
 
+const missionSecondaryButtonStyle = {
+  ...missionButtonStyle,
+  marginInlineStart: 8,
+  background: '#171611',
+} as const
+
+const missionButtonDisabledStyle = {
+  ...missionButtonStyle,
+  cursor: 'not-allowed',
+  opacity: 0.55,
+} as const
+
 export function FayidAirport500Scene() {
   const [quality, setQuality] = useState<Fayid500Quality>('high')
-  const [view, setView] = useState<'aerial' | 'ground'>('aerial')
+  const [view, setView] = useState<'player' | 'aerial' | 'ground' | 'gate'>('player')
   const [cameraMode, setCameraMode] = useState<Fayid500CameraMode>('third-person')
-  const [nearby, setNearby] = useState<string | null>(null)
-  const [missionComplete, setMissionComplete] = useState(false)
+  const [nearbyId, setNearbyId] = useState<string | null>(null)
+  const [guardDialogue, setGuardDialogue] = useState(false)
   const [cinematicActive, setCinematicActive] = useState(true)
   const [missionState, setMissionState] = useState(() => createFayid500MissionState())
+  const [worldResetKey, setWorldResetKey] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const interactionTargets = useMemo(
+    () => getFayid500InteractionTargets(missionState),
+    [missionState],
+  )
+  const objective = getFayid500MissionObjective(missionState)
+  const nearbyLabel = interactionTargets.find((target) => target.id === nearbyId)?.label ?? null
   const handleReady = useCallback(() => setLoading(false), [])
   const handleError = useCallback((message: string) => {
     setLoading(false)
@@ -276,35 +343,62 @@ export function FayidAirport500Scene() {
   useEffect(() => {
     if (missionState.phase !== 'intro') return
     const timer = window.setTimeout(() => {
-      setMissionState((current) => ({
-        ...current,
-        phase: startFayid500MissionBriefing(),
-      }))
+      setMissionState((current) => current.missionId
+        ? { ...current, phase: 'briefing', checkpoint: 'briefing' }
+        : showFayid500MissionSelection(current))
       setCinematicActive(true)
     }, 6500)
     return () => window.clearTimeout(timer)
-  }, [missionState.phase])
+  }, [missionState.phase, missionState.missionId])
 
   const beginMission = useCallback(() => {
+    setGuardDialogue(false)
+    setNearbyId(null)
+    setView('player')
     setCinematicActive(false)
-    setMissionState((current) => ({
-      ...current,
-      phase: startFayid500Mission(),
-      checkpoint: 'reach-admin',
-      objectiveIndex: 1,
-    }))
+    setMissionState((current) => startSelectedFayid500Mission(current))
+  }, [])
+
+  const chooseMission = useCallback((missionId: Fayid500MissionId) => {
+    setGuardDialogue(false)
+    setNearbyId(null)
+    setWorldResetKey((current) => current + 1)
+    setMissionState((current) => selectFayid500Mission(current, missionId))
+  }, [])
+
+  const showMissionSelection = useCallback(() => {
+    setGuardDialogue(false)
+    setNearbyId(null)
+    setWorldResetKey((current) => current + 1)
+    setMissionState((current) => showFayid500MissionSelection(current))
   }, [])
 
   const restartMission = useCallback(() => {
-    setMissionComplete(false)
+    setGuardDialogue(false)
+    setNearbyId(null)
+    setWorldResetKey((current) => current + 1)
     setCinematicActive(true)
-    setMissionState({ ...createFayid500MissionState() })
+    setMissionState((current) => restartFayid500Mission(current))
   }, [])
+
+  useEffect(() => {
+    ;(window as unknown as { __phase11Diagnostics: unknown }).__phase11Diagnostics = {
+      quality,
+      phase: missionState.phase,
+      missionId: missionState.missionId,
+      completedMissionIds: missionState.completedMissionIds,
+      objective: objective?.id ?? null,
+      npcIds: FAYID_500_NPC_PLANS.map(({ id }) => id),
+      interactionIds: interactionTargets.map(({ id }) => id),
+      playerScale: 1,
+    }
+  }, [interactionTargets, missionState, objective, quality])
 
   return (
     <main
       dir="rtl"
       lang="ar"
+      data-quality={quality}
       style={{ height: '100dvh', width: '100vw', position: 'relative', background: '#b8ad91' }}
     >
       <aside
@@ -328,6 +422,8 @@ export function FayidAirport500Scene() {
               key={item}
               type="button"
               onClick={() => setQuality(item)}
+              aria-pressed={quality === item}
+              data-quality-option={item}
               style={{ marginInlineEnd: 4 }}
             >
               {item}
@@ -336,8 +432,46 @@ export function FayidAirport500Scene() {
         </div>
         <div style={{ marginTop: 8 }}>
           العرض:{' '}
-          <button type="button" onClick={() => setView('aerial')}>جوي</button>{' '}
-          <button type="button" onClick={() => setView('ground')}>أرضي</button>
+          <button
+            type="button"
+            aria-pressed={view === 'aerial'}
+            onClick={() => {
+              setView('aerial')
+              setCinematicActive(true)
+            }}
+          >
+            جوي
+          </button>{' '}
+          <button
+            type="button"
+            aria-pressed={view === 'ground'}
+            onClick={() => {
+              setView('ground')
+              setCinematicActive(true)
+            }}
+          >
+            أرضي
+          </button>{' '}
+          <button
+            type="button"
+            aria-pressed={view === 'gate'}
+            onClick={() => {
+              setView('gate')
+              setCinematicActive(true)
+            }}
+          >
+            بوابة
+          </button>{' '}
+          <button
+            type="button"
+            aria-pressed={view === 'player'}
+            onClick={() => {
+              setView('player')
+              setCinematicActive(false)
+            }}
+          >
+            لعب
+          </button>
         </div>
         {loading && <div role="status">جارٍ تحميل البيئة…</div>}
         {error && <div role="alert">تعذر تحميل GLB: {error}</div>}
@@ -346,29 +480,39 @@ export function FayidAirport500Scene() {
         state={missionState}
         onStart={beginMission}
         onRestart={restartMission}
-        onDialogueNext={() => {
-          setMissionState((current) => completeFayid500HangarInteraction(current))
-          setMissionComplete(true)
-        }}
+        onSelect={showMissionSelection}
+        onChooseMission={chooseMission}
+        onDialogueNext={() => setMissionState((current) => advanceFayid500Mission(
+          current,
+          { kind: 'confirmation', interactionId: 'HANGAR-DIALOGUE' },
+        ))}
       />
+      {guardDialogue && (
+        <div style={{ ...missionOverlayStyle, alignItems: 'flex-end', padding: '20px 20px 96px' }}>
+          <div style={{ ...missionCardStyle, maxWidth: 520 }}>
+            <strong>حارس البوابة</strong>
+            <p>الطريق الداخلي مفتوح. اتبع المسارات المحددة ولا تقترب من مناطق الخدمة.</p>
+            <button type="button" onClick={() => setGuardDialogue(false)} style={missionButtonStyle}>
+              متابعة
+            </button>
+          </div>
+        </div>
+      )}
       <FayidAirport500Hud
-        nearby={nearby}
-        missionComplete={missionComplete}
+        nearby={nearbyLabel}
+        missionComplete={missionState.completed}
         cinematicActive={cinematicActive}
         cameraMode={cameraMode}
-        objective={
-          missionState.phase === 'reach-admin'
-            ? 'الهدف 1: توجّه إلى مبنى الإدارة'
-            : missionState.phase === 'interact-admin'
-              ? 'الهدف 1: اضغط E للتحدث مع ضابط الإدارة'
-              : missionState.phase === 'reach-hangar'
-                ? 'الهدف 2: توجّه إلى نقطة المراقبة عند الهنجار'
-                : missionState.phase === 'interact-hangar'
-                  ? 'الهدف 2: اضغط E للتحدث عند الهنجار'
-                  : missionState.phase === 'dialogue-hangar'
-                    ? 'الهدف 2: أكمل الحوار'
-                    : undefined
-        }
+        onRestoreCheckpoint={missionState.objectiveIndex > 0 && !missionState.completed
+          ? () => {
+            setGuardDialogue(false)
+            setNearbyId(null)
+            setMissionState((current) => restoreFayid500MissionCheckpoint(current))
+          }
+          : undefined}
+        objective={objective?.kind === 'interaction'
+          ? `اضغط E للتفاعل: ${objective.label}`
+          : objective?.label ?? undefined}
       />
       <Fayid500ErrorBoundary onError={handleError}>
         <Canvas
@@ -386,47 +530,61 @@ export function FayidAirport500Scene() {
             castShadow={quality !== 'low'}
           />
           <Suspense fallback={null}>
-            <LoadedEnvironment quality={quality} view={view} playable onReady={handleReady} />
+            <LoadedEnvironment
+              quality={quality}
+              view={view === 'ground' ? 'ground' : 'aerial'}
+              playable
+              onReady={handleReady}
+            />
             <FayidAirport500Player
+              key={`player-${worldResetKey}`}
               quality={quality}
               cameraMode={cameraMode}
               onCameraModeChange={setCameraMode}
+              interactionTargets={interactionTargets}
+              onNearbyChange={setNearbyId}
               onInteraction={(id) => {
-                setNearby(id)
-                setMissionState((current) => {
-                  if (current.phase === 'interact-admin' && id === 'مبنى ADMIN-01') {
-                    return completeFayid500AdminInteraction(current)
-                  }
-                  if (current.phase === 'interact-hangar' && id === 'مبنى HANGAR-01') {
-                    return { ...current, phase: 'dialogue-hangar' }
-                  }
-                  return current
-                })
+                if (id === 'GUARD-01') {
+                  setGuardDialogue((current) => !current)
+                  return
+                }
+                if (id) {
+                  setMissionState((current) => advanceFayid500Mission(
+                    current,
+                    { kind: 'interaction', interactionId: id },
+                  ))
+                }
               }}
-              onMissionComplete={() => {
-                setMissionState((current) => current.phase === 'reach-admin'
-                  ? { ...current, phase: 'interact-admin', checkpoint: 'interact-admin', objectiveIndex: 1 }
-                  : current)
-                setMissionComplete(false)
-              }}
-              onPositionChange={(x, z) => {
-                setMissionState((current) => {
-                  if (current.phase === 'reach-hangar' &&
-                    Math.hypot(x - 55, z - (-125)) < 18) {
-                    return { ...current, phase: 'interact-hangar', checkpoint: 'interact-hangar', objectiveIndex: 3 }
-                  }
-                  return current
-                })
-              }}
+              onPositionChange={(x, z) => setMissionState((current) => advanceFayid500Mission(
+                current,
+                { kind: 'location', position: [x, z] },
+              ))}
               cinematicActive={cinematicActive}
-              onCinematicChange={setCinematicActive}
-              cinematicCamera={missionState.phase === 'intro'
+              onCinematicChange={(active) => {
+                if (view === 'player') setCinematicActive(active)
+              }}
+              cinematicCamera={view === 'aerial'
                 ? { position: [420, 420, 520], target: [0, 0, -80] }
-                : missionState.phase === 'dialogue-hangar'
-                  ? { position: [70, 8, -105], target: [55, 4, -125] }
-                  : null}
+                : view === 'ground'
+                  ? { position: [-50, 18, -38], target: [20, 1, -115] }
+                  : view === 'gate'
+                    ? { position: [-145, 34, 128], target: [-78, 1, 202] }
+                    : missionState.phase === 'intro' ||
+                      missionState.phase === 'mission-select' ||
+                      missionState.phase === 'briefing'
+                      ? { position: [420, 420, 520], target: [0, 0, -80] }
+                      : missionState.phase === 'dialogue-hangar'
+                        ? { position: [70, 8, -105], target: [55, 4, -125] }
+                        : null}
             />
-            <MissionOfficer />
+            {missionState.missionId === 'initial-recon' && <MissionOfficer />}
+            {FAYID_500_NPC_PLANS.map((plan) => (
+              <FayidAirport500Npc
+                key={`${plan.id}-${worldResetKey}`}
+                plan={plan}
+                conversation={plan.id === 'FAYID-500-GATE-GUARD' && guardDialogue}
+              />
+            ))}
           </Suspense>
         </Canvas>
       </Fayid500ErrorBoundary>

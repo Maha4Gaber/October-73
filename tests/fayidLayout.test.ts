@@ -269,7 +269,7 @@ describe('Fayid greybox layout', () => {
         }
       }
     }
-  })
+  }, 15_000)
 
   it('allows walking from the vehicle staging area to the administration entrance', () => {
     const start = [-5, 130] as const

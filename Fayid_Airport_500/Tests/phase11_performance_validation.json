@@ -1,0 +1,18 @@
+{
+  "phase": 11,
+  "status": "visual_modes_verified_measurements_incomplete",
+  "quality_modes_rendered": [
+    "high",
+    "medium",
+    "low"
+  ],
+  "quality_screenshots": {
+    "high": "Preview/phase11_quality_high.png",
+    "medium": "Preview/phase11_quality_medium.png",
+    "low": "Preview/phase11_quality_low.png"
+  },
+  "comparable_post_instancing_frame_time_measurement": false,
+  "device_fps_claimed": false,
+  "performance_observation": "The browser harness was visibly slow and is not representative of a production device; no post-instancing FPS improvement is claimed.",
+  "automated_tests_rerun": false
+}
