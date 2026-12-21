@@ -1,0 +1,6 @@
+{
+  "status": "BLOCKED",
+  "observed_glb_materials": 128,
+  "verification": "Material count does not establish color or material equivalence.",
+  "pending": ["Source-to-export material comparison", "Blender and R3F visual inspection"]
+}

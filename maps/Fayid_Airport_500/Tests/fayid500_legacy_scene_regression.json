@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED",
+  "source_scale_observed": 0.65,
+  "source": "src/game/chapters/chapter01/chapter01FayidSpace.ts",
+  "runtime_regression": "NOT_RUN",
+  "verification": "Source inspection alone does not establish runtime regression."
+}

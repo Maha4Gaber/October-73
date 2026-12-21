@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED",
+  "observed_glb_nodes": 1471,
+  "observed_glb_meshes": 1253,
+  "verification": "Named nodes and mesh count are not proof of geometry equivalence.",
+  "pending": ["Source-to-export geometry comparison", "Blender clean import", "Visual inspection"]
+}

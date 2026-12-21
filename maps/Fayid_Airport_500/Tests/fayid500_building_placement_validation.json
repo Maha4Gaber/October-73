@@ -1,0 +1,5 @@
+{
+  "status": "BLOCKED",
+  "verification": "The building-only export has not been integrated into the corrected terrain.",
+  "pending": ["Ground contact", "Building clearances", "Runway and taxiway intersections"]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "building_only_glb": {
+    "path": "maps/Fayid_Airport_500/Exports/Fayid_Airport_500_Original_Buildings.glb",
+    "bytes": 2317656,
+    "header_length_matches": true,
+    "generator": "THREE.GLTFExporter r187"
+  },
+  "final_environment_glb_created": false,
+  "blender_clean_reimport": "UNVERIFIED",
+  "pending": ["Blender reopen", "Final environment export and clean-scene import", "R3F comparison"]
+}

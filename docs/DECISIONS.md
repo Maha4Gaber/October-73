@@ -129,3 +129,8 @@
 - Implementation Sprint 12 is created for the recovered 500 x 500 m Fayid transformation work. Sprint 11 remains approved separately and is not restarted or re-approved.
 - Continue independently of unresolved historical sourcing and QGIS digitization. Any unverified layout, route or feature remains fictional and must not be presented as historical evidence.
 - Preserve the original runway, alternative layout, legacy Chapter 01 0.65 scale and existing scenes. The new 440 m runway and one-unit-per-metre preview are isolated from those legacy definitions until scene integration is explicitly tested.
+
+## Fayid 500 Phase 11 status clarification
+
+- The owner confirmed that the historical game Sprint 11 and Fayid 500 Phase 11 are separate. The 2026-12-15 game Sprint 11 approval remains recorded; Fayid 500 Phase 11 is blocked and unapproved.
+- Do not start Fayid 500 Phase 12. The current request is limited to extracting the original airport buildings and correcting the environment.
