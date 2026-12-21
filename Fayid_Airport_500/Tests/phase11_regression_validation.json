@@ -1,0 +1,18 @@
+{
+  "phase": 11,
+  "status": "partial_verified_automated_gate_blocked",
+  "fayid_500_route_loaded": true,
+  "legacy_root_route_loaded": true,
+  "legacy_scene_selector_observed": true,
+  "legacy_scene_source_files_modified": false,
+  "legacy_scale_constant": "CH01_WORLD_SCALE = 0.65",
+  "legacy_scale_modified": false,
+  "phase10_initial_recon_completed_in_browser": true,
+  "phase11_supply_readiness_completed_in_browser": true,
+  "editor_diagnostics_errors": 0,
+  "type_check_final_run": false,
+  "lint_final_run": false,
+  "automated_test_final_run": false,
+  "production_build_final_run": false,
+  "automated_gate_blocker": "VS Code task runner had no terminal; PowerShell child process failed with OpenThread access denied; VS Code test discovery exposed no runnable tests."
+}

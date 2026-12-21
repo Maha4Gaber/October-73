@@ -1,0 +1,32 @@
+{
+  "phase": 11,
+  "status": "runtime_verified",
+  "interaction_key": "E",
+  "runtime_verified_interactions": [
+    {
+      "id": "ADMIN-01",
+      "prompt_observed": true,
+      "interaction_advanced_mission": true
+    },
+    {
+      "id": "HANGAR-01",
+      "prompt_observed": true,
+      "dialogue_and_confirmation_observed": true
+    },
+    {
+      "id": "STORE-01",
+      "prompt_observed": true,
+      "interaction_completed_mission": true
+    },
+    {
+      "id": "GUARD-01",
+      "prompt_observed": true,
+      "dialogue_observed": true
+    }
+  ],
+  "mission_stage_gating_test_present": true,
+  "stale_interactions_after_completion": false,
+  "stale_interactions_after_restart": false,
+  "screenshot": "Preview/phase11_facility_interaction.png",
+  "automated_tests_rerun": false
+}

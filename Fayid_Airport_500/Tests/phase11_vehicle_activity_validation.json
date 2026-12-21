@@ -1,0 +1,11 @@
+{
+  "phase": 11,
+  "status": "safely_omitted",
+  "new_vehicles_added": 0,
+  "moving_vehicles_added": 0,
+  "vehicle_interactions_added": 0,
+  "reason": "The available vehicle asset's historical suitability and licensing context were not verified; no unsupported vehicle was added or described as operational.",
+  "vehicle_activity_test": "not_applicable",
+  "audio_assets_added": 0,
+  "audio_reason": "No suitable licensed audio asset was verified."
+}

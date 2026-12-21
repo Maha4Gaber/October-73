@@ -1,0 +1,29 @@
+{
+  "phase": 11,
+  "status": "partial_verified",
+  "scene": "Fayid Airport 500",
+  "scene_route": "/?fayid500",
+  "runtime_load_verified": true,
+  "npc_count": 4,
+  "npc_ids": [
+    "FAYID-500-GATE-GUARD",
+    "FAYID-500-PATROL-01",
+    "FAYID-500-GROUND-CREW-01",
+    "FAYID-500-GROUND-CREW-02"
+  ],
+  "deterministic_placement_and_routes": true,
+  "ambient_vehicle_count": 0,
+  "new_audio_asset_count": 0,
+  "automated_tests_rerun": false,
+  "screenshots": [
+    "Preview/phase11_active_military_airport_overview.png",
+    "Preview/phase11_guard_personnel.png",
+    "Preview/phase11_patrol_behavior.png",
+    "Preview/phase11_ground_crew_activity.png"
+  ],
+  "limitations": [
+    "A suitable historically verified and licensed vehicle asset was not available for this phase.",
+    "No new licensed audio asset was verified.",
+    "The overview frame is aerial; personnel are shown in separate frames."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "phase": 11,
+  "status": "runtime_verified",
+  "mission_id": "supply-readiness",
+  "prerequisite": "initial-recon",
+  "briefing_observed": true,
+  "mission_started": true,
+  "store_inspection_point": [155, 6],
+  "store_interaction_observed": true,
+  "mission_completed": true,
+  "completion_record_observed": true,
+  "restart_observed": true,
+  "restart_position": [-100, 0, 170],
+  "restart_phase_after_briefing": "reach-store",
+  "screenshots": [
+    "Preview/phase11_second_mission_briefing.png",
+    "Preview/phase11_second_mission_gameplay.png",
+    "Preview/phase11_second_mission_completion.png"
+  ]
+}

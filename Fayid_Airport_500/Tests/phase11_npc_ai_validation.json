@@ -1,0 +1,33 @@
+{
+  "phase": 11,
+  "status": "partial_verified",
+  "npc_system": "FayidAirport500AI",
+  "supported_behaviors": [
+    "idle",
+    "guard",
+    "patrol",
+    "walk",
+    "look-at",
+    "conversation",
+    "return"
+  ],
+  "configured_npcs": 4,
+  "patrol_route": [
+    [-100, 185],
+    [-70, 155],
+    [-35, 122],
+    [-70, 155]
+  ],
+  "update_interval_seconds": {
+    "within_85m": 0.1,
+    "beyond_85m": 0.35
+  },
+  "building_collision_route_test_present": true,
+  "determinism_test_present": true,
+  "automated_tests_rerun": false,
+  "runtime_personnel_screenshot": "Preview/phase11_patrol_behavior.png",
+  "limitations": [
+    "The current visual screenshot confirms personnel presence but is not a before/after measurement of patrol displacement.",
+    "The focused automated tests were not rerun during final validation because the command runner was unavailable."
+  ]
+}

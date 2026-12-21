@@ -1,0 +1,24 @@
+{
+  "phase": 11,
+  "status": "runtime_verified",
+  "mission_ids": [
+    "initial-recon",
+    "supply-readiness"
+  ],
+  "registry_present": true,
+  "prerequisite_enforced": {
+    "mission": "supply-readiness",
+    "requires": "initial-recon",
+    "runtime_unlock_after_completion": true
+  },
+  "completion_records_observed": [
+    "initial-recon",
+    "supply-readiness"
+  ],
+  "checkpoints_supported": true,
+  "restart_supported": true,
+  "restart_clears_active_interactions": true,
+  "restart_restores_player_spawn": true,
+  "mission_switch_and_selection_ui_observed": true,
+  "automated_tests_rerun": false
+}
