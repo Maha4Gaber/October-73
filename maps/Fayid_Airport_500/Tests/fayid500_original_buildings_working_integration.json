@@ -1,0 +1,391 @@
+{
+  "status": "BLOCKED",
+  "note": "Working integration only; no visual, placement or reimport acceptance is implied.",
+  "source_blend": "Blender/Fayid_Airport_500_Corrected.blend",
+  "source_buildings": "Exports/Fayid_Airport_500_Original_Buildings.glb",
+  "working_blend": "Blender/Fayid_Airport_500_OriginalBuildings_Working.blend",
+  "working_glb": "Exports/Fayid_Airport_500_OriginalBuildings_Working.glb",
+  "removed_verified_phase4_replacements": [
+    "PH4_ADMIN-01_DOOR",
+    "PH4_ADMIN-01_FOUNDATION",
+    "PH4_ADMIN-01_ROOF",
+    "PH4_ADMIN-01_SHELL",
+    "PH4_ADMIN-01_WINDOW_1",
+    "PH4_ADMIN-01_WINDOW_2",
+    "PH4_ADMIN-01_WINDOW_3",
+    "PH4_BARRACK-01_DOOR",
+    "PH4_BARRACK-01_FOUNDATION",
+    "PH4_BARRACK-01_ROOF",
+    "PH4_BARRACK-01_SHELL",
+    "PH4_BARRACK-01_WINDOW_1",
+    "PH4_BARRACK-01_WINDOW_2",
+    "PH4_BARRACK-01_WINDOW_3",
+    "PH4_BARRACK-01_WINDOW_4",
+    "PH4_CLINIC-01_DOOR",
+    "PH4_CLINIC-01_FOUNDATION",
+    "PH4_CLINIC-01_ROOF",
+    "PH4_CLINIC-01_SHELL",
+    "PH4_CLINIC-01_WINDOW_1",
+    "PH4_CLINIC-01_WINDOW_2",
+    "PH4_COMMS-01_DOOR",
+    "PH4_COMMS-01_FOUNDATION",
+    "PH4_COMMS-01_ROOF",
+    "PH4_COMMS-01_SHELL",
+    "PH4_COMMS-01_WINDOW_1",
+    "PH4_COMMS-01_WINDOW_2",
+    "PH4_CONTROL-01_ANTENNA",
+    "PH4_CONTROL-01_DOOR",
+    "PH4_CONTROL-01_FOUNDATION",
+    "PH4_CONTROL-01_ROOF",
+    "PH4_CONTROL-01_ROOF_ROOM",
+    "PH4_CONTROL-01_SHELL",
+    "PH4_CONTROL-01_WINDOW_1",
+    "PH4_CONTROL-01_WINDOW_2",
+    "PH4_GUARD-01_MAIN_POST",
+    "PH4_GUARD-01_MAIN_ROOF",
+    "PH4_GUARD-01_NORTHEAST_POST",
+    "PH4_GUARD-01_NORTHEAST_ROOF",
+    "PH4_GUARD-01_NORTHWEST_POST",
+    "PH4_GUARD-01_NORTHWEST_ROOF",
+    "PH4_GUARD-01_SOUTHEAST_POST",
+    "PH4_GUARD-01_SOUTHEAST_ROOF",
+    "PH4_HANGAR-01_DOOR",
+    "PH4_HANGAR-01_FOUNDATION",
+    "PH4_HANGAR-01_LARGE_DOOR",
+    "PH4_HANGAR-01_ROOF",
+    "PH4_HANGAR-01_SHELL",
+    "PH4_HANGAR-01_WINDOW_1",
+    "PH4_HANGAR-01_WINDOW_2",
+    "PH4_HANGAR-01_WINDOW_3",
+    "PH4_HANGAR-01_WINDOW_4",
+    "PH4_HANGAR-01_WINDOW_5",
+    "PH4_HANGAR-01_WINDOW_6",
+    "PH4_MESS-01_DOOR",
+    "PH4_MESS-01_FOUNDATION",
+    "PH4_MESS-01_ROOF",
+    "PH4_MESS-01_SHELL",
+    "PH4_MESS-01_WINDOW_1",
+    "PH4_MESS-01_WINDOW_2",
+    "PH4_STORE-01_DOOR",
+    "PH4_STORE-01_FOUNDATION",
+    "PH4_STORE-01_ROOF",
+    "PH4_STORE-01_SHELL",
+    "PH4_STORE-01_WINDOW_1",
+    "PH4_STORE-01_WINDOW_2",
+    "PH4_WATER-01_DOOR",
+    "PH4_WATER-01_FOUNDATION",
+    "PH4_WATER-01_ROOF",
+    "PH4_WATER-01_SHELL",
+    "PH4_WATER-01_WINDOW_1",
+    "PH4_WATER-01_WINDOW_2",
+    "PH4_WATER_TOWER_TANK",
+    "PH4_WORKSHOP-01_DOOR",
+    "PH4_WORKSHOP-01_FOUNDATION",
+    "PH4_WORKSHOP-01_ROOF",
+    "PH4_WORKSHOP-01_SHELL",
+    "PH4_WORKSHOP-01_WINDOW_1",
+    "PH4_WORKSHOP-01_WINDOW_2"
+  ],
+  "placement": {
+    "ADMIN-01": {
+      "origin": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          -12.010000228881836,
+          -97.6300048828125,
+          0.0
+        ],
+        "max": [
+          12.010000228881836,
+          -82.99000549316406,
+          3.799999952316284
+        ]
+      },
+      "terrain_height_at_origin": 0.1300048828125,
+      "base_minus_terrain_at_origin": -0.1300048828125
+    },
+    "BARRACK-01": {
+      "origin": [
+        125.0,
+        -120.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          107.25,
+          -133.0,
+          0.0
+        ],
+        "max": [
+          142.75,
+          -110.74688720703125,
+          3.4599194526672363
+        ]
+      },
+      "terrain_height_at_origin": -0.0030517578125,
+      "base_minus_terrain_at_origin": 0.0030517578125
+    },
+    "CLINIC-01": {
+      "origin": [
+        45.0,
+        -140.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          35.19999694824219,
+          -144.07501220703125,
+          0.0
+        ],
+        "max": [
+          51.07500076293945,
+          -135.92498779296875,
+          3.4197845458984375
+        ]
+      },
+      "terrain_height_at_origin": -0.2335205078125,
+      "base_minus_terrain_at_origin": 0.2335205078125
+    },
+    "COMMS-01": {
+      "origin": [
+        145.0,
+        95.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          140.1300048828125,
+          91.41500091552734,
+          0.0
+        ],
+        "max": [
+          149.57501220703125,
+          98.58499908447266,
+          3.4000000953674316
+        ]
+      },
+      "terrain_height_at_origin": -0.02490234375,
+      "base_minus_terrain_at_origin": 0.02490234375
+    },
+    "CONTROL-01": {
+      "origin": [
+        110.0,
+        105.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          103.99000549316406,
+          100.10000610351562,
+          0.0
+        ],
+        "max": [
+          116.00999450683594,
+          109.50999450683594,
+          5.0
+        ]
+      },
+      "terrain_height_at_origin": -0.136474609375,
+      "base_minus_terrain_at_origin": 0.136474609375
+    },
+    "HANGAR-01": {
+      "origin": [
+        55.0,
+        125.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          5.0,
+          99.69000244140625,
+          0.0
+        ],
+        "max": [
+          82.9000015258789,
+          142.0,
+          10.948288917541504
+        ]
+      },
+      "terrain_height_at_origin": -0.199951171875,
+      "base_minus_terrain_at_origin": 0.199951171875
+    },
+    "MESS-01": {
+      "origin": [
+        175.0,
+        -160.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          161.0,
+          -166.07501220703125,
+          0.0
+        ],
+        "max": [
+          184.10000610351562,
+          -153.92498779296875,
+          3.4498648643493652
+        ]
+      },
+      "terrain_height_at_origin": -0.0963134765625,
+      "base_minus_terrain_at_origin": 0.0963134765625
+    },
+    "STORE-01": {
+      "origin": [
+        155.0,
+        0.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          146.9199981689453,
+          -8.899999618530273,
+          0.0
+        ],
+        "max": [
+          163.0800018310547,
+          5.070000171661377,
+          4.425751209259033
+        ]
+      },
+      "terrain_height_at_origin": -0.218505859375,
+      "base_minus_terrain_at_origin": 0.218505859375
+    },
+    "WORKSHOP-01": {
+      "origin": [
+        125.0,
+        55.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          113.99600219726562,
+          43.0,
+          0.0
+        ],
+        "max": [
+          136.00399780273438,
+          61.01015853881836,
+          3.962803363800049
+        ]
+      },
+      "terrain_height_at_origin": -0.17901611328125,
+      "base_minus_terrain_at_origin": 0.17901611328125
+    },
+    "WATER-01": {
+      "origin": [
+        -125.0,
+        -120.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          -128.3300018310547,
+          -123.33000183105469,
+          0.0
+        ],
+        "max": [
+          -121.66999816894531,
+          -116.66999816894531,
+          6.670000076293945
+        ]
+      },
+      "terrain_height_at_origin": 0.0150146484375,
+      "base_minus_terrain_at_origin": -0.0150146484375
+    },
+    "GUARD-INSTANCE-1": {
+      "origin": [
+        -80.0,
+        -210.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          -82.5,
+          -212.27999877929688,
+          0.0
+        ],
+        "max": [
+          -77.5,
+          -208.0,
+          2.799999952316284
+        ]
+      },
+      "terrain_height_at_origin": 0.1199951171875,
+      "base_minus_terrain_at_origin": -0.1199951171875
+    },
+    "GUARD-INSTANCE-2": {
+      "origin": [
+        -230.0,
+        230.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          -232.5,
+          227.72000122070312,
+          0.0
+        ],
+        "max": [
+          -227.5,
+          232.0,
+          2.799999952316284
+        ]
+      },
+      "terrain_height_at_origin": 0.59765625,
+      "base_minus_terrain_at_origin": -0.59765625
+    },
+    "GUARD-INSTANCE-3": {
+      "origin": [
+        230.0,
+        230.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          227.5,
+          227.72000122070312,
+          0.0
+        ],
+        "max": [
+          232.5,
+          232.0,
+          2.799999952316284
+        ]
+      },
+      "terrain_height_at_origin": 0.536376953125,
+      "base_minus_terrain_at_origin": -0.536376953125
+    },
+    "GUARD-INSTANCE-4": {
+      "origin": [
+        230.0,
+        -230.0,
+        0.0
+      ],
+      "bounds": {
+        "min": [
+          227.5,
+          -232.27999877929688,
+          0.0
+        ],
+        "max": [
+          232.5,
+          -228.0,
+          2.799999952316284
+        ]
+      },
+      "terrain_height_at_origin": 1.2764892578125,
+      "base_minus_terrain_at_origin": -1.2764892578125
+    }
+  },
+  "pending": [
+    "Ground contact across complete footprints",
+    "Fuel, gate and remaining site facilities",
+    "Visual geometry and material comparison",
+    "Reopen, clean GLB import and R3F verification"
+  ]
+}

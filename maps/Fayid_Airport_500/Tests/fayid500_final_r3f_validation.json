@@ -1,0 +1,21 @@
+{
+  "status": "BLOCKED",
+  "file": "Exports/Fayid_Airport_500_WithFuel_Working.glb",
+  "preview": "Preview/fayid500_with_fuel_working_r3f.png",
+  "loaded_in_browser": true,
+  "mesh_count": 1507,
+  "triangle_count": 28019,
+  "known_errors": [
+    "React reported an attempted synchronous unmount during rendering."
+  ],
+  "warnings": [
+    "THREE.Clock is deprecated.",
+    "PCFSoftShadowMap has been removed; PCFShadowMap was used."
+  ],
+  "visual_acceptance": false,
+  "limitations": [
+    "Airport surfaces are visibly white.",
+    "Building details are not verified against the original game.",
+    "No matching Blender overview or clean-import screenshot is available."
+  ]
+}

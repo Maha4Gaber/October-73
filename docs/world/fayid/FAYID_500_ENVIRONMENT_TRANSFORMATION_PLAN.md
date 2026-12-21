@@ -1,8 +1,10 @@
 # Fayid 500 x 500 m Environment Transformation Plan
 
-**Status:** Design direction and implementation authorized by the owner on
-2026-12-20. The proposal below is not evidence that the transformation has
-been implemented or validated. No transformation sprint has been started.
+**Status:** Game Sprint 12 for the Fayid transformation is in progress, as
+recorded in [Sprint Status](../../SPRINT_STATUS.md). The current correction
+is environment-only; Fayid 500 Phase 11 remains blocked and unapproved, and
+Fayid 500 Phase 12 must not be started. The proposal below is not evidence
+that the transformation has been completed or validated.
 
 **Decision date:** 2026-12-20.
 
@@ -247,7 +249,8 @@ currently established.
 ## 8. Implementation roadmap and validation gates
 
 The owner authorized implementation after the original planning update.
-No phase below is itself a started or approved sprint.
+The phases below are a planning outline, not approval of individual phases.
+Game Sprint 12 is tracked separately in [Sprint Status](../../SPRINT_STATUS.md).
 
 | Phase | Deliverable | Acceptance gate |
 |---|---|---|

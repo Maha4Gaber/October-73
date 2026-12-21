@@ -1,0 +1,24 @@
+{
+  "status": "BLOCKED",
+  "building_material_equivalence": "NOT_VERIFIED",
+  "inspected_glb": "Exports/Fayid_Airport_500_WithFuel_Working.glb",
+  "surface_material_findings": {
+    "MAT_WEATHERED_ASPHALT": {
+      "objects": ["RUNWAY_440M", "TAXIWAY_18M"],
+      "base_color_factor_present": false,
+      "base_color_texture_present": false
+    },
+    "MAT_AIRPORT_CONCRETE": {
+      "objects": ["APRON_140M_70M"],
+      "base_color_factor_present": false,
+      "base_color_texture_present": false
+    },
+    "MAT_COMPACTED_ROAD": {
+      "objects": ["ROAD_ACCESS_MAIN"],
+      "base_color_factor_present": false,
+      "base_color_texture_present": false
+    }
+  },
+  "evidence": "GLB JSON inspected via local preview; procedural source in Blender/build_fayid_500_phase2.py.",
+  "limitation": "No material comparison of original game buildings against their integrated counterparts has yet been performed."
+}

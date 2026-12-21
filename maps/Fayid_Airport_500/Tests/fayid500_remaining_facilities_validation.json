@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED",
+  "fuel": {
+    "source": "src/world/fayid/FayidAlternativePreview.tsx",
+    "working_glb": "Exports/Fayid_Airport_500_WithFuel_Working.glb",
+    "integration_report": "Tests/fayid500_original_fuel_working_integration.json",
+    "visual_comparison": "NOT_VERIFIED"
+  },
+  "gate_and_perimeter": {
+    "source": "src/world/fayid/FayidAlternativePreview.tsx:Perimeter",
+    "source_geometry": "Line-based perimeter with an opening and posts",
+    "extracted_and_aligned": false,
+    "visual_comparison": "NOT_VERIFIED"
+  },
+  "other_facilities": "NOT_FULLY_INVENTORIED"
+}

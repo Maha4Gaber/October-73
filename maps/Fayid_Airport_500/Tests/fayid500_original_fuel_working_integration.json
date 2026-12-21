@@ -1,0 +1,46 @@
+{
+  "status": "BLOCKED",
+  "source_definition": "src/world/fayid/FayidAlternativePreview.tsx",
+  "fuel_glb": "Exports/Fayid_Airport_500_Original_Fuel.glb",
+  "working_blend": "Blender/Fayid_Airport_500_WithFuel_Working.blend",
+  "working_glb": "Exports/Fayid_Airport_500_WithFuel_Working.glb",
+  "removed_verified_phase4_fuel_placeholders": [
+    "PH4_FUEL-01_DOOR",
+    "PH4_FUEL-01_FOUNDATION",
+    "PH4_FUEL-01_ROOF",
+    "PH4_FUEL-01_SHELL",
+    "PH4_FUEL-01_WINDOW_1",
+    "PH4_FUEL-01_WINDOW_2",
+    "PH4_FUEL-01_WINDOW_3",
+    "PH4_FUEL-01_WINDOW_4",
+    "PH4_FUEL-01_WINDOW_5",
+    "PH4_FUEL_TANK_1",
+    "PH4_FUEL_TANK_2",
+    "PH4_FUEL_TANK_3"
+  ],
+  "tank_placements": [
+    {
+      "name": "Mesh_0.001",
+      "x": 173.0,
+      "y": 40.0,
+      "terrain_height": -0.20332323014736176
+    },
+    {
+      "name": "Mesh_1.001",
+      "x": 185.0,
+      "y": 40.0,
+      "terrain_height": -0.19020171463489532
+    },
+    {
+      "name": "Mesh_2.001",
+      "x": 197.0,
+      "y": 40.0,
+      "terrain_height": -0.08094984292984009
+    }
+  ],
+  "pending": [
+    "Fuel visual comparison",
+    "Gate and perimeter",
+    "Full reimport and placement checks"
+  ]
+}

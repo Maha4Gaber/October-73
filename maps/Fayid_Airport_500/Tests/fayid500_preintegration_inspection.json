@@ -1,0 +1,2574 @@
+{
+  "status": "INSPECTED",
+  "blender_version": "5.3.0",
+  "source": "Blender/Fayid_Airport_500_Corrected.blend",
+  "buildings": "Exports/Fayid_Airport_500_Original_Buildings.glb",
+  "surfaces": {
+    "TERRAIN_500M_BASE": {
+      "min": [
+        -250.0,
+        -250.0,
+        -0.25416573882102966
+      ],
+      "max": [
+        250.0,
+        250.0,
+        1.886122226715088
+      ]
+    },
+    "RUNWAY_440M": {
+      "min": [
+        -220.0,
+        -222.5,
+        0.05999999865889549
+      ],
+      "max": [
+        220.0,
+        -177.5,
+        0.17999999225139618
+      ]
+    },
+    "TAXIWAY_18M": {
+      "min": [
+        -99.0,
+        -186.25,
+        0.07999999821186066
+      ],
+      "max": [
+        -81.0,
+        -151.25,
+        0.17999999225139618
+      ]
+    },
+    "APRON_140M_70M": {
+      "min": [
+        -125.0,
+        -160.0,
+        0.07999999821186066
+      ],
+      "max": [
+        15.0,
+        -90.0,
+        0.17999999225139618
+      ]
+    }
+  },
+  "replacement_candidates": [
+    {
+      "name": "PH4_ADMIN-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          -1.100000023841858,
+          96.95500183105469,
+          0.1799999475479126
+        ],
+        "max": [
+          1.100000023841858,
+          97.07499694824219,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_ADMIN-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "ADMINISTRATIVE_BUILDINGS"
+      ],
+      "bounds": {
+        "min": [
+          -13.0,
+          82.0,
+          0.0
+        ],
+        "max": [
+          13.0,
+          98.0,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_ADMIN-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "ADMINISTRATIVE_BUILDINGS"
+      ],
+      "bounds": {
+        "min": [
+          -12.399999618530273,
+          82.5999984741211,
+          6.179999828338623
+        ],
+        "max": [
+          12.399999618530273,
+          97.4000015258789,
+          6.53000020980835
+        ]
+      }
+    },
+    {
+      "name": "PH4_ADMIN-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "ADMINISTRATIVE_BUILDINGS"
+      ],
+      "bounds": {
+        "min": [
+          -12.0,
+          83.0,
+          0.18000006675720215
+        ],
+        "max": [
+          12.0,
+          97.0,
+          6.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_ADMIN-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          -9.059999465942383,
+          96.9699935913086,
+          2.6999998092651367
+        ],
+        "max": [
+          -7.259999752044678,
+          97.06999969482422,
+          3.9000000953674316
+        ]
+      }
+    },
+    {
+      "name": "PH4_ADMIN-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          -0.8999999761581421,
+          96.9699935913086,
+          2.6999998092651367
+        ],
+        "max": [
+          0.8999999761581421,
+          97.06999969482422,
+          3.9000000953674316
+        ]
+      }
+    },
+    {
+      "name": "PH4_ADMIN-01_WINDOW_3",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          7.259999752044678,
+          96.9699935913086,
+          2.6999998092651367
+        ],
+        "max": [
+          9.059999465942383,
+          97.06999969482422,
+          3.9000000953674316
+        ]
+      }
+    },
+    {
+      "name": "PH4_BARRACK-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          123.9000015258789,
+          128.9550018310547,
+          0.1799999475479126
+        ],
+        "max": [
+          126.0999984741211,
+          129.0749969482422,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_BARRACK-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "BARRACKS_MESS"
+      ],
+      "bounds": {
+        "min": [
+          106.5,
+          110.0,
+          0.0
+        ],
+        "max": [
+          143.5,
+          130.0,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_BARRACK-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "BARRACKS_MESS"
+      ],
+      "bounds": {
+        "min": [
+          107.0999984741211,
+          110.5999984741211,
+          6.179999828338623
+        ],
+        "max": [
+          142.89999389648438,
+          129.39999389648438,
+          6.53000020980835
+        ]
+      }
+    },
+    {
+      "name": "PH4_BARRACK-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "BARRACKS_MESS"
+      ],
+      "bounds": {
+        "min": [
+          107.5,
+          111.0,
+          0.18000006675720215
+        ],
+        "max": [
+          142.5,
+          129.0,
+          6.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_BARRACK-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          112.19999694824219,
+          128.97000122070312,
+          2.6999998092651367
+        ],
+        "max": [
+          114.0,
+          129.07000732421875,
+          3.9000000953674316
+        ]
+      }
+    },
+    {
+      "name": "PH4_BARRACK-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          120.13333129882812,
+          128.97000122070312,
+          2.6999998092651367
+        ],
+        "max": [
+          121.93333435058594,
+          129.07000732421875,
+          3.9000000953674316
+        ]
+      }
+    },
+    {
+      "name": "PH4_BARRACK-01_WINDOW_3",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          128.06666564941406,
+          128.97000122070312,
+          2.6999998092651367
+        ],
+        "max": [
+          129.8666534423828,
+          129.07000732421875,
+          3.9000000953674316
+        ]
+      }
+    },
+    {
+      "name": "PH4_BARRACK-01_WINDOW_4",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          136.0,
+          128.97000122070312,
+          2.6999998092651367
+        ],
+        "max": [
+          137.79998779296875,
+          129.07000732421875,
+          3.9000000953674316
+        ]
+      }
+    },
+    {
+      "name": "PH4_CLINIC-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          43.900001525878906,
+          143.9550018310547,
+          0.1799999475479126
+        ],
+        "max": [
+          46.099998474121094,
+          144.0749969482422,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_CLINIC-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "MEDICAL_FACILITY"
+      ],
+      "bounds": {
+        "min": [
+          38.0,
+          135.0,
+          0.0
+        ],
+        "max": [
+          52.0,
+          145.0,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_CLINIC-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "MEDICAL_FACILITY"
+      ],
+      "bounds": {
+        "min": [
+          38.599998474121094,
+          135.60000610351562,
+          5.179999828338623
+        ],
+        "max": [
+          51.400001525878906,
+          144.39999389648438,
+          5.53000020980835
+        ]
+      }
+    },
+    {
+      "name": "PH4_CLINIC-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "MEDICAL_FACILITY"
+      ],
+      "bounds": {
+        "min": [
+          39.0,
+          136.0,
+          0.18000006675720215
+        ],
+        "max": [
+          51.0,
+          144.0,
+          5.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_CLINIC-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          40.019996643066406,
+          143.97000122070312,
+          2.1500000953674316
+        ],
+        "max": [
+          41.81999969482422,
+          144.07000732421875,
+          3.3499999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_CLINIC-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          48.18000030517578,
+          143.97000122070312,
+          2.1500000953674316
+        ],
+        "max": [
+          49.980003356933594,
+          144.07000732421875,
+          3.3499999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_COMMS-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          143.89999389648438,
+          -91.54499816894531,
+          0.1799999475479126
+        ],
+        "max": [
+          146.10000610351562,
+          -91.42500305175781,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_COMMS-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "COMMUNICATIONS_FACILITIES"
+      ],
+      "bounds": {
+        "min": [
+          139.5,
+          -99.5,
+          0.0
+        ],
+        "max": [
+          150.5,
+          -90.5,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_COMMS-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "COMMUNICATIONS_FACILITIES"
+      ],
+      "bounds": {
+        "min": [
+          140.10000610351562,
+          -98.9000015258789,
+          5.179999828338623
+        ],
+        "max": [
+          149.89999389648438,
+          -91.0999984741211,
+          5.53000020980835
+        ]
+      }
+    },
+    {
+      "name": "PH4_COMMS-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "COMMUNICATIONS_FACILITIES"
+      ],
+      "bounds": {
+        "min": [
+          140.5,
+          -98.5,
+          0.18000006675720215
+        ],
+        "max": [
+          149.5,
+          -91.5,
+          5.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_COMMS-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          141.04000854492188,
+          -91.5300064086914,
+          2.1500000953674316
+        ],
+        "max": [
+          142.83999633789062,
+          -91.43000030517578,
+          3.3499999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_COMMS-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          147.16000366210938,
+          -91.5300064086914,
+          2.1500000953674316
+        ],
+        "max": [
+          148.95999145507812,
+          -91.43000030517578,
+          3.3499999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_CONTROL-01_ANTENNA",
+      "type": "MESH",
+      "collections": [
+        "MILITARY_EXTERIOR_EQUIPMENT"
+      ],
+      "bounds": {
+        "min": [
+          109.81999969482422,
+          -105.18000030517578,
+          12.050000190734863
+        ],
+        "max": [
+          110.18000030517578,
+          -104.81999969482422,
+          16.549999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_CONTROL-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          108.9000015258789,
+          -100.54499816894531,
+          0.1799999475479126
+        ],
+        "max": [
+          111.0999984741211,
+          -100.42500305175781,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_CONTROL-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "CONTROL_FACILITIES"
+      ],
+      "bounds": {
+        "min": [
+          103.0,
+          -110.5,
+          0.0
+        ],
+        "max": [
+          117.0,
+          -99.5,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_CONTROL-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "CONTROL_FACILITIES"
+      ],
+      "bounds": {
+        "min": [
+          103.5999984741211,
+          -109.9000015258789,
+          10.179999351501465
+        ],
+        "max": [
+          116.4000015258789,
+          -100.0999984741211,
+          10.529999732971191
+        ]
+      }
+    },
+    {
+      "name": "PH4_CONTROL-01_ROOF_ROOM",
+      "type": "MESH",
+      "collections": [
+        "CONTROL_FACILITIES"
+      ],
+      "bounds": {
+        "min": [
+          106.0,
+          -108.0,
+          10.180000305175781
+        ],
+        "max": [
+          114.0,
+          -102.0,
+          12.680000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_CONTROL-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "CONTROL_FACILITIES"
+      ],
+      "bounds": {
+        "min": [
+          104.0,
+          -109.5,
+          0.17999982833862305
+        ],
+        "max": [
+          116.0,
+          -100.5,
+          10.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_CONTROL-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          105.0199966430664,
+          -100.5300064086914,
+          4.900000095367432
+        ],
+        "max": [
+          106.81999969482422,
+          -100.43000030517578,
+          6.099999904632568
+        ]
+      }
+    },
+    {
+      "name": "PH4_CONTROL-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          113.18000030517578,
+          -100.5300064086914,
+          4.900000095367432
+        ],
+        "max": [
+          114.9800033569336,
+          -100.43000030517578,
+          6.099999904632568
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          183.89999389648438,
+          -22.545000076293945,
+          0.1799999475479126
+        ],
+        "max": [
+          186.10000610351562,
+          -22.42500114440918,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "FUEL_STORAGE"
+      ],
+      "bounds": {
+        "min": [
+          161.5,
+          -58.5,
+          0.0
+        ],
+        "max": [
+          208.5,
+          -21.5,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "FUEL_STORAGE"
+      ],
+      "bounds": {
+        "min": [
+          162.10000610351562,
+          -57.900001525878906,
+          3.180000066757202
+        ],
+        "max": [
+          207.89999389648438,
+          -22.100000381469727,
+          3.5299999713897705
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "FUEL_STORAGE"
+      ],
+      "bounds": {
+        "min": [
+          162.5,
+          -57.5,
+          0.1799999475479126
+        ],
+        "max": [
+          207.5,
+          -22.5,
+          3.179999828338623
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          168.8000030517578,
+          -22.529998779296875,
+          1.399999976158142
+        ],
+        "max": [
+          170.59999084472656,
+          -22.43000030517578,
+          2.5999999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          176.45001220703125,
+          -22.529998779296875,
+          1.399999976158142
+        ],
+        "max": [
+          178.25,
+          -22.43000030517578,
+          2.5999999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL-01_WINDOW_3",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          184.10000610351562,
+          -22.529998779296875,
+          1.399999976158142
+        ],
+        "max": [
+          185.89999389648438,
+          -22.43000030517578,
+          2.5999999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL-01_WINDOW_4",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          191.75,
+          -22.529998779296875,
+          1.399999976158142
+        ],
+        "max": [
+          193.54998779296875,
+          -22.43000030517578,
+          2.5999999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL-01_WINDOW_5",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          199.40000915527344,
+          -22.529998779296875,
+          1.399999976158142
+        ],
+        "max": [
+          201.1999969482422,
+          -22.43000030517578,
+          2.5999999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL_TANK_1",
+      "type": "MESH",
+      "collections": [
+        "FUEL_STORAGE"
+      ],
+      "bounds": {
+        "min": [
+          162.8000030517578,
+          -44.20000076293945,
+          0.18000006675720215
+        ],
+        "max": [
+          171.1999969482422,
+          -35.79999923706055,
+          5.680000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL_TANK_2",
+      "type": "MESH",
+      "collections": [
+        "FUEL_STORAGE"
+      ],
+      "bounds": {
+        "min": [
+          180.8000030517578,
+          -44.20000076293945,
+          0.18000006675720215
+        ],
+        "max": [
+          189.1999969482422,
+          -35.79999923706055,
+          5.680000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_FUEL_TANK_3",
+      "type": "MESH",
+      "collections": [
+        "FUEL_STORAGE"
+      ],
+      "bounds": {
+        "min": [
+          198.8000030517578,
+          -44.20000076293945,
+          0.18000006675720215
+        ],
+        "max": [
+          207.1999969482422,
+          -35.79999923706055,
+          5.680000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_GATE-01_GATE",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -112.5,
+          219.89999389648438,
+          0.19999992847442627
+        ],
+        "max": [
+          -87.5,
+          220.10000610351562,
+          2.4000000953674316
+        ]
+      }
+    },
+    {
+      "name": "PH4_GUARD-01_MAIN_POST",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -82.19999694824219,
+          207.8000030517578,
+          0.1799999475479126
+        ],
+        "max": [
+          -77.80000305175781,
+          212.1999969482422,
+          3.380000114440918
+        ]
+      }
+    },
+    {
+      "name": "PH4_GUARD-01_MAIN_ROOF",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -82.5,
+          208.0,
+          3.3550000190734863
+        ],
+        "max": [
+          -77.5,
+          212.0,
+          3.7049999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_GUARD-01_NORTHEAST_POST",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          227.8000030517578,
+          -232.1999969482422,
+          0.1799999475479126
+        ],
+        "max": [
+          232.1999969482422,
+          -227.8000030517578,
+          3.380000114440918
+        ]
+      }
+    },
+    {
+      "name": "PH4_GUARD-01_NORTHEAST_ROOF",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          227.5,
+          -232.0,
+          3.3550000190734863
+        ],
+        "max": [
+          232.5,
+          -228.0,
+          3.7049999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_GUARD-01_NORTHWEST_POST",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -232.1999969482422,
+          -232.1999969482422,
+          0.1799999475479126
+        ],
+        "max": [
+          -227.8000030517578,
+          -227.8000030517578,
+          3.380000114440918
+        ]
+      }
+    },
+    {
+      "name": "PH4_GUARD-01_NORTHWEST_ROOF",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -232.5,
+          -232.0,
+          3.3550000190734863
+        ],
+        "max": [
+          -227.5,
+          -228.0,
+          3.7049999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_GUARD-01_SOUTHEAST_POST",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          227.8000030517578,
+          227.8000030517578,
+          0.1799999475479126
+        ],
+        "max": [
+          232.1999969482422,
+          232.1999969482422,
+          3.380000114440918
+        ]
+      }
+    },
+    {
+      "name": "PH4_GUARD-01_SOUTHEAST_ROOF",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          227.5,
+          228.0,
+          3.3550000190734863
+        ],
+        "max": [
+          232.5,
+          232.0,
+          3.7049999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_HANGAR-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          53.900001525878906,
+          -111.04499816894531,
+          0.1799999475479126
+        ],
+        "max": [
+          56.099998474121094,
+          -110.92500305175781,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_HANGAR-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "HANGAR_BUILDINGS"
+      ],
+      "bounds": {
+        "min": [
+          26.5,
+          -140.0,
+          0.0
+        ],
+        "max": [
+          83.5,
+          -110.0,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_HANGAR-01_LARGE_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          42.0,
+          -111.08999633789062,
+          0.05000019073486328
+        ],
+        "max": [
+          68.0,
+          -110.91000366210938,
+          6.25
+        ]
+      }
+    },
+    {
+      "name": "PH4_HANGAR-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "HANGAR_BUILDINGS"
+      ],
+      "bounds": {
+        "min": [
+          27.100000381469727,
+          -139.39999389648438,
+          8.179999351501465
+        ],
+        "max": [
+          82.9000015258789,
+          -110.5999984741211,
+          8.529999732971191
+        ]
+      }
+    },
+    {
+      "name": "PH4_HANGAR-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "HANGAR_BUILDINGS"
+      ],
+      "bounds": {
+        "min": [
+          27.5,
+          -139.0,
+          0.17999982833862305
+        ],
+        "max": [
+          82.5,
+          -111.0,
+          8.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_HANGAR-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          35.39999771118164,
+          -111.0300064086914,
+          3.8000001907348633
+        ],
+        "max": [
+          37.20000076293945,
+          -110.93000030517578,
+          5.0
+        ]
+      }
+    },
+    {
+      "name": "PH4_HANGAR-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          42.87999725341797,
+          -111.0300064086914,
+          3.8000001907348633
+        ],
+        "max": [
+          44.68000030517578,
+          -110.93000030517578,
+          5.0
+        ]
+      }
+    },
+    {
+      "name": "PH4_HANGAR-01_WINDOW_3",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          50.3599967956543,
+          -111.0300064086914,
+          3.8000001907348633
+        ],
+        "max": [
+          52.15999984741211,
+          -110.93000030517578,
+          5.0
+        ]
+      }
+    },
+    {
+      "name": "PH4_HANGAR-01_WINDOW_4",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          57.84000015258789,
+          -111.0300064086914,
+          3.8000001907348633
+        ],
+        "max": [
+          59.6400032043457,
+          -110.93000030517578,
+          5.0
+        ]
+      }
+    },
+    {
+      "name": "PH4_HANGAR-01_WINDOW_5",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          65.31999969482422,
+          -111.0300064086914,
+          3.8000001907348633
+        ],
+        "max": [
+          67.12000274658203,
+          -110.93000030517578,
+          5.0
+        ]
+      }
+    },
+    {
+      "name": "PH4_HANGAR-01_WINDOW_6",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          72.79999542236328,
+          -111.0300064086914,
+          3.8000001907348633
+        ],
+        "max": [
+          74.5999984741211,
+          -110.93000030517578,
+          5.0
+        ]
+      }
+    },
+    {
+      "name": "PH4_LIGHT_FITTING_1",
+      "type": "MESH",
+      "collections": [
+        "MILITARY_EXTERIOR_EQUIPMENT"
+      ],
+      "bounds": {
+        "min": [
+          119.4000015258789,
+          -45.125,
+          7.0
+        ],
+        "max": [
+          120.5999984741211,
+          -44.875,
+          7.199999809265137
+        ]
+      }
+    },
+    {
+      "name": "PH4_LIGHT_FITTING_2",
+      "type": "MESH",
+      "collections": [
+        "MILITARY_EXTERIOR_EQUIPMENT"
+      ],
+      "bounds": {
+        "min": [
+          149.39999389648438,
+          -88.125,
+          7.0
+        ],
+        "max": [
+          150.60000610351562,
+          -87.875,
+          7.199999809265137
+        ]
+      }
+    },
+    {
+      "name": "PH4_LIGHT_FITTING_3",
+      "type": "MESH",
+      "collections": [
+        "MILITARY_EXTERIOR_EQUIPMENT"
+      ],
+      "bounds": {
+        "min": [
+          19.399999618530273,
+          104.875,
+          7.0
+        ],
+        "max": [
+          20.600000381469727,
+          105.125,
+          7.199999809265137
+        ]
+      }
+    },
+    {
+      "name": "PH4_LIGHT_FITTING_4",
+      "type": "MESH",
+      "collections": [
+        "MILITARY_EXTERIOR_EQUIPMENT"
+      ],
+      "bounds": {
+        "min": [
+          184.39999389648438,
+          149.875,
+          7.0
+        ],
+        "max": [
+          185.60000610351562,
+          150.125,
+          7.199999809265137
+        ]
+      }
+    },
+    {
+      "name": "PH4_MESS-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          173.89999389648438,
+          165.9550018310547,
+          0.1799999475479126
+        ],
+        "max": [
+          176.10000610351562,
+          166.0749969482422,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_MESS-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "BARRACKS_MESS"
+      ],
+      "bounds": {
+        "min": [
+          165.0,
+          153.0,
+          0.0
+        ],
+        "max": [
+          185.0,
+          167.0,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_MESS-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "BARRACKS_MESS"
+      ],
+      "bounds": {
+        "min": [
+          165.60000610351562,
+          153.60000610351562,
+          5.179999828338623
+        ],
+        "max": [
+          184.39999389648438,
+          166.39999389648438,
+          5.53000020980835
+        ]
+      }
+    },
+    {
+      "name": "PH4_MESS-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "BARRACKS_MESS"
+      ],
+      "bounds": {
+        "min": [
+          166.0,
+          154.0,
+          0.18000006675720215
+        ],
+        "max": [
+          184.0,
+          166.0,
+          5.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_MESS-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          167.98001098632812,
+          165.97000122070312,
+          2.1500000953674316
+        ],
+        "max": [
+          169.77999877929688,
+          166.07000732421875,
+          3.3499999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_MESS-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          180.22000122070312,
+          165.97000122070312,
+          2.1500000953674316
+        ],
+        "max": [
+          182.01998901367188,
+          166.07000732421875,
+          3.3499999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_FENCE_NORTH",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -250.0,
+          219.94000244140625,
+          0.6000000238418579
+        ],
+        "max": [
+          250.0,
+          220.05999755859375,
+          2.4000000953674316
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_-115",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -115.12000274658203,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          -114.87999725341797,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_-145",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -145.1199951171875,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          -144.8800048828125,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_-175",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -175.1199951171875,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          -174.8800048828125,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_-205",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -205.1199951171875,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          -204.8800048828125,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_-235",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -235.1199951171875,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          -234.8800048828125,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_-25",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -25.1200008392334,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          -24.8799991607666,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_-55",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -55.119998931884766,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          -54.880001068115234,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_-85",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          -85.12000274658203,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          -84.87999725341797,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_125",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          124.87999725341797,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          125.12000274658203,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_155",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          154.8800048828125,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          155.1199951171875,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_185",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          184.8800048828125,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          185.1199951171875,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_215",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          214.8800048828125,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          215.1199951171875,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_245",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          244.8800048828125,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          245.1199951171875,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_35",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          34.880001068115234,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          35.119998931884766,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_5",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          4.880000114440918,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          5.119999885559082,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_65",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          64.87999725341797,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          65.12000274658203,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PERIMETER_POST_95",
+      "type": "MESH",
+      "collections": [
+        "GUARD_POSTS_PERIMETER"
+      ],
+      "bounds": {
+        "min": [
+          94.87999725341797,
+          219.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          95.12000274658203,
+          220.1199951171875,
+          2.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_PREVIEW_ADMIN",
+      "type": "CAMERA",
+      "collections": [
+        "REFERENCE_GUIDES"
+      ],
+      "bounds": null
+    },
+    {
+      "name": "PH4_PREVIEW_APRON_FACILITIES",
+      "type": "CAMERA",
+      "collections": [
+        "REFERENCE_GUIDES"
+      ],
+      "bounds": null
+    },
+    {
+      "name": "PH4_PREVIEW_FULL",
+      "type": "CAMERA",
+      "collections": [
+        "REFERENCE_GUIDES"
+      ],
+      "bounds": null
+    },
+    {
+      "name": "PH4_PREVIEW_NORTH_FACILITIES",
+      "type": "CAMERA",
+      "collections": [
+        "REFERENCE_GUIDES"
+      ],
+      "bounds": null
+    },
+    {
+      "name": "PH4_SERVICE_VEHICLE_GREYBOX_1",
+      "type": "MESH",
+      "collections": [
+        "VEHICLE_SERVICE_AREA"
+      ],
+      "bounds": {
+        "min": [
+          47.5,
+          18.399999618530273,
+          0.18000006675720215
+        ],
+        "max": [
+          54.5,
+          21.600000381469727,
+          1.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_SERVICE_VEHICLE_GREYBOX_2",
+      "type": "MESH",
+      "collections": [
+        "VEHICLE_SERVICE_AREA"
+      ],
+      "bounds": {
+        "min": [
+          75.5,
+          18.399999618530273,
+          0.18000006675720215
+        ],
+        "max": [
+          82.5,
+          21.600000381469727,
+          1.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_SERVICE_VEHICLE_GREYBOX_3",
+      "type": "MESH",
+      "collections": [
+        "VEHICLE_SERVICE_AREA"
+      ],
+      "bounds": {
+        "min": [
+          47.5,
+          6.400000095367432,
+          0.18000006675720215
+        ],
+        "max": [
+          54.5,
+          9.600000381469727,
+          1.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_SERVICE_VEHICLE_GREYBOX_4",
+      "type": "MESH",
+      "collections": [
+        "VEHICLE_SERVICE_AREA"
+      ],
+      "bounds": {
+        "min": [
+          75.5,
+          6.400000095367432,
+          0.18000006675720215
+        ],
+        "max": [
+          82.5,
+          9.600000381469727,
+          1.9800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_STORE-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          153.89999389648438,
+          4.954999923706055,
+          0.1799999475479126
+        ],
+        "max": [
+          156.10000610351562,
+          5.074999809265137,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_STORE-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "SUPPLY_STORAGE"
+      ],
+      "bounds": {
+        "min": [
+          146.0,
+          -6.0,
+          0.0
+        ],
+        "max": [
+          164.0,
+          6.0,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_STORE-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "SUPPLY_STORAGE"
+      ],
+      "bounds": {
+        "min": [
+          146.60000610351562,
+          -5.400000095367432,
+          5.179999828338623
+        ],
+        "max": [
+          163.39999389648438,
+          5.400000095367432,
+          5.53000020980835
+        ]
+      }
+    },
+    {
+      "name": "PH4_STORE-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "SUPPLY_STORAGE"
+      ],
+      "bounds": {
+        "min": [
+          147.0,
+          -5.0,
+          0.18000006675720215
+        ],
+        "max": [
+          163.0,
+          5.0,
+          5.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_STORE-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          148.66000366210938,
+          4.96999979019165,
+          2.1500000953674316
+        ],
+        "max": [
+          150.45999145507812,
+          5.070000171661377,
+          3.3499999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_STORE-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          159.54000854492188,
+          4.96999979019165,
+          2.1500000953674316
+        ],
+        "max": [
+          161.33999633789062,
+          5.070000171661377,
+          3.3499999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_UTILITY_POLE_1",
+      "type": "MESH",
+      "collections": [
+        "MILITARY_EXTERIOR_EQUIPMENT"
+      ],
+      "bounds": {
+        "min": [
+          119.88587188720703,
+          -45.119998931884766,
+          0.18000006675720215
+        ],
+        "max": [
+          120.11412811279297,
+          -44.880001068115234,
+          7.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_UTILITY_POLE_2",
+      "type": "MESH",
+      "collections": [
+        "MILITARY_EXTERIOR_EQUIPMENT"
+      ],
+      "bounds": {
+        "min": [
+          149.88587951660156,
+          -88.12000274658203,
+          0.18000006675720215
+        ],
+        "max": [
+          150.11412048339844,
+          -87.87999725341797,
+          7.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_UTILITY_POLE_3",
+      "type": "MESH",
+      "collections": [
+        "MILITARY_EXTERIOR_EQUIPMENT"
+      ],
+      "bounds": {
+        "min": [
+          19.885873794555664,
+          104.87999725341797,
+          0.18000006675720215
+        ],
+        "max": [
+          20.114126205444336,
+          105.12000274658203,
+          7.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_UTILITY_POLE_4",
+      "type": "MESH",
+      "collections": [
+        "MILITARY_EXTERIOR_EQUIPMENT"
+      ],
+      "bounds": {
+        "min": [
+          184.88587951660156,
+          149.8800048828125,
+          0.18000006675720215
+        ],
+        "max": [
+          185.11412048339844,
+          150.1199951171875,
+          7.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_VEHICLE-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          63.900001525878906,
+          30.954999923706055,
+          0.1799999475479126
+        ],
+        "max": [
+          66.0999984741211,
+          31.07499885559082,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_VEHICLE-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "VEHICLE_SERVICE_AREA"
+      ],
+      "bounds": {
+        "min": [
+          49.0,
+          8.0,
+          0.0
+        ],
+        "max": [
+          81.0,
+          32.0,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_VEHICLE-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "VEHICLE_SERVICE_AREA"
+      ],
+      "bounds": {
+        "min": [
+          49.599998474121094,
+          8.600000381469727,
+          5.179999828338623
+        ],
+        "max": [
+          80.4000015258789,
+          31.399999618530273,
+          5.53000020980835
+        ]
+      }
+    },
+    {
+      "name": "PH4_VEHICLE-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "VEHICLE_SERVICE_AREA"
+      ],
+      "bounds": {
+        "min": [
+          50.0,
+          9.0,
+          0.18000006675720215
+        ],
+        "max": [
+          80.0,
+          31.0,
+          5.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_VEHICLE-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          53.89999771118164,
+          30.970001220703125,
+          2.1500000953674316
+        ],
+        "max": [
+          55.70000076293945,
+          31.06999969482422,
+          3.3499999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_VEHICLE-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          64.0999984741211,
+          30.970001220703125,
+          2.1500000953674316
+        ],
+        "max": [
+          65.9000015258789,
+          31.06999969482422,
+          3.3499999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_VEHICLE-01_WINDOW_3",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          74.29999542236328,
+          30.970001220703125,
+          2.1500000953674316
+        ],
+        "max": [
+          76.0999984741211,
+          31.06999969482422,
+          3.3499999046325684
+        ]
+      }
+    },
+    {
+      "name": "PH4_WATER-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          -126.0999984741211,
+          124.95500183105469,
+          0.1799999475479126
+        ],
+        "max": [
+          -123.9000015258789,
+          125.07499694824219,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_WATER-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "WATER_INFRASTRUCTURE"
+      ],
+      "bounds": {
+        "min": [
+          -131.0,
+          114.0,
+          0.0
+        ],
+        "max": [
+          -119.0,
+          126.0,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_WATER-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "WATER_INFRASTRUCTURE"
+      ],
+      "bounds": {
+        "min": [
+          -130.39999389648438,
+          114.5999984741211,
+          12.179999351501465
+        ],
+        "max": [
+          -119.5999984741211,
+          125.4000015258789,
+          12.529999732971191
+        ]
+      }
+    },
+    {
+      "name": "PH4_WATER-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "WATER_INFRASTRUCTURE"
+      ],
+      "bounds": {
+        "min": [
+          -130.0,
+          115.0,
+          0.17999982833862305
+        ],
+        "max": [
+          -120.0,
+          125.0,
+          12.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_WATER-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          -129.29998779296875,
+          124.9699935913086,
+          6.0
+        ],
+        "max": [
+          -127.49999237060547,
+          125.06999969482422,
+          7.199999809265137
+        ]
+      }
+    },
+    {
+      "name": "PH4_WATER-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          -122.5,
+          124.9699935913086,
+          6.0
+        ],
+        "max": [
+          -120.69999694824219,
+          125.06999969482422,
+          7.199999809265137
+        ]
+      }
+    },
+    {
+      "name": "PH4_WATER_TOWER_TANK",
+      "type": "MESH",
+      "collections": [
+        "WATER_INFRASTRUCTURE"
+      ],
+      "bounds": {
+        "min": [
+          -128.1999969482422,
+          116.80000305175781,
+          11.800000190734863
+        ],
+        "max": [
+          -121.80000305175781,
+          123.19999694824219,
+          15.800000190734863
+        ]
+      }
+    },
+    {
+      "name": "PH4_WORKSHOP-01_DOOR",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          123.9000015258789,
+          -49.04500198364258,
+          0.1799999475479126
+        ],
+        "max": [
+          126.0999984741211,
+          -48.92499923706055,
+          2.5799999237060547
+        ]
+      }
+    },
+    {
+      "name": "PH4_WORKSHOP-01_FOUNDATION",
+      "type": "MESH",
+      "collections": [
+        "MAINTENANCE_WORKSHOP"
+      ],
+      "bounds": {
+        "min": [
+          113.0,
+          -62.0,
+          0.0
+        ],
+        "max": [
+          137.0,
+          -48.0,
+          0.36000001430511475
+        ]
+      }
+    },
+    {
+      "name": "PH4_WORKSHOP-01_ROOF",
+      "type": "MESH",
+      "collections": [
+        "MAINTENANCE_WORKSHOP"
+      ],
+      "bounds": {
+        "min": [
+          113.5999984741211,
+          -61.400001525878906,
+          6.179999828338623
+        ],
+        "max": [
+          136.39999389648438,
+          -48.599998474121094,
+          6.53000020980835
+        ]
+      }
+    },
+    {
+      "name": "PH4_WORKSHOP-01_SHELL",
+      "type": "MESH",
+      "collections": [
+        "MAINTENANCE_WORKSHOP"
+      ],
+      "bounds": {
+        "min": [
+          114.0,
+          -61.0,
+          0.18000006675720215
+        ],
+        "max": [
+          136.0,
+          -49.0,
+          6.180000305175781
+        ]
+      }
+    },
+    {
+      "name": "PH4_WORKSHOP-01_WINDOW_1",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          116.6199951171875,
+          -49.029998779296875,
+          2.6999998092651367
+        ],
+        "max": [
+          118.41999816894531,
+          -48.93000030517578,
+          3.9000000953674316
+        ]
+      }
+    },
+    {
+      "name": "PH4_WORKSHOP-01_WINDOW_2",
+      "type": "MESH",
+      "collections": [
+        "BUILDING_DOORS_WINDOWS"
+      ],
+      "bounds": {
+        "min": [
+          131.5800018310547,
+          -49.029998779296875,
+          2.6999998092651367
+        ],
+        "max": [
+          133.37998962402344,
+          -48.93000030517578,
+          3.9000000953674316
+        ]
+      }
+    }
+  ],
+  "imported_object_count": 1471,
+  "imported_mesh_count": 1258,
+  "imported_mesh_bounds": {
+    "min": [
+      -232.5,
+      -232.27999877929688,
+      0.0
+    ],
+    "max": [
+      232.5,
+      232.0,
+      10.948288917541504
+    ]
+  },
+  "invalid_matrices": [],
+  "meshes_without_materials": [],
+  "imported_roots": [
+    {
+      "name": "FAYID_500_ORIGINAL_BUILDINGS",
+      "bounds": {
+        "min": [
+          -232.5,
+          -232.27999877929688,
+          0.0
+        ],
+        "max": [
+          232.5,
+          232.0,
+          10.948288917541504
+        ]
+      }
+    }
+  ]
+}
