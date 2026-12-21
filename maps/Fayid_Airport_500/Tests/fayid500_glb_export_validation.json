@@ -1,0 +1,25 @@
+{
+  "blend_reopened": true,
+  "glb_import_succeeded": true,
+  "unit_system": "METRIC",
+  "unit_scale": 1.0,
+  "terrain_present": true,
+  "terrain_dimensions_m": [
+    500.0,
+    500.0
+  ],
+  "runway_present": true,
+  "runway_dimensions_m": [
+    440.0,
+    45.0
+  ],
+  "runway_center_xy": [
+    0.0,
+    -200.0
+  ],
+  "taxiway_present": true,
+  "apron_present": true,
+  "unexpected_preview_surfaces": [],
+  "major_buildings_present": true,
+  "validation_errors": []
+}

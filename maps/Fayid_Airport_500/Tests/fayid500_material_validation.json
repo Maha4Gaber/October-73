@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "corrected_desert_material": {
+    "name": "MAT_FAYID500_CORRECTED_DESERT",
+    "base_color_linear_rgb": [0.62, 0.5, 0.32],
+    "roughness": 0.92,
+    "metallic": 0.0
+  },
+  "large_blue_reference_surface": {
+    "name": "REFERENCE_500M_BOUNDARY",
+    "source_material": "MAT_REFERENCE_GUIDE",
+    "removed_from_corrected_glb": true
+  },
+  "preview_only_materials_removed": [
+    "MAT_PHASE6_HAZE",
+    "MAT_PHASE6_DUST",
+    "MAT_PHASE6_PREVIEW_HEAT",
+    "MAT_PHASE6_FLAGS"
+  ],
+  "glb_material_verification": {
+    "MAT_REFERENCE_GUIDE_present": false,
+    "MAT_FAYID500_CORRECTED_DESERT_present": true
+  },
+  "validation_errors": []
+}

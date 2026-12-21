@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "legacy_source": "src/game/chapters/chapter01/chapter01FayidSpace.ts",
+  "legacy_scale_065": true,
+  "corrected_fayid_map_scale": "1 Blender/Three.js unit = 1 metre",
+  "legacy_scene_modified": false,
+  "fayid500_scene_source_modified": false,
+  "browser_legacy_route": "http://127.0.0.1:4179/?scene=01",
+  "browser_legacy_route_loaded": true,
+  "browser_fayid_preview_route": "http://127.0.0.1:4179/?fayid-500-preview",
+  "browser_preview_loaded_after_wait": true,
+  "console_warnings": [
+    "THREE.Clock deprecated",
+    "PCFSoftShadowMap fallback",
+    "React unmount warning in isolated preview"
+  ],
+  "validation_errors": []
+}

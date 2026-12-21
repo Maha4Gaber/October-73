@@ -1,0 +1,27 @@
+{
+  "status": "BLOCKED",
+  "environment_only": true,
+  "game_building_source_check": {
+    "FAYID-FACILITY-REGISTER": "src/world/fayid/FayidMasterplan.ts",
+    "ADMIN-01": "src/world/fayid/FayidAdminBuilding.tsx",
+    "HANGAR-01": "src/world/fayid/FayidHangarBuilding.tsx",
+    "CONTROL-01": "src/world/fayid/FayidControlBuilding.tsx",
+    "COMMS-01": "src/world/fayid/FayidCommsBuilding.tsx",
+    "WORKSHOP-01": "src/world/fayid/FayidWorkshopBuilding.tsx",
+    "STORE-01": "src/world/fayid/FayidStoreBuilding.tsx",
+    "CLINIC-01": "src/world/fayid/FayidClinicBuilding.tsx",
+    "BARRACK-01": "src/world/fayid/FayidBarracksBuilding.tsx",
+    "MESS-01": "src/world/fayid/FayidMessBuilding.tsx"
+  },
+  "finding": "The source definitions of the currently rendered Fayid buildings were verified. The previous Phase 4/500 Blender models are separate fictional shell models and no reusable mesh export from these TypeScript components has been produced.",
+  "claimed_reuse": false,
+  "corrected_glb_buildings": {
+    "source": "Fayid_Airport_500_Phase6_Atmosphere.blend",
+    "major_buildings_present_after_reimport": true,
+    "status": "PRESERVED_LEGACY_PHASE_OUTPUT_NOT_CONFIRMED_AS_GAME_BUILDING_REUSE"
+  },
+  "required_next_artifact": "A Blender/GLB export generated from the verified procedural building source or a separately licensed and identified building mesh.",
+  "validation_errors": [
+    "Actual game-building mesh extraction is incomplete"
+  ]
+}

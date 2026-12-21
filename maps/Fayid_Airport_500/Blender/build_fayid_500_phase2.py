@@ -218,21 +218,24 @@ erosion_specs = [
     ("EROSION_CHANNEL_03", (-220, 125), (-175, 95), 2.5),
 ]
 for name, start, end, width in erosion_specs:
-    curve = bpy.data.curves.new(name + "Curve", "CURVE")
-    curve.dimensions = "3D"
-    curve.resolution_u = 8
-    spline = curve.splines.new("POLY")
-    spline.points.add(5)
+    vertices = []
+    faces = []
+    segments = 24
     for index, t in enumerate([0.0, 0.2, 0.45, 0.70, 1.0]):
         x = start[0] + (end[0] - start[0]) * t
         y = start[1] + (end[1] - start[1]) * t
-        y += math.sin(t * math.pi * 2.0) * width
-        spline.points[index].co = (x, y, 0.34, 1)
-    obj = bpy.data.objects.new(name, curve)
+        y += math.sin(t * math.pi * 2.0) * width * 0.12
+        left_x = x - math.sin(t * math.pi) * width * 0.35
+        right_x = x + math.sin(t * math.pi) * width * 0.35
+        vertices.append((left_x, y - width * 0.5, 0.16))
+        vertices.append((right_x, y + width * 0.5, 0.16))
+    for index in range(4):
+        faces.append((index * 2, index * 2 + 1, index * 2 + 3, index * 2 + 2))
+    mesh = bpy.data.meshes.new(name + "Mesh")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
     collections["PHASE2_MASKS"].objects.link(obj)
-    curve.bevel_depth = width
-    curve.bevel_resolution = 2
-    curve.resolution_u = 12
     obj.data.materials.append(material_library["MAT_DRY_DUSTY_SOIL"])
 
 for index, (name, location) in enumerate([

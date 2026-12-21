@@ -3,7 +3,7 @@ import { Html, OrbitControls, useGLTF } from '@react-three/drei'
 import { Suspense, useEffect, useState } from 'react'
 import { AnimationMixer, Box3, Mesh, Vector3 } from 'three'
 
-const GLB_URL = '/Fayid_Airport_500/Exports/Fayid_Airport_500_Phase7_Optimized.glb'
+const GLB_URL = '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_Corrected.glb?v=20261221'
 
 function StatsOverlay({ readyAt }: { readyAt: number | null }) {
   const { gl, scene, camera } = useThree()

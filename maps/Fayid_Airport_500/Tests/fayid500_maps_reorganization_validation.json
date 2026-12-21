@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "maps_directory": "maps/",
+  "map_directory": "maps/Fayid_Airport_500/",
+  "old_directory_present": false,
+  "map_subdirectories": [
+    "Blender",
+    "Documentation",
+    "Exports",
+    "Preview",
+    "Tests"
+  ],
+  "preview_references_updated": true,
+  "corrected_preview_glb": "/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_Corrected.glb?v=20261221",
+  "game_runtime_glb_preserved": "public/assets/fayid500/Fayid_Airport_500_Phase7_Optimized.glb",
+  "absolute_historical_paths_remain_in_old_reports": true,
+  "note": "Historical report paths are preserved as evidence and are not treated as executable references.",
+  "validation_errors": []
+}

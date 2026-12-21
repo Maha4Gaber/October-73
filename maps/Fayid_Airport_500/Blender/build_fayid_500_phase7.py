@@ -52,6 +52,12 @@ for obj in list(bpy.data.objects):
         removed_preview_objects.append(obj.name)
         bpy.data.objects.remove(obj, do_unlink=True)
 
+# Remove any non-static geometry accidentally retained under preview-only names.
+for obj in list(bpy.data.objects):
+    if obj.name.startswith(("MAT_PHASE6_HAZE", "PHASE6_PREVIEW_", "MAT_PHASE6_PREVIEW_HEAT")):
+        removed_preview_objects.append(obj.name)
+        bpy.data.objects.remove(obj, do_unlink=True)
+
 lod_collection = ensure_collection("LOD_MANAGEMENT")
 lod_stats = {"LOD0": 0, "LOD1": 0, "LOD2": 0}
 
