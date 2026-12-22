@@ -7,7 +7,7 @@ Status: **IN_PROGRESS**. The ground draft is not accepted as final.
 The owner approved Maps Phases 1 and 2 and confirmed Phase 3 may proceed
 despite the Phase 2 report's open checks. The v7 Blender and GLB files were
 copied to `Backup/` with separate Phase 3 names; both backup hashes matched
-their sources. The approved assets and preview selection were not changed.
+their sources. The approved assets were not changed.
 No new third-party assets were used.
 
 ## Work performed
@@ -91,9 +91,9 @@ in the capture. The eye-level comparison retains a 0.1 m near plane.
 This does not validate depth behavior throughout the interactive viewer.
 
 `Preview/phase3_comparison.html` is an isolated comparison page using the
-v4 GLB; it does not change the approved main preview. A separate fresh
-main-preview check loaded the approved map and switched TOP -> PLAYER -> TOP
-with one canvas. Movement, zoom, touch and quality profiles were not retested.
+v4 GLB. In the earlier main-preview check, the approved map loaded and
+switched TOP -> PLAYER -> TOP with one canvas. Movement, zoom, touch and
+quality profiles were not retested.
 The console showed Three.js deprecation/shadow warnings; hot reload had
 previously reported a React root warning.
 
@@ -130,3 +130,46 @@ movement and touch, all quality modes, performance and preview deployment.
 Do not switch the approved preview to v4 or start Phase 4.
 
 The images are work-in-progress evidence, not an approval request.
+
+## Revision v5 investigation
+
+Status remains **IN_PROGRESS — NOT APPROVED**. The v4 Blender and GLB
+working files were checked against `Tests/maps_phase3_ground_revision_v4_build.json`:
+their SHA-256 values still match. No v5 asset or preview has been generated,
+and the approved Phase 2 baseline has not been changed.
+
+The Vitest failure above was reproduced with `tests/smoke.test.ts`. Node's
+ES module debug output showed that the Vitest runner was loaded using both
+`file:///d:/...` and `file:///D:/...`; the duplicate module instances do
+not share their runner state. With the working directory and Vitest entry
+point both using an uppercase `D:`, the same smoke test passed. The full
+`vitest run --maxWorkers=2` then exited **0**, with 33 files and 175 tests
+passing. Three.js emitted deprecation warnings. This is a verified launch
+workaround, not a persistent fix for lowercase-drive launches.
+
+`tsc --noEmit` exited **0**. Independent `eslint .` attempts timed out;
+the last was stopped after 100 seconds and has no exit code. An additional
+attempt excluding the earlier generated `Tests/phase3-build-check` directory
+also timed out after 100 seconds. The Vite
+production build exited **0** in a new temporary directory,
+`Tests/phase3-v5-build-check`; the output was removed after the check.
+Vite warned about a chunk over 500 kB. Together with the separate TypeScript
+check, this covers the two commands in the production build script, but it
+does not validate v5 ground geometry or visual quality.
+
+V5 still requires the requested ground improvements, comprehensive contact
+and protected-surface checks, exported GLB validation, interactive camera and
+quality testing, and the specified Blender/R3F visual evidence. The earlier
+v4 limitations and previews above remain applicable.
+
+## Phase 3 v4 inspection selection
+
+At the owner's request, the main inspection link now selects the separate
+Phase 3 v4 GLB for visual review. The toolbar identifies it as unapproved.
+The Phase 2 v7 assets remain intact; their inspection view remains available
+at `Preview/phase7_preview.html?maps-current=1&maps-phase2-baseline=1`.
+This preview selection does not approve Phase 3 or resolve the v4 limitations.
+The main link was reloaded and the browser confirmed that the v4 GLB loaded;
+TOP and PLAYER buttons were switched successfully. Focused TypeScript and
+ESLint checks on the preview both timed out after 50 seconds without exit
+codes. Movement, touch, zoom and quality modes were not retested here.

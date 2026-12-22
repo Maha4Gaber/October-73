@@ -8,9 +8,10 @@ import type { Destination, Directions, Mode } from './InspectionControls'
 import './inspection.css'
 
 const query = new URLSearchParams(window.location.search)
-const CURRENT_MAP_GLB_URL = '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.glb'
+const BASELINE_MAP_GLB_URL = '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.glb'
+const PHASE3_V4_GLB_URL = '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.glb'
 const GLB_URL = query.has('maps-current')
-  ? CURRENT_MAP_GLB_URL
+  ? query.has('maps-phase2-baseline') ? BASELINE_MAP_GLB_URL : PHASE3_V4_GLB_URL
   : query.has('maps-phase2-work-v4')
   ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Terrain_Working_v4.glb'
   : query.has('maps-phase2-work')
@@ -139,7 +140,7 @@ function Scene() {
           {expanded ? 'إخفاء الأدوات' : 'إظهار أدوات الفحص'}
         </button>
         {expanded && <>
-          <strong>فحص الخريطة — نسخة غير معتمدة</strong>
+          <strong>{query.has('maps-phase2-baseline') ? 'فحص الخريطة — Phase 2' : 'فحص الخريطة — Phase 3 v4 غير معتمدة'}</strong>
           <div className="inspection-row" dir="ltr">
             <button type="button" aria-pressed={mode === 'top'} onClick={() => switchMode('top')}>TOP VIEW</button>
             <button type="button" aria-pressed={mode === 'player'} onClick={() => switchMode('player')}>PLAYER VIEW</button>

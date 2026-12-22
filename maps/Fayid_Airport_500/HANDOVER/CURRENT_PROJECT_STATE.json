@@ -1,0 +1,63 @@
+{
+  "handover_status": "BLOCKED",
+  "observed_after": "2026-12-22T17:02:00+02:00",
+  "computer_identifier": null,
+  "current_workspace": "D:\\react three\\october-73",
+  "requested_other_computer_path": "E:\\Games\\October-73",
+  "git": {
+    "branch_observed": "main",
+    "head_ref_observed": "2c540b1d8ba9493cfb8faa300bc708e4b6d2928d",
+    "origin_main_tracking_ref_observed": "1e2c72d89a22a68d1a634d3b7882091e07b5e3dc",
+    "remote": "origin",
+    "remote_repository": "Maha4Gaber/October-73",
+    "remote_live_status": "UNVERIFIED",
+    "working_tree_index_untracked_deleted_conflicts": "UNVERIFIED",
+    "commit_created": false,
+    "push_verified": false,
+    "transfer_package_created": false,
+    "blocking_error": "PowerShell process creation failed: OpenThread failed: Access is denied"
+  },
+  "maps_phase": 3,
+  "phase_status": "IN_PROGRESS",
+  "phase_approved": false,
+  "v5_created": false,
+  "last_map_file_edited_before_handover": "maps/Fayid_Airport_500/MAPS_PHASE3_DESERT_GROUND_MATERIALS_REPORT.md",
+  "last_script_before_handover": "ESLint CLI on maps/Fayid_Airport_500/Preview/phase7_preview.tsx",
+  "last_script_result": "timeout after 50 seconds; no exit code",
+  "last_successful_map_operation": "Loaded Phase 3 v4 GLB in main R3F inspection page and switched TOP to PLAYER to TOP",
+  "approved_baseline": {
+    "blend": "maps/Fayid_Airport_500/Blender/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.blend",
+    "glb": "maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.glb",
+    "backup_blend": "maps/Fayid_Airport_500/Backup/Fayid_Airport_500_MapsPhase3_Baseline_v7.blend",
+    "backup_glb": "maps/Fayid_Airport_500/Backup/Fayid_Airport_500_MapsPhase3_Baseline_v7.glb"
+  },
+  "latest_working_experimental": {
+    "blend": "maps/Fayid_Airport_500/Blender/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.blend",
+    "blend_sha256_previously_verified": "24a953079087a8043e4918a4bbf0a0c6357cc437aae817ea8103d592cb273825",
+    "glb": "maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.glb",
+    "glb_sha256_previously_verified": "2f8d100d88203e0ebbf766e0b5618e13ef1a3b7656added26f563fdf2e96ba2d",
+    "r3f_load_verified": true,
+    "visually_accepted": false,
+    "main_preview": "http://localhost:5173/?fayid-500-preview",
+    "comparison_preview": "http://localhost:5173/maps/Fayid_Airport_500/Preview/phase3_comparison.html?view=overview"
+  },
+  "checks_before_latest_preview_change": {
+    "vitest_uppercase_drive": "exit 0; 33 files, 175 tests",
+    "vitest_lowercase_drive": "exit 1; duplicate ESM runner state",
+    "typescript": "exit 0",
+    "vite_build": "exit 0; large chunk warning",
+    "eslint": "timeout; no exit code"
+  },
+  "checks_after_latest_preview_change": {
+    "focused_typescript": "timeout after 50 seconds; no exit code",
+    "focused_eslint": "timeout after 50 seconds; no exit code",
+    "browser_top_player_top": "passed; full controls and quality modes unverified"
+  },
+  "next_safe_action": "Restore Git access, inspect full status and changes, confirm remote and asset tracking, then safely synchronize or produce a verified offline package.",
+  "known_limitations": [
+    "Phase 3 v5 has not been implemented",
+    "Ground contact, airport surface clearance, materials and visual evidence remain incomplete",
+    "Do not rerun the v4 builder or overwrite approved baseline",
+    "No transfer or remote synchronization has been verified"
+  ]
+}
