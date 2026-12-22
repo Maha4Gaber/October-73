@@ -1,671 +1,487 @@
-OCTOBER-73
 
-ENVIRONMENT LIBRARY — INDEPENDENT ARCHITECTURE RESEARCH & DESIGN AUDIT
 
-MISSION
+# تقرير دراسة معمارية Environment Library
 
-We are planning a completely independent Environment Library subsystem inside the existing October-73 repository.
+## 1. الملخص التنفيذي
 
-Your current task is STRICTLY RESEARCH, ANALYSIS, ARCHITECTURE DESIGN, AND DOCUMENTATION PLANNING.
+**النتيجة:** يمكن تصميم مكتبة بيئات مستقلة داخل المستودع، مع عارض مستقل على منفذ مختلف، **لكن العزل التام لم يُثبت بعد**. أهم عائق هو أن فحص ESLint الحالي قد يشمل ملفات جديدة خارج مجلدات اللعبة؛ لذلك يجب اختبار حدود العزل قبل اعتماد التنفيذ.
 
-You must thoroughly inspect the existing repository, understand its architecture, identify reusable technologies and existing capabilities, and produce a comprehensive implementation-ready architecture proposal for the new Environment Library.
+هذه المهمة **دراسة وتصميم فقط**. لم تُنشأ المكتبة أو العارض، ولم يبدأ أي Sprint أو Phase.
 
-DO NOT IMPLEMENT ANYTHING. DO NOT MODIFY THE EXISTING PROJECT. DO NOT CREATE OR DELETE FILES.
+**الاقتراح الرئيسي:** حزمة مستقلة داخل `environment\` تملك ملفاتها واعتمادياتها وبياناتها وعمليات البناء والاختبار الخاصة بها. يكون رابط العارض المقترح:
 
-The Environment Library must be designed as an isolated subsystem that cannot disrupt, block, replace, or interfere with any existing project functionality or ongoing development.
+`http://127.0.0.1:5183/environment-lab/`
 
----
-
-1. ABSOLUTE PROJECT ISOLATION REQUIREMENTS
-
-This is the highest-priority requirement.
-
-The new Environment Library is an independent subsystem.
-
-It must NOT:
-
-- Modify existing maps or scenes.
-- Modify the existing Fayid environment.
-- Modify existing terrain systems.
-- Modify existing game mechanics.
-- Modify existing gameplay or player controllers.
-- Modify existing routing or navigation systems.
-- Modify existing assets or asset registries.
-- Modify existing rendering configurations.
-- Modify existing package.json or package-lock.json.
-- Change existing dependencies or dependency versions.
-- Change existing TypeScript or Vite configurations.
-- Change existing build scripts.
-- Change existing application routes.
-- Modify existing project documentation.
-- Replace or refactor existing architecture.
-- Break existing functionality.
-- Introduce mandatory dependencies into the existing application.
-- Require changes to existing systems in order to operate.
-
-Existing project systems may be studied and documented as references, but must not be treated as dependencies of the new subsystem.
-
-The new Environment Library must be independently developed, independently tested, independently documented, and independently previewable.
-
-Isolation principle
-
-Design the subsystem so that:
-
-1. Existing project development can continue normally.
-2. Environment development can proceed independently.
-3. Both can coexist in the same repository.
-4. Neither subsystem requires the other to function.
-5. Future integration is optional and explicitly controlled.
-6. Removing the Environment Library must not damage the existing project.
-
-Do not assume that placing files in a separate directory automatically guarantees isolation. Analyze the actual dependency, build, routing, configuration, and asset-loading boundaries.
+هذا **رابط تصميمي غير موجود حاليًا**، ويعمل بخادم مستقل، وليس بمسار جديد داخل اللعبة.
 
 ---
 
-2. REPOSITORY RESEARCH
+## 2. معمارية المشروع الحالية المتحقَّق منها
 
-Perform a comprehensive read-only inspection of the repository.
+| المجال | الموجود في المستودع | الحالة |
+| --- | --- | --- |
+| التطبيق | React وTypeScript وVite وThree.js وReact Three Fiber وDrei، وفق `package.json` | وجود الاعتماديات والإعدادات متحقق بالقراءة؛ لم تُشغَّل الآن. |
+| نقطة الدخول | `App.tsx` يختار المشاهد وبعض المعاينات عبر query parameters | العارض الجديد لا يحتاج تعديله. |
+| التضاريس الإقليمية | `terrain.ts` يبني mesh من ارتفاعات ويعالج NoData | تنفيذ قائم، وليس دليلًا على جاهزية نظام البيئة الجديد. |
+| الإحداثيات | `worldGrid.ts`: الشرق `+X`، والجنوب `+Z`، والارتفاع `Y` | صالح كمرجع؛ ليس موقع Fayid مسحًا جغرافيًا معتمدًا. |
+| التقسيم والتحميل | `regionalTiles.ts` يحمّل منطقة 3×3 من بيانات إقليمية عبر HTTP Range | نموذج قائم للتعلّم؛ يتطلب الخادم وملف البيانات المحددين فيه. |
+| الغطاء النباتي | `vegetation.ts` يوزع نباتات أولية ببذرة ثابتة ويستبعد الماء والمنحدرات | توزيع توضيحي محدود، وليس مكتبة نباتات واقعية. |
+| الماء والجو | `waterSurface.ts` و`FayidAtmosphere.tsx` | تطبيقات موجودة ومرتبطة بسياقاتها؛ لا تُعد محاكاة بيئية عامة. |
+| Fayid | `Fayid500Plan.ts` يحدد مساحة 500×500 م وتكوينًا محليًا | تصميم تخيلي، لا مسحًا تاريخيًا. |
+| الإنتاج | سكربتات Blender وملفات GLB ولقطات في `Fayid_Airport_500` | أمثلة إنتاج قائمة؛ جودتها وحدودها موثقة، وليست نظامًا عامًا جاهزًا. |
 
-Study:
+### اختلافات الوثائق
 
-- Repository structure.
-- Existing documentation.
-- Architecture documentation.
-- Package and dependency information.
-- Rendering technology.
-- Three.js implementation.
-- React Three Fiber implementation.
-- Existing terrain systems.
-- Geographic coordinate systems.
-- GIS and elevation data workflows.
-- Blender workflows.
-- GLB/GLTF import and export.
-- Existing asset management.
-- Material and texture systems.
-- Environmental effects.
-- Camera and player systems.
-- Performance considerations.
-- Existing testing infrastructure.
-- Existing development workflows.
+`تقرير Phase 2 الأقدم` يسجل أنها لم تكن معتمدة وقت كتابته. لاحقًا يسجل `سجل القرارات` اعتماد Phases 1 و2 وبدء Phase 3، مع بقاء الملاحظات الفنية مفتوحة. هذه لقطات زمنية مختلفة، وليست سببًا لتعديل أي وثيقة أثناء الدراسة.
 
-Pay special attention to:
-
-- Current terrain implementation.
-- Existing Fayid environment.
-- Existing Blender-to-GLB pipeline.
-- Existing asset licensing records.
-- Existing terrain chunking and LOD.
-- Existing coordinate conventions.
-- Existing preview and visualization capabilities.
-
-For every potentially reusable system, distinguish between:
-
-A. Existing implementation that can be studied as a reference.
-
-B. Existing implementation that might eventually be reused through an optional adapter.
-
-C. New functionality that must be independently developed.
-
-D. Existing functionality that must remain completely untouched.
-
-Do not assume that a documented feature is currently operational. Distinguish documentation claims from verified implementation.
-
-Do not claim that tests or builds passed unless you actually ran them. Since this is a read-only planning task, do not run builds or tests.
+كذلك يذكر سجل مصدر DEM ارتفاعات `EGM2008` للمصدر، بينما يوضح `تدقيق GIS` أن datum مشتقات المشروع لم يُثبت بصورة مستقلة. لا يجوز افتراض تطابق المرجع الرأسي دون التحقق من سلسلة التحويل.
 
 ---
 
-3. NEW ENVIRONMENT DIRECTORY
+## 3. تصنيف الأنظمة الموجودة
 
-Design an independent root-level directory:
-
-environment/
-
-This directory will become the production and development home of the Environment Library.
-
-Design its complete internal directory architecture.
-
-The architecture must accommodate:
-
-- Architecture documentation.
-- Environment specifications.
-- Blender source projects.
-- Terrain source data.
-- Geological layers.
-- Soil systems.
-- Materials.
-- Textures.
-- Vegetation.
-- Rocks and natural assets.
-- Water systems.
-- Environmental effects.
-- Reusable environment components.
-- Biome configurations.
-- Exported assets.
-- Preview assets.
-- Testing resources.
-- Asset metadata.
-- Licensing and provenance.
-- Versioning and changelogs.
-
-Also determine how the independent subsystem can provide its own preview application without modifying the main application.
-
-Do not create the directory. Only propose its structure and explain every major directory.
+| النظام | A: مرجع للدراسة | B: Adapter اختياري مستقبلًا | C: تطوير مستقل | D: يبقى دون تغيير |
+| --- | --- | --- | --- | --- |
+| عينات التضاريس وNoData | نعم | تحويل بيانات معلن فقط | محرك Terrain Library | المصدر والبيانات الحالية |
+| تحميل المناطق وLOD | نعم؛ تقريبي وإقليمي | استيراد منتج معيّن بعقد واضح | Chunking وLOD للمكتبة | النظام الإقليمي الحالي |
+| النبات والماء والجو | نعم | بيانات مصدّرة مرخّصة فقط | أنظمة مستقلة | مكونات Fayid الحالية |
+| Blender وGLB | أسلوب النسخ والتحقق | ملفات معيارية بعد مراجعة الحقوق | أدوات إنتاج وتحقق مستقلة | الأصول المعتمدة والأصلية |
+| الكاميرات واللاعب | مرجع لسلوك الإدخال | لا حاجة للاعتماد عليها | متحكم Viewer مستقل | متحكمات اللعبة |
+| مواد وإضاءة Fayid | مرجع للمشكلات البصرية | لا تُستخدم تلقائيًا | إعدادات ومواد مستقلة | إعدادات التصيير الحالية |
 
 ---
 
-4. ENVIRONMENT LIBRARY ARCHITECTURE
+## 4. استراتيجية العزل
 
-Design a complete reusable environment production system.
+### حدود مقترحة
 
-The system must support realistic three-dimensional environments, not flat terrain with simple textures.
+1. **الاعتماديات:** `environment\package.json` وlockfile و`node_modules` خاصة؛ لا تعديل لاعتماديات الجذر، ولا الاعتماد على `node_modules` الخاص باللعبة. تفشل أدوات المكتبة صراحةً إذا اكتشفت أنها تحل اعتمادًا من خارجها.
+2. **الخادم:** منفذ `5183` مع `strictPort`، مرتبط بـ`127.0.0.1`. إذا كان مستخدمًا يظهر خطأ بدل الانتقال الصامت لمنفذ آخر.
+3. **المدخل والمسارات:** HTML ومدخل مستقلان؛ لا imports من `src\` أو `maps\` ولا تعديل لـ`App.tsx`.
+4. **الأصول:** العارض يحمّل أصول المكتبة فقط، باستخدام URLs نسبية تحت أساس `/environment-lab/`؛ لا وصول تلقائي إلى `public\assets` الخاصة باللعبة.
+5. **الكتابة:** كل النتائج داخل المكتبة، بمسارات إصدارات جديدة؛ رفض الكتابة فوق المصادر والإصدارات المنشورة.
+6. **التكامل:** لا imports باتجاه اللعبة أو الخرائط. الاستهلاك المستقبلي اختياري وعبر نسخة منشورة ومثبتة.
+7. **الإزالة:** لا إعدادات أو روابط أو imports في المشروع الأصلي تعتمد على وجود المكتبة.
 
-It must support:
+### مشكلة ESLint الفعلية
 
-A. Terrain Foundation
+`eslint.config.js` يشمل أنماطًا واسعة لملفات `ts` و`tsx` و`js`، وإعداد ESLint المثبت يتعرف افتراضيًا أيضًا على `js` و`mjs` و`cjs`. لذلك فإن وضع ملفات بهذه الامتدادات تحت `environment\` قد يدخلها في `eslint .` الخاص بالجذر.
 
-- Realistic elevation.
-- Mountains.
-- Hills.
-- Valleys.
-- Depressions.
-- Slopes.
-- Natural erosion.
-- Geological formations.
-- Terrain sculpting.
-- Terrain meshes.
-- Large and small terrain scales.
-- Seamless terrain transitions.
-- Terrain chunking.
-- Collision-ready surfaces.
+**حل مرشح، غير مختبَر:** استخدام HTML وملفات `jsx` للمصدر، وإعدادات JSON وأوامر CLI مستقلة، ووضع المخرجات البرمجية المؤقتة داخل `environment\node_modules\.cache\`، مع أدوات اختبار وفحص تخص الحزمة. يلزم إثبات أن إعدادات ESLint الحالية لا تلتقط هذه الملفات أو مخرجاتها.
 
-B. Geological and Soil Systems
+`tsconfig.json` يضم `src` و`tests` وإعدادات محددة، وليس `environment`؛ وأنماط Vitest في `vite.config.ts` موجهة إلى اختبارات الجذر. هذا **مؤشر عزل، لا ضمان تشغيلي**.
 
-Design a layered ground construction system.
-
-Include:
-
-- Sand.
-- Clay.
-- Mud.
-- Gravel.
-- Rocks.
-- Dry soil.
-- Wet soil.
-- Rocky soil.
-- Coastal sand.
-- Agricultural soil.
-
-Study the possibility of combining:
-
-- Actual geometry.
-- Displacement.
-- PBR materials.
-- Procedural textures.
-- Vertex painting.
-- Material blending.
-- Surface deformation.
-
-Explain which technologies should be used for each type of detail.
-
-C. Surface Detail
-
-Support:
-
-- Natural cracks.
-- Erosion.
-- Tire tracks.
-- Footprints.
-- Small stones.
-- Sand ripples.
-- Mud deformation.
-- Ground irregularities.
-- Surface wear.
-- Water accumulation.
-
-Distinguish static environmental details from future interactive gameplay effects.
-
-D. Vegetation System
-
-Support:
-
-- Trees.
-- Grass.
-- Bushes.
-- Desert vegetation.
-- Agricultural vegetation.
-- Coastal vegetation.
-- Sparse and dense vegetation.
-
-Design procedural distribution based on:
-
-- Elevation.
-- Slope.
-- Soil type.
-- Moisture.
-- Environmental biome.
-- User-defined exclusion areas.
-- Density maps.
-- Random seeds.
-
-Include performance strategies for large vegetation populations.
-
-E. Natural Environment Systems
-
-Design support for:
-
-- Water.
-- Rivers.
-- Irrigation canals.
-- Ponds.
-- Wetlands.
-- Coastal areas.
-- Rocks.
-- Dust.
-- Wind.
-- Fog.
-- Atmospheric conditions.
-- Environmental lighting.
-
-F. Reusable Environment Kits
-
-Design a separate architecture for reusable built-environment assets:
-
-- Airport infrastructure.
-- Harbor and port infrastructure.
-- Military facilities.
-- Residential buildings.
-- Industrial facilities.
-- Roads and infrastructure.
-
-Keep these independent from natural biome definitions.
+**بوابة إلزامية قبل التنفيذ:** مقارنة ملفات الفحص التي يراها المشروع الأصلي قبل إضافة المكتبة وبعدها، ثم تشغيل فحوصه في بيئة اختبار معتمدة. إذا لم يكن ذلك ممكنًا دون تغيير الجذر، تتوقف الخطة ويُعرض الأمر للموافقة؛ لا يجوز الادعاء أن المجلد وحده يضمن العزل. كما أن تشغيل تطبيقين على جهاز واحد قد يتنافس على CPU وGPU والقرص؛ لا يمكن ضمان انعدام هذا التأثير ماديًا.
 
 ---
 
-5. REQUIRED ENVIRONMENT FAMILIES
+## 5. بنية المجلد المقترحة
 
-Design a scalable biome system that can accommodate:
+المخطط التالي **غير موجود ولم يُنشأ**:
 
-Desert
+```text
+environment\
+  README.md
+  package.json
+  package-lock.json
+  tsconfig.json
+  index.html
+  .gitignore
 
-- Sinai desert.
-- Negev desert.
-- Rocky desert.
-- Sand dunes.
-- Desert valleys.
-- Mountainous desert.
-- Sparse vegetation.
+  docs\
+    architecture\
+    specifications\
+    decisions\
+    reports\
+    CHANGELOG.md
 
-Urban
+  contracts\
+    schemas\
+    examples\
 
-- Port Said.
-- Suez.
-- Ismailia.
-- Cairo.
-- Alexandria.
-- Jerusalem.
+  viewer\
+    src\
+      app\
+      cameras\
+      controls\
+      layers\
+      materials\
+      debug\
+      loading\
+      ui\
+    tests\
 
-Agricultural and Muddy
+  production\
+    blender\
+      templates\
+      sources\
+      working\
+      scripts\
+    terrain\
+      raw\
+      processed\
+    geology\
+    soils\
+    materials\
+    textures\
+    vegetation\
+    rocks\
+    water\
+    effects\
+    built-kits\
 
-- Agricultural fields.
-- Muddy terrain.
-- Wet soil.
-- Irrigation systems.
-- Rural terrain.
-- Grass-covered ground.
-- Agricultural vegetation.
+  library\
+    biomes\
+    variants\
+    components\
+    presets\
 
-Coastal
+  public\
+    catalog\
+    assets\
+    thumbnails\
 
-- Mediterranean coast.
-- Red Sea coast.
-- Sandy beaches.
-- Rocky shores.
-- Coastal dunes.
-- Wet sand.
-- Harbor surroundings.
+  exports\
+    candidates\
+    releases\
 
-Do not create separate systems for every geographic location.
+  metadata\
+    assets\
+    provenance\
+    licenses\
 
-Design shared biome foundations with geographic variants.
+  tests\
+    fixtures\
+    contracts\
+    geometry\
+    visual\
+    performance\
 
-Geographic variants must be able to have different terrain, geology, materials, vegetation, and environmental characteristics without duplicating the entire production system.
+  tools\
+  previews\
+```
 
----
+- `docs`: توثيق المكتبة وقراراتها وإصداراتها فقط.
+- `contracts`: صيغ بيانات مستقلة وأمثلة تحقق.
+- `viewer`: واجهة المعاينة والكاميرات والاختبارات الخاصة بها.
+- `production`: المصادر، ونسخ العمل، وأدوات Blender والبيانات الخام والمعالجة.
+- `library`: تعريفات الأنظمة والـbiomes والأنواع الجغرافية والـpresets.
+- `public`: كتالوج وأصول العارض المنشورة بإصدارات ثابتة.
+- `exports`: مرشحات وإصدارات مجمدة، لا تُكتب فوقها.
+- `metadata`: مصدر كل أصل وترخيصه وبصمته وتاريخ مراجعته.
+- `tests`: بيانات اختبار مستقلة ونتائج قياس لاحقة.
+- `previews`: صور مراجعة موثقة الكاميرا والإصدار.
 
-6. INDEPENDENT ENVIRONMENT VIEWER — MANDATORY FEATURE
-
-This is a core requirement, not an optional future enhancement.
-
-Design a dedicated Environment Preview and Testing application with its own isolated URL.
-
-The application must be accessible independently of the main game.
-
-For example, propose an isolated route such as:
-
-/environment-lab/
-
-The exact route and implementation method must be determined after analyzing the current project architecture.
-
-The viewer must be designed so that it can be developed and operated without modifying existing game pages, existing maps, or the main application entry point.
-
-If independent development and serving require a separate development configuration, propose one without modifying the existing configuration.
-
-A. Camera Modes
-
-The viewer must support:
-
-1. First Person View.
-2. Third Person View.
-3. Top-Down View.
-4. Free Camera / Orbit View.
-
-The user must be able to switch between these modes during preview.
-
-First Person:
-
-- Ground-level perspective.
-- Walk through the environment.
-- Look around naturally.
-
-Third Person:
-
-- Character or preview camera following a target.
-- Observe terrain and vegetation while moving.
-
-Top-Down:
-
-- Vertical overview of the environment.
-- Inspect terrain composition and distribution.
-
-Free Camera:
-
-- Orbit.
-- Pan.
-- Zoom.
-- Inspect terrain from arbitrary angles.
-
-Do not assume that the existing game player controller can be reused.
-
-Design independent viewer camera controls.
-
-B. Environment Selection
-
-Provide a dropdown or equivalent interface for selecting:
-
-- Complete biome.
-- Desert.
-- Rocky Desert.
-- Agricultural.
-- Muddy.
-- Coastal.
-- Urban.
-- Individual terrain variants.
-- Individual test environments.
-
-C. Layer Visibility Controls
-
-Provide independent controls to show or hide:
-
-- Terrain geometry.
-- Geological base.
-- Soil layers.
-- Surface materials.
-- Rocks.
-- Vegetation.
-- Trees.
-- Grass.
-- Water.
-- Roads.
-- Environmental details.
-- Atmospheric effects.
-
-The viewer must support isolating individual systems to inspect their quality.
-
-For example, the user must be able to inspect only the soil, only the geological terrain, or only the vegetation.
-
-D. Material Testing
-
-Design a material inspection mode.
-
-Allow the user to:
-
-- Switch between materials.
-- Compare different soil types.
-- Inspect PBR surfaces.
-- View material tiling.
-- Inspect normal and roughness details.
-- Compare dry and wet ground.
-- Inspect material blending.
-
-E. Environment Debugging
-
-Design a debug panel with:
-
-- Terrain wireframe.
-- Terrain chunk boundaries.
-- LOD visualization.
-- Elevation visualization.
-- Slope visualization.
-- Vegetation distribution visualization.
-- Collision visualization.
-- Performance information.
-- Asset loading information.
-
-F. Viewer Interface
-
-The viewer should have:
-
-- Environment selection dropdown.
-- Camera mode selector.
-- Layer visibility controls.
-- Material controls.
-- Debug controls.
-- Environment information panel.
-- Loading status.
-- Error reporting.
-- Reset camera.
-- Reset environment settings.
-
-The interface should be clean and practical, allowing the user to focus on examining the environment.
-
-G. Testing Independence
-
-The viewer must load only Environment Library resources.
-
-It must not require Fayid, existing maps, existing chapter components, or the existing player controller.
-
-It must be possible to test an environment before it is integrated into any actual map.
+قواعد `.gitignore` الحالية تستبعد أنواعًا مثل `*.tif` و`*.zip` ونسخ Blender الاحتياطية. كما أن `.gitattributes` لا يضع GLB وBlend تلقائيًا في LFS. لذلك يجب وضع سياسة نقل ونسخ احتياطي صريحة للملفات الكبيرة والمستبعدة؛ وجودها محليًا لا يعني أنها ستنتقل عبر Git.
 
 ---
 
-7. BLENDER PRODUCTION PIPELINE
+## 6. المعمارية العامة المقترحة
 
-Design the complete Blender production workflow.
+```text
+مصادر موثقة
+    ↓
+GIS / Blender / أدوات إنتاج مستقلة
+    ↓
+مصادر عمل + بيانات وصفية + تراخيص
+    ↓
+تصدير مرشح → فحص → إصدار مجمّد
+    ↓
+كتالوج Environment Library
+    ↓
+Environment Viewer مستقل
+    ↓
+Adapter اختياري مستقبلي لمستهلك خارجي
+```
 
-Explain:
+**وحدات جديدة:** Terrain، Geology، Soil، Surface Detail، Vegetation، Water، Atmosphere، Built Kits، Catalog وViewer.
 
-- Scene organization.
-- Unit conventions.
-- Terrain modeling.
-- Terrain sculpting.
-- Geological layer construction.
-- Material creation.
-- UV workflows.
-- Procedural material workflows.
-- Geometry Nodes.
-- Vegetation distribution.
-- Rock distribution.
-- Asset instancing.
-- LOD preparation.
-- Collision preparation.
-- GLB/GLTF export.
-- Texture packaging.
-- Asset validation.
-- Import validation inside the independent viewer.
-
-Identify useful external data sources and asset sources, including licensing requirements.
-
-Do not download assets or external datasets.
+كل وحدة تعتمد على **عقود بيانات المكتبة** فقط. لا تعتمد على Fayid أو مشاهد اللعبة. يمكن حذف وحدة أو إخفاؤها دون تغيير الوحدات الأخرى، مع توضيح الحالات التي تحتاج فيها طبقة إلى بيانات تضاريس أو رطوبة.
 
 ---
 
-8. PERFORMANCE AND QUALITY REQUIREMENTS
+## 7. Terrain وGeology
 
-Design a scalable performance architecture.
+### التمثيل
 
-Consider:
+- **الارتفاعات الواسعة:** heightfield للجبال والتلال والوديان والمنخفضات والمنحدرات.
+- **التكوينات التي لا يمثلها heightfield:** meshes منفصلة للصخور البارزة والجروف والكهوف؛ لأن heightfield لا يمثل الأسطح المتدلية.
+- **التعرية:** sculpt أو عمليات إجرائية معتمدة على بيانات موثقة، ثم مراجعة فنية؛ لا يكفي noise عشوائي.
+- **المقاييس:** تضاريس بعيدة منخفضة التفاصيل، وقطع أقرب أعلى تفاصيلًا.
+- **Collision:** mesh أو heightfield مبسط منفصل، يراجع مقابل السطح المرئي.
 
-- Large environments.
-- Terrain chunking.
-- LOD.
-- Geometry instancing.
-- Texture resolution.
-- Texture memory.
-- Draw calls.
-- GPU memory.
-- Browser limitations.
-- Loading time.
-- Progressive loading.
-- Frustum culling.
-- Vegetation density.
-- Shadow cost.
+### التقسيم والاتصال
 
-Define measurable quality and performance tests.
+كل chunk يحمل معرفًا وحدودًا ومستويات LOD وجيرانه ونطاق الارتفاع ومراجع مواده وcollision الخاص به. تتشارك الحواف العينات، مع سياسة normals وانتقال LOD وNoData محددة. يجب فحص الفجوات واختلاف الارتفاع والظلال عند الحواف، وليس الاكتفاء بوجود chunks.
 
-Do not invent hardware benchmarks or guarantee performance without evidence.
+### الإحداثيات
 
-Recommend initial target budgets, clearly labeling them as proposed targets rather than verified results.
+العقد المقترح محلي ومتري: `X` شرق، `Z` جنوب، `Y` ارتفاع. في Blender: `Z` أعلى و`Y` شمال، مع تحقق صريح من تحويل GLB. المواقع الكبيرة تستخدم أصلًا محليًا لكل منطقة لتقليل أخطاء الدقة. CRS وdatum والمرجع الرأسي **اختيارية لكنها إلزامية عند الادعاء بأن الأصل جغرافي**.
 
 ---
 
-9. FUTURE MAP INTEGRATION
+## 8. طبقات التربة والخامات
 
-Design an optional integration interface between:
+| المادة | الشكل المقترح | التفاصيل |
+| --- | --- | --- |
+| Sand وcoastal sand | تضاريس حقيقية للكثبان، ومزج PBR | ripples صغيرة بالـnormal؛ الحواف المهمة هندسيًا. |
+| Clay وdry soil | سطح أرضي مع أقنعة تربة | تشققات قريبة geometry/decal، والبعيدة normal. |
+| Mud وwet soil | أرض منخفضة هندسيًا مع تجمعات ماء | roughness ولون مختلفان؛ التشوه التفاعلي مؤجل. |
+| Gravel وrocky soil | سطح مع أحجار موزعة | instancing للأحجار المتوسطة، وnormal للحبيبات الصغيرة. |
+| Agricultural soil | صفوف وأخاديد حقيقية حيث تؤثر على الشكل | خرائط رطوبة ونبات وريّ مستقلة. |
 
-environment/
+**طبقات تحت الأرض:** geology وsoil طبقات بيانات وmeshes مقطعية عند الحاجة، وليست أسطحًا متطابقة فوق بعضها تسبب z-fighting. يتيح Viewer وضع *cutaway* أو عينة منفصلة لرؤية الطبقات المخفية تحت السطح.
 
-and the existing maps system.
-
-The integration must follow these rules:
-
-- Environment Library owns environment production.
-- Maps owns geographic scene composition.
-- Maps may reference exported Environment assets.
-- Environment must not import existing map implementations.
-- Existing maps must continue to operate without Environment.
-- Future integration must be opt-in.
-- Environment updates must not silently change existing maps.
-- Assets must have stable identifiers and versions.
-
-Do not implement this integration.
-
-Only document its future interface and architectural boundaries.
+Base color يستخدم sRGB؛ normal وroughness وmask بيانات خطية. الخامات الإجرائية في Blender تُخبز عند التصدير إن لم تكن مدعومة في GLB؛ لا يُفترض أن عقد Blender ستعمل تلقائيًا في المتصفح.
 
 ---
 
-10. REQUIRED DELIVERABLES
+## 9. تفاصيل السطح
 
-Prepare a comprehensive planning report in your response.
-
-The report must contain:
-
-1. Executive Summary.
-2. Verified Existing Project Architecture.
-3. Existing Systems and Their Current Status.
-4. Environment Isolation Strategy.
-5. Proposed Directory Architecture.
-6. Complete Environment System Architecture.
-7. Terrain and Geological Construction Strategy.
-8. Soil and Surface Material Architecture.
-9. Vegetation and Natural Distribution Architecture.
-10. Environmental Systems Architecture.
-11. Biome and Geographic Variant Architecture.
-12. Blender Production Pipeline.
-13. Independent Environment Viewer Architecture.
-14. Viewer UI and Camera Specifications.
-15. Performance Architecture.
-16. Quality Assurance Strategy.
-17. Future Maps Integration Contract.
-18. Licensing and Asset Provenance Strategy.
-19. Risks and Dependencies.
-20. Detailed Implementation Phases.
-21. Acceptance Criteria for Every Phase.
-22. Recommended First Implementation Sprint.
-
-For each major recommendation:
-
-- Explain WHY it is necessary.
-- Explain HOW it should work.
-- Explain whether it is new or already exists.
-- Identify its dependencies.
-- Identify possible conflicts.
-- Explain how isolation will be preserved.
-
-If repository access allows creating a proposed document without modifying existing files, do not do so in this task. The report must be presented in your response only.
+- **ثابتة:** آثار إطارات، آثار أقدام، تشققات، ripples، حصى، erosion، wear وتجمعات ماء؛ تحفظ في mesh أو decals أو خرائط حسب تأثيرها على silhouette والمسافة.
+- **تفاعلية مستقبلًا:** طين يتشوه، آثار أقدام جديدة وماء يتأثر بالحركة؛ لها عقد مستقل ولا تعد جزءًا من وظائف اللعبة الحالية.
+- كل تفصيل يملك موقعًا وبذرة ومصدرًا ونسخة، ويخضع لفحص الاتصال بالأرض وعدم اختراق الطبقات المحمية.
 
 ---
 
-11. IMPLEMENTATION ROADMAP
+## 10. النبات والتوزيع الطبيعي
 
-Prepare a detailed phase-by-phase roadmap.
+تعريف النبات منفصل عن البيئة: أصل بصري، LODs، مواد، حدود، بذور، متطلبات تربة ورطوبة ونطاقات ارتفاع وميل.
 
-At minimum:
+**خط التوزيع المقترح:**
 
-Phase 0 — Research and Audit.
+1. توليد مرشحين ببذرة ثابتة وموقع chunk.
+2. استبعاد NoData والماء ومناطق المنع.
+3. تطبيق حدود الارتفاع والميل والتربة والرطوبة وdensity maps.
+4. اختيار النوع والحجم والدوران بصورة قابلة لإعادة الإنتاج.
+5. تجميع النسخ المتشابهة لكل chunk وLOD.
 
-Phase 1 — Environment Architecture.
-
-Phase 2 — Independent Environment Viewer Foundation.
-
-Phase 3 — Terrain Foundation.
-
-Phase 4 — Geological and Soil Systems.
-
-Phase 5 — Surface Detail Systems.
-
-Phase 6 — Vegetation and Natural Distribution.
-
-Phase 7 — Environmental Systems.
-
-Phase 8 — First Complete Desert Biome.
-
-Phase 9 — Agricultural, Muddy, Coastal, and Urban Biomes.
-
-Phase 10 — Reusable Built Environment Kits.
-
-Phase 11 — Performance and Quality Validation.
-
-Phase 12 — Optional Maps Integration.
-
-The Environment Viewer must be available early, before the first complete biome, so all subsequent work can be inspected and tested immediately.
-
-The roadmap must explain deliverables, dependencies, testing, and acceptance criteria for every phase.
+يدعم الأشجار والأعشاب والشجيرات والنبات الصحراوي والزراعي والساحلي، بكثافات مختلفة. الأداء يعتمد على instancing وculling لكل مجموعة، وLODs وتقليل الظلال. لا يعني اختيار نبات مناسب بصريًا أنه كان موجودًا تاريخيًا.
 
 ---
 
-12. FINAL SAFETY AND EXECUTION RULES
+## 11. الأنظمة البيئية الطبيعية
 
-This task is READ-ONLY.
+- **Water:** مسطحات منفصلة للأنهار والقنوات والبرك والأراضي الرطبة والساحل؛ مستويات المياه والضفاف معلنة، وbathymetry لا تُختلق.
+- **Rocks:** مكتبة أشكال وأحجام ومواد وLODs، موزعة وفق geology والانحدار.
+- **Wind:** اتجاه وشدة وبذرة، مع واجهة اختيارية للنبات والغبار.
+- **Dust:** مؤثر مستقل بحد أقصى للجسيمات، قابل للإيقاف.
+- **Fog وlighting:** presets مستقلة في Viewer، لا تعدّل إعدادات اللعبة.
+- **Built kits:** مطارات وموانئ ومنشآت عسكرية وسكنية وصناعية وطرق؛ حزم مستقلة عن تعريف biome. الخرائط هي التي تختار تركيبها لاحقًا.
 
-Before finishing:
+كل المؤثرات المقترحة **جديدة للمكتبة**؛ التطبيقات الحالية مجرد مراجع.
 
-- Confirm that no project file was modified.
-- Confirm that no file or directory was created.
-- Confirm that no existing project system was changed.
-- Confirm that no build or test was executed.
-- Confirm that no external assets were downloaded.
-- Clearly identify any repository areas that could not be inspected.
-- Clearly distinguish verified facts from architectural recommendations.
-- Do not claim completion of anything you have not actually verified.
+---
 
-Do not start implementation after producing the report.
+## 12. Biomes والأنواع الجغرافية
 
-Stop and wait for explicit user approval.
+بدل نظام مختلف لكل مدينة:
 
-FINAL OBJECTIVE
+```text
+Biome foundation
+  + Geographic variant
+  + Terrain / geology / soil presets
+  + Vegetation and water profiles
+  + Optional built kits
+  + Evidence and licence metadata
+```
 
-We want an independent, high-quality, realistic, reusable 3D Environment Library for October-73.
+| Foundation | Variants مطلوبة |
+| --- | --- |
+| Desert | Sinai، Negev، rocky desert، dunes، valleys، mountainous desert، sparse vegetation |
+| Agricultural / muddy | fields، wet soil، irrigation، rural terrain، grass |
+| Coastal | Mediterranean، Red Sea، beaches، rocky shores، dunes، wet sand، harbor surroundings |
+| Urban | Port Said، Suez، Ismailia، Cairo، Alexandria، Jerusalem |
 
-It must support building realistic natural and built environments in Blender, previewing and testing them through a dedicated standalone Environment Viewer, and eventually supplying reusable environment assets to the existing Maps system without disrupting any existing project functionality.
+الأسماء الجغرافية تعني **قوالب مقترحة**، لا دقة تاريخية أو جغرافية تلقائية. كل variant يحدد مصادره وحدود الثقة: `VERIFIED` أو `INTERPRETED` أو `UNVERIFIED`.
 
-RESEARCH ONLY. DESIGN ONLY. NO IMPLEMENTATION. NO MODIFICATIONS.
+---
+
+## 13. خط إنتاج Blender
+
+1. تسجيل المصدر والترخيص قبل إدخاله، وحفظ الأصل دون تعديل.
+2. إنشاء نسخة عمل جديدة باسم وإصدار مختلفين.
+3. تنظيم Collections للتضاريس والجيولوجيا والتربة والنبات والماء والـcollision والإضاءة المرجعية.
+4. ضبط الوحدة بالمتر واتجاه المحاور وorigin.
+5. تشكيل التضاريس والطبقات، ثم إعداد UVs والخامات والـmasks.
+6. استخدام Geometry Nodes لتوزيع يمكن إعادة إنتاجه؛ تحويل الناتج إلى صيغة تصدير مدعومة عند الحاجة.
+7. إعداد LODs وcollision منفصلين.
+8. خبز الخامات الإجرائية إلى خرائط متوافقة، مع ضبط color spaces.
+9. تصدير GLB/GLTF إلى مرشح جديد، مع textures مضمّنة أو مراجع نسبية معلنة.
+10. إعادة الاستيراد في Blender نظيف؛ فحص meshes وUVs والمواد والخامات والمحاور.
+11. فتح الإصدار نفسه في Viewer ومقارنة كاميرات ثابتة.
+12. تجميد الإصدار بعد QA ومراجعة المستخدم؛ لا استبدال صامت.
+
+`سكربت تصدير الشجرة الحالي` مثال مفيد لرفض الكتابة فوق الناتج وإعادة الاستيراد، لكنه مرتبط بأصول ومسارات المشروع الحالي ولا يُستخدم اعتمادًا للمكتبة.
+
+---
+
+## 14. معمارية Environment Viewer
+
+**تطبيق مستقل إلزامي، وليس صفحة داخل اللعبة.**
+
+- حزمة React/Three.js مستقلة إن اعتُمد هذا الخيار، بإصداراتها وlockfile الخاصين؛ يمكن اختيار تقنية مختلفة بعد إثبات العزل.
+- catalog محلي يحدد البيئات ونسخ الأصول والطبقات.
+- Loader يتحقق من schema والمسارات والنسخة ويعرض الخطأ بدل إظهار نجاح وهمي.
+- Scene graph مستقل: `Terrain`، `Geology`، `Soil`، `Rocks`، `Vegetation`، `Water`، `Built`، `Atmosphere`، `Debug`.
+- تنظيف geometry وmaterials وtextures عند تبديل البيئة؛ إلغاء الطلبات القديمة ومنع ظهور استجابة متأخرة.
+- لا طلبات شبكة إلى Fayid أو صفحات أو أصول اللعبة.
+
+### الكاميرات
+
+| الوضع | السلوك المقترح |
+| --- | --- |
+| First person | حركة مستقلة، نظر بالفأرة/اللمس، ارتفاع عين واضح، أخذ ارتفاع الأرض وفحص collision. |
+| Third person | كاميرا تتبع هدفًا مستقلًا؛ يمكن استخدام مؤشر تجريدي للهدف دون ادعاء أنه شخصية واقعية. |
+| Top-down | كاميرا عمودية مع pan وzoom، وإظهار حدود chunks والطبقات. |
+| Free / Orbit | دوران وpan وzoom حول هدف مستقل. |
+
+تبديل الوضع يحافظ على موضع مفهوم، ويحرر pointer lock ويزيل مستمعي الإدخال السابقين. لا يستورد Viewer متحكم اللعبة.
+
+---
+
+## 15. واجهة Viewer والتحكم
+
+- اختيار biome، variant، terrain test أو بيئة كاملة.
+- إظهار/إخفاء: التضاريس، geology، soil، المواد، الصخور، النباتات، الأشجار، العشب، الماء، الطرق، التفاصيل والجو.
+- إخفاء terrain لا يعني إظهار طبقة تحت سطح معتم تلقائيًا: يستخدم وضع **isolated sample / cutaway** لعرض geology أو soil وحدهما.
+- Material inspector: اختيار material، مقارنة dry/wet، عرض tiling وnormal وroughness والـblend masks.
+- Debug: wireframe، حدود chunks، ألوان LOD، elevation، slope، توزيع النبات، collision، طلبات الأصول والأخطاء.
+- معلومات: اسم الإصدار، مصدره، الوحدات، البذرة، حالة التحميل والقيود.
+- أزرار reset للكاميرا والإعدادات، ورسائل أخطاء قابلة للفهم، مع دعم لوحة المفاتيح واللمس.
+
+---
+
+## 16. الأداء: أهداف أولية مقترحة
+
+هذه **ميزانيات تصميمية، وليست نتائج مقاسة أو ضمانًا**. تُراجع بعد اختيار أجهزة الاختبار.
+
+| المقياس | Desktop أولي | Mobile أولي |
+| --- | ---: | ---: |
+| الهدف المتوسط | 60 FPS | 30 FPS |
+| زمن الإطار عند percentile 95 | ≤ 20 ms | ≤ 40 ms |
+| Draw calls في المشهد المرجعي | ≤ 300 | ≤ 150 |
+| Triangles مرسلة/إطار | ≤ 2 مليون | ≤ 750 ألف |
+| ذاكرة textures تقديرية | ≤ 256 MiB | ≤ 128 MiB |
+
+القياس على مشهد ثابت لمدة 60 ثانية على الأقل بعد التحميل، مع توثيق الجهاز والمتصفح والدقة وDPR والكاميرا والإضاءة. تسجل كذلك ذروة التحميل وحجم البيانات ووقت بدء العرض وCPU/GPU إن توفرت أدوات موثوقة.
+
+التقنيات المقترحة: تحميل تدريجي، frustum culling، chunks، LOD مع hysteresis، instancing مجمّع، texture mipmaps وضغط مدعوم، حدود للظلال، وإلغاء/تحرير الموارد. تقدير ذاكرة textures يميز الحجم المضغوط على القرص عن الذاكرة الفعلية على GPU.
+
+---
+
+## 17. ضمان الجودة
+
+**اختبارات مقترحة للمكتبة، لم تُنفَّذ الآن:**
+
+- **العقود:** schema، إصدارات، مسارات نسبية، غياب أصول أو تراخيص، رفض القيم غير الصالحة.
+- **التضاريس:** NoData، حدود chunks، تطابق الحواف والـnormals، انتقال LOD، حدود الميل والارتفاع.
+- **Collision:** مطابقة السطح المرئي ضمن سماحية معلنة، والمنحدرات والحواف.
+- **التوزيع:** ثبات البذرة، احترام الماء وexclusion masks والكثافة.
+- **GLB:** إعادة الاستيراد، المحاور، الأبعاد، UVs، وجود الصور والخامات.
+- **Viewer:** أربعة أوضاع كاميرا، كل مفاتيح الطبقات، إظهار أخطاء التحميل، reset، وإلغاء الطلبات وتنظيف الموارد.
+- **بصري:** صور Blender وViewer بكاميرات وإضاءة وإصدارات محددة، ثم مراجعة بشرية.
+- **العزل:** لا imports أو طلبات لأصول اللعبة، ولا تغيير في ملفات الجذر، ولا مخرجات المكتبة داخل بناء اللعبة. يُفحص تشغيل المشروع قبل المكتبة وبعدها في مرحلة تنفيذ معتمدة.
+- **الترخيص:** منع نشر أي أصل غير مكتمل الحقوق.
+
+---
+
+## 18. عقد التكامل الاختياري مع Maps
+
+التكامل **غير منفذ وغير مفروض**. أي مستهلك مستقبلي يختار صراحةً أصلًا وإصدارًا مجمدًا.
+
+الحد الأدنى لسجل الأصل المنشور:
+
+```text
+id + version + schemaVersion
+asset URL نسبي + SHA-256 + حجم
+bounds + units + axis convention + origin
+LOD + collision + material dependencies
+CRS / datum / uncertainty عند وجود بيانات جغرافية
+license + provenance + attribution + evidence class
+```
+
+- Environment تملك الإنتاج والإصدار؛ Maps تملك التكوين والموقع والتحويل.
+- لا imports من Environment إلى Maps.
+- المستهلك يثبت النسخة والبصمة؛ إصدار جديد لا يغيّر خريطة قديمة تلقائيًا.
+- رفض schema غير المدعومة أو الأصل الناقص برسالة واضحة.
+- تظل الخرائط الحالية تعمل دون المكتبة. أي تعديل مستقبلي لخريطة يتطلب طلبًا وموافقة مستقلين.
+
+---
+
+## 19. المصادر والتراخيص
+
+مصادر محتملة للدراسة لاحقًا، **لم تُنزّل أو تُراجع تراخيصها مباشرة في هذه المهمة**:
+
+- Copernicus DEM وUSGS/NASA لبيانات الارتفاع؛ تُراجع شروط كل منتج ودقته وdatum.
+- QGIS/GDAL لمعالجة البيانات.
+- Poly Haven ومصادر نماذج وPBR أخرى بعد فحص صفحة كل أصل وحقوقه.
+- OpenStreetMap للبيانات المناسبة بعد مراجعة شروط قاعدة البيانات والإسناد والاستخدام المشتق.
+
+`سجل الأصول` و`سجل Fayid` يقدمان أمثلة للتوثيق، لا إذنًا تلقائيًا بنسخ الأصول إلى المكتبة.
+
+لكل أصل: المؤلف، الرابط، تاريخ الاطلاع، نسخة الرخصة، الاستخدام التجاري، التعديل، إعادة التوزيع، الإسناد، بصمة المصدر والمشتقات وتصنيف الدليل. إذا تعذر التحقق: **BLOCKED**.
+
+---
+
+## 20. المخاطر والاعتماديات
+
+| الخطر | المعالجة المقترحة |
+| --- | --- |
+| فحص الجذر يلتقط ملفات المكتبة | إثبات حدود ESLint قبل التنفيذ؛ عدم تعديل الجذر بصمت. |
+| الاعتماد على حزم الجذر بالخطأ | تثبيت مستقل والتحقق من مسارات الحزم وحظر imports الخارجية. |
+| ملفات GIS خام مستبعدة من Git | سجل بصمات وخطة نقل ونسخ احتياطي مستقلة. |
+| اختلاف Blender وViewer | مواد مدعومة، خبز، إعادة استيراد وصور بكاميرات ثابتة. |
+| فجوات LOD وcollision | اختبارات حواف وسماحيات رقمية ومراجعة بصرية. |
+| حقوق أصول أو بيانات مجهولة | حظر النشر حتى التحقق. |
+| الخلط بين بيانات حديثة وتاريخية | تسجيل التاريخ والمصدر ودرجة الثقة. |
+| فشل Vitest السابق بحرف قرص صغير | مشكلة موثقة سابقًا في `تقرير الاستلام`؛ لا يُفترض أنها حُلّت. |
+| مشروعان يتنافسان على الموارد | منافذ ومخرجات مستقلة وحدود تحميل؛ لا ضمان بانعدام تأثير استهلاك الجهاز. |
+
+---
+
+## 21. خارطة التنفيذ ومعايير القبول
+
+هذه **مراحل مقترحة للمكتبة** وليست إذنًا ببدء Sprint، ولا تغيّر ترقيم Sprints المشروع.
+
+| Phase | المخرجات والاعتماد | الاختبار ومعيار القبول |
+| --- | --- | --- |
+| **0 — Research** | هذا التدقيق؛ لا اعتماد تنفيذي | توثيق الحدود والفجوات دون تعديل المشروع. |
+| **1 — Architecture** | عقود schemas، بنية الحزمة، سياسة العزل والإصدارات | مراجعة العقود وخطة إثبات عدم تأثر فحوص الجذر؛ موافقة صريحة. |
+| **2 — Viewer foundation** | تطبيق مستقل ببيئة اختبار بسيطة وأربعة أوضاع كاميرا وطبقات ورسائل خطأ | تشغيل منفصل، تبديل الكاميرات، اختبار isolation وموارد الشبكة والتنظيف. |
+| **3 — Terrain** | chunks، ارتفاعات، NoData، collision، LOD أولي | حواف وارتفاعات وcollision متحقق منها، وظهور debug في Viewer. |
+| **4 — Geology / soil** | طبقات أرضية ومواد وmasks | عرض الطبقات منفردة وcutaway؛ فحص الخامات والاتصال. |
+| **5 — Surface detail** | cracks، tracks، footprints، ripples، stones وpuddles ثابتة | صور قريبة وبعيدة؛ اختبارات عدم اختراق الأسطح المحمية. |
+| **6 — Vegetation** | تعريفات وتوزيع deterministic وLODs | اختبارات البذرة والميل والماء والاستثناءات والأداء. |
+| **7 — Environmental systems** | water، wind، dust، fog، lighting مستقلة | تشغيل وإيقاف كل نظام وفحص الحدود والتكلفة والأخطاء. |
+| **8 — Desert biome** | أول بيئة صحراوية متكاملة | جميع الأنظمة السابقة، مراجعة Blender/Viewer وحقوق ومقاييس موثقة. |
+| **9 — Other biomes** | agricultural، muddy، coastal، urban وvariants | اختلافات واضحة دون تكرار النظام؛ مراجعة مصادر كل variant. |
+| **10 — Built kits** | airport، harbor، military، residential، industrial، roads | حزم مستقلة بإصدارات وcollision وحقوق، دون فرضها على biome. |
+| **11 — Performance / quality** | تقرير أجهزة وقياسات وعيوب | مقارنة الميزانيات المقترحة، اختبارات استقرار ومراجعة بصرية. |
+| **12 — Optional integration** | مواصفة وAdapter تجريبي معزول بعد إذن مستقل | إثبات التثبيت بالإصدار وإمكانية تشغيل الخرائط بدونه وعدم تغييرها تلقائيًا. |
+
+كل Phase تعتمد على اعتماد السابقة المتعلقة بها، وتبقى غير معتمدة حتى مراجعة المستخدم. Viewer يظهر في Phase 2 قبل أول biome مكتمل.
+
+---
+
+## 22. أول Sprint تنفيذ مقترح
+
+**Sprint 01 — عقود وعزل Environment Library فقط**، إذا طُلب صراحةً لاحقًا:
+
+- تحديد schemas وهيكل الحزمة وحدود الملفات والاعتماديات.
+- إثبات طريقة لا تُدخل ملفات المكتبة في فحوص الجذر دون تعديل إعداداته.
+- وضع اختبارات قبول Viewer وخطة مصادر وترخيص.
+- التوقف للمراجعة؛ لا إنشاء biome أو تعديل Fayid.
+
+إذا تعذر إثبات شرط ESLint مع القيود الحالية، يبقى التنفيذ **محظورًا** حتى يقرر المستخدم بديلًا.
+
+---
+
+## حدود المراجعة وتأكيد القراءة فقط
+
+- فُحصت ملفات تمثيلية للتضاريس وGIS وBlender والعارض والمواد والنبات والماء والإعدادات والاختبارات؛ **لم تُفحص كل الأصول الثنائية أو كل سطر في المستودع**.
+- لم تُشغَّل اختبارات أو builds في هذه المهمة، ولم تُنزّل أصول أو بيانات خارجية.
+- لم أنشئ أو أعدّل أو أحذف ملفات أو مجلدات، ولم أغيّر أي نظام. بقي `git status` بلا تغييرات عند الفحص؛ هذا لا يثبت وحده حالة كل ملف مستبعد من Git.
+- كل الأهداف والأرقام والأنظمة الجديدة أعلاه **مقترحات غير منفذة وغير متحققة**.
+
+**توقفت هنا بانتظار موافقتك الصريحة؛ لم أبدأ التنفيذ.**
