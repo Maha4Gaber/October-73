@@ -9,7 +9,6 @@ import { createScene02FirstStrikeAudio } from '../game/chapters/chapter01/scenes
 import type { Scene02Audio } from '../game/chapters/chapter01/scenes/scene02-first-strike/scene02FirstStrikeAudio'
 
 const CharacterTestPage = lazy(() => import('../character-test/CharacterTestPage'))
-const Fayid500Preview = lazy(() => import('../world/fayid/Fayid500Preview').then(({ Fayid500Preview: preview }) => ({ default: preview })))
 const FayidAirport500Scene = lazy(() => import('../game/chapters/chapter01/scenes/fayid-airport-500/FayidAirport500Scene')
   .then(({ FayidAirport500Scene: scene }) => ({ default: scene })))
 
@@ -150,7 +149,23 @@ export function App() {
   }
 
   if (new URLSearchParams(window.location.search).has('fayid-500-preview')) {
-    return <Suspense fallback={<p lang="ar" dir="rtl">جارٍ تحميل معاينة فايِد…</p>}><Fayid500Preview /></Suspense>
+    return (
+      <main style={{ height: '100dvh', position: 'relative' }}>
+        <aside lang="ar" dir="rtl" style={{
+          position: 'absolute', top: 10, right: 10, zIndex: 2, maxWidth: 350,
+          padding: 12, background: '#fff9ebed', color: '#241f18', font: '14px/1.5 system-ui',
+        }}>
+          <strong>مطار فايِد 500 — نسخة عمل غير معتمدة</strong>
+          <p style={{ margin: '5px 0' }}>اسحبي بالفأرة للدوران واستخدمي العجلة للتقريب.</p>
+          <a href="?">العودة إلى اللعبة</a>
+        </aside>
+        <iframe
+          title="معاينة مطار فايِد 500 التجريبية"
+          src={`${import.meta.env.BASE_URL}maps/Fayid_Airport_500/Preview/phase7_preview.html?surface-bake2-work=1`}
+          style={{ border: 0, display: 'block', height: '100%', width: '100%' }}
+        />
+      </main>
+    )
   }
 
   if (new URLSearchParams(window.location.search).has('fayid500')) {

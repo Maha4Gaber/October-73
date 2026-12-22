@@ -4,11 +4,15 @@ import { Suspense, useEffect, useState } from 'react'
 import { AnimationMixer, Box3, Mesh, Vector3 } from 'three'
 
 const query = new URLSearchParams(window.location.search)
-const GLB_URL = query.has('with-fuel-work')
-  ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_WithFuel_Working.glb'
-  : query.has('original-buildings-work')
-    ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_OriginalBuildings_Aligned.glb'
-    : '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_Corrected.glb?v=20261221'
+const GLB_URL = query.has('surface-bake2-work')
+  ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_SurfaceBake2_Working.glb'
+  : query.has('surface-bake-work')
+  ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_SurfaceBake_Working.glb'
+  : query.has('with-fuel-work')
+    ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_WithFuel_Working.glb'
+    : query.has('original-buildings-work')
+      ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_OriginalBuildings_Aligned.glb'
+      : '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_Corrected.glb?v=20261221'
 
 function StatsOverlay({ readyAt }: { readyAt: number | null }) {
   const { gl, scene, camera } = useThree()

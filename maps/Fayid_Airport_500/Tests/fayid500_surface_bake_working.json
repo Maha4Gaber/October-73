@@ -1,0 +1,142 @@
+{
+  "status": "BLOCKED",
+  "source": "Blender/Fayid_Airport_500_WithFuel_Working.blend",
+  "working_blend": "Blender/Fayid_Airport_500_SurfaceBake_Working.blend",
+  "working_glb": "Exports/Fayid_Airport_500_SurfaceBake_Working.glb",
+  "baked_surfaces": [
+    {
+      "object": "APRON_140M_70M",
+      "source_material": "MAT_AIRPORT_CONCRETE.001",
+      "image": "SurfaceBake_APRON_140M_70M"
+    },
+    {
+      "object": "ASPHALT_EDGE_MASK_01",
+      "source_material": "MAT_GRAVEL_SMALL_STONES.001",
+      "image": "SurfaceBake_ASPHALT_EDGE_MASK_01"
+    },
+    {
+      "object": "ASPHALT_EDGE_MASK_02",
+      "source_material": "MAT_GRAVEL_SMALL_STONES.002",
+      "image": "SurfaceBake_ASPHALT_EDGE_MASK_02"
+    },
+    {
+      "object": "DETAIL_DUNE_WINDWARD_01",
+      "source_material": "MAT_COARSE_DESERT_SAND.001",
+      "image": "SurfaceBake_DETAIL_DUNE_WINDWARD_01"
+    },
+    {
+      "object": "DETAIL_DUNE_WINDWARD_02",
+      "source_material": "MAT_COARSE_DESERT_SAND.002",
+      "image": "SurfaceBake_DETAIL_DUNE_WINDWARD_02"
+    },
+    {
+      "object": "DETAIL_SOIL_TRANSITION_01",
+      "source_material": "MAT_COARSE_DESERT_SAND.003",
+      "image": "SurfaceBake_DETAIL_SOIL_TRANSITION_01"
+    },
+    {
+      "object": "GRAVEL_PATCH_NE",
+      "source_material": "MAT_GRAVEL_SMALL_STONES.003",
+      "image": "SurfaceBake_GRAVEL_PATCH_NE"
+    },
+    {
+      "object": "GRAVEL_PATCH_NW",
+      "source_material": "MAT_GRAVEL_SMALL_STONES.004",
+      "image": "SurfaceBake_GRAVEL_PATCH_NW"
+    },
+    {
+      "object": "PH3_DEBRIS_APRON_EDGE",
+      "source_material": "MAT_RUBBLE_DEBRIS.001",
+      "image": "SurfaceBake_PH3_DEBRIS_APRON_EDGE"
+    },
+    {
+      "object": "PH3_DEBRIS_SERVICE_EDGE",
+      "source_material": "MAT_RUBBLE_DEBRIS.002",
+      "image": "SurfaceBake_PH3_DEBRIS_SERVICE_EDGE"
+    },
+    {
+      "object": "PH3_GROUND_GRAVEL_APRON_EAST",
+      "source_material": "MAT_GRAVEL_SMALL_STONES.005",
+      "image": "SurfaceBake_PH3_GROUND_GRAVEL_APRON_EAST"
+    },
+    {
+      "object": "PH3_GROUND_GRAVEL_APRON_WEST",
+      "source_material": "MAT_GRAVEL_SMALL_STONES.006",
+      "image": "SurfaceBake_PH3_GROUND_GRAVEL_APRON_WEST"
+    },
+    {
+      "object": "PH3_GROUND_GRAVEL_RUNWAY_NORTH",
+      "source_material": "MAT_GRAVEL_SMALL_STONES.007",
+      "image": "SurfaceBake_PH3_GROUND_GRAVEL_RUNWAY_NORTH"
+    },
+    {
+      "object": "PH3_GROUND_GRAVEL_RUNWAY_SOUTH",
+      "source_material": "MAT_GRAVEL_SMALL_STONES.008",
+      "image": "SurfaceBake_PH3_GROUND_GRAVEL_RUNWAY_SOUTH"
+    },
+    {
+      "object": "PH3_SERVICE_ROAD_ADMIN_SOUTH",
+      "source_material": "MAT_COMPACTED_ROAD.001",
+      "image": "SurfaceBake_PH3_SERVICE_ROAD_ADMIN_SOUTH"
+    },
+    {
+      "object": "PH3_SERVICE_ROAD_APRON_EAST",
+      "source_material": "MAT_COMPACTED_ROAD.002",
+      "image": "SurfaceBake_PH3_SERVICE_ROAD_APRON_EAST"
+    },
+    {
+      "object": "PH3_SERVICE_ROAD_APRON_NORTH",
+      "source_material": "MAT_COMPACTED_ROAD.003",
+      "image": "SurfaceBake_PH3_SERVICE_ROAD_APRON_NORTH"
+    },
+    {
+      "object": "PH3_SERVICE_ROAD_HANGAR_SPUR",
+      "source_material": "MAT_COMPACTED_ROAD.004",
+      "image": "SurfaceBake_PH3_SERVICE_ROAD_HANGAR_SPUR"
+    },
+    {
+      "object": "ROAD_ACCESS_MAIN",
+      "source_material": "MAT_COMPACTED_ROAD.005",
+      "image": "SurfaceBake_ROAD_ACCESS_MAIN"
+    },
+    {
+      "object": "ROAD_APRON_CONNECTOR",
+      "source_material": "MAT_COMPACTED_ROAD.006",
+      "image": "SurfaceBake_ROAD_APRON_CONNECTOR"
+    },
+    {
+      "object": "ROAD_SERVICE_NORTH_SOUTH",
+      "source_material": "MAT_COMPACTED_ROAD.007",
+      "image": "SurfaceBake_ROAD_SERVICE_NORTH_SOUTH"
+    },
+    {
+      "object": "RUBBLE_PATCH_WORKSHOP",
+      "source_material": "MAT_RUBBLE_DEBRIS.003",
+      "image": "SurfaceBake_RUBBLE_PATCH_WORKSHOP"
+    },
+    {
+      "object": "RUNWAY_440M",
+      "source_material": "MAT_WEATHERED_ASPHALT.001",
+      "image": "SurfaceBake_RUNWAY_440M"
+    },
+    {
+      "object": "SOIL_PATCH_E",
+      "source_material": "MAT_COMPACTED_SANDY_SOIL.001",
+      "image": "SurfaceBake_SOIL_PATCH_E"
+    },
+    {
+      "object": "SOIL_PATCH_W",
+      "source_material": "MAT_DRY_DUSTY_SOIL.001",
+      "image": "SurfaceBake_SOIL_PATCH_W"
+    },
+    {
+      "object": "TAXIWAY_18M",
+      "source_material": "MAT_WEATHERED_ASPHALT.002",
+      "image": "SurfaceBake_TAXIWAY_18M"
+    }
+  ],
+  "limitations": [
+    "Procedural base color baked at 512 pixels per object; normal/bump was not baked.",
+    "Visual equivalence and GLB reimport must be verified."
+  ]
+}

@@ -9,11 +9,20 @@ from mathutils import Vector
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WITH_FUEL = "--with-fuel" in sys.argv
-STEM = "Fayid_Airport_500_WithFuel_Working" if WITH_FUEL else "Fayid_Airport_500_OriginalBuildings_Aligned"
+SURFACE_BAKE = "--surface-bake2" in sys.argv
+WITH_FUEL = "--with-fuel" in sys.argv or SURFACE_BAKE
+STEM = (
+    "Fayid_Airport_500_SurfaceBake2_Working" if SURFACE_BAKE
+    else "Fayid_Airport_500_WithFuel_Working" if WITH_FUEL
+    else "Fayid_Airport_500_OriginalBuildings_Aligned"
+)
 BLEND = ROOT / "Blender" / f"{STEM}.blend"
 GLB = ROOT / "Exports" / f"{STEM}.glb"
-REPORT = ROOT / "Tests" / ("fayid500_with_fuel_reimport_check.json" if WITH_FUEL else "fayid500_aligned_reimport_check.json")
+REPORT = ROOT / "Tests" / (
+    "fayid500_surface_bake2_reimport_check.json" if SURFACE_BAKE
+    else "fayid500_with_fuel_reimport_check.json" if WITH_FUEL
+    else "fayid500_aligned_reimport_check.json"
+)
 IDS = (
     "ADMIN-01", "BARRACK-01", "CLINIC-01", "COMMS-01", "CONTROL-01",
     "HANGAR-01", "MESS-01", "STORE-01", "WORKSHOP-01", "WATER-01",

@@ -1,7 +1,7 @@
 {
   "status": "BLOCKED",
   "exported_asset": "maps/Fayid_Airport_500/Exports/Fayid_Airport_500_Original_Buildings.glb",
-  "method": "User saved a GLB produced by mounting the original React Three Fiber building components and exporting with THREE.GLTFExporter. The temporary export page was not retained.",
+  "method": "User saved a GLB produced by mounting the original React Three Fiber building components and exporting with THREE.GLTFExporter. The original temporary export page was not retained; Preview/export_original_components.tsx is a later reproducible exporter.",
   "verification": "Named nodes were found in the GLB JSON; geometry and material equivalence, placement and integration are not verified.",
   "buildings": [
     { "id": "ADMIN-01", "source": "src/world/fayid/FayidAdminBuilding.tsx", "node_present": true },
@@ -14,7 +14,7 @@
     { "id": "BARRACK-01", "source": "src/world/fayid/FayidBarracksBuilding.tsx", "node_present": true },
     { "id": "MESS-01", "source": "src/world/fayid/FayidMessBuilding.tsx", "node_present": true },
     { "id": "WATER-01", "source": "src/world/fayid/FayidSupportBuildings.tsx", "node_present": true },
-    { "id": "GUARD-01", "source": "src/world/fayid/FayidSupportBuildings.tsx", "instance_nodes_present": 4 },
-    { "id": "FUEL-01", "source": "src/world/fayid/FayidAlternativePreview.tsx", "extracted": false }
+    { "id": "GUARD-01", "source": "src/world/fayid/FayidSupportBuildings.tsx", "instance_nodes_present": 4, "instance_nodes": ["GUARD-INSTANCE-1", "GUARD-INSTANCE-2", "GUARD-INSTANCE-3", "GUARD-INSTANCE-4"] },
+    { "id": "FUEL-01", "source": "src/world/fayid/FayidAlternativePreview.tsx", "extracted": true, "asset": "maps/Fayid_Airport_500/Exports/Fayid_Airport_500_Original_Fuel.glb", "verification": "Three tank meshes integrated in a working copy; source JSX is duplicated in the later exporter, and visual equivalence remains unverified." }
   ]
 }
