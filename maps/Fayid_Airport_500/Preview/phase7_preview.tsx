@@ -4,8 +4,13 @@ import { Suspense, useEffect, useState } from 'react'
 import { AnimationMixer, Box3, Mesh, Vector3 } from 'three'
 
 const query = new URLSearchParams(window.location.search)
-const GLB_URL = query.has('surface-bake2-work')
-  ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_SurfaceBake2_Working.glb'
+const CURRENT_MAP_GLB_URL = '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Terrain_Working_v4.glb'
+const GLB_URL = query.has('maps-current') || query.has('maps-phase2-work-v4')
+  ? CURRENT_MAP_GLB_URL
+  : query.has('maps-phase2-work')
+  ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Terrain_Working_v3.glb'
+  : query.has('surface-bake2-work')
+    ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_SurfaceBake2_Working.glb'
   : query.has('surface-bake-work')
   ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_SurfaceBake_Working.glb'
   : query.has('with-fuel-work')

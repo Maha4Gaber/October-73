@@ -1,0 +1,251 @@
+{
+  "status": "NEEDS_REVIEW",
+  "method": "55 terrain ray samples per surface against surface bounding-box top",
+  "baseline": {
+    "RUNWAY_440M": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.060006625950336456,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -220.0,
+        220.0,
+        177.5,
+        222.5,
+        0.18001922965049744
+      ]
+    },
+    "TAXIWAY_18M": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.0499873161315918,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -99.0,
+        -81.0,
+        151.25,
+        186.25,
+        0.18000078201293945
+      ]
+    },
+    "APRON_140M_70M": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.04999086260795593,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -125.0,
+        15.0,
+        90.0,
+        160.0,
+        0.18000611662864685
+      ]
+    },
+    "ROAD_ACCESS_MAIN": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": 1.1441098302602768,
+      "samples_above_surface_top_1cm": 22,
+      "surface_bounds_world_m": [
+        -105.0,
+        -95.0,
+        -250.0,
+        -119.0,
+        0.1850004345178604
+      ]
+    },
+    "ROAD_SERVICE_NORTH_SOUTH": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.1701148897409439,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        80.0,
+        90.0,
+        -110.0,
+        70.0,
+        0.1850004345178604
+      ]
+    },
+    "ROAD_APRON_CONNECTOR": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.054994136095047,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -55.0,
+        25.0,
+        121.0,
+        129.0,
+        0.18500350415706635
+      ]
+    },
+    "PH3_SERVICE_ROAD_APRON_NORTH": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.05499066412448883,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -100.0,
+        -10.0,
+        89.0,
+        97.0,
+        0.18500393629074097
+      ]
+    },
+    "PH3_SERVICE_ROAD_APRON_EAST": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.08630748838186264,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        11.0,
+        19.0,
+        90.0,
+        160.0,
+        0.18500034511089325
+      ]
+    },
+    "PH3_SERVICE_ROAD_HANGAR_SPUR": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.3002985939383507,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        20.0,
+        50.0,
+        121.0,
+        129.0,
+        0.18500131368637085
+      ]
+    },
+    "PH3_SERVICE_ROAD_ADMIN_SOUTH": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.16247805394232273,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -4.0,
+        4.0,
+        -125.0,
+        -83.0,
+        0.18500034511089325
+      ]
+    }
+  },
+  "working": {
+    "RUNWAY_440M": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.059945590794086456,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -220.0,
+        220.0,
+        177.5,
+        222.5,
+        0.18001922965049744
+      ]
+    },
+    "TAXIWAY_18M": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.0499262809753418,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -99.0,
+        -81.0,
+        151.25,
+        186.25,
+        0.18000078201293945
+      ]
+    },
+    "APRON_140M_70M": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.04992982745170593,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -125.0,
+        15.0,
+        90.0,
+        160.0,
+        0.18000611662864685
+      ]
+    },
+    "ROAD_ACCESS_MAIN": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.049920499324798584,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -105.0,
+        -95.0,
+        -250.0,
+        -119.0,
+        0.1850004345178604
+      ]
+    },
+    "ROAD_SERVICE_NORTH_SOUTH": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.1701148897409439,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        80.0,
+        90.0,
+        -110.0,
+        70.0,
+        0.1850004345178604
+      ]
+    },
+    "ROAD_APRON_CONNECTOR": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.054933100938797,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -55.0,
+        25.0,
+        121.0,
+        129.0,
+        0.18500350415706635
+      ]
+    },
+    "PH3_SERVICE_ROAD_APRON_NORTH": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.05492962896823883,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -100.0,
+        -10.0,
+        89.0,
+        97.0,
+        0.18500393629074097
+      ]
+    },
+    "PH3_SERVICE_ROAD_APRON_EAST": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.08630748838186264,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        11.0,
+        19.0,
+        90.0,
+        160.0,
+        0.18500034511089325
+      ]
+    },
+    "PH3_SERVICE_ROAD_HANGAR_SPUR": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.3001765236258507,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        20.0,
+        50.0,
+        121.0,
+        129.0,
+        0.18500131368637085
+      ]
+    },
+    "PH3_SERVICE_ROAD_ADMIN_SOUTH": {
+      "samples": 55,
+      "maximum_terrain_above_surface_top_m": -0.16247805394232273,
+      "samples_above_surface_top_1cm": 0,
+      "surface_bounds_world_m": [
+        -4.0,
+        4.0,
+        -125.0,
+        -83.0,
+        0.18500034511089325
+      ]
+    }
+  },
+  "limitations": [
+    "Sampling does not prove complete clearance or building ground contact."
+  ]
+}

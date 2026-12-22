@@ -1,0 +1,110 @@
+{
+  "status": "NEEDS_REVIEW",
+  "views": [
+    {
+      "view": "overview",
+      "file": "Preview\\maps_phase2_blender_overview.png",
+      "camera_blender_xyz": [
+        420.0,
+        -520.0,
+        420.0
+      ],
+      "target_blender_xyz": [
+        0.0,
+        80.0,
+        0.0
+      ],
+      "vertical_fov_degrees": 42
+    },
+    {
+      "view": "low_aerial",
+      "file": "Preview\\maps_phase2_blender_low_aerial.png",
+      "camera_blender_xyz": [
+        -215.0,
+        -135.0,
+        32.0
+      ],
+      "target_blender_xyz": [
+        -145.0,
+        -45.0,
+        0.0
+      ],
+      "vertical_fov_degrees": 42
+    },
+    {
+      "view": "sand_close",
+      "file": "Preview\\maps_phase2_blender_sand_close.png",
+      "camera_blender_xyz": [
+        -172.0,
+        -70.0,
+        3.003359794616699
+      ],
+      "target_blender_xyz": [
+        -155.0,
+        -52.0,
+        0.010877808555960655
+      ],
+      "vertical_fov_degrees": 42
+    },
+    {
+      "view": "gravel_erosion",
+      "file": "Preview\\maps_phase2_blender_gravel_erosion.png",
+      "camera_blender_xyz": [
+        205.0,
+        -75.0,
+        4.261090278625488
+      ],
+      "target_blender_xyz": [
+        190.0,
+        -55.0,
+        0.22990281879901886
+      ],
+      "vertical_fov_degrees": 42
+    },
+    {
+      "view": "surface_transition",
+      "file": "Preview\\maps_phase2_blender_surface_transition.png",
+      "camera_blender_xyz": [
+        0.0,
+        168.0,
+        12.0
+      ],
+      "target_blender_xyz": [
+        0.0,
+        190.0,
+        0.0
+      ],
+      "vertical_fov_degrees": 42
+    },
+    {
+      "view": "runway",
+      "file": "Preview\\maps_phase2_blender_runway.png",
+      "camera_blender_xyz": [
+        -200.0,
+        125.0,
+        35.0
+      ],
+      "target_blender_xyz": [
+        0.0,
+        200.0,
+        0.0
+      ],
+      "vertical_fov_degrees": 42
+    },
+    {
+      "view": "buildings",
+      "file": "Preview\\maps_phase2_blender_buildings.png",
+      "camera_blender_xyz": [
+        -40.0,
+        -150.0,
+        18.0
+      ],
+      "target_blender_xyz": [
+        0.0,
+        -90.0,
+        2.0
+      ],
+      "vertical_fov_degrees": 42
+    }
+  ]
+}

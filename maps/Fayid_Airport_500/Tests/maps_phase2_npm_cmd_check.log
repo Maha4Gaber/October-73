@@ -1,0 +1,149 @@
+
+> october-73@0.0.0 check
+> npm run type-check && npm run lint && npm run test && npm run build
+
+
+> october-73@0.0.0 type-check
+> tsc --noEmit
+
+
+> october-73@0.0.0 lint
+> eslint .
+
+
+D:\react three\october-73\src\world\TerrainPrototype.tsx
+  251:81  warning  The ref value 'streamRequestVersion.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'streamRequestVersion.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+
+D:\react three\october-73\src\world\fayid\FayidAirBase.tsx
+  554:6  warning  React Hook useMemo has unnecessary dependencies: 'endX' and 'endZ'. Either exclude them or remove the dependency array  react-hooks/exhaustive-deps
+
+✖ 2 problems (0 errors, 2 warnings)
+
+
+> october-73@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90mD:/react three/october-73[39m
+
+ [32m✓[39m tests/scene01GroundField.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 4354[2mms[22m[39m
+   [32m✓[39m SC01 natural ground field [2m(4)[22m
+     [33m[2m✓[22m[39m keeps the ground flat-faithful to the GIS surface under developed areas[33m 1569[2mms[22m[39m
+     [33m[2m✓[22m[39m uses the selected layout to keep terrain detail away from its buildings and roads[33m 2125[2mms[22m[39m
+     [33m[2m✓[22m[39m builds finite geometry whose vertices follow the height field[33m 634[2mms[22m[39m
+ [32m✓[39m tests/scene01Navigation.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1724[2mms[22m[39m
+   [32m✓[39m SC01 navigation [2m(7)[22m
+     [32m✓[39m SC01 alternative airbase [2m(2)[22m
+       [33m[2m✓[22m[39m keeps the vehicle exit and the complete story route accessible[33m 1665[2mms[22m[39m
+(node:72388) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/fayidAlternativePlan.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2111[2mms[22m[39m
+   [32m✓[39m independent fictional airbase alternative [2m(10)[22m
+     [33m[2m✓[22m[39m keeps roads clear of buildings except for their final approach to the destination[33m 572[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps repeatable sparse grass clear of facilities, routes, equipment and nature[33m 943[2mms[22m[39m
+(node:52096) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/vegetation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 970[2mms[22m[39m
+   [32m✓[39m illustrative scrub placement [2m(3)[22m
+     [33m[2m✓[22m[39m is deterministic and scales monotonically with the density control[33m 950[2mms[22m[39m
+ [32m✓[39m tests/fayidGroundCover.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1913[2mms[22m[39m
+   [32m✓[39m Fayid perimeter ground cover [2m(3)[22m
+     [33m[2m✓[22m[39m creates deterministic sparse samples inside the approved perimeter margin[33m 562[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps samples clear of the gate approach, facilities, and route surfaces[33m 1329[2mms[22m[39m
+ [32m✓[39m tests/scene02FirstStrike.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 4846[2mms[22m[39m
+   [32m✓[39m Scene 02 first strike flow [2m(9)[22m
+     [33m[2m✓[22m[39m keeps the shared Fayid routes traversable and blocks the closed operations door[33m 4793[2mms[22m[39m
+ [32m✓[39m tests/fayidLayout.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 9007[2mms[22m[39m
+   [32m✓[39m Fayid greybox layout [2m(27)[22m
+     [33m[2m✓[22m[39m connects existing roads to separate edges of vehicle staging[33m 1228[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the full width of every route outside collidable building footprints[33m 7154[2mms[22m[39m
+ [32m✓[39m tests/scene01GrassPlacement.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 317[2mms[22m[39m
+ [32m✓[39m tests/regionalTiles.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 264[2mms[22m[39m
+(node:50076) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/terrainDetail.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 467[2mms[22m[39m
+ [32m✓[39m tests/fayidAtmosphere.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 612[2mms[22m[39m
+   [32m✓[39m Fayid atmosphere [2m(2)[22m
+     [33m[2m✓[22m[39m keeps dust clusters away from facilities, route corridors, and taxiway[33m 437[2mms[22m[39m
+ [32m✓[39m tests/fayid500Plan.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 465[2mms[22m[39m
+ [32m✓[39m tests/terrain.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 337[2mms[22m[39m
+ [32m✓[39m tests/worldGrid.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m tests/fayidSurfaceMaterials.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 354[2mms[22m[39m
+ [32m✓[39m tests/fayidNpcPopulation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+(node:45328) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/characterSystem.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+ [32m✓[39m tests/scene01Terrain.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m tests/scene01Operations.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+(node:48028) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/scene01VehicleModel.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m tests/fayidAirport500Mission.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+ [32m✓[39m tests/waterSurface.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m tests/waterGuides.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m tests/glbAsset.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m tests/fayidRouteReview.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+(node:67500) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/scene01GroundMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m tests/landmarks.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m tests/fayidBuildingWallTextures.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 21[2mms[22m[39m
+(node:42196) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/debugFlyCamera.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 132[2mms[22m[39m
+ [32m✓[39m tests/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m tests/terrainPalette.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m tests/scene01ScreenRecorder.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+(node:33140) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/scene01PlayerMovement.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m33 passed[39m[22m[90m (33)[39m
+[2m      Tests [22m [1m[32m175 passed[39m[22m[90m (175)[39m
+[2m   Start at [22m 11:02:23
+[2m   Duration [22m 49.80s[2m (import 48%, tests 35%, transform 12%, worker 5%)[22m
+
+[2m    Isolate [22m [33m33 workers spawned[39m[2m · ~6.57s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~24.41s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+
+> october-73@0.0.0 build
+> tsc --noEmit && vite build
+
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 645 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.42 kB │ gzip:   0.29 kB
+dist/assets/basis_transcoder-o4Hde_L7.js         57.52 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm      527.33 kB │ gzip: 248.94 kB
+dist/assets/CharacterTestPage-DQIk3ygN.css        1.46 kB │ gzip:   0.59 kB
+dist/assets/CharacterTestPage--Bplob1q.js        26.91 kB │ gzip:   8.75 kB
+dist/assets/FayidAirport500Scene-BGfIXJ4_.js     98.81 kB │ gzip:  29.94 kB
+dist/assets/index-DFIqO7O9.js                 1,583.71 kB │ gzip: 442.34 kB
+
+[32m✓ built in 12.82s[39m
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[33m[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 9.9s of this 12.8s build (77%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin vite:prepare-out-dir renderStart (53%, 6.8s, 1 call)
+  - plugin vite:css-post transform (9%, 1.1s, 2 calls)
+Additional callback time came from the callbacks below and from callbacks under 1s.
+1 callback is listed without a time. Its calls overlapped, so the time inside one call includes work from other calls. To find its cost, profile the build with `node --cpu-prof`:
+  - plugin vite:css transform (2 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+[39m
+CHECK_EXIT_CODE=0 

@@ -1,0 +1,20 @@
+{
+  "status": "NEEDS_REVIEW",
+  "material": "MAT_MAPS_PHASE2_DESERT",
+  "generated_images": [
+    "MapsPhase2_Desert_BaseColor",
+    "MapsPhase2_Desert_Normal"
+  ],
+  "base_color_size": [
+    1024,
+    1024
+  ],
+  "normal_size": [
+    512,
+    512
+  ],
+  "roughness": 0.92,
+  "limitations": [
+    "GLB texture and visual comparison pending."
+  ]
+}

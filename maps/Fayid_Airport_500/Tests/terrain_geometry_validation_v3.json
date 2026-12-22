@@ -1,0 +1,36 @@
+{
+  "status": "NEEDS_REVIEW",
+  "grid_cells_per_side": 250,
+  "vertex_count": 63001,
+  "quad_count": 62500,
+  "upward_world_faces": 62500,
+  "world_bounds_m": [
+    -250.0,
+    250.0,
+    -250.0,
+    250.0,
+    -1.9323441982269287,
+    3.22472882270813
+  ],
+  "removed_replaced_terrain_objects": [
+    "DETAIL_DUNE_WINDWARD_01",
+    "DETAIL_DUNE_WINDWARD_02",
+    "DETAIL_SOIL_TRANSITION_01",
+    "FORMATION_DUNE_NORTHEAST",
+    "FORMATION_DUNE_NORTHWEST",
+    "FORMATION_DUNE_SOUTHEAST",
+    "GRAVEL_PATCH_NE",
+    "GRAVEL_PATCH_NW",
+    "PH5_GRAVEL_PATCH_1",
+    "PH5_GRAVEL_PATCH_2",
+    "PH5_GRAVEL_PATCH_3",
+    "PH5_GRAVEL_PATCH_4",
+    "PH5_GRAVEL_PATCH_5",
+    "PH5_GRAVEL_PATCH_6",
+    "SOIL_PATCH_E",
+    "SOIL_PATCH_W"
+  ],
+  "limitations": [
+    "Manifold, intersections and visual inspection pending."
+  ]
+}

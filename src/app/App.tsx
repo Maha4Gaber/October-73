@@ -161,7 +161,7 @@ export function App() {
         </aside>
         <iframe
           title="معاينة مطار فايِد 500 التجريبية"
-          src={`${import.meta.env.BASE_URL}maps/Fayid_Airport_500/Preview/phase7_preview.html?surface-bake2-work=1`}
+          src={`${import.meta.env.BASE_URL}maps/Fayid_Airport_500/Preview/phase7_preview.html?maps-current=1`}
           style={{ border: 0, display: 'block', height: '100%', width: '100%' }}
         />
       </main>

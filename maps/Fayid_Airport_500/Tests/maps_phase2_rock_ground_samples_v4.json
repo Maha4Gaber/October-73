@@ -1,0 +1,787 @@
+{
+  "status": "NEEDS_REVIEW",
+  "method": "Terrain ray under each rock bounding-box center",
+  "rocks": {
+    "PH5_DESERT_ROCK_1": {
+      "baseline": {
+        "center_xy_m": [
+          -81.0,
+          -43.0
+        ],
+        "bounding_box_bottom_m": 0.11999991536140442,
+        "terrain_height_m": -0.19603784382343292,
+        "bounding_box_bottom_minus_ground_m": 0.31603775918483734
+      },
+      "working": {
+        "center_xy_m": [
+          -81.0,
+          -43.0
+        ],
+        "bounding_box_bottom_m": 0.11999991536140442,
+        "terrain_height_m": -0.19603784382343292,
+        "bounding_box_bottom_minus_ground_m": 0.31603775918483734
+      },
+      "ground_change_m": 0.0
+    },
+    "PH5_DESERT_ROCK_10": {
+      "baseline": {
+        "center_xy_m": [
+          -24.0,
+          74.0
+        ],
+        "bounding_box_bottom_m": 0.119999960064888,
+        "terrain_height_m": -0.20617465674877167,
+        "bounding_box_bottom_minus_ground_m": 0.32617461681365967
+      },
+      "working": {
+        "center_xy_m": [
+          -24.0,
+          74.0
+        ],
+        "bounding_box_bottom_m": 0.119999960064888,
+        "terrain_height_m": -0.20611362159252167,
+        "bounding_box_bottom_minus_ground_m": 0.32611358165740967
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_11": {
+      "baseline": {
+        "center_xy_m": [
+          -209.0,
+          -147.0
+        ],
+        "bounding_box_bottom_m": 0.11999993026256561,
+        "terrain_height_m": 0.37715449929237366,
+        "bounding_box_bottom_minus_ground_m": -0.25715456902980804
+      },
+      "working": {
+        "center_xy_m": [
+          -209.0,
+          -147.0
+        ],
+        "bounding_box_bottom_m": 0.11999993026256561,
+        "terrain_height_m": 0.37715449929237366,
+        "bounding_box_bottom_minus_ground_m": -0.25715456902980804
+      },
+      "ground_change_m": 0.0
+    },
+    "PH5_DESERT_ROCK_12": {
+      "baseline": {
+        "center_xy_m": [
+          191.0,
+          -96.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": -0.012101658619940281,
+        "bounding_box_bottom_minus_ground_m": 0.13210161123424768
+      },
+      "working": {
+        "center_xy_m": [
+          191.0,
+          -96.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": -0.012040623463690281,
+        "bounding_box_bottom_minus_ground_m": 0.13204057607799768
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_14": {
+      "baseline": {
+        "center_xy_m": [
+          120.0,
+          236.0
+        ],
+        "bounding_box_bottom_m": 0.119999960064888,
+        "terrain_height_m": 0.9257707595825195,
+        "bounding_box_bottom_minus_ground_m": -0.8057707995176315
+      },
+      "working": {
+        "center_xy_m": [
+          120.0,
+          236.0
+        ],
+        "bounding_box_bottom_m": 0.119999960064888,
+        "terrain_height_m": 0.7539567947387695,
+        "bounding_box_bottom_minus_ground_m": -0.6339568346738815
+      },
+      "ground_change_m": -0.17181396484375
+    },
+    "PH5_DESERT_ROCK_15": {
+      "baseline": {
+        "center_xy_m": [
+          22.0,
+          7.0
+        ],
+        "bounding_box_bottom_m": 0.11999990791082382,
+        "terrain_height_m": -0.016359345987439156,
+        "bounding_box_bottom_minus_ground_m": 0.13635925389826298
+      },
+      "working": {
+        "center_xy_m": [
+          22.0,
+          7.0
+        ],
+        "bounding_box_bottom_m": 0.11999990791082382,
+        "terrain_height_m": -0.016359345987439156,
+        "bounding_box_bottom_minus_ground_m": 0.13635925389826298
+      },
+      "ground_change_m": 0.0
+    },
+    "PH5_DESERT_ROCK_16": {
+      "baseline": {
+        "center_xy_m": [
+          33.0,
+          3.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": -0.008730912581086159,
+        "bounding_box_bottom_minus_ground_m": 0.12873086519539356
+      },
+      "working": {
+        "center_xy_m": [
+          33.0,
+          3.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": -0.008730912581086159,
+        "bounding_box_bottom_minus_ground_m": 0.12873086519539356
+      },
+      "ground_change_m": 0.0
+    },
+    "PH5_DESERT_ROCK_17": {
+      "baseline": {
+        "center_xy_m": [
+          -92.0,
+          40.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": -0.02941090241074562,
+        "bounding_box_bottom_minus_ground_m": 0.14941082522273064
+      },
+      "working": {
+        "center_xy_m": [
+          -92.0,
+          40.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": -0.02934986725449562,
+        "bounding_box_bottom_minus_ground_m": 0.14934979006648064
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_19": {
+      "baseline": {
+        "center_xy_m": [
+          106.0,
+          74.0
+        ],
+        "bounding_box_bottom_m": 0.11999993026256561,
+        "terrain_height_m": -0.03193065524101257,
+        "bounding_box_bottom_minus_ground_m": 0.15193058550357819
+      },
+      "working": {
+        "center_xy_m": [
+          106.0,
+          74.0
+        ],
+        "bounding_box_bottom_m": 0.11999993026256561,
+        "terrain_height_m": -0.03186962008476257,
+        "bounding_box_bottom_minus_ground_m": 0.15186955034732819
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_20": {
+      "baseline": {
+        "center_xy_m": [
+          -196.0,
+          47.0
+        ],
+        "bounding_box_bottom_m": 0.11999990791082382,
+        "terrain_height_m": -0.14964106678962708,
+        "bounding_box_bottom_minus_ground_m": 0.2696409747004509
+      },
+      "working": {
+        "center_xy_m": [
+          -196.0,
+          47.0
+        ],
+        "bounding_box_bottom_m": 0.11999990791082382,
+        "terrain_height_m": -0.14964106678962708,
+        "bounding_box_bottom_minus_ground_m": 0.2696409747004509
+      },
+      "ground_change_m": 0.0
+    },
+    "PH5_DESERT_ROCK_21": {
+      "baseline": {
+        "center_xy_m": [
+          132.0,
+          92.0
+        ],
+        "bounding_box_bottom_m": 0.11999990046024323,
+        "terrain_height_m": -0.08027277141809464,
+        "bounding_box_bottom_minus_ground_m": 0.20027267187833786
+      },
+      "working": {
+        "center_xy_m": [
+          132.0,
+          92.0
+        ],
+        "bounding_box_bottom_m": 0.11999990046024323,
+        "terrain_height_m": -0.08021173626184464,
+        "bounding_box_bottom_minus_ground_m": 0.20021163672208786
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_23": {
+      "baseline": {
+        "center_xy_m": [
+          76.0,
+          -230.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": 0.8893366456031799,
+        "bounding_box_bottom_minus_ground_m": -0.7693367227911949
+      },
+      "working": {
+        "center_xy_m": [
+          76.0,
+          -230.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": 0.8893976807594299,
+        "bounding_box_bottom_minus_ground_m": -0.7693977579474449
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_27": {
+      "baseline": {
+        "center_xy_m": [
+          101.0,
+          -98.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": -0.16663481295108795,
+        "bounding_box_bottom_minus_ground_m": 0.28663476556539536
+      },
+      "working": {
+        "center_xy_m": [
+          101.0,
+          -98.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": -0.16657377779483795,
+        "bounding_box_bottom_minus_ground_m": 0.28657373040914536
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_28": {
+      "baseline": {
+        "center_xy_m": [
+          131.0,
+          71.0
+        ],
+        "bounding_box_bottom_m": 0.11999991536140442,
+        "terrain_height_m": -0.08039475232362747,
+        "bounding_box_bottom_minus_ground_m": 0.2003946676850319
+      },
+      "working": {
+        "center_xy_m": [
+          131.0,
+          71.0
+        ],
+        "bounding_box_bottom_m": 0.11999991536140442,
+        "terrain_height_m": -0.08027268201112747,
+        "bounding_box_bottom_minus_ground_m": 0.2002725973725319
+      },
+      "ground_change_m": 0.0001220703125
+    },
+    "PH5_DESERT_ROCK_3": {
+      "baseline": {
+        "center_xy_m": [
+          107.0,
+          -92.0
+        ],
+        "bounding_box_bottom_m": 0.11999993026256561,
+        "terrain_height_m": -0.17615681886672974,
+        "bounding_box_bottom_minus_ground_m": 0.29615674912929535
+      },
+      "working": {
+        "center_xy_m": [
+          107.0,
+          -92.0
+        ],
+        "bounding_box_bottom_m": 0.11999993026256561,
+        "terrain_height_m": -0.17609578371047974,
+        "bounding_box_bottom_minus_ground_m": 0.29609571397304535
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_30": {
+      "baseline": {
+        "center_xy_m": [
+          -0.9999999739229679,
+          28.0
+        ],
+        "bounding_box_bottom_m": 0.11999990791082382,
+        "terrain_height_m": -0.16082754731178284,
+        "bounding_box_bottom_minus_ground_m": 0.28082745522260666
+      },
+      "working": {
+        "center_xy_m": [
+          -0.9999999739229679,
+          28.0
+        ],
+        "bounding_box_bottom_m": 0.11999990791082382,
+        "terrain_height_m": -0.16088858246803284,
+        "bounding_box_bottom_minus_ground_m": 0.28088849037885666
+      },
+      "ground_change_m": -6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_31": {
+      "baseline": {
+        "center_xy_m": [
+          -82.0,
+          -72.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": -0.22942398488521576,
+        "bounding_box_bottom_minus_ground_m": 0.3494239076972008
+      },
+      "working": {
+        "center_xy_m": [
+          -82.0,
+          -72.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": -0.22936294972896576,
+        "bounding_box_bottom_minus_ground_m": 0.3493628725409508
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_32": {
+      "baseline": {
+        "center_xy_m": [
+          -155.0,
+          -51.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": 0.009718140587210655,
+        "bounding_box_bottom_minus_ground_m": 0.11028181202709675
+      },
+      "working": {
+        "center_xy_m": [
+          -155.0,
+          -51.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": 0.009901246055960655,
+        "bounding_box_bottom_minus_ground_m": 0.11009870655834675
+      },
+      "ground_change_m": 0.00018310546875
+    },
+    "PH5_DESERT_ROCK_33": {
+      "baseline": {
+        "center_xy_m": [
+          -221.0,
+          -93.0
+        ],
+        "bounding_box_bottom_m": 0.1199999749660492,
+        "terrain_height_m": 0.7276804447174072,
+        "bounding_box_bottom_minus_ground_m": -0.607680469751358
+      },
+      "working": {
+        "center_xy_m": [
+          -221.0,
+          -93.0
+        ],
+        "bounding_box_bottom_m": 0.1199999749660492,
+        "terrain_height_m": 0.7278025150299072,
+        "bounding_box_bottom_minus_ground_m": -0.607802540063858
+      },
+      "ground_change_m": 0.0001220703125
+    },
+    "PH5_DESERT_ROCK_34": {
+      "baseline": {
+        "center_xy_m": [
+          -123.0,
+          -173.0
+        ],
+        "bounding_box_bottom_m": 0.1199999675154686,
+        "terrain_height_m": -0.17717429995536804,
+        "bounding_box_bottom_minus_ground_m": 0.29717426747083664
+      },
+      "working": {
+        "center_xy_m": [
+          -123.0,
+          -173.0
+        ],
+        "bounding_box_bottom_m": 0.1199999675154686,
+        "terrain_height_m": -0.17711326479911804,
+        "bounding_box_bottom_minus_ground_m": 0.29711323231458664
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_36": {
+      "baseline": {
+        "center_xy_m": [
+          -2.0,
+          75.0
+        ],
+        "bounding_box_bottom_m": 0.11999991536140442,
+        "terrain_height_m": -0.22100812196731567,
+        "bounding_box_bottom_minus_ground_m": 0.3410080373287201
+      },
+      "working": {
+        "center_xy_m": [
+          -2.0,
+          75.0
+        ],
+        "bounding_box_bottom_m": 0.11999991536140442,
+        "terrain_height_m": -0.22094708681106567,
+        "bounding_box_bottom_minus_ground_m": 0.3409470021724701
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_38": {
+      "baseline": {
+        "center_xy_m": [
+          -219.0,
+          -78.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": 0.7135811448097229,
+        "bounding_box_bottom_minus_ground_m": -0.5935812219977379
+      },
+      "working": {
+        "center_xy_m": [
+          -219.0,
+          -78.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": 0.7137032151222229,
+        "bounding_box_bottom_minus_ground_m": -0.5937032923102379
+      },
+      "ground_change_m": 0.0001220703125
+    },
+    "PH5_DESERT_ROCK_39": {
+      "baseline": {
+        "center_xy_m": [
+          -58.0,
+          -201.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": 0.1604664921760559,
+        "bounding_box_bottom_minus_ground_m": -0.040466539561748505
+      },
+      "working": {
+        "center_xy_m": [
+          -58.0,
+          -201.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": 0.1605275273323059,
+        "bounding_box_bottom_minus_ground_m": -0.040527574717998505
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_4": {
+      "baseline": {
+        "center_xy_m": [
+          -179.0,
+          -237.0
+        ],
+        "bounding_box_bottom_m": 0.1199999451637268,
+        "terrain_height_m": 0.7694858908653259,
+        "bounding_box_bottom_minus_ground_m": -0.6494859457015991
+      },
+      "working": {
+        "center_xy_m": [
+          -179.0,
+          -237.0
+        ],
+        "bounding_box_bottom_m": 0.1199999451637268,
+        "terrain_height_m": 0.7695469260215759,
+        "bounding_box_bottom_minus_ground_m": -0.6495469808578491
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_42": {
+      "baseline": {
+        "center_xy_m": [
+          -200.0,
+          126.0
+        ],
+        "bounding_box_bottom_m": 0.11999993771314621,
+        "terrain_height_m": -0.02238241769373417,
+        "bounding_box_bottom_minus_ground_m": 0.14238235540688038
+      },
+      "working": {
+        "center_xy_m": [
+          -200.0,
+          126.0
+        ],
+        "bounding_box_bottom_m": 0.11999993771314621,
+        "terrain_height_m": -0.02232138253748417,
+        "bounding_box_bottom_minus_ground_m": 0.14232132025063038
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_43": {
+      "baseline": {
+        "center_xy_m": [
+          -26.0,
+          -191.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": -0.04266130179166794,
+        "bounding_box_bottom_minus_ground_m": 0.16266122460365295
+      },
+      "working": {
+        "center_xy_m": [
+          -26.0,
+          -191.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": -0.04253923147916794,
+        "bounding_box_bottom_minus_ground_m": 0.16253915429115295
+      },
+      "ground_change_m": 0.0001220703125
+    },
+    "PH5_DESERT_ROCK_44": {
+      "baseline": {
+        "center_xy_m": [
+          152.0,
+          -209.0
+        ],
+        "bounding_box_bottom_m": 0.1199999675154686,
+        "terrain_height_m": 0.2861195206642151,
+        "bounding_box_bottom_minus_ground_m": -0.1661195531487465
+      },
+      "working": {
+        "center_xy_m": [
+          152.0,
+          -209.0
+        ],
+        "bounding_box_bottom_m": 0.1199999675154686,
+        "terrain_height_m": 0.2861805558204651,
+        "bounding_box_bottom_minus_ground_m": -0.1661805883049965
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_45": {
+      "baseline": {
+        "center_xy_m": [
+          40.0,
+          -31.0
+        ],
+        "bounding_box_bottom_m": 0.1199999675154686,
+        "terrain_height_m": 0.039547283202409744,
+        "bounding_box_bottom_minus_ground_m": 0.08045268431305885
+      },
+      "working": {
+        "center_xy_m": [
+          40.0,
+          -31.0
+        ],
+        "bounding_box_bottom_m": 0.1199999675154686,
+        "terrain_height_m": 0.039608318358659744,
+        "bounding_box_bottom_minus_ground_m": 0.08039164915680885
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_46": {
+      "baseline": {
+        "center_xy_m": [
+          82.0,
+          83.0
+        ],
+        "bounding_box_bottom_m": 0.11999991536140442,
+        "terrain_height_m": 0.01616714708507061,
+        "bounding_box_bottom_minus_ground_m": 0.10383276827633381
+      },
+      "working": {
+        "center_xy_m": [
+          82.0,
+          83.0
+        ],
+        "bounding_box_bottom_m": 0.11999991536140442,
+        "terrain_height_m": 0.01628921739757061,
+        "bounding_box_bottom_minus_ground_m": 0.10371069796383381
+      },
+      "ground_change_m": 0.0001220703125
+    },
+    "PH5_DESERT_ROCK_5": {
+      "baseline": {
+        "center_xy_m": [
+          -181.0,
+          -97.0
+        ],
+        "bounding_box_bottom_m": 0.11999993026256561,
+        "terrain_height_m": 0.035721391439437866,
+        "bounding_box_bottom_minus_ground_m": 0.08427853882312775
+      },
+      "working": {
+        "center_xy_m": [
+          -181.0,
+          -97.0
+        ],
+        "bounding_box_bottom_m": 0.11999993026256561,
+        "terrain_height_m": 0.035843461751937866,
+        "bounding_box_bottom_minus_ground_m": 0.08415646851062775
+      },
+      "ground_change_m": 0.0001220703125
+    },
+    "PH5_DESERT_ROCK_6": {
+      "baseline": {
+        "center_xy_m": [
+          236.0,
+          -24.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": 1.4533485174179077,
+        "bounding_box_bottom_minus_ground_m": -1.3333485946059227
+      },
+      "working": {
+        "center_xy_m": [
+          236.0,
+          -24.0
+        ],
+        "bounding_box_bottom_m": 0.11999992281198502,
+        "terrain_height_m": 1.4534095525741577,
+        "bounding_box_bottom_minus_ground_m": -1.3334096297621727
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_7": {
+      "baseline": {
+        "center_xy_m": [
+          152.0,
+          -134.0
+        ],
+        "bounding_box_bottom_m": 0.119999960064888,
+        "terrain_height_m": -0.003919538110494614,
+        "bounding_box_bottom_minus_ground_m": 0.12391949817538261
+      },
+      "working": {
+        "center_xy_m": [
+          152.0,
+          -134.0
+        ],
+        "bounding_box_bottom_m": 0.119999960064888,
+        "terrain_height_m": -0.0038585031870752573,
+        "bounding_box_bottom_minus_ground_m": 0.12385846325196326
+      },
+      "ground_change_m": 6.1034923419356346e-05
+    },
+    "PH5_DESERT_ROCK_8": {
+      "baseline": {
+        "center_xy_m": [
+          238.0,
+          -208.0
+        ],
+        "bounding_box_bottom_m": 0.11999991536140442,
+        "terrain_height_m": 0.8064977526664734,
+        "bounding_box_bottom_minus_ground_m": -0.686497837305069
+      },
+      "working": {
+        "center_xy_m": [
+          238.0,
+          -208.0
+        ],
+        "bounding_box_bottom_m": 0.11999991536140442,
+        "terrain_height_m": 0.8065587878227234,
+        "bounding_box_bottom_minus_ground_m": -0.686558872461319
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "PH5_DESERT_ROCK_9": {
+      "baseline": {
+        "center_xy_m": [
+          210.0,
+          236.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": 1.5713927745819092,
+        "bounding_box_bottom_minus_ground_m": -1.4513928219676018
+      },
+      "working": {
+        "center_xy_m": [
+          210.0,
+          236.0
+        ],
+        "bounding_box_bottom_m": 0.1199999526143074,
+        "terrain_height_m": 1.2601134777069092,
+        "bounding_box_bottom_minus_ground_m": -1.1401135250926018
+      },
+      "ground_change_m": -0.311279296875
+    },
+    "ROCK_01": {
+      "baseline": {
+        "center_xy_m": [
+          -210.0,
+          50.0
+        ],
+        "bounding_box_bottom_m": -0.7500003576278687,
+        "terrain_height_m": 0.08845829963684082,
+        "bounding_box_bottom_minus_ground_m": -0.8384586572647095
+      },
+      "working": {
+        "center_xy_m": [
+          -210.0,
+          50.0
+        ],
+        "bounding_box_bottom_m": -0.7500003576278687,
+        "terrain_height_m": 0.08851933479309082,
+        "bounding_box_bottom_minus_ground_m": -0.8385196924209595
+      },
+      "ground_change_m": 6.103515625e-05
+    },
+    "ROCK_02": {
+      "baseline": {
+        "center_xy_m": [
+          215.0,
+          -85.0
+        ],
+        "bounding_box_bottom_m": -0.4500003159046173,
+        "terrain_height_m": 0.5217707753181458,
+        "bounding_box_bottom_minus_ground_m": -0.9717710912227631
+      },
+      "working": {
+        "center_xy_m": [
+          215.0,
+          -85.0
+        ],
+        "bounding_box_bottom_m": -0.4500003159046173,
+        "terrain_height_m": 0.5234797596931458,
+        "bounding_box_bottom_minus_ground_m": -0.9734800755977631
+      },
+      "ground_change_m": 0.001708984375
+    },
+    "ROCK_03": {
+      "baseline": {
+        "center_xy_m": [
+          -195.0,
+          -210.0
+        ],
+        "bounding_box_bottom_m": -0.350000262260437,
+        "terrain_height_m": 0.09736812114715576,
+        "bounding_box_bottom_minus_ground_m": -0.4473683834075928
+      },
+      "working": {
+        "center_xy_m": [
+          -195.0,
+          -210.0
+        ],
+        "bounding_box_bottom_m": -0.350000262260437,
+        "terrain_height_m": 0.09749019145965576,
+        "bounding_box_bottom_minus_ground_m": -0.4474904537200928
+      },
+      "ground_change_m": 0.0001220703125
+    }
+  },
+  "limitations": [
+    "A bounding-box bottom and center ray do not prove mesh-to-terrain contact.",
+    "Other small object types are not checked."
+  ]
+}

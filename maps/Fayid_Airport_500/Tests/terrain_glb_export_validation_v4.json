@@ -1,0 +1,130 @@
+{
+  "status": "NEEDS_REVIEW",
+  "blender_version": "5.3.0",
+  "baseline_reopened": true,
+  "working_reopened": true,
+  "glb_reimported_into_empty_scene": true,
+  "unchanged_surface_and_building_mesh_digests": {
+    "RUNWAY_440M": true,
+    "TAXIWAY_18M": true,
+    "APRON_140M_70M": true,
+    "ROAD_ACCESS_MAIN": true,
+    "ROAD_SERVICE_NORTH_SOUTH": true,
+    "ROAD_APRON_CONNECTOR": true,
+    "PH3_SERVICE_ROAD_APRON_NORTH": true,
+    "PH3_SERVICE_ROAD_APRON_EAST": true,
+    "PH3_SERVICE_ROAD_HANGAR_SPUR": true,
+    "PH3_SERVICE_ROAD_ADMIN_SOUTH": true,
+    "FAYID_500_ORIGINAL_BUILDINGS": true,
+    "FAYID_500_ORIGINAL_FUEL": true
+  },
+  "all_digests_match": true,
+  "reimport_max_bounds_delta_m": {
+    "RUNWAY_440M": 0.0,
+    "TAXIWAY_18M": 0.0,
+    "APRON_140M_70M": 0.0,
+    "ROAD_ACCESS_MAIN": 0.0,
+    "ROAD_SERVICE_NORTH_SOUTH": 0.0,
+    "ROAD_APRON_CONNECTOR": 0.0,
+    "PH3_SERVICE_ROAD_APRON_NORTH": 0.0,
+    "PH3_SERVICE_ROAD_APRON_EAST": 0.0,
+    "PH3_SERVICE_ROAD_HANGAR_SPUR": 0.0,
+    "PH3_SERVICE_ROAD_ADMIN_SOUTH": 0.0,
+    "FAYID_500_ORIGINAL_BUILDINGS": 0.0,
+    "FAYID_500_ORIGINAL_FUEL": 4.76837158203125e-07,
+    "TERRAIN_500M_BASE": 0.0
+  },
+  "all_reimport_bounds_within_5mm": true,
+  "operational_top_vertex_spread_m": {
+    "RUNWAY_440M": 3.84598970413208e-05,
+    "TAXIWAY_18M": 1.5795230865478516e-06,
+    "APRON_140M_70M": 1.2233853340148926e-05,
+    "ROAD_ACCESS_MAIN": 8.642673492431641e-07,
+    "ROAD_SERVICE_NORTH_SOUTH": 8.642673492431641e-07,
+    "ROAD_APRON_CONNECTOR": 7.0035457611083984e-06,
+    "PH3_SERVICE_ROAD_APRON_NORTH": 7.88271427154541e-06,
+    "PH3_SERVICE_ROAD_APRON_EAST": 7.003545761108398e-07,
+    "PH3_SERVICE_ROAD_HANGAR_SPUR": 2.637505531311035e-06,
+    "PH3_SERVICE_ROAD_ADMIN_SOUTH": 7.003545761108398e-07
+  },
+  "terrain_material": {
+    "material": "MAT_MAPS_PHASE2_DESERT",
+    "base_color_texture": {
+      "index": 20
+    },
+    "normal_texture": {
+      "extensions": {
+        "KHR_texture_transform": {
+          "offset": [
+            0,
+            -63
+          ],
+          "scale": [
+            64,
+            64
+          ]
+        }
+      },
+      "index": 19,
+      "scale": 0.6499999761581421
+    },
+    "embedded_images": [
+      {
+        "name": "MapsPhase2_Desert_BaseColor",
+        "mimeType": "image/png"
+      },
+      {
+        "name": "MapsPhase2_Desert_Normal",
+        "mimeType": "image/png"
+      }
+    ],
+    "roughness_factor": 0.9200000166893005,
+    "uv_attributes": [
+      "TEXCOORD_0"
+    ]
+  },
+  "working_terrain": {
+    "bounds": [
+      [
+        -250.0,
+        -250.0,
+        -1.9323441982269287
+      ],
+      [
+        250.0,
+        250.0,
+        3.22472882270813
+      ]
+    ],
+    "vertices": 63001,
+    "uv_layers": [
+      "MapsPhase2_UV"
+    ],
+    "upward_world_faces": 62500,
+    "polygon_count": 62500
+  },
+  "reimported_terrain": {
+    "bounds": [
+      [
+        -250.0,
+        -250.0,
+        -1.9323441982269287
+      ],
+      [
+        250.0,
+        250.0,
+        3.22472882270813
+      ]
+    ],
+    "vertices": 63001,
+    "uv_layers": [
+      "UVMap"
+    ],
+    "upward_world_faces": 125000,
+    "polygon_count": 125000
+  },
+  "limitations": [
+    "Bounding-box comparisons do not prove full GLB geometry or material equivalence.",
+    "Visual comparison and complete clearance and ground-contact verification remain pending."
+  ]
+}

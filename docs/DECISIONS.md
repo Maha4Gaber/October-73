@@ -134,3 +134,12 @@
 
 - The owner confirmed that the historical game Sprint 11 and Fayid 500 Phase 11 are separate. The 2026-12-15 game Sprint 11 approval remains recorded; Fayid 500 Phase 11 is blocked and unapproved.
 - Do not start Fayid 500 Phase 12. The current request is limited to extracting the original airport buildings and correcting the environment.
+
+## Independent maps project
+
+- On 2026-12-22 the owner directed that map environments follow the independent
+  [maps roadmap](../maps/MAPS_ROADMAP.md). Maps Phase 2 addresses terrain only;
+  game milestones and the earlier Fayid phase numbering are not prerequisites.
+- Prior original-building integration remains experimental and unverified.
+  Preserve the airport and source assets, and do not start Maps Phase 3 without
+  completing, documenting and reviewing Maps Phase 2.

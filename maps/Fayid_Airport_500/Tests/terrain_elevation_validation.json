@@ -1,0 +1,14 @@
+{
+  "artifact_version": "v1",
+  "current_candidate_report": "terrain_elevation_validation_v4.json",
+  "status": "NEEDS_REVIEW",
+  "seed": 197312,
+  "terrain_height_min_m": -1.9323190192791122,
+  "terrain_height_max_m": 3.224728058072701,
+  "displacement_min_m": -1.7020366977068084,
+  "displacement_max_m": 1.5648128580677896,
+  "protected_rectangles": 244,
+  "limitations": [
+    "Visual and full ground-contact inspection pending."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "status": "IN_PROGRESS",
+  "observed_variant": "v3",
+  "preview_path": "/maps/Fayid_Airport_500/Preview/phase7_preview.html?maps-phase2-work=1",
+  "observation": "The actual v3 GLB was displayed in the local R3F preview. Broad color patches and a relatively smooth terrain appearance remain visible.",
+  "v4_preview_path": "/maps/Fayid_Airport_500/Preview/phase7_preview.html?maps-phase2-work-v4=1",
+  "v4_http_page_status": 200,
+  "v4_http_glb_status": 200,
+  "v4_visual_status": "NOT_VERIFIED",
+  "saved_r3f_screenshot": null,
+  "matched_camera_visual_comparison": "NOT_VERIFIED",
+  "limitations": [
+    "An observed browser view is not a saved screenshot or a full visual comparison.",
+    "HTTP availability does not prove that the v4 scene renders correctly."
+  ]
+}
