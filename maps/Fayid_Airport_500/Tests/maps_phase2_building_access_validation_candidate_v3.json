@@ -1,0 +1,222 @@
+{
+  "status": "IN_PROGRESS",
+  "working_blend": "Blender\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v3.blend",
+  "working_glb": "Exports\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v3.glb",
+  "method": "Nearest road surface to vertices of identified entrance meshes.",
+  "entries": {
+    "administration_south": {
+      "entry_mesh": "ADMIN-01-ENTRANCE-LOWER-STEP",
+      "distance_m": 0.3699951171875,
+      "entry_vertex_xyz_m": [
+        1.2000000476837158,
+        -97.6300048828125,
+        0.0189208947122097
+      ],
+      "nearest_road_xyz_m": [
+        1.1999998092651367,
+        -98.0,
+        0.01892082393169403
+      ],
+      "horizontal_distance_m": 0.3699951171875768,
+      "height_difference_m": -7.078051567077637e-08
+    },
+    "hangar_personnel": {
+      "entry_mesh": "HANGAR-01-SIDE-ENTRY-ROAD-CONNECTOR",
+      "distance_m": 0.8531306385993958,
+      "entry_vertex_xyz_m": [
+        57.5,
+        99.69000244140625,
+        -0.019367605447769165
+      ],
+      "nearest_road_xyz_m": [
+        57.0,
+        99.0,
+        -0.06094248592853546
+      ],
+      "horizontal_distance_m": 0.8521169926404387,
+      "height_difference_m": -0.041574880480766296
+    },
+    "hangar_aircraft": {
+      "entry_mesh": "HANGAR-01-DOOR-THRESHOLD",
+      "distance_m": 16.915117263793945,
+      "entry_vertex_xyz_m": [
+        27.280000686645508,
+        113.75,
+        0.08063238859176636
+      ],
+      "nearest_road_xyz_m": [
+        19.0,
+        99.0,
+        0.06404702365398407
+      ],
+      "horizontal_distance_m": 16.915108967158623,
+      "height_difference_m": -0.016585364937782288
+    },
+    "workshop": {
+      "entry_mesh": "WORKSHOP-01-SERVICE-DOOR",
+      "distance_m": 6.486528396606445,
+      "entry_vertex_xyz_m": [
+        121.98999786376953,
+        48.98500061035156,
+        0.011275649070739746
+      ],
+      "nearest_road_xyz_m": [
+        121.98929595947266,
+        42.5,
+        -0.12949809432029724
+      ],
+      "horizontal_distance_m": 6.485000648336882,
+      "height_difference_m": -0.140773743391037
+    },
+    "workshop_service_apron": {
+      "entry_mesh": "WORKSHOP-01-SERVICE-APRON",
+      "distance_m": 0.5000345706939697,
+      "entry_vertex_xyz_m": [
+        121.0,
+        43.0,
+        -0.11872430890798569
+      ],
+      "nearest_road_xyz_m": [
+        121.0,
+        42.5,
+        -0.12460774928331375
+      ],
+      "horizontal_distance_m": 0.5,
+      "height_difference_m": -0.005883440375328064
+    },
+    "store": {
+      "entry_mesh": "STORE-01-DOUBLE-METAL-SERVICE-DOOR",
+      "distance_m": 3.882709264755249,
+      "entry_vertex_xyz_m": [
+        156.8000030517578,
+        -5.119999885559082,
+        -0.01851952075958252
+      ],
+      "nearest_road_xyz_m": [
+        156.80039978027344,
+        -9.0,
+        -0.16353803873062134
+      ],
+      "horizontal_distance_m": 3.880000134723587,
+      "height_difference_m": -0.14501851797103882
+    },
+    "store_loading_pad": {
+      "entry_mesh": "STORE-01-LOADING-PAD",
+      "distance_m": 0.10000038146972656,
+      "entry_vertex_xyz_m": [
+        152.60000610351562,
+        -8.899999618530273,
+        -0.2185194045305252
+      ],
+      "nearest_road_xyz_m": [
+        152.60000610351562,
+        -9.0,
+        -0.2185194045305252
+      ],
+      "horizontal_distance_m": 0.10000038146972656,
+      "height_difference_m": 0.0
+    },
+    "clinic": {
+      "entry_mesh": "CLINIC-01-ENTRY-LANDING",
+      "distance_m": 0.6326332688331604,
+      "entry_vertex_xyz_m": [
+        35.19999694824219,
+        -141.60000610351562,
+        -0.23395168781280518
+      ],
+      "nearest_road_xyz_m": [
+        35.0,
+        -141.0,
+        -0.2191607654094696
+      ],
+      "horizontal_distance_m": 0.6324603573048599,
+      "height_difference_m": 0.014790922403335571
+    },
+    "barracks": {
+      "entry_mesh": "BARRACK-01-PERSONNEL-PATH-CONNECTOR",
+      "distance_m": 0.5005759596824646,
+      "entry_vertex_xyz_m": [
+        123.0,
+        -133.0,
+        -0.06238885596394539
+      ],
+      "nearest_road_xyz_m": [
+        122.99989318847656,
+        -133.5,
+        -0.03838282451033592
+      ],
+      "horizontal_distance_m": 0.5000000114087014,
+      "height_difference_m": 0.024006031453609467
+    },
+    "mess": {
+      "entry_mesh": "MESS-01-ENTRY-APRON",
+      "distance_m": 1.7210406064987183,
+      "entry_vertex_xyz_m": [
+        161.0,
+        -157.60000610351562,
+        -0.07264713197946548
+      ],
+      "nearest_road_xyz_m": [
+        160.0,
+        -159.0,
+        -0.02794855833053589
+      ],
+      "horizontal_distance_m": 1.7204600867772268,
+      "height_difference_m": 0.044698573648929596
+    },
+    "control": {
+      "entry_mesh": "CONTROL-01-ENTRY-STEP",
+      "distance_m": 0.100006103515625,
+      "entry_vertex_xyz_m": [
+        110.9000015258789,
+        100.10000610351562,
+        0.02886001020669937
+      ],
+      "nearest_road_xyz_m": [
+        110.9000015258789,
+        100.0,
+        0.02886001020669937
+      ],
+      "horizontal_distance_m": 0.100006103515625,
+      "height_difference_m": 0.0
+    },
+    "communications": {
+      "entry_mesh": "COMMS-01-ENTRY-STEP",
+      "distance_m": 0.1300048828125,
+      "entry_vertex_xyz_m": [
+        140.1300048828125,
+        95.7249984741211,
+        -0.11652878671884537
+      ],
+      "nearest_road_xyz_m": [
+        140.0,
+        95.7249984741211,
+        -0.11652877926826477
+      ],
+      "horizontal_distance_m": 0.1300048828125,
+      "height_difference_m": 7.450580596923828e-09
+    },
+    "gate_guard": {
+      "entry_mesh": "GUARD-01-ENTRY-STEP",
+      "distance_m": 1.7977441549301147,
+      "entry_vertex_xyz_m": [
+        -80.6500015258789,
+        -212.27999877929688,
+        0.6322384476661682
+      ],
+      "nearest_road_xyz_m": [
+        -80.43915557861328,
+        -214.06475830078125,
+        0.5868356227874756
+      ],
+      "horizontal_distance_m": 1.7971707105913657,
+      "height_difference_m": -0.04540282487869263
+    }
+  },
+  "limitations": [
+    "Vertex-based distances are not exact mesh-to-mesh distances or a traversability test.",
+    "Some short approach gaps remain by design and require visual and pedestrian-access review.",
+    "Aircraft use the preserved original apron connector, not the new service-road route.",
+    "Remote guard posts and water do not have a verified entry mesh in this test."
+  ]
+}

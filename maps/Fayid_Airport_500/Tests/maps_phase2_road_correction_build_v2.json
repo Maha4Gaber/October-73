@@ -1,0 +1,370 @@
+{
+  "status": "IN_PROGRESS",
+  "source_sha256": "f42d977bc7c9a59134dde7039e6390a6b7c584d9cdace6bb5a83139c53e8e69f",
+  "working_blend": "Blender\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v2.blend",
+  "working_glb": "Exports\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v2.glb",
+  "road_surface": "MAPS_PHASE2_CORRECTED_SERVICE_ROADS",
+  "grid_spacing_m": 0.5,
+  "vertices": 29766,
+  "quads": 27245,
+  "components": [
+    {
+      "cells": 27245,
+      "bounds_xy_m": [
+        [
+          -125.0,
+          -250.0
+        ],
+        [
+          188.0,
+          100.0
+        ]
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "name": "main_gate",
+      "width_m": 10,
+      "points_xy_m": [
+        [
+          -100,
+          -249
+        ],
+        [
+          -100,
+          -205
+        ],
+        [
+          -100,
+          -185
+        ]
+      ]
+    },
+    {
+      "name": "administration",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          -100,
+          -185
+        ],
+        [
+          -70,
+          -155
+        ],
+        [
+          -35,
+          -122
+        ],
+        [
+          -10,
+          -110
+        ],
+        [
+          0,
+          -104
+        ],
+        [
+          0,
+          -100.7
+        ]
+      ]
+    },
+    {
+      "name": "gate_guard",
+      "width_m": 3,
+      "points_xy_m": [
+        [
+          -100,
+          -220
+        ],
+        [
+          -82,
+          -220
+        ],
+        [
+          -80,
+          -215.5
+        ]
+      ]
+    },
+    {
+      "name": "water",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          -70,
+          -155
+        ],
+        [
+          -104,
+          -143
+        ],
+        [
+          -122,
+          -128
+        ]
+      ]
+    },
+    {
+      "name": "personnel",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          -10,
+          -110
+        ],
+        [
+          30,
+          -124
+        ],
+        [
+          65,
+          -137
+        ],
+        [
+          105,
+          -137
+        ],
+        [
+          125,
+          -136.1
+        ]
+      ]
+    },
+    {
+      "name": "clinic",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          30,
+          -124
+        ],
+        [
+          30,
+          -140
+        ],
+        [
+          32,
+          -140
+        ]
+      ]
+    },
+    {
+      "name": "mess",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          105,
+          -137
+        ],
+        [
+          145,
+          -145
+        ],
+        [
+          157,
+          -160
+        ]
+      ]
+    },
+    {
+      "name": "service_spine",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          -10,
+          -110
+        ],
+        [
+          30,
+          -100
+        ],
+        [
+          60,
+          -75
+        ],
+        [
+          85,
+          -55
+        ],
+        [
+          85,
+          30
+        ],
+        [
+          85,
+          80
+        ]
+      ]
+    },
+    {
+      "name": "store",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          85,
+          -15
+        ],
+        [
+          125,
+          -15
+        ],
+        [
+          155,
+          -15
+        ],
+        [
+          155,
+          -8.2
+        ]
+      ]
+    },
+    {
+      "name": "workshop",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          85,
+          38
+        ],
+        [
+          125,
+          40
+        ],
+        [
+          125,
+          45.9
+        ]
+      ]
+    },
+    {
+      "name": "control",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          85,
+          80
+        ],
+        [
+          110,
+          90
+        ],
+        [
+          110,
+          97
+        ]
+      ]
+    },
+    {
+      "name": "communications",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          110,
+          90
+        ],
+        [
+          135,
+          90
+        ],
+        [
+          137,
+          95
+        ]
+      ]
+    },
+    {
+      "name": "hangar_personnel",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          85,
+          80
+        ],
+        [
+          55,
+          80
+        ],
+        [
+          55,
+          96.5
+        ]
+      ]
+    },
+    {
+      "name": "apron_service",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          55,
+          80
+        ],
+        [
+          20,
+          86.5
+        ],
+        [
+          -10,
+          86.9
+        ]
+      ]
+    },
+    {
+      "name": "apron_east_service",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          55,
+          80
+        ],
+        [
+          30,
+          90
+        ],
+        [
+          18,
+          96
+        ]
+      ]
+    },
+    {
+      "name": "fuel_service",
+      "width_m": 6,
+      "points_xy_m": [
+        [
+          125,
+          -15
+        ],
+        [
+          168,
+          -15
+        ],
+        [
+          170,
+          14
+        ],
+        [
+          185,
+          33
+        ]
+      ]
+    }
+  ],
+  "replaced_road_objects": [
+    "ROAD_ACCESS_MAIN",
+    "ROAD_SERVICE_NORTH_SOUTH",
+    "ROAD_APRON_CONNECTOR",
+    "PH3_SERVICE_ROAD_APRON_NORTH",
+    "PH3_SERVICE_ROAD_APRON_EAST",
+    "PH3_SERVICE_ROAD_HANGAR_SPUR",
+    "PH3_SERVICE_ROAD_ADMIN_SOUTH"
+  ],
+  "limitations": [
+    "Experimental rasterized surface; turning radii and edge appearance require visual review.",
+    "Building envelopes used to protect all original components can leave short approach gaps.",
+    "Only the network mesh connectivity is measured here; entrance connections and 3D clearances need validation.",
+    "Road ground clearance, GLB reimport, and Blender/R3F comparison remain pending."
+  ]
+}

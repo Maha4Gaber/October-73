@@ -1,0 +1,938 @@
+{
+  "status": "IN_PROGRESS",
+  "source_sha256": "f42d977bc7c9a59134dde7039e6390a6b7c584d9cdace6bb5a83139c53e8e69f",
+  "objects": {
+    "ADMIN-01-ENTRANCE-LOWER-STEP": {
+      "vertices": 24,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          -1.2000000476837158,
+          -97.6300048828125,
+          0.0189208947122097
+        ],
+        [
+          1.2000000476837158,
+          -97.27999877929688,
+          0.11892089247703552
+        ]
+      ],
+      "materials": [
+        "Material_0"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -97.45500183105469
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.06892089545726776
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ADMIN-01-ENTRANCE-UPPER-STEP": {
+      "vertices": 24,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          -1.100000023841858,
+          -97.27999877929688,
+          0.0189208984375
+        ],
+        [
+          1.100000023841858,
+          -97.0,
+          0.21892090141773224
+        ]
+      ],
+      "materials": [
+        "Material_0"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -97.13999938964844
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.11892089992761612
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ADMIN-01-FOUNDATION": {
+      "vertices": 24,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          -12.0,
+          -97.0,
+          0.0189208984375
+        ],
+        [
+          12.0,
+          -83.0,
+          0.21892090141773224
+        ]
+      ],
+      "materials": [
+        "Material_0"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -90.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.11892089992761612
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "APRON_140M_70M": {
+      "vertices": 8,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          -125.0,
+          90.0,
+          0.07999387383460999
+        ],
+        [
+          15.0,
+          160.0,
+          0.18000611662864685
+        ]
+      ],
+      "materials": [
+        "MAT_AIRPORT_CONCRETE.001"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          -0.0,
+          8.742277657347586e-08,
+          -55.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          125.0
+        ],
+        [
+          -8.742277657347586e-08,
+          0.0,
+          1.0,
+          0.12999999523162842
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HANGAR-01-AIRCRAFT-APRON-CONNECTOR": {
+      "vertices": 24,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          5.0,
+          108.0,
+          -0.1593676060438156
+        ],
+        [
+          27.5,
+          142.0,
+          -0.03936760500073433
+        ]
+      ],
+      "materials": [
+        "Material_61"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          16.25
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          125.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.09936760365962982
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HANGAR-01-CONCRETE-FOUNDATION": {
+      "vertices": 24,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          27.5,
+          111.0,
+          -0.1593676060438156
+        ],
+        [
+          82.5,
+          139.0,
+          0.24063239991664886
+        ]
+      ],
+      "materials": [
+        "Material_54"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          55.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          125.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.040632396936416626
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HANGAR-01-DOOR-THRESHOLD": {
+      "vertices": 24,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          27.280000686645508,
+          113.75,
+          0.08063238859176636
+        ],
+        [
+          27.579999923706055,
+          136.25,
+          0.24063238501548767
+        ]
+      ],
+      "materials": [
+        "Material_54"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          27.43000030517578
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          125.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.16063238680362701
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HANGAR-01-SIDE-DOOR-STEP": {
+      "vertices": 24,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          54.099998474121094,
+          110.56000518798828,
+          -0.1593676060438156
+        ],
+        [
+          55.900001525878906,
+          111.18000030517578,
+          0.02063240110874176
+        ]
+      ],
+      "materials": [
+        "Material_54"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          55.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          110.87000274658203
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.06936760246753693
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HANGAR-01-SIDE-ENTRY-ROAD-CONNECTOR": {
+      "vertices": 24,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          52.5,
+          99.69000244140625,
+          -0.1593676060438156
+        ],
+        [
+          57.5,
+          111.19000244140625,
+          -0.019367605447769165
+        ]
+      ],
+      "materials": [
+        "Material_61"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          55.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          105.44000244140625
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.08936760574579239
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "PH3_SERVICE_ROAD_ADMIN_SOUTH": {
+      "vertices": 8,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          -4.0,
+          -125.0,
+          0.10499964654445648
+        ],
+        [
+          4.0,
+          -83.0,
+          0.18500034511089325
+        ]
+      ],
+      "materials": [
+        "MAT_COMPACTED_ROAD.001"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          -0.0,
+          8.742277657347586e-08,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          -104.0
+        ],
+        [
+          -8.742277657347586e-08,
+          0.0,
+          1.0,
+          0.14499999582767487
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "PH3_SERVICE_ROAD_APRON_EAST": {
+      "vertices": 8,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          11.0,
+          90.0,
+          0.10499964654445648
+        ],
+        [
+          19.0,
+          160.0,
+          0.18500034511089325
+        ]
+      ],
+      "materials": [
+        "MAT_COMPACTED_ROAD.002"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          -0.0,
+          8.742277657347586e-08,
+          15.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          125.0
+        ],
+        [
+          -8.742277657347586e-08,
+          0.0,
+          1.0,
+          0.14499999582767487
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "PH3_SERVICE_ROAD_APRON_NORTH": {
+      "vertices": 8,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          -100.0,
+          89.0,
+          0.10499606281518936
+        ],
+        [
+          -10.0,
+          97.0,
+          0.18500393629074097
+        ]
+      ],
+      "materials": [
+        "MAT_COMPACTED_ROAD.003"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          -0.0,
+          8.742277657347586e-08,
+          -55.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          93.0
+        ],
+        [
+          -8.742277657347586e-08,
+          0.0,
+          1.0,
+          0.14499999582767487
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "PH3_SERVICE_ROAD_HANGAR_SPUR": {
+      "vertices": 8,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          20.0,
+          121.0,
+          0.10499868541955948
+        ],
+        [
+          50.0,
+          129.0,
+          0.18500131368637085
+        ]
+      ],
+      "materials": [
+        "MAT_COMPACTED_ROAD.004"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          -0.0,
+          8.742277657347586e-08,
+          35.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          125.0
+        ],
+        [
+          -8.742277657347586e-08,
+          0.0,
+          1.0,
+          0.14499999582767487
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ROAD_ACCESS_MAIN": {
+      "vertices": 8,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          -105.0,
+          -250.0,
+          0.09499955922365189
+        ],
+        [
+          -95.0,
+          -119.0,
+          0.1850004345178604
+        ]
+      ],
+      "materials": [
+        "MAT_COMPACTED_ROAD.005"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          -0.0,
+          8.742277657347586e-08,
+          -100.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          -184.5
+        ],
+        [
+          -8.742277657347586e-08,
+          0.0,
+          1.0,
+          0.14000000059604645
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ROAD_APRON_CONNECTOR": {
+      "vertices": 8,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          -55.0,
+          121.0,
+          0.09499650448560715
+        ],
+        [
+          25.0,
+          129.0,
+          0.18500350415706635
+        ]
+      ],
+      "materials": [
+        "MAT_COMPACTED_ROAD.006"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          -0.0,
+          8.742277657347586e-08,
+          -15.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          125.0
+        ],
+        [
+          -8.742277657347586e-08,
+          0.0,
+          1.0,
+          0.14000000059604645
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "ROAD_SERVICE_NORTH_SOUTH": {
+      "vertices": 8,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          80.0,
+          -110.0,
+          0.09499955922365189
+        ],
+        [
+          90.0,
+          70.0,
+          0.1850004345178604
+        ]
+      ],
+      "materials": [
+        "MAT_COMPACTED_ROAD.007"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          -0.0,
+          8.742277657347586e-08,
+          85.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          -20.0
+        ],
+        [
+          -8.742277657347586e-08,
+          0.0,
+          1.0,
+          0.14000000059604645
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "RUNWAY_440M": {
+      "vertices": 8,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          -220.0,
+          177.5,
+          0.059980764985084534
+        ],
+        [
+          220.0,
+          222.5,
+          0.18001922965049744
+        ]
+      ],
+      "materials": [
+        "MAT_WEATHERED_ASPHALT.001"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          -0.0,
+          8.742277657347586e-08,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          200.0
+        ],
+        [
+          -8.742277657347586e-08,
+          0.0,
+          1.0,
+          0.11999999731779099
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "TAXIWAY_18M": {
+      "vertices": 8,
+      "triangles": 12,
+      "bounds_xyz_m": [
+        [
+          -99.0,
+          151.25,
+          0.07999920845031738
+        ],
+        [
+          -81.0,
+          186.25,
+          0.18000078201293945
+        ]
+      ],
+      "materials": [
+        "MAT_WEATHERED_ASPHALT.002"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          -0.0,
+          8.742277657347586e-08,
+          -90.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          168.75
+        ],
+        [
+          -8.742277657347586e-08,
+          0.0,
+          1.0,
+          0.12999999523162842
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "TERRAIN_500M_BASE": {
+      "vertices": 63001,
+      "triangles": 125000,
+      "bounds_xyz_m": [
+        [
+          -250.0,
+          -250.0,
+          -1.9323190450668335
+        ],
+        [
+          250.0,
+          250.0,
+          3.2247281074523926
+        ]
+      ],
+      "materials": [
+        "MAT_MAPS_PHASE2_DESERT"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          -0.0,
+          8.742277657347586e-08,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -8.742277657347586e-08,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "objects": [
+        "PH3_SERVICE_ROAD_HANGAR_SPUR",
+        "HANGAR-01-CONCRETE-FOUNDATION"
+      ],
+      "bvh_triangle_intersection_pairs": 8,
+      "vertical_bounds_gap_m": 0,
+      "vertical_interval_overlap_m": 0.08000262826681137,
+      "top_height_difference_m": -0.055631086230278015
+    },
+    {
+      "objects": [
+        "PH3_SERVICE_ROAD_ADMIN_SOUTH",
+        "ADMIN-01-FOUNDATION"
+      ],
+      "bvh_triangle_intersection_pairs": 18,
+      "vertical_bounds_gap_m": 0,
+      "vertical_interval_overlap_m": 0.08000069856643677,
+      "top_height_difference_m": -0.03392055630683899
+    },
+    {
+      "objects": [
+        "ROAD_APRON_CONNECTOR",
+        "APRON_140M_70M"
+      ],
+      "bvh_triangle_intersection_pairs": 15,
+      "vertical_bounds_gap_m": 0,
+      "vertical_interval_overlap_m": 0.0850096121430397,
+      "top_height_difference_m": 0.004997387528419495
+    },
+    {
+      "objects": [
+        "PH3_SERVICE_ROAD_APRON_NORTH",
+        "APRON_140M_70M"
+      ],
+      "bvh_triangle_intersection_pairs": 13,
+      "vertical_bounds_gap_m": 0,
+      "vertical_interval_overlap_m": 0.07501005381345749,
+      "top_height_difference_m": 0.004997819662094116
+    },
+    {
+      "objects": [
+        "PH3_SERVICE_ROAD_APRON_EAST",
+        "APRON_140M_70M"
+      ],
+      "bvh_triangle_intersection_pairs": 12,
+      "vertical_bounds_gap_m": 0,
+      "vertical_interval_overlap_m": 0.07500647008419037,
+      "top_height_difference_m": 0.004994228482246399
+    },
+    {
+      "objects": [
+        "PH3_SERVICE_ROAD_APRON_EAST",
+        "ROAD_APRON_CONNECTOR"
+      ],
+      "bvh_triangle_intersection_pairs": 20,
+      "vertical_bounds_gap_m": 0,
+      "vertical_interval_overlap_m": 0.08000069856643677,
+      "top_height_difference_m": -3.159046173095703e-06
+    },
+    {
+      "objects": [
+        "PH3_SERVICE_ROAD_HANGAR_SPUR",
+        "ROAD_APRON_CONNECTOR"
+      ],
+      "bvh_triangle_intersection_pairs": 12,
+      "vertical_bounds_gap_m": 0,
+      "vertical_interval_overlap_m": 0.08000262826681137,
+      "top_height_difference_m": -2.1904706954956055e-06
+    }
+  ],
+  "limitations": [
+    "BVH overlap tests triangle surfaces, not containment of one closed volume entirely within another.",
+    "Coplanar triangle contact can be ambiguous and must be reviewed separately.",
+    "A vertical bounds gap is not a minimum 3D distance."
+  ]
+}

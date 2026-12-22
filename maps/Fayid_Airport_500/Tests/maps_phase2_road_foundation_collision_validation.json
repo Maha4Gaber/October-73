@@ -1,0 +1,441 @@
+{
+  "status": "IN_PROGRESS",
+  "working_blend": "Blender\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v6.blend",
+  "working_glb": "Exports\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v6.glb",
+  "method": "Complete road and foundation triangle surface BVH plus full upward XY triangle intersection.",
+  "foundations": [
+    {
+      "target": "ADMIN-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          -12.0,
+          -97.0,
+          0.0189208984375
+        ],
+        [
+          12.0,
+          -83.0,
+          0.21892090141773224
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 4.188183307647705,
+        "entry_vertex_xyz_m": [
+          12.0,
+          -97.0,
+          0.0189208984375
+        ],
+        "nearest_road_xyz_m": [
+          12.790014266967773,
+          -101.11286926269531,
+          -0.013702630996704102
+        ],
+        "horizontal_distance_m": 4.1880563647157985,
+        "height_difference_m": -0.0326235294342041
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "BARRACK-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          107.5,
+          -129.0,
+          -0.06238885596394539
+        ],
+        [
+          142.5,
+          -111.0,
+          0.15761114656925201
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 5.000062465667725,
+        "entry_vertex_xyz_m": [
+          107.5,
+          -129.0,
+          -0.06238885596394539
+        ],
+        "nearest_road_xyz_m": [
+          107.50013732910156,
+          -134.0,
+          -0.08737439662218094
+        ],
+        "horizontal_distance_m": 5.000000001885928,
+        "height_difference_m": -0.02498554065823555
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "CLINIC-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          39.0,
+          -144.0,
+          -0.23395168781280518
+        ],
+        [
+          51.0,
+          -136.0,
+          -0.033951692283153534
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 0.7071067690849304,
+        "entry_vertex_xyz_m": [
+          51.0,
+          -136.0,
+          -0.23395168781280518
+        ],
+        "nearest_road_xyz_m": [
+          51.5,
+          -135.5,
+          -0.2339513897895813
+        ],
+        "horizontal_distance_m": 0.7071067811865476,
+        "height_difference_m": 2.980232238769531e-07
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "COMMS-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          140.5,
+          91.5,
+          -0.11652878671884537
+        ],
+        [
+          149.5,
+          98.5,
+          0.10347121208906174
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 1.4142135381698608,
+        "entry_vertex_xyz_m": [
+          140.5,
+          91.5,
+          -0.11652878671884537
+        ],
+        "nearest_road_xyz_m": [
+          139.5,
+          92.5,
+          -0.11652889102697372
+        ],
+        "horizontal_distance_m": 1.4142135623730951,
+        "height_difference_m": -1.043081283569336e-07
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "CONTROL-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          104.0,
+          100.5,
+          0.02886001020669937
+        ],
+        [
+          116.0,
+          109.5,
+          0.20886000990867615
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 3.9942688941955566,
+        "entry_vertex_xyz_m": [
+          116.0,
+          100.5,
+          0.02886001020669937
+        ],
+        "nearest_road_xyz_m": [
+          112.35858154296875,
+          98.85858154296875,
+          0.02886001020669937
+        ],
+        "horizontal_distance_m": 3.9942687603979152,
+        "height_difference_m": 0.0
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "GUARD-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          -82.5,
+          -212.0,
+          0.4122384190559387
+        ],
+        [
+          -77.5,
+          -208.0,
+          0.6322384476661682
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 1.5032414197921753,
+        "entry_vertex_xyz_m": [
+          -82.5,
+          -212.0,
+          0.6322384476661682
+        ],
+        "nearest_road_xyz_m": [
+          -82.50598907470703,
+          -213.50193786621094,
+          0.5699355006217957
+        ],
+        "horizontal_distance_m": 1.5019498070754929,
+        "height_difference_m": -0.06230294704437256
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "GUARD-01-FOUNDATION.001",
+      "target_bounds_xyz_m": [
+        [
+          -232.5,
+          228.0,
+          1.337849736213684
+        ],
+        [
+          -227.5,
+          232.0,
+          1.5578497648239136
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 256.02215576171875,
+        "entry_vertex_xyz_m": [
+          -227.5,
+          228.0,
+          1.337849736213684
+        ],
+        "nearest_road_xyz_m": [
+          -12.5,
+          89.0,
+          0.17736558616161346
+        ],
+        "horizontal_distance_m": 256.0195305049988,
+        "height_difference_m": -1.1604841500520706
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "GUARD-01-FOUNDATION.002",
+      "target_bounds_xyz_m": [
+        [
+          227.5,
+          228.0,
+          1.276408076286316
+        ],
+        [
+          232.5,
+          232.0,
+          1.4964081048965454
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 157.81893920898438,
+        "entry_vertex_xyz_m": [
+          227.5,
+          228.0,
+          1.276408076286316
+        ],
+        "nearest_road_xyz_m": [
+          139.5,
+          97.0,
+          -0.07144774496555328
+        ],
+        "horizontal_distance_m": 157.8131806916013,
+        "height_difference_m": -1.3478558212518692
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "GUARD-01-FOUNDATION.003",
+      "target_bounds_xyz_m": [
+        [
+          227.5,
+          -232.0,
+          0.5363568663597107
+        ],
+        [
+          232.5,
+          -228.0,
+          0.7563568949699402
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 94.9641342163086,
+        "entry_vertex_xyz_m": [
+          227.5,
+          -228.0,
+          0.5363568663597107
+        ],
+        "nearest_road_xyz_m": [
+          159.2572479248047,
+          -161.96328735351562,
+          0.02092924527823925
+        ],
+        "horizontal_distance_m": 94.96273283741851,
+        "height_difference_m": -0.5154276210814714
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "HANGAR-01-CONCRETE-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          27.5,
+          111.0,
+          -0.1593676060438156
+        ],
+        [
+          82.5,
+          139.0,
+          0.24063239991664886
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 15.225177764892578,
+        "entry_vertex_xyz_m": [
+          27.5,
+          111.0,
+          -0.1593676060438156
+        ],
+        "nearest_road_xyz_m": [
+          21.858577728271484,
+          96.85858154296875,
+          -0.13334418833255768
+        ],
+        "horizontal_distance_m": 15.225155540250439,
+        "height_difference_m": 0.026023417711257935
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "MESS-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          166.0,
+          -166.0,
+          -0.07264713197946548
+        ],
+        [
+          184.0,
+          -154.0,
+          0.12735286355018616
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 7.810377597808838,
+        "entry_vertex_xyz_m": [
+          166.0,
+          -154.0,
+          -0.07264713197946548
+        ],
+        "nearest_road_xyz_m": [
+          160.0,
+          -159.0,
+          -0.02794855833053589
+        ],
+        "horizontal_distance_m": 7.810249675906654,
+        "height_difference_m": 0.044698573648929596
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "STORE-01-CONCRETE-FLOOR-AND-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          147.0,
+          -5.0,
+          -0.2185194045305252
+        ],
+        [
+          163.0,
+          5.0,
+          -0.01851940155029297
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 2.516279935836792,
+        "entry_vertex_xyz_m": [
+          163.0,
+          -5.0,
+          -0.2185194045305252
+        ],
+        "nearest_road_xyz_m": [
+          165.5148468017578,
+          -5.0760650634765625,
+          -0.18077610433101654
+        ],
+        "horizontal_distance_m": 2.5159968859665134,
+        "height_difference_m": 0.03774330019950867
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "WORKSHOP-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          114.0,
+          49.0,
+          -0.11872430890798569
+        ],
+        [
+          136.0,
+          61.0,
+          0.08127569407224655
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 6.5,
+        "entry_vertex_xyz_m": [
+          114.0,
+          49.0,
+          -0.11872430890798569
+        ],
+        "nearest_road_xyz_m": [
+          114.0,
+          42.5,
+          -0.11872430890798569
+        ],
+        "horizontal_distance_m": 6.5,
+        "height_difference_m": 0.0
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    }
+  ],
+  "limitations": [
+    "BVH alone cannot detect containment; XY projection provides a separate conservative test.",
+    "Building parts without FOUNDATION in their names are not covered here."
+  ]
+}

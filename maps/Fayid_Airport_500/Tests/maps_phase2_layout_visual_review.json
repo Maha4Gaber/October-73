@@ -1,0 +1,149 @@
+{
+  "status": "IN_PROGRESS",
+  "source": "Blender\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v6.blend",
+  "blender_views": [
+    {
+      "image": "Preview\\maps_phase2_roads_topdown_v6.png",
+      "camera_position_xyz_m": [
+        0,
+        0,
+        700
+      ],
+      "target_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 550
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_admin_v6.png",
+      "camera_position_xyz_m": [
+        20,
+        -145,
+        55
+      ],
+      "target_xyz_m": [
+        0,
+        -100,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 65
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_hangar_v6.png",
+      "camera_position_xyz_m": [
+        82,
+        65,
+        50
+      ],
+      "target_xyz_m": [
+        55,
+        102,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 65
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_apron_north_v6.png",
+      "camera_position_xyz_m": [
+        -30,
+        55,
+        55
+      ],
+      "target_xyz_m": [
+        -8,
+        90,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 75
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_apron_east_v6.png",
+      "camera_position_xyz_m": [
+        55,
+        70,
+        55
+      ],
+      "target_xyz_m": [
+        16,
+        96,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 75
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_junction_v6.png",
+      "camera_position_xyz_m": [
+        115,
+        -48,
+        65
+      ],
+      "target_xyz_m": [
+        85,
+        -15,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 85
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_airport_overview_v6.png",
+      "camera_position_xyz_m": [
+        390,
+        -450,
+        470
+      ],
+      "target_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 590
+    }
+  ],
+  "blender_comparison": {
+    "image": "Preview\\maps_phase2_roads_blender_comparison_v6.png",
+    "camera_position_xyz_m": [
+      420,
+      -520,
+      420
+    ],
+    "target_xyz_m": [
+      0.0,
+      80.0,
+      0.0
+    ],
+    "vertical_fov_degrees": 42,
+    "viewport_pixels": [
+      1023,
+      723
+    ]
+  },
+  "r3f_matching_camera_comparison": {
+    "image": "Preview\\maps_phase2_roads_r3f_canvas_v6.png",
+    "camera_position_three_xyz_m": [420, 420, 520],
+    "target_three_xyz_m": [0, 0, -80],
+    "vertical_fov_degrees": 42,
+    "viewport_pixels": [1023, 723],
+    "observations": [
+      "The airport, buildings, and road network appear in the same framing in both captures.",
+      "R3F appears darker and more saturated, especially on the terrain, buildings, and runway; background colors also differ.",
+      "The road is visible without the black patches seen before the v6 UV correction.",
+      "Lighting and color management are not matched, so these captures do not establish material or visual equivalence."
+    ]
+  },
+  "limitations": [
+    "These are actual Blender renders, not approval of road edges, grounding, or appearance.",
+    "The apron close-ups show irregular edges and apparent small gaps; visual and geometric review is still required.",
+    "A pole appears on or close to the administration road in the close-up and requires an obstacle and vehicle-clearance check.",
+    "The gate remains closed; other entry gaps, turning radii, and traffic clearance are not validated.",
+    "Comparison uses matching framing, but different lighting, color management, and background."
+  ]
+}

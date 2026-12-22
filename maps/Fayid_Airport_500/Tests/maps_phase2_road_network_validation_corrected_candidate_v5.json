@@ -1,0 +1,315 @@
+{
+  "status": "IN_PROGRESS",
+  "working_blend": "Blender\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v5.blend",
+  "working_glb": "Exports\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v5.glb",
+  "unchanged_protected_geometry": {
+    "RUNWAY_440M": true,
+    "TAXIWAY_18M": true,
+    "APRON_140M_70M": true,
+    "TERRAIN_500M_BASE": true,
+    "FAYID_500_ORIGINAL_BUILDINGS": true,
+    "FAYID_500_ORIGINAL_FUEL": true,
+    "PH4_GATE-01_GATE": true
+  },
+  "network_mesh_vertices": 34771,
+  "network_mesh_triangles": 54470,
+  "ground_clearance": {
+    "method": "Vertical terrain rays at every top-surface vertex and triangle centroid",
+    "samples": 84217,
+    "minimum_road_minus_terrain_m": 0.01649576425552368,
+    "maximum_road_minus_terrain_m": 0.22185929864645004,
+    "samples_below_terrain_over_5mm": 0,
+    "missed_rays": 0
+  },
+  "skirt_ground_clearance": {
+    "method": "Vertical terrain rays at every skirt-bottom vertex",
+    "samples": 5024,
+    "minimum_road_minus_terrain_m": -0.020000040531158447,
+    "maximum_road_minus_terrain_m": -0.019999980926513672,
+    "samples_below_terrain_over_5mm": 5024,
+    "missed_rays": 0
+  },
+  "operational_surface_relations": {
+    "RUNWAY_440M": {
+      "target": "RUNWAY_440M",
+      "target_bounds_xyz_m": [
+        [
+          -220.0,
+          177.5,
+          0.059980764985084534
+        ],
+        [
+          220.0,
+          222.5,
+          0.18001922965049744
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 113.84426879882812,
+        "entry_vertex_xyz_m": [
+          220.0,
+          177.5,
+          0.059980764985084534
+        ],
+        "nearest_road_xyz_m": [
+          139.5,
+          97.0,
+          -0.07144774496555328
+        ],
+        "horizontal_distance_m": 113.84419177103415,
+        "height_difference_m": -0.13142850995063782
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    "TAXIWAY_18M": {
+      "target": "TAXIWAY_18M",
+      "target_bounds_xyz_m": [
+        [
+          -99.0,
+          151.25,
+          0.07999920845031738
+        ],
+        [
+          -81.0,
+          186.25,
+          0.18000078201293945
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 92.55977630615234,
+        "entry_vertex_xyz_m": [
+          -81.0,
+          151.25,
+          0.07999920845031738
+        ],
+        "nearest_road_xyz_m": [
+          -12.5,
+          89.0,
+          0.07999921590089798
+        ],
+        "horizontal_distance_m": 92.55977798158334,
+        "height_difference_m": 7.450580596923828e-09
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    "APRON_140M_70M": {
+      "target": "APRON_140M_70M",
+      "target_bounds_xyz_m": [
+        [
+          -125.0,
+          90.0,
+          0.07999387383460999
+        ],
+        [
+          15.0,
+          160.0,
+          0.18000611662864685
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 27,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 0.5,
+        "entry_vertex_xyz_m": [
+          15.0,
+          90.0,
+          0.07999387383460999
+        ],
+        "nearest_road_xyz_m": [
+          15.0,
+          89.5,
+          0.07999386638402939
+        ],
+        "horizontal_distance_m": 0.5,
+        "height_difference_m": -7.450580596923828e-09
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    }
+  },
+  "gate_and_service_prop_relations": {
+    "PH4_PERIMETER_FENCE_NORTH": {
+      "target": "PH4_PERIMETER_FENCE_NORTH",
+      "target_bounds_xyz_m": [
+        [
+          -250.0,
+          -220.05999755859375,
+          0.5999781489372253
+        ],
+        [
+          250.0,
+          -219.94000244140625,
+          2.40002179145813
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 3.444657325744629,
+        "entry_vertex_xyz_m": [
+          -87.5,
+          -219.94000244140625,
+          0.5999781489372253
+        ],
+        "nearest_road_xyz_m": [
+          -87.48363494873047,
+          -216.5,
+          0.4217124879360199
+        ],
+        "horizontal_distance_m": 3.4400413677431287,
+        "height_difference_m": -0.17826566100120544
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    "PH4_GATE-01_GATE": {
+      "target": "PH4_GATE-01_GATE",
+      "target_bounds_xyz_m": [
+        [
+          -112.5,
+          -220.10000610351562,
+          0.19999884068965912
+        ],
+        [
+          -87.5,
+          -219.89999389648438,
+          2.400001049041748
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 2.0001220703125,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 3.404467821121216,
+        "entry_vertex_xyz_m": [
+          -87.5,
+          -219.89999389648438,
+          0.19999884068965912
+        ],
+        "nearest_road_xyz_m": [
+          -87.51595306396484,
+          -216.5,
+          0.37374618649482727
+        ],
+        "horizontal_distance_m": 3.400031322852904,
+        "height_difference_m": 0.17374734580516815
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    "PH4_PERIMETER_POST_-85": {
+      "target": "PH4_PERIMETER_POST_-85",
+      "target_bounds_xyz_m": [
+        [
+          -85.12000274658203,
+          -220.1199951171875,
+          0.18000005185604095
+        ],
+        [
+          -84.87999725341797,
+          -219.8800048828125,
+          2.9800000190734863
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 3.4001638889312744,
+        "entry_vertex_xyz_m": [
+          -85.0,
+          -219.8800048828125,
+          0.18000006675720215
+        ],
+        "nearest_road_xyz_m": [
+          -85.0135269165039,
+          -216.5,
+          0.5494582653045654
+        ],
+        "horizontal_distance_m": 3.3800319503381098,
+        "height_difference_m": 0.3694581985473633
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    "PH5_SERVICE_TROLLEY_5": {
+      "target": "PH5_SERVICE_TROLLEY_5",
+      "target_bounds_xyz_m": [
+        [
+          95.80000305175781,
+          79.44999694824219,
+          0.3319689631462097
+        ],
+        [
+          98.19999694824219,
+          80.55000305175781,
+          1.09196937084198
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 0.528844952583313,
+        "entry_vertex_xyz_m": [
+          95.80000305175781,
+          80.55000305175781,
+          0.33196932077407837
+        ],
+        "nearest_road_xyz_m": [
+          95.60504913330078,
+          81.04142761230469,
+          0.34507808089256287
+        ],
+        "horizontal_distance_m": 0.5286824463044333,
+        "height_difference_m": 0.013108760118484497
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    "PH3_DEBRIS_SERVICE_EDGE": {
+      "target": "PH3_DEBRIS_SERVICE_EDGE",
+      "target_bounds_xyz_m": [
+        [
+          8.899999618530273,
+          75.5,
+          -0.028090300038456917
+        ],
+        [
+          11.100000381469727,
+          76.5,
+          0.15191003680229187
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "nearest_target_vertex_to_road": {
+        "distance_m": 7.0,
+        "entry_vertex_xyz_m": [
+          8.899999618530273,
+          76.5,
+          -0.028089968487620354
+        ],
+        "nearest_road_xyz_m": [
+          8.899999618530273,
+          83.5,
+          -0.0280899778008461
+        ],
+        "horizontal_distance_m": 7.0,
+        "height_difference_m": -9.313225746154785e-09
+      },
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    }
+  },
+  "glb_reimport": {
+    "glb_valid_header": true,
+    "terrain_base_color_texture": true,
+    "terrain_normal_texture": true,
+    "road_node_present": true,
+    "clean_blender_import": true,
+    "road_vertices": 99252,
+    "road_uv_layers": 1,
+    "road_bounds_max_delta_m": 0.0
+  },
+  "limitations": [
+    "Geometry digests do not verify materials or visual appearance.",
+    "Ground heights are sampled at all surface and skirt vertices and top-face centroids, not continuously.",
+    "Turns, traffic clearance, and overall visual coherence remain to be reviewed."
+  ]
+}

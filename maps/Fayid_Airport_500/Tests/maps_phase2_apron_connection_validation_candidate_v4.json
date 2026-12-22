@@ -1,0 +1,63 @@
+{
+  "status": "IN_PROGRESS",
+  "working_blend": "Blender\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v4.blend",
+  "working_glb": "Exports\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v4.glb",
+  "apron_relation": {
+    "target": "APRON_140M_70M",
+    "target_bounds_xyz_m": [
+      [
+        -125.0,
+        90.0,
+        0.07999387383460999
+      ],
+      [
+        15.0,
+        160.0,
+        0.18000611662864685
+      ]
+    ],
+    "road_to_target_bvh_triangle_pairs": 27,
+    "upward_xy_projected_intersection_area_m2": 0.0,
+    "nearest_target_vertex_to_road": {
+      "distance_m": 0.5,
+      "entry_vertex_xyz_m": [
+        15.0,
+        90.0,
+        0.07999387383460999
+      ],
+      "nearest_road_xyz_m": [
+        15.0,
+        89.5,
+        0.07999385893344879
+      ],
+      "horizontal_distance_m": 0.5,
+      "height_difference_m": -1.4901161193847656e-08
+    },
+    "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+  },
+  "apron_boundary": {
+    "south_edge": {
+      "vertices": 26,
+      "max_abs_height_difference_m": 6.109476089477539e-06,
+      "span_m": [
+        -11.0,
+        1.5
+      ]
+    },
+    "east_edge": {
+      "vertices": 13,
+      "max_abs_height_difference_m": 6.109476089477539e-06,
+      "span_m": [
+        93.0,
+        99.0
+      ]
+    }
+  },
+  "bvh_hit_triangles_on_shared_boundary": 27,
+  "bvh_hit_triangles_not_classified_as_boundary": 0,
+  "existing_hangar_aircraft_connector": "Preserved as original building geometry; not redesigned.",
+  "limitations": [
+    "Vertex edge contact is not a visual or vehicle-clearance inspection.",
+    "Original aircraft connector geometry and vertical discontinuity remain unchanged."
+  ]
+}

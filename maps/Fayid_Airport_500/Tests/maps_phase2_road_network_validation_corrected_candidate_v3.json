@@ -1,0 +1,102 @@
+{
+  "status": "IN_PROGRESS",
+  "working_blend": "Blender\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v3.blend",
+  "working_glb": "Exports\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v3.glb",
+  "unchanged_protected_geometry": {
+    "RUNWAY_440M": true,
+    "TAXIWAY_18M": true,
+    "APRON_140M_70M": true,
+    "TERRAIN_500M_BASE": true,
+    "FAYID_500_ORIGINAL_BUILDINGS": true,
+    "FAYID_500_ORIGINAL_FUEL": true
+  },
+  "network_mesh_vertices": 34806,
+  "network_mesh_triangles": 54490,
+  "ground_clearance": {
+    "method": "Vertical terrain rays at every top-surface vertex and triangle centroid",
+    "samples": 84256,
+    "minimum_road_minus_terrain_m": 0.01649576425552368,
+    "maximum_road_minus_terrain_m": 0.18325970694422722,
+    "samples_below_terrain_over_5mm": 0,
+    "missed_rays": 0
+  },
+  "skirt_ground_clearance": {
+    "method": "Vertical terrain rays at every skirt-bottom vertex",
+    "samples": 5040,
+    "minimum_road_minus_terrain_m": -0.020000040531158447,
+    "maximum_road_minus_terrain_m": -0.019999980926513672,
+    "samples_below_terrain_over_5mm": 5040,
+    "missed_rays": 0
+  },
+  "operational_surface_relations": {
+    "RUNWAY_440M": {
+      "target": "RUNWAY_440M",
+      "target_bounds_xyz_m": [
+        [
+          -220.0,
+          177.5,
+          0.059980764985084534
+        ],
+        [
+          220.0,
+          222.5,
+          0.18001922965049744
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    "TAXIWAY_18M": {
+      "target": "TAXIWAY_18M",
+      "target_bounds_xyz_m": [
+        [
+          -99.0,
+          151.25,
+          0.07999920845031738
+        ],
+        [
+          -81.0,
+          186.25,
+          0.18000078201293945
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    "APRON_140M_70M": {
+      "target": "APRON_140M_70M",
+      "target_bounds_xyz_m": [
+        [
+          -125.0,
+          90.0,
+          0.07999387383460999
+        ],
+        [
+          15.0,
+          160.0,
+          0.18000611662864685
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 11,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    }
+  },
+  "glb_reimport": {
+    "glb_valid_header": true,
+    "terrain_base_color_texture": true,
+    "terrain_normal_texture": true,
+    "road_node_present": true,
+    "clean_blender_import": true,
+    "road_vertices": 100132,
+    "road_uv_layers": 1,
+    "road_bounds_max_delta_m": 0.0
+  },
+  "limitations": [
+    "Geometry digests do not verify materials or visual appearance.",
+    "Ground heights are sampled at all surface and skirt vertices and top-face centroids, not continuously.",
+    "Turns, traffic clearance, and overall visual coherence remain to be reviewed."
+  ]
+}

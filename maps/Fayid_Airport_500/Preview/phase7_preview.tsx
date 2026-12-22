@@ -4,9 +4,11 @@ import { Suspense, useEffect, useState } from 'react'
 import { AnimationMixer, Box3, Mesh, Vector3 } from 'three'
 
 const query = new URLSearchParams(window.location.search)
-const CURRENT_MAP_GLB_URL = '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Terrain_Working_v4.glb'
-const GLB_URL = query.has('maps-current') || query.has('maps-phase2-work-v4')
+const CURRENT_MAP_GLB_URL = '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v6.glb'
+const GLB_URL = query.has('maps-current')
   ? CURRENT_MAP_GLB_URL
+  : query.has('maps-phase2-work-v4')
+  ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Terrain_Working_v4.glb'
   : query.has('maps-phase2-work')
   ? '/maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Terrain_Working_v3.glb'
   : query.has('surface-bake2-work')
@@ -95,7 +97,7 @@ function Scene() {
       <Canvas
         shadows={shadows}
         dpr={dpr as number | [number, number]}
-        camera={{ position: [420, 420, 520], fov: 42, near: 0.5, far: 1400 }}
+        camera={{ position: [420, 420, 520], fov: 42, near: 5, far: 1400 }}
         gl={{ antialias: profile !== 'low' }}
       >
         <color attach="background" args={['#b6aa8b']} />

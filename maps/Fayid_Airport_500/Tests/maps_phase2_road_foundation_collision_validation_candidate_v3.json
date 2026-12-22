@@ -1,0 +1,246 @@
+{
+  "status": "IN_PROGRESS",
+  "working_blend": "Blender\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v3.blend",
+  "working_glb": "Exports\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v3.glb",
+  "method": "Complete road and foundation triangle surface BVH plus full upward XY triangle intersection.",
+  "foundations": [
+    {
+      "target": "ADMIN-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          -12.0,
+          -97.0,
+          0.0189208984375
+        ],
+        [
+          12.0,
+          -83.0,
+          0.21892090141773224
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "BARRACK-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          107.5,
+          -129.0,
+          -0.06238885596394539
+        ],
+        [
+          142.5,
+          -111.0,
+          0.15761114656925201
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "CLINIC-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          39.0,
+          -144.0,
+          -0.23395168781280518
+        ],
+        [
+          51.0,
+          -136.0,
+          -0.033951692283153534
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "COMMS-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          140.5,
+          91.5,
+          -0.11652878671884537
+        ],
+        [
+          149.5,
+          98.5,
+          0.10347121208906174
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "CONTROL-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          104.0,
+          100.5,
+          0.02886001020669937
+        ],
+        [
+          116.0,
+          109.5,
+          0.20886000990867615
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "GUARD-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          -82.5,
+          -212.0,
+          0.4122384190559387
+        ],
+        [
+          -77.5,
+          -208.0,
+          0.6322384476661682
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "GUARD-01-FOUNDATION.001",
+      "target_bounds_xyz_m": [
+        [
+          -232.5,
+          228.0,
+          1.337849736213684
+        ],
+        [
+          -227.5,
+          232.0,
+          1.5578497648239136
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "GUARD-01-FOUNDATION.002",
+      "target_bounds_xyz_m": [
+        [
+          227.5,
+          228.0,
+          1.276408076286316
+        ],
+        [
+          232.5,
+          232.0,
+          1.4964081048965454
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "GUARD-01-FOUNDATION.003",
+      "target_bounds_xyz_m": [
+        [
+          227.5,
+          -232.0,
+          0.5363568663597107
+        ],
+        [
+          232.5,
+          -228.0,
+          0.7563568949699402
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "HANGAR-01-CONCRETE-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          27.5,
+          111.0,
+          -0.1593676060438156
+        ],
+        [
+          82.5,
+          139.0,
+          0.24063239991664886
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "MESS-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          166.0,
+          -166.0,
+          -0.07264713197946548
+        ],
+        [
+          184.0,
+          -154.0,
+          0.12735286355018616
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "STORE-01-CONCRETE-FLOOR-AND-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          147.0,
+          -5.0,
+          -0.2185194045305252
+        ],
+        [
+          163.0,
+          5.0,
+          -0.01851940155029297
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    },
+    {
+      "target": "WORKSHOP-01-FOUNDATION",
+      "target_bounds_xyz_m": [
+        [
+          114.0,
+          49.0,
+          -0.11872430890798569
+        ],
+        [
+          136.0,
+          61.0,
+          0.08127569407224655
+        ]
+      ],
+      "road_to_target_bvh_triangle_pairs": 0,
+      "upward_xy_projected_intersection_area_m2": 0.0,
+      "note": "BVH detects surface crossings; projected intersection also detects possible containment."
+    }
+  ],
+  "limitations": [
+    "BVH alone cannot detect containment; XY projection provides a separate conservative test.",
+    "Building parts without FOUNDATION in their names are not covered here."
+  ]
+}

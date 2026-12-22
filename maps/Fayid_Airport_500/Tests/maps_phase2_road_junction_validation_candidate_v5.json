@@ -1,0 +1,34 @@
+{
+  "status": "IN_PROGRESS",
+  "working_blend": "Blender\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v5.blend",
+  "working_glb": "Exports\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v5.glb",
+  "construction": "A single welded raster surface replaces the seven old road meshes.",
+  "components_on_construction_grid": [
+    {
+      "cells": 27227,
+      "bounds_xy_m": [
+        [
+          -125.0,
+          -250.0
+        ],
+        [
+          188.0,
+          100.0
+        ]
+      ]
+    }
+  ],
+  "old_overlapping_roads_replaced": [
+    "ROAD_ACCESS_MAIN",
+    "ROAD_SERVICE_NORTH_SOUTH",
+    "ROAD_APRON_CONNECTOR",
+    "PH3_SERVICE_ROAD_APRON_NORTH",
+    "PH3_SERVICE_ROAD_APRON_EAST",
+    "PH3_SERVICE_ROAD_HANGAR_SPUR",
+    "PH3_SERVICE_ROAD_ADMIN_SOUTH"
+  ],
+  "limitations": [
+    "Connectivity reflects edge-sharing grid cells; turning radius and edge quality require visual review.",
+    "No statement about unrelated legacy pavement overlaps is implied."
+  ]
+}

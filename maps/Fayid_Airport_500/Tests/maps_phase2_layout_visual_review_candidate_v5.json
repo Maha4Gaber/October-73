@@ -1,0 +1,134 @@
+{
+  "status": "IN_PROGRESS",
+  "source": "Blender\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v5.blend",
+  "blender_views": [
+    {
+      "image": "Preview\\maps_phase2_roads_topdown_v5.png",
+      "camera_position_xyz_m": [
+        0,
+        0,
+        700
+      ],
+      "target_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 550
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_admin_v5.png",
+      "camera_position_xyz_m": [
+        20,
+        -145,
+        55
+      ],
+      "target_xyz_m": [
+        0,
+        -100,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 65
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_hangar_v5.png",
+      "camera_position_xyz_m": [
+        82,
+        65,
+        50
+      ],
+      "target_xyz_m": [
+        55,
+        102,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 65
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_apron_north_v5.png",
+      "camera_position_xyz_m": [
+        -30,
+        55,
+        55
+      ],
+      "target_xyz_m": [
+        -8,
+        90,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 75
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_apron_east_v5.png",
+      "camera_position_xyz_m": [
+        55,
+        70,
+        55
+      ],
+      "target_xyz_m": [
+        16,
+        96,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 75
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_junction_v5.png",
+      "camera_position_xyz_m": [
+        115,
+        -48,
+        65
+      ],
+      "target_xyz_m": [
+        85,
+        -15,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 85
+    },
+    {
+      "image": "Preview\\maps_phase2_roads_airport_overview_v5.png",
+      "camera_position_xyz_m": [
+        390,
+        -450,
+        470
+      ],
+      "target_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "camera_type": "ORTHO",
+      "ortho_scale_m": 590
+    }
+  ],
+  "blender_comparison": {
+    "image": "Preview\\maps_phase2_roads_blender_comparison_v5.png",
+    "camera_position_xyz_m": [
+      420,
+      -520,
+      420
+    ],
+    "target_xyz_m": [
+      0.0,
+      80.0,
+      0.0
+    ],
+    "vertical_fov_degrees": 42,
+    "viewport_pixels": [
+      1024,
+      768
+    ]
+  },
+  "r3f_matching_camera_comparison": "NOT_DONE",
+  "limitations": [
+    "These are actual Blender renders, not approval of road edges, grounding, or appearance.",
+    "A matching-camera R3F capture and visual comparison remain outstanding."
+  ]
+}
