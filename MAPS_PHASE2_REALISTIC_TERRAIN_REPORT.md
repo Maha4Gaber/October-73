@@ -95,16 +95,18 @@ Windows PowerShell. **نُفّذت بالفعل**؛ لا تعيدي تشغيله
 
 Python syntax checks passed for the current four build, validation and render
 scripts and for the rock sampling script. A project `npm run check` was
-started through a CMD task; its log is
-`maps/Fayid_Airport_500/Tests/maps_phase2_npm_cmd_check.log`. Its final
-result is not yet recorded here. The earlier check supplied by the user
-predates this map work.
+run through a CMD task before the later stable-preview route change; its log
+is `maps/Fayid_Airport_500/Tests/maps_phase2_npm_cmd_check.log`. It returned
+exit code 0, with 33 test files and 175 tests passing, two lint warnings and
+build-size warnings. It does not validate the subsequent route change.
 
 The first backup attempt failed because `Backup/Blender` and `Backup/Exports`
 are existing files rather than directories. The successful backup was written
 directly under `Backup`. Direct terminal startup previously reported
 `OpenThread failed: Access is denied`; VS Code tasks were used successfully.
 The same direct `npm run check` attempt failed with that error.
+After the stable-preview route change, a direct `npm run type-check` attempt
+also failed to start with `OpenThread failed: Access is denied`.
 Some task-output retrieval attempts report
 `Cannot read properties of undefined (reading 'sessionResource')`; generated
 outputs and the terminal need to be inspected independently. An attempted

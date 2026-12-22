@@ -1,0 +1,382 @@
+{
+  "status": "IN_PROGRESS",
+  "scope": "Baseline v4, before layout correction; not a final acceptance result.",
+  "source": "Backup\\Fayid_Airport_500_MapsPhase2_Layout_Baseline_v4.blend",
+  "coordinate_system": "Blender world metres; Three.js Z is negative Blender Y",
+  "buildings": {
+    "ADMIN-01": {
+      "origin_xyz_m": [
+        0.0,
+        -90.0,
+        0.0189208984375
+      ],
+      "bounds_xyz_m": [
+        [
+          -12.010000228881836,
+          -97.6300048828125,
+          0.0189208947122097
+        ],
+        [
+          12.010000228881836,
+          -82.99000549316406,
+          3.818920850753784
+        ]
+      ],
+      "dimensions_xyz_m": [
+        24.020000457763672,
+        14.639999389648438,
+        3.7999999560415745
+      ],
+      "mesh_count": 178,
+      "relocated": false
+    },
+    "BARRACK-01": {
+      "origin_xyz_m": [
+        125.0,
+        -120.0,
+        -0.06238885596394539
+      ],
+      "bounds_xyz_m": [
+        [
+          107.25,
+          -133.0,
+          -0.06238885596394539
+        ],
+        [
+          142.75,
+          -110.74688720703125,
+          3.3975305557250977
+        ]
+      ],
+      "dimensions_xyz_m": [
+        35.5,
+        22.25311279296875,
+        3.459919411689043
+      ],
+      "mesh_count": 153,
+      "relocated": false
+    },
+    "CLINIC-01": {
+      "origin_xyz_m": [
+        45.0,
+        -140.0,
+        -0.23395168781280518
+      ],
+      "bounds_xyz_m": [
+        [
+          35.19999694824219,
+          -144.07501220703125,
+          -0.23395168781280518
+        ],
+        [
+          51.07500076293945,
+          -135.92498779296875,
+          3.185832977294922
+        ]
+      ],
+      "dimensions_xyz_m": [
+        15.875003814697266,
+        8.1500244140625,
+        3.419784665107727
+      ],
+      "mesh_count": 95,
+      "relocated": false
+    },
+    "COMMS-01": {
+      "origin_xyz_m": [
+        145.0,
+        95.0,
+        -0.11652878671884537
+      ],
+      "bounds_xyz_m": [
+        [
+          140.1300048828125,
+          91.41500091552734,
+          -0.11652878671884537
+        ],
+        [
+          149.57501220703125,
+          98.58499908447266,
+          3.2834713459014893
+        ]
+      ],
+      "dimensions_xyz_m": [
+        9.44500732421875,
+        7.1699981689453125,
+        3.4000001326203346
+      ],
+      "mesh_count": 83,
+      "relocated": false
+    },
+    "CONTROL-01": {
+      "origin_xyz_m": [
+        110.0,
+        105.0,
+        0.02886001206934452
+      ],
+      "bounds_xyz_m": [
+        [
+          103.99000549316406,
+          100.10000610351562,
+          0.02886001020669937
+        ],
+        [
+          116.00999450683594,
+          109.50999450683594,
+          5.028860092163086
+        ]
+      ],
+      "dimensions_xyz_m": [
+        12.019989013671875,
+        9.409988403320312,
+        5.000000081956387
+      ],
+      "mesh_count": 98,
+      "relocated": false
+    },
+    "GUARD-INSTANCE-1": {
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_xyz_m": [
+        [
+          -82.5,
+          -212.27999877929688,
+          0.4122384190559387
+        ],
+        [
+          -77.5,
+          -208.0,
+          3.212238311767578
+        ]
+      ],
+      "dimensions_xyz_m": [
+        5.0,
+        4.279998779296875,
+        2.7999998927116394
+      ],
+      "mesh_count": 34,
+      "relocated": false
+    },
+    "GUARD-INSTANCE-2": {
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_xyz_m": [
+        [
+          -232.5,
+          227.72000122070312,
+          1.337849736213684
+        ],
+        [
+          -227.5,
+          232.0,
+          4.137849807739258
+        ]
+      ],
+      "dimensions_xyz_m": [
+        5.0,
+        4.279998779296875,
+        2.8000000715255737
+      ],
+      "mesh_count": 34,
+      "relocated": false
+    },
+    "GUARD-INSTANCE-3": {
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_xyz_m": [
+        [
+          227.5,
+          227.72000122070312,
+          1.276408076286316
+        ],
+        [
+          232.5,
+          232.0,
+          4.076408386230469
+        ]
+      ],
+      "dimensions_xyz_m": [
+        5.0,
+        4.279998779296875,
+        2.800000309944153
+      ],
+      "mesh_count": 34,
+      "relocated": false
+    },
+    "GUARD-INSTANCE-4": {
+      "origin_xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_xyz_m": [
+        [
+          227.5,
+          -232.27999877929688,
+          0.5363568663597107
+        ],
+        [
+          232.5,
+          -228.0,
+          3.3363568782806396
+        ]
+      ],
+      "dimensions_xyz_m": [
+        5.0,
+        4.279998779296875,
+        2.800000011920929
+      ],
+      "mesh_count": 34,
+      "relocated": false
+    },
+    "HANGAR-01": {
+      "origin_xyz_m": [
+        55.0,
+        125.0,
+        -0.1593676060438156
+      ],
+      "bounds_xyz_m": [
+        [
+          5.0,
+          99.69000244140625,
+          -0.1593676060438156
+        ],
+        [
+          82.9000015258789,
+          142.0,
+          10.788921356201172
+        ]
+      ],
+      "dimensions_xyz_m": [
+        77.9000015258789,
+        42.30999755859375,
+        10.948288962244987
+      ],
+      "mesh_count": 128,
+      "relocated": false
+    },
+    "MESS-01": {
+      "origin_xyz_m": [
+        175.0,
+        -160.0,
+        -0.07264713197946548
+      ],
+      "bounds_xyz_m": [
+        [
+          161.0,
+          -166.07501220703125,
+          -0.07264713197946548
+        ],
+        [
+          184.10000610351562,
+          -153.92498779296875,
+          3.3772177696228027
+        ]
+      ],
+      "dimensions_xyz_m": [
+        23.100006103515625,
+        12.1500244140625,
+        3.449864901602268
+      ],
+      "mesh_count": 159,
+      "relocated": false
+    },
+    "STORE-01": {
+      "origin_xyz_m": [
+        155.0,
+        0.0,
+        -0.2185194045305252
+      ],
+      "bounds_xyz_m": [
+        [
+          146.9199981689453,
+          -8.899999618530273,
+          -0.2185194045305252
+        ],
+        [
+          163.0800018310547,
+          5.070000171661377,
+          4.2072319984436035
+        ]
+      ],
+      "dimensions_xyz_m": [
+        16.160003662109375,
+        13.96999979019165,
+        4.425751402974129
+      ],
+      "mesh_count": 107,
+      "relocated": false
+    },
+    "WATER-01": {
+      "origin_xyz_m": [
+        -125.0,
+        -120.0,
+        -0.1969495266675949
+      ],
+      "bounds_xyz_m": [
+        [
+          -128.3300018310547,
+          -123.33000183105469,
+          -0.1969495266675949
+        ],
+        [
+          -121.66999816894531,
+          -116.66999816894531,
+          6.473050594329834
+        ]
+      ],
+      "dimensions_xyz_m": [
+        6.660003662109375,
+        6.660003662109375,
+        6.670000120997429
+      ],
+      "mesh_count": 18,
+      "relocated": false
+    },
+    "WORKSHOP-01": {
+      "origin_xyz_m": [
+        125.0,
+        55.0,
+        -0.11872430890798569
+      ],
+      "bounds_xyz_m": [
+        [
+          113.99600219726562,
+          43.0,
+          -0.11872430890798569
+        ],
+        [
+          136.00399780273438,
+          61.01015853881836,
+          3.84407901763916
+        ]
+      ],
+      "dimensions_xyz_m": [
+        22.00799560546875,
+        18.01015853881836,
+        3.962803326547146
+      ],
+      "mesh_count": 103,
+      "relocated": false
+    }
+  },
+  "relocations": [],
+  "observations": [
+    "The hangar group includes an aircraft-apron connector; group bounds alone cannot establish a building collision.",
+    "No relocation has been performed; empty space is not evidence that a building should be moved.",
+    "Administration and accommodation are south of the operational area; hangar, control and workshop are closer to it."
+  ],
+  "limitations": [
+    "Access suitability, historical zoning and visual composition remain to be reviewed.",
+    "Bounds include accessory meshes and cannot prove geometry clearance."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "status": "IN_PROGRESS",
+  "scope": "Baseline v4, before layout correction; not a final acceptance result.",
+  "source": "Backup\\Fayid_Airport_500_MapsPhase2_Layout_Baseline_v4.blend",
+  "method": "Sum of intersections of upward-facing XY-projected mesh triangles, not 3D volume collisions.",
+  "road_surface_projected_overlaps": [
+    {
+      "road": "ROAD_APRON_CONNECTOR",
+      "surface": "APRON_140M_70M",
+      "projected_area_m2": 560.0
+    },
+    {
+      "road": "PH3_SERVICE_ROAD_APRON_NORTH",
+      "surface": "APRON_140M_70M",
+      "projected_area_m2": 630.0
+    },
+    {
+      "road": "PH3_SERVICE_ROAD_APRON_EAST",
+      "surface": "APRON_140M_70M",
+      "projected_area_m2": 280.0
+    }
+  ],
+  "road_foundation_projected_overlaps": [
+    {
+      "road": "PH3_SERVICE_ROAD_HANGAR_SPUR",
+      "building": "HANGAR-01",
+      "foundation": "HANGAR-01-CONCRETE-FOUNDATION",
+      "projected_area_m2": 180.0
+    },
+    {
+      "road": "PH3_SERVICE_ROAD_ADMIN_SOUTH",
+      "building": "ADMIN-01",
+      "foundation": "ADMIN-01-FOUNDATION",
+      "projected_area_m2": 112.00000000000003
+    }
+  ],
+  "road_pair_projected_overlaps": [
+    {
+      "roads": [
+        "PH3_SERVICE_ROAD_APRON_EAST",
+        "ROAD_APRON_CONNECTOR"
+      ],
+      "projected_area_m2": 64.0
+    },
+    {
+      "roads": [
+        "PH3_SERVICE_ROAD_HANGAR_SPUR",
+        "ROAD_APRON_CONNECTOR"
+      ],
+      "projected_area_m2": 40.0
+    }
+  ],
+  "limitations": [
+    "Projected area may include intentional connections; height and design intent need separate review.",
+    "The projected-triangle sum can overcount if an object has multiple overlapping upward-facing surfaces.",
+    "Road pairs touching only at an edge are not listed; building doors and road widths need further review.",
+    "Other components, non-foundation obstacles, turns and the revised network are not yet checked."
+  ]
+}

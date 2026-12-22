@@ -1,0 +1,196 @@
+{
+  "status": "IN_PROGRESS",
+  "scope": "Baseline v4, before layout correction; not a final acceptance result.",
+  "source": "Backup\\Fayid_Airport_500_MapsPhase2_Layout_Baseline_v4.blend",
+  "method": "Vertical terrain raycasts on a 1 m XY grid within projected foundation triangles.",
+  "foundation_samples": {
+    "ADMIN-01-FOUNDATION": {
+      "building": "ADMIN-01",
+      "foundation_z_bounds_m": [
+        0.0189208984375,
+        0.21892090141773224
+      ],
+      "grid_spacing_m": 1,
+      "samples": 375,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.04962263070046902,
+      "samples_gap_over_0_05m": 0,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "BARRACK-01-FOUNDATION": {
+      "building": "BARRACK-01",
+      "foundation_z_bounds_m": [
+        -0.06238885596394539,
+        0.15761114656925201
+      ],
+      "grid_spacing_m": 1,
+      "samples": 665,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.06658787652850151,
+      "samples_gap_over_0_05m": 76,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "CLINIC-01-FOUNDATION": {
+      "building": "CLINIC-01",
+      "foundation_z_bounds_m": [
+        -0.23395168781280518,
+        -0.033951692283153534
+      ],
+      "grid_spacing_m": 1,
+      "samples": 117,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.005188420414924622,
+      "samples_gap_over_0_05m": 0,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "COMMS-01-FOUNDATION": {
+      "building": "COMMS-01",
+      "foundation_z_bounds_m": [
+        -0.11652878671884537,
+        0.10347121208906174
+      ],
+      "grid_spacing_m": 1,
+      "samples": 63,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.015320174396038055,
+      "samples_gap_over_0_05m": 0,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "CONTROL-01-FOUNDATION": {
+      "building": "CONTROL-01",
+      "foundation_z_bounds_m": [
+        0.02886001020669937,
+        0.20886000990867615
+      ],
+      "grid_spacing_m": 1,
+      "samples": 117,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.03546194825321436,
+      "samples_gap_over_0_05m": 0,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "GUARD-01-FOUNDATION": {
+      "building": "GUARD-INSTANCE-1",
+      "foundation_z_bounds_m": [
+        0.4122384190559387,
+        0.6322384476661682
+      ],
+      "grid_spacing_m": 1,
+      "samples": 25,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.06262221932411194,
+      "samples_gap_over_0_05m": 5,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "GUARD-01-FOUNDATION.001": {
+      "building": "GUARD-INSTANCE-2",
+      "foundation_z_bounds_m": [
+        1.337849736213684,
+        1.5578497648239136
+      ],
+      "grid_spacing_m": 1,
+      "samples": 25,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.2435305118560791,
+      "samples_gap_over_0_05m": 3,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "GUARD-01-FOUNDATION.002": {
+      "building": "GUARD-INSTANCE-3",
+      "foundation_z_bounds_m": [
+        1.276408076286316,
+        1.4964081048965454
+      ],
+      "grid_spacing_m": 1,
+      "samples": 25,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.0098876953125,
+      "samples_gap_over_0_05m": 0,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "GUARD-01-FOUNDATION.003": {
+      "building": "GUARD-INSTANCE-4",
+      "foundation_z_bounds_m": [
+        0.5363568663597107,
+        0.7563568949699402
+      ],
+      "grid_spacing_m": 1,
+      "samples": 25,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.04370102286338806,
+      "samples_gap_over_0_05m": 0,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "HANGAR-01-CONCRETE-FOUNDATION": {
+      "building": "HANGAR-01",
+      "foundation_z_bounds_m": [
+        -0.1593676060438156,
+        0.24063239991664886
+      ],
+      "grid_spacing_m": 1,
+      "samples": 1595,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.08605825901031494,
+      "samples_gap_over_0_05m": 265,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "MESS-01-FOUNDATION": {
+      "building": "MESS-01",
+      "foundation_z_bounds_m": [
+        -0.07264713197946548,
+        0.12735286355018616
+      ],
+      "grid_spacing_m": 1,
+      "samples": 247,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.06652910262346268,
+      "samples_gap_over_0_05m": 10,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "STORE-01-CONCRETE-FLOOR-AND-FOUNDATION": {
+      "building": "STORE-01",
+      "foundation_z_bounds_m": [
+        -0.2185194045305252,
+        -0.01851940155029297
+      ],
+      "grid_spacing_m": 1,
+      "samples": 187,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.009521052241325378,
+      "samples_gap_over_0_05m": 0,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    },
+    "WORKSHOP-01-FOUNDATION": {
+      "building": "WORKSHOP-01",
+      "foundation_z_bounds_m": [
+        -0.11872430890798569,
+        0.08127569407224655
+      ],
+      "grid_spacing_m": 1,
+      "samples": 299,
+      "missed_terrain_rays": 0,
+      "max_gap_below_foundation_m": 0.060914047062397,
+      "samples_gap_over_0_05m": 10,
+      "max_terrain_above_foundation_top_m": 0.0,
+      "samples_above_top_over_0_05m": 0
+    }
+  },
+  "limitations": [
+    "Measured gaps compare terrain with the foundation's world bounding-box bottom, not its complete underside.",
+    "Rays sample at 1 m spacing and cannot rule out defects between samples.",
+    "Roads, rocks, other props, and buildings without a named foundation are not covered by this test.",
+    "A terrain height above the slab top is a review flag, not proof that walls are buried."
+  ]
+}
