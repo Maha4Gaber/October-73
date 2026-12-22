@@ -1,0 +1,13 @@
+{
+  "status": "PARTIAL",
+  "revision": "v4",
+  "blender_image": "../Preview/maps_phase3_v4_blender_tracks_eye.png",
+  "r3f_image": "../Preview/maps_phase3_v4_r3f_tracks_eye.png",
+  "resolution": [1024, 586],
+  "camera_blender_xyz_m": [-211, -23, 2.4133852],
+  "target_blender_xyz_m": [-197, -3, 0.3479176],
+  "vertical_fov_degrees": 42,
+  "ground_crop_xyxy_pixels": [100, 350, 900, 550],
+  "ground_crop_mean_absolute_rgb_error_0_255": 6.27,
+  "limitations": ["Blender Filmic and R3F ACES use different rendering and lighting pipelines.", "Backgrounds differ visibly.", "One manually selected crop is not proof of overall equivalence.", "More matching views are required."]
+}

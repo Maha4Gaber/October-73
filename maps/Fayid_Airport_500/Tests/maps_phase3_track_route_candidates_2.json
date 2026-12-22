@@ -1,0 +1,399 @@
+{
+  "status": "INSPECTION_ONLY",
+  "paths": [
+    {
+      "points_xy_m": [
+        [
+          -165,
+          -205
+        ],
+        [
+          -160,
+          -190
+        ],
+        [
+          -151,
+          -178
+        ],
+        [
+          -142,
+          -162
+        ]
+      ],
+      "blockers_within_5m": {}
+    },
+    {
+      "points_xy_m": [
+        [
+          -240,
+          80
+        ],
+        [
+          -230,
+          89
+        ],
+        [
+          -219,
+          100
+        ],
+        [
+          -207,
+          111
+        ]
+      ],
+      "blockers_within_5m": {}
+    },
+    {
+      "points_xy_m": [
+        [
+          55,
+          -217
+        ],
+        [
+          67,
+          -205
+        ],
+        [
+          80,
+          -195
+        ],
+        [
+          93,
+          -182
+        ]
+      ],
+      "blockers_within_5m": {
+        "PH4_PERIMETER_FENCE_NORTH": 2.9546854496002197,
+        "PH5_DESERT_SHRUB_48": 2.3492395877838135
+      }
+    },
+    {
+      "points_xy_m": [
+        [
+          195,
+          -232
+        ],
+        [
+          204,
+          -222
+        ],
+        [
+          214,
+          -212
+        ],
+        [
+          225,
+          -200
+        ]
+      ],
+      "blockers_within_5m": {
+        "PH4_PERIMETER_FENCE_NORTH": 0.2645508944988251
+      }
+    },
+    {
+      "points_xy_m": [
+        [
+          205,
+          -165
+        ],
+        [
+          216,
+          -151
+        ],
+        [
+          225,
+          -137
+        ],
+        [
+          233,
+          -120
+        ]
+      ],
+      "blockers_within_5m": {}
+    },
+    {
+      "points_xy_m": [
+        [
+          -145,
+          10
+        ],
+        [
+          -136,
+          22
+        ],
+        [
+          -126,
+          32
+        ],
+        [
+          -116,
+          42
+        ]
+      ],
+      "blockers_within_5m": {
+        "PH5_DRY_GRASS_PATCH_5": 0.01521777082234621
+      }
+    }
+  ],
+  "rocks": [
+    {
+      "object": "ROCK_01",
+      "sampled_vertices": 42,
+      "minimum_vertex_gap_m": -0.8385193347930908,
+      "maximum_vertex_gap_m": 2.161480665206909,
+      "mesh_height_m": 3.0
+    },
+    {
+      "object": "ROCK_02",
+      "sampled_vertices": 42,
+      "minimum_vertex_gap_m": -0.9734798073768616,
+      "maximum_vertex_gap_m": 1.42652028799057,
+      "mesh_height_m": 2.4000000953674316
+    },
+    {
+      "object": "ROCK_03",
+      "sampled_vertices": 42,
+      "minimum_vertex_gap_m": -0.44749021530151367,
+      "maximum_vertex_gap_m": 1.7525098323822021,
+      "mesh_height_m": 2.200000047683716
+    },
+    {
+      "object": "PH5_DESERT_ROCK_3",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.2960957884788513,
+      "maximum_vertex_gap_m": 1.3118887543678284,
+      "mesh_height_m": 1.015792965888977
+    },
+    {
+      "object": "PH5_DESERT_ROCK_4",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": -0.6495469212532043,
+      "maximum_vertex_gap_m": 0.14622193574905396,
+      "mesh_height_m": 0.7957688570022583
+    },
+    {
+      "object": "PH5_DESERT_ROCK_6",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": -1.3334095478057861,
+      "maximum_vertex_gap_m": -0.23511075973510742,
+      "mesh_height_m": 1.0982987880706787
+    },
+    {
+      "object": "PH5_DESERT_ROCK_7",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.12385850795544684,
+      "maximum_vertex_gap_m": 0.751146491849795,
+      "mesh_height_m": 0.6272879838943481
+    },
+    {
+      "object": "PH5_DESERT_ROCK_8",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": -0.6865587830543518,
+      "maximum_vertex_gap_m": 0.4611956477165222,
+      "mesh_height_m": 1.147754430770874
+    },
+    {
+      "object": "PH5_DESERT_ROCK_10",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.32611361145973206,
+      "maximum_vertex_gap_m": 0.762038454413414,
+      "mesh_height_m": 0.43592484295368195
+    },
+    {
+      "object": "PH5_DESERT_ROCK_11",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": -0.2571544945240021,
+      "maximum_vertex_gap_m": 0.7514388263225555,
+      "mesh_height_m": 1.0085933208465576
+    },
+    {
+      "object": "PH5_DESERT_ROCK_12",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.13204062823206186,
+      "maximum_vertex_gap_m": 0.8356087887659669,
+      "mesh_height_m": 0.703568160533905
+    },
+    {
+      "object": "PH5_DESERT_ROCK_14",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": -0.633956789970398,
+      "maximum_vertex_gap_m": -0.06062954664230347,
+      "mesh_height_m": 0.5733272433280945
+    },
+    {
+      "object": "PH5_DESERT_ROCK_15",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.13635935075581074,
+      "maximum_vertex_gap_m": 1.4293583799153566,
+      "mesh_height_m": 1.292999029159546
+    },
+    {
+      "object": "PH5_DESERT_ROCK_16",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.12873091734945774,
+      "maximum_vertex_gap_m": 0.7783114556223154,
+      "mesh_height_m": 0.6495805382728577
+    },
+    {
+      "object": "PH5_DESERT_ROCK_19",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.15186959505081177,
+      "maximum_vertex_gap_m": 0.7228570878505707,
+      "mesh_height_m": 0.5709874927997589
+    },
+    {
+      "object": "PH5_DESERT_ROCK_20",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.26964107155799866,
+      "maximum_vertex_gap_m": 1.5552223026752472,
+      "mesh_height_m": 1.2855812311172485
+    },
+    {
+      "object": "PH5_DESERT_ROCK_23",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": -0.7693976759910583,
+      "maximum_vertex_gap_m": 0.3008050322532654,
+      "mesh_height_m": 1.0702027082443237
+    },
+    {
+      "object": "PH5_DESERT_ROCK_27",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.28657378256320953,
+      "maximum_vertex_gap_m": 0.9742947965860367,
+      "mesh_height_m": 0.6877210140228271
+    },
+    {
+      "object": "PH5_DESERT_ROCK_28",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.20027268677949905,
+      "maximum_vertex_gap_m": 1.351867325603962,
+      "mesh_height_m": 1.151594638824463
+    },
+    {
+      "object": "PH5_DESERT_ROCK_30",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.2808885872364044,
+      "maximum_vertex_gap_m": 1.5136511623859406,
+      "mesh_height_m": 1.2327625751495361
+    },
+    {
+      "object": "PH5_DESERT_ROCK_31",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.34936292469501495,
+      "maximum_vertex_gap_m": 0.9986744970083237,
+      "mesh_height_m": 0.6493115723133087
+    },
+    {
+      "object": "PH5_DESERT_ROCK_32",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.11009874381124973,
+      "maximum_vertex_gap_m": 0.580373564735055,
+      "mesh_height_m": 0.47027482092380524
+    },
+    {
+      "object": "PH5_DESERT_ROCK_34",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.2971132695674896,
+      "maximum_vertex_gap_m": 0.7882827818393707,
+      "mesh_height_m": 0.4911695122718811
+    },
+    {
+      "object": "PH5_DESERT_ROCK_36",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.34094709157943726,
+      "maximum_vertex_gap_m": 1.4816755652427673,
+      "mesh_height_m": 1.14072847366333
+    },
+    {
+      "object": "PH5_DESERT_ROCK_38",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": -0.5937032103538513,
+      "maximum_vertex_gap_m": 0.442277729511261,
+      "mesh_height_m": 1.0359809398651123
+    },
+    {
+      "object": "PH5_DESERT_ROCK_39",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": -0.040527522563934326,
+      "maximum_vertex_gap_m": 0.653778076171875,
+      "mesh_height_m": 0.6943055987358093
+    },
+    {
+      "object": "PH5_DESERT_ROCK_42",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.14232138730585575,
+      "maximum_vertex_gap_m": 1.0265196952968836,
+      "mesh_height_m": 0.8841983079910278
+    },
+    {
+      "object": "PH5_DESERT_ROCK_43",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.16253920644521713,
+      "maximum_vertex_gap_m": 0.8065063878893852,
+      "mesh_height_m": 0.6439671814441681
+    },
+    {
+      "object": "PH5_DESERT_ROCK_44",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": -0.1661805510520935,
+      "maximum_vertex_gap_m": 0.36213189363479614,
+      "mesh_height_m": 0.5283124446868896
+    },
+    {
+      "object": "PH5_DESERT_ROCK_46",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.10371078737080097,
+      "maximum_vertex_gap_m": 1.2496931720525026,
+      "mesh_height_m": 1.1459823846817017
+    },
+    {
+      "object": "PH5_DESERT_ROCK_1",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.3160378187894821,
+      "maximum_vertex_gap_m": 1.1118906289339066,
+      "mesh_height_m": 0.7958528101444244
+    },
+    {
+      "object": "PH5_DESERT_ROCK_5",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.08415654301643372,
+      "maximum_vertex_gap_m": 1.0664675533771515,
+      "mesh_height_m": 0.9823110103607178
+    },
+    {
+      "object": "PH5_DESERT_ROCK_9",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": -1.1401134729385376,
+      "maximum_vertex_gap_m": -0.474079430103302,
+      "mesh_height_m": 0.6660340428352356
+    },
+    {
+      "object": "PH5_DESERT_ROCK_17",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.1493498720228672,
+      "maximum_vertex_gap_m": 1.2628768123686314,
+      "mesh_height_m": 1.1135269403457642
+    },
+    {
+      "object": "PH5_DESERT_ROCK_21",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.20021171122789383,
+      "maximum_vertex_gap_m": 1.1489788070321083,
+      "mesh_height_m": 0.9487670958042145
+    },
+    {
+      "object": "PH5_DESERT_ROCK_33",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": -0.6078024804592133,
+      "maximum_vertex_gap_m": 0.1983354091644287,
+      "mesh_height_m": 0.806137889623642
+    },
+    {
+      "object": "PH5_DESERT_ROCK_45",
+      "sampled_vertices": 12,
+      "minimum_vertex_gap_m": 0.08039168640971184,
+      "maximum_vertex_gap_m": 0.5736126117408276,
+      "mesh_height_m": 0.4932209253311157
+    }
+  ]
+}

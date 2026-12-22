@@ -1,0 +1,7 @@
+{
+  "status": "NEEDS_REVISION",
+  "revision": "v4",
+  "method": "Multi-scale generated color, road-proximity modulation, normal and roughness textures.",
+  "observed": "Fine detail is visible at eye level, but material regions remain subtle and visual naturalness is not established.",
+  "limitations": ["The normal map repeats eight times per axis.", "Fine pale sand, gravel and compacted soil are not independently validated.", "Final artistic review is incomplete."]
+}

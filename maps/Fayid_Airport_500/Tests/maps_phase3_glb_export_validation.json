@@ -1,0 +1,12 @@
+{
+  "status": "PARTIAL",
+  "revision_glb": "../Exports/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.glb",
+  "sha256": "2f8d100d88203e0ebbf766e0b5618e13ef1a3b7656added26f563fdf2e96ba2d",
+  "embedded_images": 16,
+  "total_images": 16,
+  "clean_blender_import_exit_code": 0,
+  "imported_terrain_vertices": 81754,
+  "imported_terrain_triangles": 162506,
+  "r3f_loaded_in_isolated_comparison": true,
+  "limitations": ["Import and loading do not establish correct appearance or complete asset integrity.", "Main inspection preview remains on the approved baseline."]
+}

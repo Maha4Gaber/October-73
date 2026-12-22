@@ -1,0 +1,17 @@
+{
+  "status": "PARTIAL",
+  "revision": "Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.blend",
+  "sample_spacing_m": 5,
+  "terrain_sample_count": 9801,
+  "maximum_absolute_sampled_height_difference_m": 0.053344786167144775,
+  "samples_changed_over_1cm": 10,
+  "non_terrain_non_rock_object_count_baseline": 1683,
+  "non_terrain_non_rock_object_count_revision": 1683,
+  "non_terrain_non_rock_geometry_and_transform_unchanged": true,
+  "baseline_digest": "9329e13bf90f23bf811b0f84ece71a7887fc77ccb78b5f43437bc5f9fde154ba",
+  "revision_digest": "9329e13bf90f23bf811b0f84ece71a7887fc77ccb78b5f43437bc5f9fde154ba",
+  "limitations": [
+    "The 5 m grid does not detect every terrain change or prove clearance.",
+    "UVs, materials' node settings, rock surfaces, foundations and intersections require separate checks."
+  ]
+}

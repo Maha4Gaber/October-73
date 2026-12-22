@@ -1,0 +1,10 @@
+{
+  "status": "NEEDS_REVISION",
+  "revision": "v4",
+  "path_count": 3,
+  "candidate_clearance": "Sampled centerlines against other meshes at approximately 1 m intervals with a 5 m search radius; see maps_phase3_track_route_candidates.json and maps_phase3_track_route_candidates_2.json.",
+  "geometry_and_color": "Terrain subdivisions include depressed paired bands and raised edges; base color is also modified.",
+  "preview_above": "../Preview/maps_phase3_v4_blender_tracks_top.png",
+  "preview_eye": "../Preview/maps_phase3_v4_blender_tracks_eye.png",
+  "limitations": ["Tracks remain visually faint and lack identifiable tread detail.", "Sampling is not a continuous collision or surface-intersection proof.", "Exported detail needs further visual inspection."]
+}

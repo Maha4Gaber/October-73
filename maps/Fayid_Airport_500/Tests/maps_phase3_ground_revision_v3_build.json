@@ -1,0 +1,204 @@
+{
+  "status": "IN_PROGRESS",
+  "source_sha256": "3b1eab22239ae57b0a0046b5867f56c494351ebd9beb3f6aab805cf4a81abd8f",
+  "blend_sha256": "a8fe2aeb6d70bc230f014578a18735ae75262b45711a97dc608e09b0eb0ddfff",
+  "glb_sha256": "b0eec2534d6fd71552d2649b4c2ee5b567daa5e25c7acc8ec343195e3ed50050",
+  "source_mean_linear_color": [
+    0.6231738924980164,
+    0.5135598182678223,
+    0.3572460114955902
+  ],
+  "track_paths_xy_m": [
+    [
+      [
+        -222,
+        -35
+      ],
+      [
+        -205,
+        -14
+      ],
+      [
+        -190,
+        10
+      ],
+      [
+        -177,
+        33
+      ]
+    ],
+    [
+      [
+        -165,
+        -205
+      ],
+      [
+        -160,
+        -190
+      ],
+      [
+        -151,
+        -178
+      ],
+      [
+        -142,
+        -162
+      ]
+    ],
+    [
+      [
+        -240,
+        80
+      ],
+      [
+        -230,
+        89
+      ],
+      [
+        -219,
+        100
+      ],
+      [
+        -207,
+        111
+      ]
+    ],
+    [
+      [
+        205,
+        -165
+      ],
+      [
+        216,
+        -151
+      ],
+      [
+        225,
+        -137
+      ],
+      [
+        233,
+        -120
+      ]
+    ]
+  ],
+  "track_deformation": {
+    "source_faces_selected": 288,
+    "vertices_moved": 11997,
+    "minimum_delta_m": -0.06411804289372287,
+    "maximum_delta_m": 0.012620472114247725
+  },
+  "floating_rocks_adjusted": [
+    {
+      "object": "PH5_DESERT_ROCK_3",
+      "vertical_change_m": -0.31109578847885133
+    },
+    {
+      "object": "PH5_DESERT_ROCK_7",
+      "vertical_change_m": -0.13885850795544685
+    },
+    {
+      "object": "PH5_DESERT_ROCK_10",
+      "vertical_change_m": -0.34111361145973207
+    },
+    {
+      "object": "PH5_DESERT_ROCK_12",
+      "vertical_change_m": -0.14704062823206188
+    },
+    {
+      "object": "PH5_DESERT_ROCK_15",
+      "vertical_change_m": -0.15135935075581075
+    },
+    {
+      "object": "PH5_DESERT_ROCK_16",
+      "vertical_change_m": -0.14373091734945775
+    },
+    {
+      "object": "PH5_DESERT_ROCK_19",
+      "vertical_change_m": -0.16686959505081178
+    },
+    {
+      "object": "PH5_DESERT_ROCK_20",
+      "vertical_change_m": -0.28464107155799867
+    },
+    {
+      "object": "PH5_DESERT_ROCK_27",
+      "vertical_change_m": -0.30157378256320955
+    },
+    {
+      "object": "PH5_DESERT_ROCK_28",
+      "vertical_change_m": -0.21527268677949907
+    },
+    {
+      "object": "PH5_DESERT_ROCK_30",
+      "vertical_change_m": -0.29588858723640443
+    },
+    {
+      "object": "PH5_DESERT_ROCK_31",
+      "vertical_change_m": -0.36436292469501497
+    },
+    {
+      "object": "PH5_DESERT_ROCK_32",
+      "vertical_change_m": -0.12509874381124975
+    },
+    {
+      "object": "PH5_DESERT_ROCK_34",
+      "vertical_change_m": -0.31211326956748964
+    },
+    {
+      "object": "PH5_DESERT_ROCK_36",
+      "vertical_change_m": -0.35594709157943727
+    },
+    {
+      "object": "PH5_DESERT_ROCK_42",
+      "vertical_change_m": -0.15732138730585576
+    },
+    {
+      "object": "PH5_DESERT_ROCK_43",
+      "vertical_change_m": -0.17753920644521715
+    },
+    {
+      "object": "PH5_DESERT_ROCK_46",
+      "vertical_change_m": -0.11871078737080097
+    },
+    {
+      "object": "PH5_DESERT_ROCK_1",
+      "vertical_change_m": -0.33103781878948213
+    },
+    {
+      "object": "PH5_DESERT_ROCK_5",
+      "vertical_change_m": -0.09915654301643372
+    },
+    {
+      "object": "PH5_DESERT_ROCK_17",
+      "vertical_change_m": -0.16434987202286722
+    },
+    {
+      "object": "PH5_DESERT_ROCK_45",
+      "vertical_change_m": -0.09539168640971184
+    }
+  ],
+  "rocks_for_manual_review": [
+    {
+      "object": "PH5_DESERT_ROCK_6",
+      "reason": "entire mesh below terrain; inspect before raising"
+    },
+    {
+      "object": "PH5_DESERT_ROCK_14",
+      "reason": "entire mesh below terrain; inspect before raising"
+    },
+    {
+      "object": "PH5_DESERT_ROCK_9",
+      "reason": "entire mesh below terrain; inspect before raising"
+    },
+    {
+      "object": "PH5_DESERT_ROCK_21",
+      "reason": "protected surface above terrain"
+    }
+  ],
+  "limitations": [
+    "Candidate needs independent clearance, geometry, material and visual validation.",
+    "Rock vertex gaps do not prove all mesh surface contact.",
+    "Buried rocks, other props and foundation contact need further inspection."
+  ]
+}

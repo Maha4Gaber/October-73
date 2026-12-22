@@ -1,0 +1,7 @@
+{
+  "status": "NEEDS_REVISION",
+  "revision": "v4",
+  "features": "One shallow irregular channel and raised edges are included in the terrain displacement.",
+  "preview": "../Preview/maps_phase3_v4_blender_erosion_eye.png",
+  "limitations": ["Channel is not clearly distinguishable in the eye-level preview.", "No comprehensive small depressions, sediment accumulation or rock erosion pass has been validated."]
+}

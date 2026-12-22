@@ -1,0 +1,12 @@
+{
+  "status": "PARTIAL",
+  "revision": "Fayid_Airport_500_MapsPhase3_Ground_Revision_v4",
+  "blender_reimport_exit_code": 0,
+  "base_color": {"size": [2048, 2048], "color_space": "sRGB"},
+  "normal": {"size": [2048, 2048], "color_space": "Non-Color", "repeat": [8, 8]},
+  "roughness": {"size": [2048, 2048], "color_space": "Non-Color", "linked": true},
+  "r3f_base_color_space": "srgb",
+  "r3f_normal_and_roughness_color_space": "",
+  "r3f_uv_count": 81754,
+  "limitations": ["One blended terrain material, not separate fine-sand and soil materials.", "Full visual and UV audit is incomplete."]
+}

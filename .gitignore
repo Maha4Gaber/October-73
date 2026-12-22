@@ -1,6 +1,7 @@
 # Dependencies and build output
 node_modules/
 dist/
+maps/Fayid_Airport_500/Tests/phase3-build-check/
 *.tsbuildinfo
 npm-debug.log*
 
