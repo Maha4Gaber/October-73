@@ -1,0 +1,32 @@
+{
+  "status": "IN_PROGRESS",
+  "source_sha256": "3b1eab22239ae57b0a0046b5867f56c494351ebd9beb3f6aab805cf4a81abd8f",
+  "blend_sha256": "16ee3d066254690edc7b3773ee511eb8c4744cf568050948d0c1907e2550d166",
+  "glb_sha256": "e681e7dabab15484fa87ddc2aa755e583588748bb7df9b8211becf5e0e626a0a",
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "texture_color_space": "sRGB",
+  "terrain_vertex_count": 63001,
+  "terrain_polygon_count": 62500,
+  "terrain_geometry_changed_by_script": false,
+  "fine_mask_mean": 0.18630847334861755,
+  "soil_mask_mean": 0.07446114718914032,
+  "maximum_linear_color_change": 0.0350000262260437,
+  "subsequent_checks": {
+    "blend_object_count_baseline_and_draft": 1721,
+    "object_transforms_and_mesh_vertex_digest_baseline_and_draft": "ae8cb16690a957cea07e098ffecb892ba89f3691c6607b00398b18e21b10074c",
+    "glb_reimported_in_clean_blender": true,
+    "imported_object_count": 1702,
+    "imported_base_color": "1024x1024 sRGB",
+    "imported_normal": "512x512 Non-Color",
+    "visual_review": "Draft has broad blotches and repetitive fine detail; not accepted as final."
+  },
+  "limitations": [
+    "Draft color variation only; not visually approved.",
+    "No separate fine-sand material, soil roughness, tracks, erosion or new ripples.",
+    "The digest does not check polygon connectivity, UVs or intersections.",
+    "Protected-surface intersection checks and Blender/R3F visual comparisons not yet performed."
+  ]
+}

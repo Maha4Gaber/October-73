@@ -143,3 +143,7 @@
 - Prior original-building integration remains experimental and unverified.
   Preserve the airport and source assets, and do not start Maps Phase 3 without
   completing, documenting and reviewing Maps Phase 2.
+- Subsequently, the owner approved Maps Phases 1 and 2, explicitly started
+  Phase 3, and confirmed that Phase 3 may proceed despite the open Phase 2
+  items. This supersedes the preceding prerequisite, not the findings in the
+  Phase 2 report; those outstanding checks remain unresolved.
