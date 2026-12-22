@@ -1,0 +1,19 @@
+{
+  "status": "IN_PROGRESS",
+  "images": {
+    "top_full": "Preview\\maps_phase2_inspection_top.png",
+    "top_zoom": "Preview\\maps_phase2_inspection_top_zoom.png",
+    "administration_top_v7": "Preview\\maps_phase2_inspection_admin_v7.png",
+    "player_administration_v6": "Preview\\maps_phase2_inspection_admin.png",
+    "player_hangar_v6": "Preview\\maps_phase2_inspection_hangar.png",
+    "player_gate_v6": "Preview\\maps_phase2_inspection_gate.png",
+    "previous_blender_overview": "Preview\\maps_phase2_roads_blender_comparison_v6.png",
+    "previous_r3f_overview": "Preview\\maps_phase2_roads_r3f_canvas_v6.png"
+  },
+  "missing": [
+    "Matching Blender and R3F sand, runway, apron and building views.",
+    "Corrected apron views and close-up visual review of the relocated pole.",
+    "Verified mobile interactions and terrain close-up."
+  ],
+  "acceptance": "NOT_APPROVED"
+}

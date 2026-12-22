@@ -152,11 +152,9 @@ export function App() {
     return (
       <main style={{ height: '100dvh', position: 'relative' }}>
         <aside lang="ar" dir="rtl" style={{
-          position: 'absolute', top: 10, right: 10, zIndex: 2, maxWidth: 350,
-          padding: 12, background: '#fff9ebed', color: '#241f18', font: '14px/1.5 system-ui',
+          position: 'absolute', bottom: 10, right: 10, zIndex: 2,
+          padding: 8, background: '#fff9ebed', color: '#241f18', font: '14px/1.5 system-ui',
         }}>
-          <strong>مطار فايِد 500 — نسخة عمل غير معتمدة</strong>
-          <p style={{ margin: '5px 0' }}>اسحبي بالفأرة للدوران واستخدمي العجلة للتقريب.</p>
           <a href="?">العودة إلى اللعبة</a>
         </aside>
         <iframe

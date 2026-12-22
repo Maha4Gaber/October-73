@@ -1,0 +1,26 @@
+{
+  "status": "IN_PROGRESS",
+  "administration_pole": {
+    "object": "PH4_UTILITY_POLE_3",
+    "fitting": "PH4_LIGHT_FITTING_3",
+    "baseline": "The pole center projected onto the road; its bottom was approximately 0.229 m above the road surface. BVH surface intersection found no triangle pairs, which does not establish vehicle clearance.",
+    "old_blender_xyz_m": [20, -105, 3.68],
+    "new_blender_xyz_m": [20, -112, 3.460697],
+    "road_nominal_width_m": 6,
+    "pole_approximate_width_m": 0.24,
+    "new_center_to_road_mesh_nearest_m": 4.924,
+    "new_pole_bottom": "Aligned with the terrain at the pole center.",
+    "relocation": "Pole and fitting moved together only in the v7 map copy.",
+    "glb_reimport": "Blender clean-scene import succeeded and confirmed the two new positions.",
+    "vehicle_clearance": "NOT_VERIFIED: nearest distance is not a swept vehicle or turning test.",
+    "visual_review": "Overhead v7 capture shows the fitting beside the road; detailed close-up remains pending.",
+    "overhead_image": "Preview\\maps_phase2_inspection_admin_v7.png"
+  },
+  "entrance": {
+    "gate": "Existing closed gate preserved.",
+    "previous_fence_opening_x_m": [-112.5, -87.5],
+    "clearance_and_turning": "NOT_VERIFIED",
+    "inspection_image": "Preview\\maps_phase2_inspection_gate.png"
+  },
+  "other_ground_contact_corrections": "NOT_DONE"
+}

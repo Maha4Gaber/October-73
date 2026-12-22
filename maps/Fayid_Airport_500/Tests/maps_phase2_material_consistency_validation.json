@@ -1,0 +1,14 @@
+{
+  "status": "IN_PROGRESS",
+  "source": "Exports\\Fayid_Airport_500_MapsPhase2_Road_Correction_Working_v6.glb",
+  "method": "Read GLB JSON material records; no renderer-side texture color-space inspection.",
+  "material_count": 164,
+  "texture_count": 15,
+  "samples": {
+    "MAT_AIRPORT_CONCRETE.001": {"base_color_factor": [1, 1, 1, 1], "base_texture_index": 0, "roughness": 0.72},
+    "MAT_COMPACTED_ROAD.005": {"base_color_factor": [1, 1, 1, 1], "base_texture_index": 3, "roughness": 0.86},
+    "MAT_SOIL_COMPACTED": {"base_color_factor": [0.34, 0.26, 0.17, 1], "base_texture_index": null, "roughness": 0.9}
+  },
+  "runtime_texture_color_spaces": "NOT_VERIFIED",
+  "blender_r3f_material_equivalence": "NOT_VERIFIED"
+}

@@ -1,0 +1,39 @@
+{
+  "status": "IN_PROGRESS",
+  "blender_source": "Blender\\Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.blend",
+  "observed_blender": {
+    "view_transform": "Filmic",
+    "look": "Medium High Contrast",
+    "exposure": 0.15,
+    "gamma": 1.0,
+    "sun_strengths": [3.0, 2.5]
+  },
+  "observed_r3f_after": {
+    "tone_mapping": "ACES Filmic",
+    "tone_mapping_exposure": 1,
+    "output_color_space": "srgb",
+    "hemisphere_sky": "#e2e8ef",
+    "hemisphere_ground": "#a9aaa2",
+    "hemisphere_intensity": 2.2,
+    "directional_intensity": 3.2,
+    "background": "#b6aa8b"
+  },
+  "r3f_previous_light_intensities": {"hemisphere": 0.5, "directional": 2.5},
+  "matching_camera_existing": {
+    "blender": "Preview\\maps_phase2_roads_blender_comparison_v6.png",
+    "r3f_before": "Preview\\maps_phase2_color_before.png",
+    "r3f_calibrated": "Preview\\maps_phase2_color_candidate_b.png",
+    "viewport_pixels": [1023, 723],
+    "camera_position_three_xyz_m": [420, 420, 520],
+    "target_three_xyz_m": [0, 0, -80],
+    "vertical_fov_degrees": 42,
+    "airport_polygon_mean_absolute_rgb_error_0_255": {"before": 47.02, "calibrated": 6.3},
+    "limitations": "The Blender reference is v6 and R3F is v7; pole positions differ. Error uses a selected overview polygon, not close-up material validation."
+  },
+  "runtime_texture_sample": {
+    "terrain_runway_apron_road_base_color": "srgb",
+    "terrain_normal": "non-color"
+  },
+  "color_correction": "Map preview lighting adjusted; visual approval pending.",
+  "matching_closeup_pairs": "NOT_DONE"
+}

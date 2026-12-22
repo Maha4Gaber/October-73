@@ -1,0 +1,26 @@
+{
+  "status": "IN_PROGRESS",
+  "url": "http://localhost:5173/?fayid-500-preview",
+  "current_model": "Exports\\Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.glb",
+  "tested_in_shared_desktop_browser": {
+    "map_canvas_loaded": true,
+    "top_and_player_switching": true,
+    "top_zoom_and_pan": "Images changed after wheel and drag; no numerical camera assertions.",
+    "player_forward": "Canvas image changed after focusing it and holding W; movement distance and collision not measured.",
+    "focus_administration_and_hangar": "Screenshots captured.",
+    "pointer_lock": "Denied in this automated browser; drag-to-look fallback added.",
+    "focus_entrance": "Screenshot captured."
+  },
+  "touch": "A mobile-emulation attempt timed out; touch controls remain unverified.",
+  "terrain_and_building_collision": "Implemented using rays and foundation footprints, not yet validated.",
+  "quality_profiles": "NOT_RETESTED",
+  "project_checks": {
+    "project_tsc_direct": "PASS",
+    "preview_tsc_direct": "PASS with explicit preview file arguments; project tsconfig does not include maps.",
+    "focused_eslint": "PASS",
+    "project_eslint": "TIMEOUT after 105 seconds",
+    "vitest": "FAIL: 33 suites failed before tests with TypeError reading config",
+    "vite_build": "PASS to isolated output directory, but the separate map preview HTML was absent from the output",
+    "npm_type_check": "TIMEOUT after 105 seconds"
+  }
+}
