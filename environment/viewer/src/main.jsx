@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { scenes, loadSceneData } from './catalog.jsx'
 import { createDiagnosticWorld } from './world.jsx'
 import { nextUnderwaterState } from './water.jsx'
+import { createTerrainLodWorld } from './terrainLodWorld.jsx'
 import './style.css'
 
 function element(id) {
@@ -164,7 +165,7 @@ function startViewer() {
         signal: controller.signal,
       })
       if (controller.signal.aborted || disposed || loadController !== controller) return
-      const nextWorld = createDiagnosticWorld(data)
+      const nextWorld = data.kind === 'lod' ? createTerrainLodWorld(data) : createDiagnosticWorld(data)
       if (world) {
         scene.remove(world.group)
         world.dispose()
