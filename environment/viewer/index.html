@@ -17,6 +17,14 @@
         <select id="scene-select"></select>
         <p id="scene-info" class="hint">جارٍ تجهيز المشهد…</p>
 
+        <details>
+          <summary>فحص عينة Blender المحلية</summary>
+          <label for="fixture-files">اختاري ملفي terrain.glb وmetadata.json معًا</label>
+          <input id="fixture-files" type="file" accept=".glb,.json" multiple>
+          <button id="load-fixture" type="button">فحص العينة المحلية</button>
+          <p class="hint">الإصدار التشخيصي المعروف فقط؛ لا تُرفع الملفات. إعادة التوزيع محظورة لحين تحديد الترخيص.</p>
+        </details>
+
         <label for="camera-select">طريقة العرض</label>
         <select id="camera-select">
           <option value="orbit">كاميرا حرة — Orbit</option>

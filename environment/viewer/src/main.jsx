@@ -4,6 +4,7 @@ import { scenes, loadSceneData } from './catalog.jsx'
 import { createDiagnosticWorld } from './world.jsx'
 import { nextUnderwaterState } from './water.jsx'
 import { createTerrainLodWorld } from './terrainLodWorld.jsx'
+import { loadFixtureWorld } from './fixture.jsx'
 import './style.css'
 
 function element(id) {
@@ -17,6 +18,7 @@ function startViewer() {
   const status = element('status')
   const sceneSelect = element('scene-select')
   const sceneInfo = element('scene-info')
+  const fixtureFiles = element('fixture-files')
   const cameraSelect = element('camera-select')
   const cameraHelp = element('camera-help')
   const showTerrain = element('show-terrain')
@@ -148,6 +150,29 @@ function startViewer() {
     camera.updateProjectionMatrix()
   }
 
+  const installWorld = (nextWorld, description, isFixture) => {
+    let height
+    try {
+      height = nextWorld.sampleHeight(0, 0)
+      if (height === null) throw new Error('لم يمكن إيجاد سطح المشهد عند نقطة البداية.')
+    } catch (error) {
+      nextWorld.dispose()
+      throw error
+    }
+    if (world) {
+      scene.remove(world.group)
+      world.dispose()
+    }
+    world = nextWorld
+    scene.add(world.group)
+    target.set(0, height, 0)
+    sceneInfo.textContent = description
+    showElevation.disabled = isFixture
+    if (isFixture) showElevation.checked = false
+    applySettings()
+    resetCamera()
+  }
+
   const loadScene = async (id) => {
     const selected = scenes.find((item) => item.id === id)
     if (!selected) {
@@ -166,23 +191,35 @@ function startViewer() {
       })
       if (controller.signal.aborted || disposed || loadController !== controller) return
       const nextWorld = data.kind === 'lod' ? createTerrainLodWorld(data) : createDiagnosticWorld(data)
-      if (world) {
-        scene.remove(world.group)
-        world.dispose()
-      }
-      world = nextWorld
-      scene.add(world.group)
-      const height = world.sampleHeight(0, 0)
-      if (height === null) throw new Error('لم يمكن إيجاد سطح المشهد عند نقطة البداية.')
-      target.set(0, height, 0)
-      sceneInfo.textContent = selected.description
-      applySettings()
-      resetCamera()
+      installWorld(nextWorld, selected.description, false)
       setStatus('المشهد التجريبي جاهز. لا توجد بيئة إنتاجية محمّلة.')
     } catch (error) {
       if (controller.signal.aborted || disposed) return
       console.error('Environment Lab scene load failed:', error)
       setStatus(`تعذر تحميل المشهد: ${error.message}`, true)
+    } finally {
+      if (loadController === controller) loadController = null
+    }
+  }
+
+  const loadFixture = async () => {
+    if (loadController) loadController.abort()
+    const controller = new AbortController()
+    loadController = controller
+    setStatus('جارٍ فحص بصمة العينة وتحميلها محليًا…')
+    try {
+      const nextWorld = await loadFixtureWorld(fixtureFiles.files)
+      if (controller.signal.aborted || disposed || loadController !== controller) {
+        nextWorld.dispose()
+        return
+      }
+      installWorld(nextWorld, 'عينة Blender تشخيصية محلية؛ لا تصادم أو LOD إضافي أو ترخيص توزيع.', true)
+      sceneSelect.selectedIndex = -1
+      setStatus('تم التحقق من البصمة وتحميل العينة المحلية. ليست بيئة إنتاجية.')
+    } catch (error) {
+      if (controller.signal.aborted || disposed) return
+      console.error('Environment Lab fixture load failed:', error)
+      setStatus(`تعذر تحميل العينة: ${error.message}`, true)
     } finally {
       if (loadController === controller) loadController = null
     }
@@ -238,6 +275,7 @@ function startViewer() {
     sceneSelect.appendChild(option)
   }
   listen(sceneSelect, 'change', () => { void loadScene(sceneSelect.value) })
+  listen(element('load-fixture'), 'click', () => { void loadFixture() })
   listen(cameraSelect, 'change', () => {
     if ((mode === 'orbit' || mode === 'top') && world) {
       const height = world.sampleHeight(controls.target.x, controls.target.z)

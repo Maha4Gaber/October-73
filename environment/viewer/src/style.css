@@ -41,6 +41,7 @@ select:focus-visible, button:focus-visible, input:focus-visible { outline: 2px s
 .check { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: 13px; cursor: pointer; }
 input[type="checkbox"], input[type="range"] { accent-color: #c9a868; }
 input[type="range"] { width: 100%; }
+input[type="file"] { width: 100%; margin-bottom: 10px; font-size: 12px; }
 output { float: left; color: #d4bd87; font-weight: normal; }
 details { border-top: 1px solid #354646; padding: 14px 0 2px; margin-top: 16px; }
 summary { cursor: pointer; font-size: 14px; font-weight: bold; }
