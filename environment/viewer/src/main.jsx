@@ -14,6 +14,7 @@ import { createSandWorld, loadProceduralSandTextures, loadProceduralSoilTextures
 import { createDuneHeight } from './dunes.jsx'
 import { createSoilBlendWorld } from './soilBlendWorld.jsx'
 import { createPalmWorld } from './palmWorld.jsx'
+import { createShrubWorld } from './shrubWorld.jsx'
 import './style.css'
 
 function element(id) {
@@ -235,21 +236,22 @@ function startViewer() {
           base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
         })
         nextWorld = createRockWorld(data, gltf)
-      } else if (data.kind === 'sand' || data.kind === 'dunes' || data.kind === 'palms') {
+      } else if (data.kind === 'sand' || data.kind === 'dunes' || data.kind === 'palms' || data.kind === 'shrubs') {
         const textures = await loadProceduralSandTextures({
           base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
         })
-        if (data.kind === 'palms') {
+        if (data.kind === 'palms' || data.kind === 'shrubs') {
           let gltf
           try {
-            gltf = await loadVerifiedGltf('assets/date-palm/', {
+            gltf = await loadVerifiedGltf(data.kind === 'palms' ? 'assets/date-palm/' : 'assets/wild-rooibos-bush/', {
               base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
             })
           } catch (error) {
             textures.forEach((texture) => texture.dispose())
             throw error
           }
-          nextWorld = createPalmWorld(data, textures, gltf)
+          nextWorld = data.kind === 'palms'
+            ? createPalmWorld(data, textures, gltf) : createShrubWorld(data, textures, gltf)
         } else {
           const heightAt = data.kind === 'dunes' ? createDuneHeight(data) : undefined
           nextWorld = createSandWorld(data, textures, heightAt)

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "wild-rooibos-bush",
+  "version": "1.0.0",
+  "entrypoint": "wild_rooibos_bush_1k.gltf",
+  "files": [
+    { "path": "wild_rooibos_bush_1k.gltf", "bytes": 23122, "sha256": "7f3fb17e4606e33d0bc4239c4901c9610b4bd17fe26b6780ba11ab4493f25d29" },
+    { "path": "wild_rooibos_bush.bin", "bytes": 1236928, "sha256": "7a3471b4d110fe9927f4a200191eae86fa3c0a08f8e8e797d22e94a1703322e1" },
+    { "path": "textures/wild_rooibos_bush_diff_1k.jpg", "bytes": 374003, "sha256": "d963cdaf769bc39bb57295d518b37cd9456168cf5e3b82fd59f58c98d3faf596" },
+    { "path": "textures/wild_rooibos_bush_arm_1k.jpg", "bytes": 367273, "sha256": "e0e512f263b8f1fe1c485e61912ba1ce5d42b397cf9a4e2b1786677e732bb84b" },
+    { "path": "textures/wild_rooibos_bush_nor_gl_1k.jpg", "bytes": 463170, "sha256": "ffd557b4cb732d24988d41741398df150567f3ac9d1433f11b88d60158c953d4" }
+  ]
+}

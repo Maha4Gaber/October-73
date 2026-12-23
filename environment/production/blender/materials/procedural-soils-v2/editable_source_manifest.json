@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "generator": "create_editable_soils_v2.py",
+  "source": {
+    "path": "procedural_soils.blend",
+    "bytes": 2253106,
+    "sha256": "44c16cb9f58dc9a88ca3e3dcdeeec70b29706d4ef2b5f474cf4428bfb25ef58e"
+  },
+  "blend": {
+    "path": "procedural_soils_editable.blend",
+    "bytes": 2254607,
+    "sha256": "671f158464d49427071bcd06c89c160c45ab35ec3eea50df9dacc746a12274b8"
+  },
+  "materials": [
+    "ENV_SOIL_sand_v1",
+    "ENV_SOIL_compacted_soil_v1"
+  ],
+  "externalTextureSources": []
+}

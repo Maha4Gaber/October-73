@@ -25,6 +25,8 @@ describe('scene data boundaries', () => {
     expect(validateScene({ ...valid, kind: 'sand', seed: 1, extentMeters: 128 }).kind).toBe('sand')
     expect(validateScene({ ...valid, kind: 'dunes', seed: 1, extentMeters: 128 }).kind).toBe('dunes')
     expect(validateScene({ ...valid, kind: 'palms', seed: 1, extentMeters: 128 }).kind).toBe('palms')
+    expect(validateScene({ ...valid, kind: 'shrubs', seed: 1, extentMeters: 128 }).kind).toBe('shrubs')
+    expect(() => validateScene({ ...valid, kind: 'shrubs', seed: 1 })).toThrow()
     expect(validateScene({ ...valid, kind: 'soil-blend', seed: 1, extentMeters: 128 }).kind).toBe('soil-blend')
     expect(() => validateScene({ ...valid, kind: 'soil-blend' })).toThrow()
     expect(validateScene({
