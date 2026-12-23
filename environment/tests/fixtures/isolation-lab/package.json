@@ -1,0 +1,14 @@
+{
+  "name": "environment-isolation-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5183 --strictPort --base /environment-lab/",
+    "build": "vite build --base /environment-lab/ --outDir node_modules\\.cache\\build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

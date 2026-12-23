@@ -1,0 +1,312 @@
+import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { scenes, loadSceneData } from './catalog.jsx'
+import { createDiagnosticWorld } from './world.jsx'
+import './style.css'
+
+function element(id) {
+  const result = document.getElementById(id)
+  if (!result) throw new Error(`Missing viewer element: ${id}`)
+  return result
+}
+
+function startViewer() {
+  const viewport = element('viewport')
+  const status = element('status')
+  const sceneSelect = element('scene-select')
+  const sceneInfo = element('scene-info')
+  const cameraSelect = element('camera-select')
+  const cameraHelp = element('camera-help')
+  const showTerrain = element('show-terrain')
+  const showWire = element('show-wire')
+  const showElevation = element('show-elevation')
+  const roughness = element('roughness')
+  const roughnessValue = element('roughness-value')
+  const wet = element('wet')
+  const stats = element('stats')
+  const cleanupListeners = []
+
+  const setStatus = (message, isError = false) => {
+    status.textContent = message
+    status.classList.toggle('error', isError)
+  }
+  const listen = (target, type, listener, options) => {
+    target.addEventListener(type, listener, options)
+    cleanupListeners.push(() => target.removeEventListener(type, listener, options))
+  }
+
+  let renderer
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true })
+  } catch (error) {
+    console.error('Environment Lab could not initialize WebGL:', error)
+    setStatus('تعذر تشغيل WebGL. تأكدي من دعم المتصفح وتسريع الرسوميات.', true)
+    for (const control of document.querySelectorAll('button, select, input')) control.disabled = true
+    return
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+  viewport.appendChild(renderer.domElement)
+
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color('#a9b9ae')
+  scene.add(new THREE.HemisphereLight('#e4ede3', '#5b4b37', 2))
+  const sun = new THREE.DirectionalLight('#fff0ce', 2.2)
+  sun.position.set(24, 42, 18)
+  scene.add(sun)
+
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500)
+  const controls = new OrbitControls(camera, renderer.domElement)
+  controls.enableDamping = true
+  controls.minDistance = 2
+  controls.maxDistance = 160
+  controls.maxPolarAngle = Math.PI * 0.49
+
+  let world = null
+  let mode = cameraSelect.value
+  let loadController = null
+  let disposed = false
+  let yaw = 0
+  let pitch = -0.15
+  let drag = null
+  let lastTime = 0
+  let statsStart = 0
+  let frames = 0
+  const target = new THREE.Vector3()
+  const pressed = new Set()
+  const lookTarget = new THREE.Vector3()
+
+  const applySettings = () => {
+    roughnessValue.textContent = Number(roughness.value).toFixed(2)
+    if (!world) return
+    world.setTerrainVisible(showTerrain.checked)
+    world.setWireVisible(showWire.checked)
+    world.setAppearance(Number(roughness.value), wet.checked, showElevation.checked)
+  }
+
+  const updateWalkingCamera = () => {
+    const forwardX = -Math.sin(yaw)
+    const forwardZ = -Math.cos(yaw)
+    if (mode === 'first') {
+      camera.position.set(target.x, target.y + 1.7, target.z)
+      camera.rotation.order = 'YXZ'
+      camera.rotation.set(pitch, yaw, 0)
+    } else if (mode === 'third') {
+      camera.position.set(target.x - forwardX * 8, target.y + 4.5 - pitch * 3, target.z - forwardZ * 8)
+      camera.lookAt(lookTarget.set(target.x, target.y + 1.2, target.z))
+    }
+  }
+
+  const resetCamera = () => {
+    pressed.clear()
+    drag = null
+    yaw = 0
+    pitch = -0.15
+    controls.enabled = mode === 'orbit' || mode === 'top'
+    controls.enableRotate = mode === 'orbit'
+    controls.mouseButtons.LEFT = mode === 'top' ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE
+    controls.touches.ONE = mode === 'top' ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE
+    controls.minPolarAngle = 0
+    controls.maxPolarAngle = mode === 'top' ? 0.001 : Math.PI * 0.49
+    controls.target.copy(target)
+    if (mode === 'top') {
+      camera.position.set(target.x, target.y + 65, target.z + 0.01)
+      controls.update()
+    } else if (mode === 'orbit') {
+      camera.position.set(target.x + 38, target.y + 28, target.z + 38)
+      controls.update()
+    } else {
+      updateWalkingCamera()
+    }
+    cameraHelp.textContent = {
+      orbit: 'اسحبي بالفأرة للدوران؛ الزر الآخر للتحريك، والعجلة للتقريب.',
+      first: 'اسحبي للنظر واستخدمي WASD أو الأسهم للمشي على السطح التجريبي.',
+      third: 'اسحبي للنظر واستخدمي WASD أو الأسهم؛ الكاميرا تتبع نقطة بلا شخصية.',
+      top: 'حرّكي المشهد بالسحب، واستخدمي العجلة للتقريب.',
+    }[mode]
+  }
+
+  const resize = () => {
+    const width = viewport.clientWidth
+    const height = viewport.clientHeight
+    if (!width || !height) return
+    renderer.setSize(width, height, false)
+    camera.aspect = width / height
+    camera.updateProjectionMatrix()
+  }
+
+  const loadScene = async (id) => {
+    const selected = scenes.find((item) => item.id === id)
+    if (!selected) {
+      setStatus('المشهد المختار غير معروف.', true)
+      return
+    }
+    if (loadController) loadController.abort()
+    const controller = new AbortController()
+    loadController = controller
+    setStatus('جارٍ تحميل مشهد الاختبار…')
+    try {
+      const data = await loadSceneData(selected.path, {
+        base: import.meta.env.BASE_URL,
+        origin: window.location.origin,
+        signal: controller.signal,
+      })
+      if (controller.signal.aborted || disposed || loadController !== controller) return
+      const nextWorld = createDiagnosticWorld(data)
+      if (world) {
+        scene.remove(world.group)
+        world.dispose()
+      }
+      world = nextWorld
+      scene.add(world.group)
+      const height = world.sampleHeight(0, 0)
+      if (height === null) throw new Error('لم يمكن إيجاد سطح المشهد عند نقطة البداية.')
+      target.set(0, height, 0)
+      sceneInfo.textContent = selected.description
+      applySettings()
+      resetCamera()
+      setStatus('المشهد التجريبي جاهز. لا توجد بيئة إنتاجية محمّلة.')
+    } catch (error) {
+      if (controller.signal.aborted || disposed) return
+      console.error('Environment Lab scene load failed:', error)
+      setStatus(`تعذر تحميل المشهد: ${error.message}`, true)
+    } finally {
+      if (loadController === controller) loadController = null
+    }
+  }
+
+  const updateMovement = (delta) => {
+    if (!world || (mode !== 'first' && mode !== 'third')) return
+    const forward = Number(pressed.has('w') || pressed.has('arrowup'))
+      - Number(pressed.has('s') || pressed.has('arrowdown'))
+    const right = Number(pressed.has('d') || pressed.has('arrowright'))
+      - Number(pressed.has('a') || pressed.has('arrowleft'))
+    if (forward || right) {
+      const length = Math.hypot(forward, right)
+      const distance = 7 * delta / length
+      const x = target.x + (-Math.sin(yaw) * forward + Math.cos(yaw) * right) * distance
+      const z = target.z + (-Math.cos(yaw) * forward - Math.sin(yaw) * right) * distance
+      const height = world.sampleHeight(x, z)
+      if (height !== null) target.set(x, height, z)
+    }
+    updateWalkingCamera()
+  }
+
+  const render = (time) => {
+    const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0
+    lastTime = time
+    updateMovement(delta)
+    if (controls.enabled) controls.update()
+    renderer.render(scene, camera)
+    frames += 1
+    if (!statsStart) statsStart = time
+    if (time - statsStart >= 1000) {
+      const fps = Math.round(frames * 1000 / (time - statsStart))
+      stats.textContent = `${fps} إطار/ث تقريبًا · ${renderer.info.render.calls} رسم · ${renderer.info.render.triangles} مثلث`
+      frames = 0
+      statsStart = time
+    }
+  }
+
+  for (const item of scenes) {
+    const option = document.createElement('option')
+    option.value = item.id
+    option.textContent = item.name
+    sceneSelect.appendChild(option)
+  }
+  listen(sceneSelect, 'change', () => { void loadScene(sceneSelect.value) })
+  listen(cameraSelect, 'change', () => {
+    if ((mode === 'orbit' || mode === 'top') && world) {
+      const height = world.sampleHeight(controls.target.x, controls.target.z)
+      if (height !== null) {
+        target.set(controls.target.x, height, controls.target.z)
+      } else {
+        setStatus('هدف الكاميرا خارج سطح الاختبار؛ تُستخدم آخر نقطة صالحة.', true)
+      }
+    }
+    mode = cameraSelect.value
+    resetCamera()
+  })
+  listen(element('reset-camera'), 'click', () => {
+    if (world) {
+      const height = world.sampleHeight(0, 0)
+      if (height === null) {
+        setStatus('تعذر إعادة الكاميرا: نقطة بداية السطح غير متاحة.', true)
+        return
+      }
+      target.set(0, height, 0)
+    }
+    resetCamera()
+  })
+  for (const control of [showTerrain, showWire, showElevation, roughness, wet]) {
+    listen(control, 'input', applySettings)
+  }
+  listen(element('reset-settings'), 'click', () => {
+    showTerrain.checked = true
+    showWire.checked = false
+    showElevation.checked = false
+    roughness.value = '0.85'
+    wet.checked = false
+    applySettings()
+  })
+
+  listen(window, 'keydown', (event) => {
+    if (event.target instanceof HTMLElement && event.target.matches('input, select, button, textarea')) return
+    const key = event.key.toLowerCase()
+    if (['w', 'a', 's', 'd', 'arrowup', 'arrowleft', 'arrowdown', 'arrowright'].includes(key)) {
+      if (mode === 'first' || mode === 'third') event.preventDefault()
+      pressed.add(key)
+    }
+  })
+  listen(window, 'keyup', (event) => { pressed.delete(event.key.toLowerCase()) })
+  listen(window, 'blur', () => { pressed.clear(); drag = null })
+
+  listen(renderer.domElement, 'pointerdown', (event) => {
+    if ((mode !== 'first' && mode !== 'third') || (event.pointerType === 'mouse' && event.button !== 0)) return
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    try {
+      renderer.domElement.setPointerCapture(event.pointerId)
+    } catch (error) {
+      drag = null
+      console.error('Environment Lab pointer capture failed:', error)
+      setStatus('تعذر التقاط السحب بالفأرة. حاولي السحب مرة أخرى.', true)
+    }
+  })
+  listen(renderer.domElement, 'pointermove', (event) => {
+    if (!drag || drag.id !== event.pointerId) return
+    yaw -= (event.clientX - drag.x) * 0.004
+    pitch = THREE.MathUtils.clamp(pitch - (event.clientY - drag.y) * 0.004, -1.2, 0.9)
+    drag.x = event.clientX
+    drag.y = event.clientY
+  })
+  const endDrag = (event) => {
+    if (drag && drag.id === event.pointerId) drag = null
+  }
+  listen(renderer.domElement, 'pointerup', endDrag)
+  listen(renderer.domElement, 'pointercancel', endDrag)
+  listen(renderer.domElement, 'webglcontextlost', (event) => {
+    event.preventDefault()
+    setStatus('فُقد سياق الرسوميات. أعيدي تحميل الصفحة للمحاولة مجددًا.', true)
+  })
+  listen(window, 'resize', resize)
+  listen(window, 'beforeunload', () => {
+    disposed = true
+    if (loadController) loadController.abort()
+    renderer.setAnimationLoop(null)
+    controls.dispose()
+    if (world) {
+      scene.remove(world.group)
+      world.dispose()
+    }
+    renderer.dispose()
+    for (const remove of cleanupListeners) remove()
+  }, { once: true })
+
+  resize()
+  resetCamera()
+  renderer.setAnimationLoop(render)
+  void loadScene(sceneSelect.value)
+}
+
+startViewer()

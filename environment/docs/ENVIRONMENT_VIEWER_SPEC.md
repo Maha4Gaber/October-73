@@ -1,9 +1,11 @@
 # Environment Lab — Viewer Specification
 
-**غير موجود وغير عامل.** الرابط المقترح بعد التنفيذ والموافقة:
-`http://127.0.0.1:5183/environment-lab/`. تطبيق مستقل ومدخل وخادم وحزم
-خاصة، لا route أو iframe أو imports أو assets من اللعبة أو Fayid. لا يُبدأ
-التنفيذ قبل بوابة [العزل](ENVIRONMENT_ISOLATION_SPEC.md).
+**منفذ جزئيًا وغير معتمد.** الرابط المحلي أثناء تشغيل الخادم:
+`http://127.0.0.1:5183/environment-lab/`. لا يستخدم العارض route أو iframe
+أو imports أو assets من اللعبة أو Fayid في التنفيذ الحالي. طلب المستخدم بدء
+العارض رغم عدم اكتمال بوابة [العزل](ENVIRONMENT_ISOLATION_SPEC.md)؛ لا يعني
+ذلك اجتيازها. الميزات الفعلية وحدودها في
+[تقرير أساس العارض](VIEWER_FOUNDATION_REPORT.md)، وما يلي مواصفات مستهدفة.
 
 ## البيانات والتحميل
 

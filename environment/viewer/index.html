@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a1b">
+    <title>Environment Lab | أكتوبر 73</title>
+  </head>
+  <body>
+    <main id="app">
+      <aside class="panel" aria-label="أدوات المعاينة">
+        <div class="brand">OCTOBER 73 <span>/ ENVIRONMENT LAB</span></div>
+        <h1>معمل البيئات</h1>
+        <p class="intro">معاينة مستقلة للمشاهد التجريبية. لا توجد بيئات إنتاجية بعد.</p>
+
+        <label for="scene-select">مشهد الاختبار</label>
+        <select id="scene-select"></select>
+        <p id="scene-info" class="hint">جارٍ تجهيز المشهد…</p>
+
+        <label for="camera-select">طريقة العرض</label>
+        <select id="camera-select">
+          <option value="orbit">كاميرا حرة — Orbit</option>
+          <option value="first">منظور أول — First Person</option>
+          <option value="third">منظور ثالث — Third Person</option>
+          <option value="top">من أعلى — Top Down</option>
+        </select>
+        <p id="camera-help" class="hint"></p>
+        <button id="reset-camera" type="button">إعادة ضبط الكاميرا</button>
+
+        <details open>
+          <summary>الطبقات</summary>
+          <label class="check"><input id="show-terrain" type="checkbox" checked> سطح الاختبار</label>
+          <label class="check"><input id="show-wire" type="checkbox"> خطوط الهندسة</label>
+          <p class="hint">النباتات والمياه والطرق والمباني لم تُنفذ بعد.</p>
+        </details>
+
+        <details>
+          <summary>فحص الخامة</summary>
+          <label for="roughness">الخشونة <output id="roughness-value">0.85</output></label>
+          <input id="roughness" type="range" min="0.05" max="1" step="0.01" value="0.85">
+          <label class="check"><input id="wet" type="checkbox"> مظهر رطب تجريبي</label>
+          <p class="hint">خامة اختبار بسيطة؛ خرائط التفاصيل والمزج غير متاحة بعد.</p>
+        </details>
+
+        <details>
+          <summary>أدوات الفحص</summary>
+          <label class="check"><input id="show-elevation" type="checkbox"> تلوين الارتفاع</label>
+          <p id="stats" class="hint" aria-live="off">إحصاءات الرسم غير متاحة بعد.</p>
+        </details>
+        <button id="reset-settings" class="secondary" type="button">إعادة ضبط الإعدادات</button>
+
+        <div id="status" role="status" aria-live="polite">جارٍ بدء العارض…</div>
+      </aside>
+      <section id="viewport" aria-label="منطقة معاينة ثلاثية الأبعاد">
+        <div class="viewport-label">مشهد تشخيصي فقط · ليس بيئة مكتملة</div>
+        <div class="viewport-footer">اسحب للتدوير · عجلة الفأرة للتقريب</div>
+      </section>
+    </main>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>

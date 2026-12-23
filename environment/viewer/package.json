@@ -1,0 +1,20 @@
+{
+  "name": "october-73-environment-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5183 --strictPort --base /environment-lab/",
+    "build": "vite build --base /environment-lab/ --outDir node_modules\\.cache\\build",
+    "lint": "eslint --no-config-lookup --ext .jsx --global document --global window --global HTMLElement --global console --global fetch --global AbortController --global URL --rule \"no-undef:error\" --rule \"no-unused-vars:error\" src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "eslint": "10.15.0",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

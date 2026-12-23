@@ -1,0 +1,35 @@
+import { describe, expect, it, vi } from 'vitest'
+import { loadSceneData, resolveSceneUrl, validateScene } from './catalog.jsx'
+
+const valid = { schemaVersion: 1, size: 64, amplitude: 3, frequency: 0.13, color: '#a58b6a' }
+
+describe('scene data boundaries', () => {
+  it('accepts a documented scene and rejects unsupported or invalid data', () => {
+    expect(validateScene(valid)).toEqual({ size: 64, amplitude: 3, frequency: 0.13, color: '#a58b6a' })
+    expect(() => validateScene({ ...valid, schemaVersion: 2 })).toThrow()
+    expect(() => validateScene({ ...valid, size: Number.NaN })).toThrow()
+    expect(() => validateScene({ ...valid, amplitude: -1 })).toThrow()
+    expect(() => validateScene({ ...valid, color: 'red' })).toThrow()
+  })
+
+  it('allows only local scene paths under the viewer base', () => {
+    expect(resolveSceneUrl('/environment-lab/', 'scenes/mesh-diagnostic.json', 'http://127.0.0.1:5183'))
+      .toBe('http://127.0.0.1:5183/environment-lab/scenes/mesh-diagnostic.json')
+    for (const path of ['../package.json', 'scenes/%2e%2e.json', 'https://other.example/a.json', 'scenes/a.json?x=1']) {
+      expect(() => resolveSceneUrl('/environment-lab/', path, 'http://127.0.0.1:5183')).toThrow()
+    }
+    expect(() => resolveSceneUrl('https://other.example/', 'scenes/a.json', 'http://127.0.0.1:5183')).toThrow()
+  })
+
+  it('surfaces missing scene responses and forwards cancellation', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({ ok: false, status: 404 })
+    const controller = new AbortController()
+    await expect(loadSceneData('scenes/missing.json', {
+      base: '/environment-lab/',
+      origin: 'http://127.0.0.1:5183',
+      signal: controller.signal,
+      fetchImpl,
+    })).rejects.toThrow('404')
+    expect(fetchImpl.mock.calls[0][1].signal).toBe(controller.signal)
+  })
+})
