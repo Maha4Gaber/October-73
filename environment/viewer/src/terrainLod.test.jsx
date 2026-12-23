@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
-import { createStitchedTerrainPair } from './terrainLod.jsx'
+import { createStitchedTerrainPair, selectTerrainLod } from './terrainLod.jsx'
 import { createTerrainLodWorld } from './terrainLodWorld.jsx'
 
 describe('diagnostic terrain LOD stitching', () => {
@@ -61,23 +61,44 @@ describe('diagnostic terrain LOD stitching', () => {
     expect(() => createStitchedTerrainPair({ size: 16, fineSegments: 8, coarseSegments: 8, heightAt })).toThrow()
   })
 
+  it('uses hysteresis to avoid repeated LOD switching near a threshold', () => {
+    expect(selectTerrainLod('fine', 80, 40, 80)).toBe('coarse')
+    expect(selectTerrainLod('coarse', 60, 40, 80)).toBe('coarse')
+    expect(selectTerrainLod('coarse', 40, 40, 80)).toBe('fine')
+    expect(selectTerrainLod('fine', 60, 40, 80)).toBe('fine')
+    expect(() => selectTerrainLod('fine', -1, 40, 80)).toThrow()
+  })
+
   it('creates a two-chunk viewer world that samples both sides and disposes resources', () => {
     const world = createTerrainLodWorld({ seed: 1973, size: 64, amplitude: 8, frequency: 0.08 })
     const disposed = []
+    const observedMaterials = new Set()
     world.group.children.filter((child) => child.isMesh).forEach((mesh) => {
       mesh.geometry.addEventListener('dispose', () => disposed.push('geometry'))
-      mesh.material.addEventListener('dispose', () => disposed.push('material'))
+      if (!observedMaterials.has(mesh.material)) {
+        mesh.material.addEventListener('dispose', () => disposed.push('material'))
+        observedMaterials.add(mesh.material)
+      }
     })
     try {
       expect(Number.isFinite(world.sampleHeight(-10, 0))).toBe(true)
       expect(Number.isFinite(world.sampleHeight(10, 0))).toBe(true)
       expect(world.sampleHeight(65, 0)).toBeNull()
+      world.update(0, new THREE.Vector3(100, 0, 0), 'orbit')
+      expect(world.lodLevel).toBe('coarse')
+      expect(Number.isFinite(world.sampleHeight(0, 0))).toBe(true)
+      world.update(1, new THREE.Vector3(50, 0, 0), 'orbit')
+      expect(world.lodLevel).toBe('coarse')
+      world.update(2, new THREE.Vector3(100, 0, 0), 'first')
+      expect(world.lodLevel).toBe('fine')
       world.setTerrainVisible(false)
       expect(Number.isFinite(world.sampleHeight(0, 0))).toBe(true)
+      world.update(3, new THREE.Vector3(100, 0, 0), 'orbit')
+      expect(world.group.children.filter((child) => child.isMesh && child.visible)).toHaveLength(0)
     } finally {
       world.dispose()
     }
-    expect(disposed.filter((item) => item === 'geometry')).toHaveLength(2)
+    expect(disposed.filter((item) => item === 'geometry')).toHaveLength(3)
     expect(disposed.filter((item) => item === 'material')).toHaveLength(2)
   })
 })

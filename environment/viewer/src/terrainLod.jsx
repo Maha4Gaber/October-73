@@ -1,6 +1,17 @@
 import * as THREE from 'three'
 import { createTerrainChunkGeometry } from './terrainChunk.jsx'
 
+export function selectTerrainLod(current, distance, nearDistance, farDistance) {
+  if (!['fine', 'coarse'].includes(current) || !Number.isFinite(distance) || distance < 0 ||
+      !Number.isFinite(nearDistance) || nearDistance < 0 ||
+      !Number.isFinite(farDistance) || farDistance <= nearDistance) {
+    throw new Error('Invalid terrain LOD selection parameters')
+  }
+  if (current === 'fine' && distance >= farDistance) return 'coarse'
+  if (current === 'coarse' && distance <= nearDistance) return 'fine'
+  return current
+}
+
 export function createStitchedTerrainPair({
   size, fineSegments, coarseSegments, heightAt, axis = 'x', centerX = 0, centerZ = 0,
 }) {

@@ -32,7 +32,7 @@ export const scenes = [
   {
     id: 'lod',
     name: 'اختبار وصلات LOD',
-    description: 'قطعتا تضاريس بدقتين مختلفتين للفحص؛ التبديل التلقائي غير منفذ.',
+    description: 'قطعتا تضاريس مع تبديل دقة تجريبي حسب المسافة؛ ليست بيئة إنتاجية.',
     path: 'scenes/lod-diagnostic.json',
   },
 ]

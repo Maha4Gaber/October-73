@@ -210,7 +210,7 @@ function startViewer() {
     lastTime = time
     updateMovement(delta)
     if (controls.enabled) controls.update()
-    if (world) world.update(time / 1000)
+    if (world) world.update(time / 1000, camera.position, mode)
     const surface = world && world.water && world.water.mesh.visible
       ? world.water.surfaceHeight(camera.position.x, camera.position.z) : null
     const nextUnderwater = nextUnderwaterState(underwater, camera.position.y, surface)
@@ -224,7 +224,8 @@ function startViewer() {
     if (!statsStart) statsStart = time
     if (time - statsStart >= 1000) {
       const fps = Math.round(frames * 1000 / (time - statsStart))
-      stats.textContent = `${fps} إطار/ث تقريبًا · ${renderer.info.render.calls} رسم · ${renderer.info.render.triangles} مثلث`
+      const lod = world && world.lodLevel ? ` · LOD: ${world.lodLevel}` : ''
+      stats.textContent = `${fps} إطار/ث تقريبًا · ${renderer.info.render.calls} رسم · ${renderer.info.render.triangles} مثلث${lod}`
       frames = 0
       statsStart = time
     }
