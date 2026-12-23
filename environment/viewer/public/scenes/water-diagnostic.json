@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "kind": "water",
+  "seed": 1973,
+  "waterLevel": 0.5,
+  "size": 128,
+  "amplitude": 8,
+  "frequency": 0.08,
+  "color": "#a58b6a"
+}

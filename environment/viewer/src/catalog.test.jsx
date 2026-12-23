@@ -14,6 +14,8 @@ describe('scene data boundaries', () => {
       .toEqual({ size: 64, amplitude: 3, frequency: 0.13, color: '#a58b6a', kind: 'landforms', seed: 1973 })
     expect(() => validateScene({ ...valid, kind: 'landforms', seed: -1 })).toThrow()
     expect(() => validateScene({ ...valid, kind: 'unknown' })).toThrow()
+    expect(validateScene({ ...valid, kind: 'water', seed: 1, waterLevel: 0 }).waterLevel).toBe(0)
+    expect(() => validateScene({ ...valid, kind: 'water', seed: 1, waterLevel: NaN })).toThrow()
   })
 
   it('allows only local scene paths under the viewer base', () => {

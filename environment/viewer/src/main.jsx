@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { scenes, loadSceneData } from './catalog.jsx'
 import { createDiagnosticWorld } from './world.jsx'
+import { nextUnderwaterState } from './water.jsx'
 import './style.css'
 
 function element(id) {
@@ -20,6 +21,7 @@ function startViewer() {
   const showTerrain = element('show-terrain')
   const showWire = element('show-wire')
   const showVegetation = element('show-vegetation')
+  const showWater = element('show-water')
   const showElevation = element('show-elevation')
   const roughness = element('roughness')
   const roughnessValue = element('roughness-value')
@@ -51,7 +53,10 @@ function startViewer() {
   viewport.appendChild(renderer.domElement)
 
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color('#a9b9ae')
+  const aboveWaterColor = new THREE.Color('#a9b9ae')
+  const underwaterColor = new THREE.Color('#467d88')
+  const underwaterFog = new THREE.Fog(underwaterColor, 3, 70)
+  scene.background = aboveWaterColor
   scene.add(new THREE.HemisphereLight('#e4ede3', '#5b4b37', 2))
   const sun = new THREE.DirectionalLight('#fff0ce', 2.2)
   sun.position.set(24, 42, 18)
@@ -74,6 +79,7 @@ function startViewer() {
   let lastTime = 0
   let statsStart = 0
   let frames = 0
+  let underwater = false
   const target = new THREE.Vector3()
   const pressed = new Set()
   const lookTarget = new THREE.Vector3()
@@ -84,6 +90,7 @@ function startViewer() {
     world.setTerrainVisible(showTerrain.checked)
     world.setWireVisible(showWire.checked)
     world.setVegetationVisible(showVegetation.checked)
+    world.setWaterVisible(showWater.checked)
     world.setAppearance(Number(roughness.value), wet.checked, showElevation.checked)
   }
 
@@ -200,6 +207,15 @@ function startViewer() {
     lastTime = time
     updateMovement(delta)
     if (controls.enabled) controls.update()
+    if (world) world.update(time / 1000)
+    const surface = world && world.water && world.water.mesh.visible
+      ? world.water.surfaceHeight(camera.position.x, camera.position.z) : null
+    const nextUnderwater = nextUnderwaterState(underwater, camera.position.y, surface)
+    if (nextUnderwater !== underwater) {
+      underwater = nextUnderwater
+      scene.background = underwater ? underwaterColor : aboveWaterColor
+      scene.fog = underwater ? underwaterFog : null
+    }
     renderer.render(scene, camera)
     frames += 1
     if (!statsStart) statsStart = time
@@ -241,13 +257,14 @@ function startViewer() {
     }
     resetCamera()
   })
-  for (const control of [showTerrain, showWire, showVegetation, showElevation, roughness, wet]) {
+  for (const control of [showTerrain, showWire, showVegetation, showWater, showElevation, roughness, wet]) {
     listen(control, 'input', applySettings)
   }
   listen(element('reset-settings'), 'click', () => {
     showTerrain.checked = true
     showWire.checked = false
     showVegetation.checked = true
+    showWater.checked = true
     showElevation.checked = false
     roughness.value = '0.85'
     wet.checked = false

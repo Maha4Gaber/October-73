@@ -17,6 +17,12 @@ export const scenes = [
     description: 'تلال وحواف مولّدة للفحص فقط؛ ليست نموذجًا جيولوجيًا أو بيئة إنتاجية.',
     path: 'scenes/landforms-diagnostic.json',
   },
+  {
+    id: 'water',
+    name: 'اختبار الماء والقاع',
+    description: 'ماء وقاع مولّدان للفحص فقط؛ ليست أعماقًا مقاسة أو بيئة بحرية مكتملة.',
+    path: 'scenes/water-diagnostic.json',
+  },
 ]
 
 export function resolveSceneUrl(base, relativePath, origin) {
@@ -53,10 +59,10 @@ export function validateScene(value) {
   if (typeof value.color !== 'string' || !/^#[0-9a-f]{6}$/i.test(value.color)) {
     throw new Error('لون المشهد غير صالح.')
   }
-  if (value.kind !== undefined && value.kind !== 'landforms') {
+  if (value.kind !== undefined && !['landforms', 'water'].includes(value.kind)) {
     throw new Error('نوع سطح المشهد غير مدعوم.')
   }
-  if (value.kind === 'landforms' &&
+  if ((value.kind === 'landforms' || value.kind === 'water') &&
       (!Number.isInteger(value.seed) || value.seed < 0 || value.seed > 0xffffffff)) {
     throw new Error('بذرة التشكيلات الأرضية غير صالحة.')
   }
@@ -66,9 +72,15 @@ export function validateScene(value) {
     frequency: value.frequency,
     color: value.color,
   }
-  if (value.kind === 'landforms') {
+  if (value.kind === 'landforms' || value.kind === 'water') {
     scene.kind = value.kind
     scene.seed = value.seed
+  }
+  if (value.kind === 'water') {
+    if (!Number.isFinite(value.waterLevel) || value.waterLevel < -10 || value.waterLevel > 10) {
+      throw new Error('مستوى الماء غير صالح.')
+    }
+    scene.waterLevel = value.waterLevel
   }
   return scene
 }

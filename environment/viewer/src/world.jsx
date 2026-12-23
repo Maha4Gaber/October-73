@@ -3,9 +3,10 @@ import { createTerrainChunkGeometry } from './terrainChunk.jsx'
 import { createLandformHeight } from './landforms.jsx'
 import { diagnosticSoilWeights } from './soil.jsx'
 import { distributeVegetation } from './vegetation.jsx'
+import { createDiagnosticWater } from './water.jsx'
 
 export function createDiagnosticWorld(data) {
-  const heightAt = data.kind === 'landforms'
+  const heightAt = data.kind === 'landforms' || data.kind === 'water'
     ? createLandformHeight(data)
     : (x, z) => data.amplitude * (
       0.6 * Math.sin(x * data.frequency) * Math.cos(z * data.frequency * 0.7)
@@ -98,6 +99,8 @@ export function createDiagnosticWorld(data) {
   const group = new THREE.Group()
   group.add(mesh, wire)
   if (vegetation) group.add(vegetation)
+  const water = data.kind === 'water' ? createDiagnosticWater(data.size, data.waterLevel) : null
+  if (water) group.add(water.mesh)
 
   const raycaster = new THREE.Raycaster()
   const origin = new THREE.Vector3()
@@ -114,13 +117,16 @@ export function createDiagnosticWorld(data) {
     group,
     mesh,
     vegetation,
+    water,
     sampleHeight,
     setTerrainVisible(visible) { mesh.visible = visible },
     setWireVisible(visible) { wire.visible = visible },
     setVegetationVisible(visible) { if (vegetation) vegetation.visible = visible },
+    setWaterVisible(visible) { if (water) water.mesh.visible = visible },
+    update(time) { if (water) water.update(time) },
     setAppearance(roughness, wet, elevation) {
       material.roughness = wet ? roughness * 0.4 : roughness
-      const vertexColors = elevation || data.kind === 'landforms'
+      const vertexColors = elevation || data.kind === 'landforms' || data.kind === 'water'
       if (vertexColors) {
         colors.array.set(elevation ? elevationColors : soilColors)
         colors.needsUpdate = true
@@ -142,6 +148,7 @@ export function createDiagnosticWorld(data) {
         vegetation.material.dispose()
         vegetation.dispose()
       }
+      if (water) water.dispose()
     },
   }
 }
