@@ -1,33 +1,47 @@
 import * as THREE from 'three'
-import { createHeightfield } from './heightfield.jsx'
+import { createTerrainChunkGeometry } from './terrainChunk.jsx'
+import { createLandformHeight } from './landforms.jsx'
+import { diagnosticSoilWeights } from './soil.jsx'
 
 export function createDiagnosticWorld(data) {
-  const field = createHeightfield({
-    size: data.size,
-    segments: 64,
-    heightAt: (x, z) => data.amplitude * (
+  const heightAt = data.kind === 'landforms'
+    ? createLandformHeight(data)
+    : (x, z) => data.amplitude * (
       0.6 * Math.sin(x * data.frequency) * Math.cos(z * data.frequency * 0.7)
       + 0.4 * Math.sin((x + z) * data.frequency * 0.54)
-    ),
+    )
+  const { field, geometry } = createTerrainChunkGeometry({
+    size: data.size,
+    segments: 64,
+    heightAt,
   })
-  const geometry = new THREE.PlaneGeometry(data.size, data.size, field.segments, field.segments)
-  geometry.rotateX(-Math.PI / 2)
   const positions = geometry.getAttribute('position')
-  const colors = new Float32Array(positions.count * 3)
+  const elevationColors = new Float32Array(positions.count * 3)
+  const soilColors = new Float32Array(positions.count * 3)
   const low = new THREE.Color('#445e59')
   const high = new THREE.Color('#e6c995')
+  const sand = new THREE.Color('#c7a674')
+  const rock = new THREE.Color('#706355')
+  const sediment = new THREE.Color('#8a7256')
   const color = new THREE.Color()
+  const component = new THREE.Color()
+  const normal = geometry.getAttribute('normal')
 
   for (let i = 0; i < positions.count; i += 1) {
     const height = field.vertexHeight(i % (field.segments + 1), Math.floor(i / (field.segments + 1)))
     positions.setY(i, height)
     const ratio = data.amplitude === 0 ? 0.5 : THREE.MathUtils.clamp((height / data.amplitude + 1) / 2, 0, 1)
-    color.copy(low).lerp(high, ratio).toArray(colors, i * 3)
+    color.copy(low).lerp(high, ratio).toArray(elevationColors, i * 3)
+    const slope = Math.acos(THREE.MathUtils.clamp(normal.getY(i), 0, 1))
+    const moisture = data.amplitude === 0 ? 0.5 : THREE.MathUtils.clamp(0.5 - height / (2 * data.amplitude), 0, 1)
+    const weights = diagnosticSoilWeights(slope, moisture)
+    color.copy(sand).multiplyScalar(weights.sand)
+      .add(component.copy(rock).multiplyScalar(weights.rock))
+      .add(component.copy(sediment).multiplyScalar(weights.sediment))
+      .toArray(soilColors, i * 3)
   }
-  positions.needsUpdate = true
-  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
-  geometry.computeVertexNormals()
-  geometry.computeBoundingSphere()
+  const colors = new THREE.BufferAttribute(elevationColors.slice(), 3)
+  geometry.setAttribute('color', colors)
 
   const material = new THREE.MeshStandardMaterial({
     color: data.color,
@@ -64,10 +78,15 @@ export function createDiagnosticWorld(data) {
     setWireVisible(visible) { wire.visible = visible },
     setAppearance(roughness, wet, elevation) {
       material.roughness = wet ? roughness * 0.4 : roughness
-      material.color.set(elevation ? '#ffffff' : data.color)
+      const vertexColors = elevation || data.kind === 'landforms'
+      if (vertexColors) {
+        colors.array.set(elevation ? elevationColors : soilColors)
+        colors.needsUpdate = true
+      }
+      material.color.set(vertexColors ? '#ffffff' : data.color)
       if (wet && !elevation) material.color.multiplyScalar(0.65)
-      if (material.vertexColors !== elevation) {
-        material.vertexColors = elevation
+      if (material.vertexColors !== vertexColors) {
+        material.vertexColors = vertexColors
         material.needsUpdate = true
       }
     },

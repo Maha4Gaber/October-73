@@ -10,6 +10,10 @@ describe('scene data boundaries', () => {
     expect(() => validateScene({ ...valid, size: Number.NaN })).toThrow()
     expect(() => validateScene({ ...valid, amplitude: -1 })).toThrow()
     expect(() => validateScene({ ...valid, color: 'red' })).toThrow()
+    expect(validateScene({ ...valid, kind: 'landforms', seed: 1973 }))
+      .toEqual({ size: 64, amplitude: 3, frequency: 0.13, color: '#a58b6a', kind: 'landforms', seed: 1973 })
+    expect(() => validateScene({ ...valid, kind: 'landforms', seed: -1 })).toThrow()
+    expect(() => validateScene({ ...valid, kind: 'unknown' })).toThrow()
   })
 
   it('allows only local scene paths under the viewer base', () => {

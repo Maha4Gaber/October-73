@@ -11,6 +11,12 @@ export const scenes = [
     description: 'سطح تجريبي ثانٍ لمقارنة الخشونة والارتفاع.',
     path: 'scenes/material-diagnostic.json',
   },
+  {
+    id: 'landforms',
+    name: 'اختبار التشكيلات الأرضية',
+    description: 'تلال وحواف مولّدة للفحص فقط؛ ليست نموذجًا جيولوجيًا أو بيئة إنتاجية.',
+    path: 'scenes/landforms-diagnostic.json',
+  },
 ]
 
 export function resolveSceneUrl(base, relativePath, origin) {
@@ -47,12 +53,24 @@ export function validateScene(value) {
   if (typeof value.color !== 'string' || !/^#[0-9a-f]{6}$/i.test(value.color)) {
     throw new Error('لون المشهد غير صالح.')
   }
-  return {
+  if (value.kind !== undefined && value.kind !== 'landforms') {
+    throw new Error('نوع سطح المشهد غير مدعوم.')
+  }
+  if (value.kind === 'landforms' &&
+      (!Number.isInteger(value.seed) || value.seed < 0 || value.seed > 0xffffffff)) {
+    throw new Error('بذرة التشكيلات الأرضية غير صالحة.')
+  }
+  const scene = {
     size: value.size,
     amplitude: value.amplitude,
     frequency: value.frequency,
     color: value.color,
   }
+  if (value.kind === 'landforms') {
+    scene.kind = value.kind
+    scene.seed = value.seed
+  }
+  return scene
 }
 
 export async function loadSceneData(path, options) {
