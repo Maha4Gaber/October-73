@@ -21,8 +21,8 @@ function noise(x, z, seed) {
 
 export function createLandformHeight({ seed, amplitude, frequency }) {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff ||
-      !Number.isFinite(amplitude) || amplitude < 0 || amplitude > 10 ||
-      !Number.isFinite(frequency) || frequency < 0.01 || frequency > 1) {
+      !Number.isFinite(amplitude) || amplitude < 0 || amplitude > 100 ||
+      !Number.isFinite(frequency) || frequency < 0.0001 || frequency > 1) {
     throw new Error('Invalid diagnostic landform parameters')
   }
   return (x, z) => {

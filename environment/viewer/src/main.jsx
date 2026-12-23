@@ -10,7 +10,7 @@ import { createTerrainAdaptiveWorld } from './terrainAdaptiveWorld.jsx'
 import { loadFixtureWorld } from './fixture.jsx'
 import { loadVerifiedGltf } from './assetLoader.jsx'
 import { createRockWorld } from './rockWorld.jsx'
-import { createSandWorld, loadSandTextures, loadDirtTextures } from './sandWorld.jsx'
+import { createSandWorld, loadProceduralSandTextures, loadProceduralSoilTextures } from './sandWorld.jsx'
 import { createSoilBlendWorld } from './soilBlendWorld.jsx'
 import './style.css'
 
@@ -79,7 +79,7 @@ function startViewer() {
   sun.position.set(24, 42, 18)
   scene.add(sun)
 
-  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 500)
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 20000)
   const controls = new OrbitControls(camera, renderer.domElement)
   controls.enableDamping = true
   controls.minDistance = 2
@@ -146,11 +146,12 @@ function startViewer() {
     controls.minPolarAngle = 0
     controls.maxPolarAngle = mode === 'top' ? 0.001 : Math.PI * 0.49
     controls.target.copy(target)
+    const distance = world && world.viewDistance ? world.viewDistance : 38
     if (mode === 'top') {
-      camera.position.set(target.x, target.y + 65, target.z + 0.01)
+      camera.position.set(target.x, target.y + distance, target.z + 0.01)
       controls.update()
     } else if (mode === 'orbit') {
-      camera.position.set(target.x + 38, target.y + 28, target.z + 38)
+      camera.position.set(target.x + distance * 0.8, target.y + distance * 0.58, target.z + distance * 0.8)
       controls.update()
     } else {
       updateWalkingCamera()
@@ -188,6 +189,10 @@ function startViewer() {
     world = nextWorld
     scene.add(world.group)
     target.set(0, height, 0)
+    const viewDistance = nextWorld.viewDistance || 38
+    controls.maxDistance = Math.max(160, viewDistance * 5)
+    camera.far = Math.max(500, viewDistance * 8)
+    camera.updateProjectionMatrix()
     sceneInfo.textContent = description
     showElevation.disabled = isFixture || nextWorld.supportsElevation === false
     soilBlend.disabled = !nextWorld.setSoilBlend
@@ -222,16 +227,16 @@ function startViewer() {
         })
         nextWorld = createRockWorld(data, gltf)
       } else if (data.kind === 'sand') {
-        const textures = await loadSandTextures({
+        const textures = await loadProceduralSandTextures({
           base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
         })
         nextWorld = createSandWorld(data, textures)
       } else if (data.kind === 'soil-blend') {
         const options = { base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal }
-        const sand = await loadSandTextures(options)
+        const sand = await loadProceduralSandTextures(options)
         let dirt
         try {
-          dirt = await loadDirtTextures(options)
+          dirt = await loadProceduralSoilTextures(options)
         } catch (error) {
           sand.forEach((texture) => texture.dispose())
           throw error

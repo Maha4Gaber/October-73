@@ -62,13 +62,13 @@ export const scenes = [
   {
     id: 'sand',
     name: 'اختبار خامة الرمل',
-    description: 'خرائط Sand 01 المرخصة فوق سطح اصطناعي بمقياس 1.5 متر؛ ليست بيئة إنتاجية.',
+    description: 'رمل مُولّد في Blender على أرض اصطناعية 2048×2048 متر؛ ليس موقعًا أو تضاريس إنتاجية.',
     path: 'scenes/sand-diagnostic.json',
   },
   {
     id: 'soil-blend',
     name: 'اختبار مزج التربة',
-    description: 'مزج تجريبي بين الرمل والتراب المرخّصين على أربع قطع؛ التوزيع اصطناعي.',
+    description: 'مزج خامتين مولّدتين في Blender على أرض اصطناعية 2048×2048 متر؛ التوزيع اصطناعي.',
     path: 'scenes/soil-blend-diagnostic.json',
   },
 ]
@@ -96,9 +96,9 @@ export function validateScene(value) {
     throw new Error('إصدار بيانات المشهد غير مدعوم.')
   }
   for (const [key, min, max] of [
-    ['size', 20, 200],
-    ['amplitude', 0, 10],
-    ['frequency', 0.01, 1],
+    ['size', 20, 2048],
+    ['amplitude', 0, 100],
+    ['frequency', 0.0001, 1],
   ]) {
     if (!Number.isFinite(value[key]) || value[key] < min || value[key] > max) {
       throw new Error(`قيمة ${key} غير صالحة.`)
@@ -110,7 +110,7 @@ export function validateScene(value) {
   if (value.kind !== undefined && !['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks', 'sand', 'soil-blend'].includes(value.kind)) {
     throw new Error('نوع سطح المشهد غير مدعوم.')
   }
-  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks', 'soil-blend'].includes(value.kind) &&
+  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks', 'sand', 'soil-blend'].includes(value.kind) &&
       (!Number.isInteger(value.seed) || value.seed < 0 || value.seed > 0xffffffff)) {
     throw new Error('بذرة التشكيلات الأرضية غير صالحة.')
   }
@@ -121,7 +121,7 @@ export function validateScene(value) {
     color: value.color,
   }
   if (value.kind === 'sand') scene.kind = 'sand'
-  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks', 'soil-blend'].includes(value.kind)) {
+  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks', 'sand', 'soil-blend'].includes(value.kind)) {
     scene.kind = value.kind
     scene.seed = value.seed
   }

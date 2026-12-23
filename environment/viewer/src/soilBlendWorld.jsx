@@ -19,7 +19,7 @@ export function createSoilBlendWorld(data, sand, dirt) {
   const wires = []
   try {
     grid = createStitchedTerrainGrid({
-      size: data.size, resolutions: [[32, 16], [16, 32]], heightAt: createLandformHeight(data),
+      size: data.size, resolutions: [[128, 64], [64, 128]], heightAt: createLandformHeight(data),
     })
     material = createSoilBlendMaterial(sand, dirt)
     wireMaterial = new THREE.LineBasicMaterial({ color: '#253932', transparent: true, opacity: 0.65 })
@@ -57,11 +57,12 @@ export function createSoilBlendWorld(data, sand, dirt) {
     return {
       group,
       meshes,
+      viewDistance: data.size * 2.5,
       soilProfile: diagnosticLayers,
       supportsElevation: false,
       sampleHeight(x, z) {
         group.updateMatrixWorld(true)
-        ray.set(origin.set(x, 100, z), down)
+        ray.set(origin.set(x, 200, z), down)
         const hit = ray.intersectObjects(meshes, false)[0]
         return hit ? hit.point.y : null
       },

@@ -24,6 +24,28 @@ describe('verified local asset loading', () => {
     expect(() => validateAssetManifest({ ...manifest, schemaVersion: 2 })).toThrow()
   })
 
+  it('accepts verified PNG texture packages while rejecting unsupported map paths', () => {
+    const png = new Uint8Array([5, 6, 7])
+    const textureManifest = {
+      schemaVersion: 1,
+      id: 'procedural-soil',
+      version: '1.0.0',
+      kind: 'textures',
+      entrypoint: 'soil_basecolor.png',
+      tileMeters: 256,
+      files: [{
+        path: 'soil_basecolor.png',
+        bytes: png.length,
+        sha256: createHash('sha256').update(png).digest('hex'),
+      }],
+    }
+    expect(validateAssetManifest(textureManifest)).toBe(textureManifest)
+    expect(() => validateAssetManifest({
+      ...textureManifest,
+      files: [{ ...textureManifest.files[0], path: 'soil_basecolor.tif' }],
+    })).toThrow()
+  })
+
   it('checks each file hash and surfaces missing or changed resources', async () => {
     vi.stubGlobal('crypto', webcrypto)
     const fetchImpl = vi.fn(async (url) => url.pathname.endsWith('manifest.json')

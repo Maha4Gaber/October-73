@@ -1,14 +1,15 @@
 import * as THREE from 'three'
 
-export function applySoilAttributes(geometry, centerX, centerZ) {
-  if (!Number.isFinite(centerX) || !Number.isFinite(centerZ)) throw new Error('Invalid soil chunk position')
+export function applySoilAttributes(geometry, centerX, centerZ, tileMeters = 256) {
+  if (!Number.isFinite(centerX) || !Number.isFinite(centerZ) ||
+      !Number.isFinite(tileMeters) || tileMeters <= 0) throw new Error('Invalid soil chunk position')
   const positions = geometry.getAttribute('position')
   const uv = geometry.getAttribute('uv')
   if (!positions || !uv || positions.count !== uv.count) throw new Error('Missing soil chunk attributes')
   for (let i = 0; i < positions.count; i += 1) {
     const x = positions.getX(i) + centerX
     const z = positions.getZ(i) + centerZ
-    uv.setXY(i, x / 1.5, -z / 1.5)
+    uv.setXY(i, x / tileMeters, -z / tileMeters)
   }
   uv.needsUpdate = true
 }
@@ -39,20 +40,20 @@ export function createSoilBlendMaterial(sand, dirt) {
     shader.fragmentShader = replaceChunk(shader.fragmentShader, 'common',
       '#include <common>\nuniform float blendStrength;\nuniform float showBlendMask;\nuniform sampler2D dirtMap;\nuniform sampler2D dirtNormalMap;\nuniform sampler2D dirtRoughnessMap;')
     shader.fragmentShader = replaceChunk(shader.fragmentShader, 'map_fragment', `
-      float soilWeight = clamp(0.5 + 0.32 * sin(vMapUv.x * 0.18) + 0.18 * cos(vMapUv.y * 0.255), 0.0, 1.0) * blendStrength;
+      float soilWeight = clamp(0.5 + 0.32 * sin(vMapUv.x * 2.8) + 0.18 * cos(vMapUv.y * 2.4), 0.0, 1.0) * blendStrength;
       vec4 sandColor = texture2D(map, vMapUv);
-      vec4 dirtColor = texture2D(dirtMap, vMapUv * 0.06);
+      vec4 dirtColor = texture2D(dirtMap, vMapUv);
       vec4 blendedColor = mix(sandColor, dirtColor, soilWeight);
       diffuseColor *= mix(blendedColor, vec4(vec3(soilWeight), 1.0), showBlendMask);
     `)
     shader.fragmentShader = replaceChunk(shader.fragmentShader, 'roughnessmap_fragment', `
       float roughnessFactor = roughness * mix(
         texture2D(roughnessMap, vRoughnessMapUv).g,
-        texture2D(dirtRoughnessMap, vRoughnessMapUv * 0.06).g, soilWeight);
+        texture2D(dirtRoughnessMap, vRoughnessMapUv).g, soilWeight);
     `)
     shader.fragmentShader = replaceChunk(shader.fragmentShader, 'normal_fragment_maps', `
       vec3 sandNormal = texture2D(normalMap, vNormalMapUv).xyz * 2.0 - 1.0;
-      vec3 dirtNormal = texture2D(dirtNormalMap, vNormalMapUv * 0.06).xyz * 2.0 - 1.0;
+      vec3 dirtNormal = texture2D(dirtNormalMap, vNormalMapUv).xyz * 2.0 - 1.0;
       vec3 mapN = normalize(mix(sandNormal, dirtNormal, soilWeight));
       mapN.xy *= normalScale;
       normal = normalize(tbn * mapN);

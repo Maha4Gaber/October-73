@@ -16,6 +16,13 @@ describe('diagnostic landforms', () => {
     expect(heights.every(Number.isFinite)).toBe(true)
   })
 
+  it('supports low-frequency elevation across kilometer-scale coordinates', () => {
+    const heightAt = createLandformHeight({ seed: 1973, amplitude: 100, frequency: 0.0001 })
+    const samples = [[-1024, -1024], [0, 0], [1024, 1024]].map(([x, z]) => heightAt(x, z))
+    expect(samples.every((height) => Number.isFinite(height) && Math.abs(height) <= 100)).toBe(true)
+    expect(new Set(samples).size).toBeGreaterThan(1)
+  })
+
   it('rejects invalid parameters and coordinates', () => {
     expect(() => createLandformHeight({ seed: -1, amplitude: 1, frequency: 0.1 })).toThrow()
     expect(() => createLandformHeight({ seed: 1, amplitude: 1, frequency: 0 })).toThrow()

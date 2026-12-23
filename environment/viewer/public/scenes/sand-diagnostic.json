@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "sand",
-  "size": 20,
-  "amplitude": 0.6,
-  "frequency": 0.08,
+  "seed": 1973,
+  "size": 1024,
+  "amplitude": 42,
+  "frequency": 0.0015,
   "color": "#ffffff"
 }

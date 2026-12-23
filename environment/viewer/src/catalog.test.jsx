@@ -25,6 +25,11 @@ describe('scene data boundaries', () => {
     expect(validateScene({ ...valid, kind: 'sand' }).kind).toBe('sand')
     expect(validateScene({ ...valid, kind: 'soil-blend', seed: 1 }).kind).toBe('soil-blend')
     expect(() => validateScene({ ...valid, kind: 'soil-blend' })).toThrow()
+    expect(validateScene({
+      ...valid, size: 1024, amplitude: 42, frequency: 0.0015, kind: 'sand', seed: 1973,
+    })).toMatchObject({ size: 1024, amplitude: 42, frequency: 0.0015, seed: 1973 })
+    expect(() => validateScene({ ...valid, size: 2049 })).toThrow()
+    expect(() => validateScene({ ...valid, frequency: 0.00001 })).toThrow()
   })
 
   it('allows only local scene paths under the viewer base', () => {
