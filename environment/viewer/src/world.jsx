@@ -1,7 +1,16 @@
 import * as THREE from 'three'
+import { createHeightfield } from './heightfield.jsx'
 
 export function createDiagnosticWorld(data) {
-  const geometry = new THREE.PlaneGeometry(data.size, data.size, 64, 64)
+  const field = createHeightfield({
+    size: data.size,
+    segments: 64,
+    heightAt: (x, z) => data.amplitude * (
+      0.6 * Math.sin(x * data.frequency) * Math.cos(z * data.frequency * 0.7)
+      + 0.4 * Math.sin((x + z) * data.frequency * 0.54)
+    ),
+  })
+  const geometry = new THREE.PlaneGeometry(data.size, data.size, field.segments, field.segments)
   geometry.rotateX(-Math.PI / 2)
   const positions = geometry.getAttribute('position')
   const colors = new Float32Array(positions.count * 3)
@@ -10,12 +19,7 @@ export function createDiagnosticWorld(data) {
   const color = new THREE.Color()
 
   for (let i = 0; i < positions.count; i += 1) {
-    const x = positions.getX(i)
-    const z = positions.getZ(i)
-    const height = data.amplitude * (
-      0.6 * Math.sin(x * data.frequency) * Math.cos(z * data.frequency * 0.7)
-      + 0.4 * Math.sin((x + z) * data.frequency * 0.54)
-    )
+    const height = field.vertexHeight(i % (field.segments + 1), Math.floor(i / (field.segments + 1)))
     positions.setY(i, height)
     const ratio = data.amplitude === 0 ? 0.5 : THREE.MathUtils.clamp((height / data.amplitude + 1) / 2, 0, 1)
     color.copy(low).lerp(high, ratio).toArray(colors, i * 3)

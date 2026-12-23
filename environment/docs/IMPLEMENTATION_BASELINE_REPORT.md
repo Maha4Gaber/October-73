@@ -82,3 +82,19 @@ and record actual results and failures.
 
 **Status: READY_FOR_REVIEW — baseline inspection only; isolation and viewer
 are not verified or complete.**
+
+## Current-device update — 2026-12-23
+
+The inspection above records an earlier device and is not the current
+implementation state. On `D:\react three\october-73`, the `environment/`
+foundation was already tracked and present in the remote history at
+`ae8244aaa7faed4ab0517c1dd7365fd29ae929fd`; a diagnostic viewer had been
+implemented. An unrelated user modification under `files/` was present and
+preserved. The current Node.js version was `v22.23.4`.
+
+The viewer dependencies were missing initially and were installed locally
+from the lockfile with `npm ci --ignore-scripts --no-audit --no-fund`.
+Baseline viewer tests passed (4 tests) and lint passed. Subsequent
+heightfield results are recorded in [the validation report](ENVIRONMENT_VALIDATION_REPORT.md).
+The diagnostic viewer does not establish full technical isolation or a
+production environment; game tests and Blender export were not performed.
