@@ -4,6 +4,7 @@ import { scenes, loadSceneData } from './catalog.jsx'
 import { createDiagnosticWorld } from './world.jsx'
 import { nextUnderwaterState } from './water.jsx'
 import { createTerrainLodWorld } from './terrainLodWorld.jsx'
+import { createTerrainGridWorld } from './terrainGridWorld.jsx'
 import { loadFixtureWorld } from './fixture.jsx'
 import './style.css'
 
@@ -190,7 +191,8 @@ function startViewer() {
         signal: controller.signal,
       })
       if (controller.signal.aborted || disposed || loadController !== controller) return
-      const nextWorld = data.kind === 'lod' ? createTerrainLodWorld(data) : createDiagnosticWorld(data)
+      const nextWorld = data.kind === 'lod' ? createTerrainLodWorld(data)
+        : data.kind === 'lod-grid' ? createTerrainGridWorld(data) : createDiagnosticWorld(data)
       installWorld(nextWorld, selected.description, false)
       setStatus('المشهد التجريبي جاهز. لا توجد بيئة إنتاجية محمّلة.')
     } catch (error) {

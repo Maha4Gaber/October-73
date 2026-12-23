@@ -17,6 +17,8 @@ describe('scene data boundaries', () => {
     expect(validateScene({ ...valid, kind: 'water', seed: 1, waterLevel: 0 }).waterLevel).toBe(0)
     expect(() => validateScene({ ...valid, kind: 'water', seed: 1, waterLevel: NaN })).toThrow()
     expect(validateScene({ ...valid, kind: 'road', seed: 1 }).kind).toBe('road')
+    expect(validateScene({ ...valid, kind: 'lod-grid', seed: 1 }).kind).toBe('lod-grid')
+    expect(() => validateScene({ ...valid, kind: 'lod-grid', seed: -1 })).toThrow()
   })
 
   it('allows only local scene paths under the viewer base', () => {
