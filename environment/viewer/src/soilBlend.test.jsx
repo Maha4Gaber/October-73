@@ -58,8 +58,19 @@ describe('diagnostic soil blend', () => {
     const world = createSoilBlendWorld({ size: 24, amplitude: 3, frequency: 0.08, seed: 1973 }, sand, dirt)
     expect(world.meshes).toHaveLength(4)
     expect(world.sampleHeight(0, 0)).not.toBeNull()
+    const section = world.group.children[world.group.children.length - 1]
+    const sectionPositions = section.geometry.getAttribute('position')
+    for (let i = 0; i <= 64; i += 1) {
+      const height = world.sampleHeight(sectionPositions.getX(i * 2), 24)
+      expect(height).not.toBeNull()
+      expect(sectionPositions.getY(i * 2)).toBeCloseTo(height, 3)
+    }
     world.setSoilBlend(0.25)
     expect(world.meshes[0].material.userData.blendStrength.value).toBe(0.25)
+    world.setSoilBlendMask(true)
+    expect(world.meshes[0].material.userData.showBlendMask.value).toBe(1)
+    world.setSoilSectionVisible(true)
+    expect(section.visible).toBe(true)
     expect(() => world.setSoilBlend(2)).toThrow()
     world.setTerrainVisible(false)
     expect(world.meshes.every((mesh) => !mesh.visible)).toBe(true)

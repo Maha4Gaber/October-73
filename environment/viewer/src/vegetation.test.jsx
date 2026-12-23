@@ -27,9 +27,51 @@ describe('vegetation placement', () => {
     expect(result).toEqual({ instances: [], attempts: 500, rejected: 500 })
   })
 
+  it('keeps stable namespaced IDs and enforces spacing until the candidate budget is exhausted', () => {
+    const settings = { ...options, count: 40, maxCandidates: 500, minSpacing: 1.5, namespace: 'chunk-a' }
+    const result = distributeVegetation(settings)
+    expect(result).toEqual(distributeVegetation(settings))
+    expect(new Set(result.instances.map((item) => item.id)).size).toBe(result.instances.length)
+    expect(result.instances.every((item) => item.id.startsWith('chunk-a:1973:'))).toBe(true)
+    for (let i = 0; i < result.instances.length; i += 1) {
+      for (let j = i + 1; j < result.instances.length; j += 1) {
+        expect(Math.hypot(result.instances[i].x - result.instances[j].x,
+          result.instances[i].z - result.instances[j].z)).toBeGreaterThanOrEqual(1.5)
+      }
+    }
+    expect(result.instances.length).toBeLessThan(40)
+    expect(result.attempts).toBe(500)
+    const prefix = distributeVegetation({ ...settings, count: 5 }).instances
+    expect(result.instances.slice(0, 5)).toEqual(prefix)
+    expect(distributeVegetation({ ...settings, count: 5, namespace: 'chunk-b' }).instances[0].id)
+      .not.toBe(prefix[0].id)
+  })
+
+  it('respects placements supplied by an adjacent chunk', () => {
+    const shared = {
+      seed: 3, count: 30, maxCandidates: 3000, minSpacing: 1.2,
+      sampleSurface: () => ({ height: 0, slopeRadians: 0, moisture: 0.5 }),
+      maxSlopeRadians: 0.3, minMoisture: 0,
+    }
+    const west = distributeVegetation({ ...shared, namespace: 'west', bounds: { minX: -10, maxX: 0, minZ: 0, maxZ: 10 } })
+    const east = distributeVegetation({
+      ...shared, namespace: 'east', bounds: { minX: 0, maxX: 10, minZ: 0, maxZ: 10 },
+      existingPoints: west.instances,
+    })
+    expect(west.instances).toHaveLength(30)
+    expect(east.instances).toHaveLength(30)
+    for (const a of west.instances) {
+      for (const b of east.instances) expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeGreaterThanOrEqual(1.2)
+    }
+    expect(() => distributeVegetation({ ...options, existingPoints: [{ x: 0, z: 0 }] })).toThrow()
+    expect(() => distributeVegetation({ ...options, minSpacing: 1, existingPoints: [{ x: NaN, z: 0 }] })).toThrow()
+  })
+
   it('rejects invalid parameters and unavailable surface data', () => {
     expect(() => distributeVegetation({ ...options, count: -1 })).toThrow()
     expect(() => distributeVegetation({ ...options, isExcluded: () => false, sampleSurface: () => null }))
       .toThrow('Missing or invalid vegetation surface sample')
+    expect(() => distributeVegetation({ ...options, minSpacing: -1 })).toThrow()
+    expect(() => distributeVegetation({ ...options, minSpacing: Number.MIN_VALUE })).toThrow()
   })
 })

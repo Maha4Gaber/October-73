@@ -4,7 +4,8 @@ Catalog مستقبلي مستقل عن سجلات اللعبة. لا توجد ق
 إصدارات إنتاجية منشورة في التأسيس الحالي. أضيف سجل تجريبي لـ
 [Rock 07](../viewer/public/assets/rock-07/manifest.json) مع ملفات مستقلة
 وبصمات، وآخر لـ [Sand 01](../viewer/public/assets/sand-01/manifest.json)؛
-لا يمثلان اكتمال schema أو الكتالوج أو اعتماد الأصلين للأداء.
+وثالث لـ [Dirt Aerial 03](../viewer/public/assets/dirt-aerial-03/manifest.json).
+لا تمثل هذه اكتمال schema أو الكتالوج أو اعتماد الأصول للأداء.
 
 ## بيانات كل إصدار
 

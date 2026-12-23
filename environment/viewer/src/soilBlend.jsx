@@ -27,19 +27,23 @@ export function createSoilBlendMaterial(sand, dirt) {
     map: sand[0], normalMap: sand[1], roughnessMap: sand[2], roughness: 1, metalness: 0,
   })
   const blendStrength = { value: 1 }
+  const showBlendMask = { value: 0 }
   material.userData.blendStrength = blendStrength
+  material.userData.showBlendMask = showBlendMask
   material.onBeforeCompile = (shader) => {
     shader.uniforms.dirtMap = { value: dirt[0] }
     shader.uniforms.dirtNormalMap = { value: dirt[1] }
     shader.uniforms.dirtRoughnessMap = { value: dirt[2] }
     shader.uniforms.blendStrength = blendStrength
+    shader.uniforms.showBlendMask = showBlendMask
     shader.fragmentShader = replaceChunk(shader.fragmentShader, 'common',
-      '#include <common>\nuniform float blendStrength;\nuniform sampler2D dirtMap;\nuniform sampler2D dirtNormalMap;\nuniform sampler2D dirtRoughnessMap;')
+      '#include <common>\nuniform float blendStrength;\nuniform float showBlendMask;\nuniform sampler2D dirtMap;\nuniform sampler2D dirtNormalMap;\nuniform sampler2D dirtRoughnessMap;')
     shader.fragmentShader = replaceChunk(shader.fragmentShader, 'map_fragment', `
       float soilWeight = clamp(0.5 + 0.32 * sin(vMapUv.x * 0.18) + 0.18 * cos(vMapUv.y * 0.255), 0.0, 1.0) * blendStrength;
       vec4 sandColor = texture2D(map, vMapUv);
       vec4 dirtColor = texture2D(dirtMap, vMapUv * 0.06);
-      diffuseColor *= mix(sandColor, dirtColor, soilWeight);
+      vec4 blendedColor = mix(sandColor, dirtColor, soilWeight);
+      diffuseColor *= mix(blendedColor, vec4(vec3(soilWeight), 1.0), showBlendMask);
     `)
     shader.fragmentShader = replaceChunk(shader.fragmentShader, 'roughnessmap_fragment', `
       float roughnessFactor = roughness * mix(

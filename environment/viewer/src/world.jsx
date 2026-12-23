@@ -53,6 +53,8 @@ export function createDiagnosticWorld(data) {
       seed: data.seed,
       count: 160,
       maxCandidates: 4000,
+      minSpacing: 0.8,
+      namespace: 'landforms',
       bounds: { minX: -half, maxX: half, minZ: -half, maxZ: half },
       maxSlopeRadians: 0.45,
       minMoisture: 0.15,

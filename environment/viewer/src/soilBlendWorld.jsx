@@ -2,11 +2,20 @@ import * as THREE from 'three'
 import { createLandformHeight } from './landforms.jsx'
 import { createStitchedTerrainGrid } from './terrainLod.jsx'
 import { applySoilAttributes, createSoilBlendMaterial } from './soilBlend.jsx'
+import { createSoilSection } from './soilProfile.jsx'
+
+const diagnosticLayers = [
+  { id: 'surface-sand', category: 'sand', source: 'synthetic-fixture', thickness: 0.8, moisture: 0.1, color: '#b89c6d' },
+  { id: 'mixed-dirt', category: 'mixed-soil', source: 'synthetic-fixture', thickness: 1.4, moisture: 0.2, color: '#846a4f' },
+  { id: 'subsoil', category: 'rocky-soil', source: 'synthetic-fixture', thickness: 2, moisture: 0.1, color: '#655849' },
+]
 
 export function createSoilBlendWorld(data, sand, dirt) {
   let grid
   let material
   let wireMaterial
+  let sectionGeometry
+  let sectionMaterials = []
   const wires = []
   try {
     grid = createStitchedTerrainGrid({
@@ -27,12 +36,28 @@ export function createSoilBlendWorld(data, sand, dirt) {
       wires.push(wire)
       group.add(mesh, wire)
     }
+    sectionGeometry = createSoilSection({
+      layers: diagnosticLayers, minX: -data.size, maxX: data.size, z: data.size, segments: 64,
+      sampleHeight(x, z) {
+        const chunk = grid.chunks.find((item) => item.row === 1 && x >= item.centerX - data.size / 2 &&
+          x <= item.centerX + data.size / 2)
+        const sample = chunk && chunk.field.sample(x, z)
+        return sample ? sample.height : null
+      },
+    })
+    sectionMaterials = diagnosticLayers.map((layer) => new THREE.MeshStandardMaterial({
+      color: layer.color, roughness: 1, side: THREE.DoubleSide,
+    }))
+    const section = new THREE.Mesh(sectionGeometry, sectionMaterials)
+    section.visible = false
+    group.add(section)
     const ray = new THREE.Raycaster()
     const origin = new THREE.Vector3()
     const down = new THREE.Vector3(0, -1, 0)
     return {
       group,
       meshes,
+      soilProfile: diagnosticLayers,
       supportsElevation: false,
       sampleHeight(x, z) {
         group.updateMatrixWorld(true)
@@ -45,9 +70,13 @@ export function createSoilBlendWorld(data, sand, dirt) {
       setVegetationVisible() {},
       setWaterVisible() {},
       setRoadVisible() {},
+      setSoilSectionVisible(visible) { section.visible = visible },
       setSoilBlend(value) {
         if (!Number.isFinite(value) || value < 0 || value > 1) throw new Error('Invalid soil blend strength')
         material.userData.blendStrength.value = value
+      },
+      setSoilBlendMask(visible) {
+        material.userData.showBlendMask.value = visible ? 1 : 0
       },
       update() {},
       setAppearance(roughness, wet) {
@@ -59,6 +88,8 @@ export function createSoilBlendWorld(data, sand, dirt) {
         wires.forEach((wire) => wire.geometry.dispose())
         wireMaterial.dispose()
         material.dispose()
+        sectionGeometry.dispose()
+        sectionMaterials.forEach((item) => item.dispose())
         ;[...sand, ...dirt].forEach((texture) => texture.dispose())
       },
     }
@@ -67,6 +98,8 @@ export function createSoilBlendWorld(data, sand, dirt) {
     wires.forEach((wire) => wire.geometry.dispose())
     if (wireMaterial) wireMaterial.dispose()
     if (material) material.dispose()
+    if (sectionGeometry) sectionGeometry.dispose()
+    sectionMaterials.forEach((item) => item.dispose())
     ;[...sand, ...dirt].forEach((texture) => texture.dispose())
     throw error
   }

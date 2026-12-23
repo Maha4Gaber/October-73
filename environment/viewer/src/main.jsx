@@ -34,11 +34,14 @@ function startViewer() {
   const showWater = element('show-water')
   const showRoad = element('show-road')
   const showRocks = element('show-rocks')
+  const showSoilSection = element('show-soil-section')
+  const soilSectionInfo = element('soil-section-info')
   const showElevation = element('show-elevation')
   const roughness = element('roughness')
   const roughnessValue = element('roughness-value')
   const soilBlend = element('soil-blend')
   const soilBlendValue = element('soil-blend-value')
+  const soilBlendMask = element('soil-blend-mask')
   const wet = element('wet')
   const stats = element('stats')
   const cleanupListeners = []
@@ -108,7 +111,13 @@ function startViewer() {
     world.setWaterVisible(showWater.checked)
     world.setRoadVisible(showRoad.checked)
     if (world.setRocksVisible) world.setRocksVisible(showRocks.checked)
+    if (world.setSoilSectionVisible) world.setSoilSectionVisible(showSoilSection.checked)
+    soilSectionInfo.hidden = !world.soilProfile || !showSoilSection.checked
+    soilSectionInfo.textContent = world.soilProfile
+      ? `طبقات اصطناعية غير تاريخية: ${world.soilProfile.map((layer) => `${layer.category}: ${layer.thickness} م، رطوبة ${Math.round(layer.moisture * 100)}%`).join(' · ')}`
+      : ''
     if (world.setSoilBlend) world.setSoilBlend(Number(soilBlend.value))
+    if (world.setSoilBlendMask) world.setSoilBlendMask(soilBlendMask.checked)
     world.setAppearance(Number(roughness.value), wet.checked, showElevation.checked)
   }
 
@@ -182,6 +191,8 @@ function startViewer() {
     sceneInfo.textContent = description
     showElevation.disabled = isFixture || nextWorld.supportsElevation === false
     soilBlend.disabled = !nextWorld.setSoilBlend
+    soilBlendMask.disabled = !nextWorld.setSoilBlendMask
+    showSoilSection.disabled = !nextWorld.setSoilSectionVisible
     if (showElevation.disabled) showElevation.checked = false
     applySettings()
     resetCamera()
@@ -350,7 +361,7 @@ function startViewer() {
     }
     resetCamera()
   })
-  for (const control of [showTerrain, showWire, showVegetation, showWater, showRoad, showRocks, showElevation, roughness, soilBlend, wet]) {
+  for (const control of [showTerrain, showWire, showVegetation, showWater, showRoad, showRocks, showSoilSection, showElevation, roughness, soilBlend, soilBlendMask, wet]) {
     listen(control, 'input', applySettings)
   }
   listen(element('reset-settings'), 'click', () => {
@@ -360,9 +371,11 @@ function startViewer() {
     showWater.checked = true
     showRoad.checked = true
     showRocks.checked = true
+    showSoilSection.checked = false
     showElevation.checked = false
     roughness.value = '0.85'
     soilBlend.value = '1'
+    soilBlendMask.checked = false
     wet.checked = false
     applySettings()
   })
