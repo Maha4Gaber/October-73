@@ -15,7 +15,13 @@ TILE_METERS = 256.0
 OCTAVES = (4, 8, 16, 32, 64, 128, 256)
 WEIGHTS = (0.31, 0.24, 0.17, 0.12, 0.08, 0.05, 0.03)
 OUTPUT_ROOT = Path(__file__).resolve().parents[1] / "materials" / "procedural-soils-v1"
-VIEWER_ASSETS = Path(__file__).resolve().parents[3] / "viewer" / "public" / "assets"
+ENVIRONMENT_ROOT = Path(__file__).resolve().parents[3]
+VIEWER_ASSETS = ENVIRONMENT_ROOT / "viewer" / "public" / "assets"
+ARCHIVE_ROOT = ENVIRONMENT_ROOT / "production" / "source-assets" / "external-textures"
+LEGACY_TEXTURES = {
+    VIEWER_ASSETS / "sand-01": ARCHIVE_ROOT / "polyhaven-sand-01",
+    VIEWER_ASSETS / "dirt-aerial-03": ARCHIVE_ROOT / "polyhaven-dirt-aerial-03",
+}
 
 
 def hash_grid(x, y, seed):
@@ -69,7 +75,7 @@ def make_maps(seed, palette, roughness_base):
             height_value = max(0.0, min(1.0, elevation * 0.86 + ridges * 0.14))
             roughness = max(0.0, min(1.0, roughness_base + medium * 0.045 + fine * 0.025))
             tonal = 0.72 + elevation * 0.28
-            for channel, component in enumerate(palette):
+            for component in palette:
                 base.append(max(0.0, min(1.0, component * tonal + (fine * 0.025))))
             base.append(1.0)
             rough.extend((roughness, roughness, roughness, 1.0))
@@ -102,12 +108,7 @@ def make_image(name, pixels, non_color, path):
     return image
 
 
-def make_material(name, maps, material_folder):
-    base = make_image(f"{name}_BaseColor", maps[0], False, material_folder / f"{name}_basecolor.png")
-    normal = make_image(f"{name}_Normal_OpenGL", maps[1], True, material_folder / f"{name}_normal.png")
-    rough = make_image(f"{name}_Roughness", maps[2], True, material_folder / f"{name}_roughness.png")
-    height = make_image(f"{name}_Height", maps[3], True, material_folder / f"{name}_height.png")
-
+def assemble_material(name, base, normal, rough, height):
     material = bpy.data.materials.new(f"ENV_SOIL_{name}_v1")
     material.use_nodes = True
     nodes = material.node_tree.nodes
@@ -151,6 +152,30 @@ def make_material(name, maps, material_folder):
     return material
 
 
+def make_material(name, maps, material_folder):
+    base = make_image(f"{name}_BaseColor", maps[0], False, material_folder / f"{name}_basecolor.png")
+    normal = make_image(f"{name}_Normal_OpenGL", maps[1], True, material_folder / f"{name}_normal.png")
+    rough = make_image(f"{name}_Roughness", maps[2], True, material_folder / f"{name}_roughness.png")
+    height = make_image(f"{name}_Height", maps[3], True, material_folder / f"{name}_height.png")
+    return assemble_material(name, base, normal, rough, height)
+
+
+def load_material(name, folder):
+    channels = {
+        "basecolor": ("sRGB", f"{name}_basecolor.png"),
+        "normal": ("Non-Color", f"{name}_normal.png"),
+        "roughness": ("Non-Color", f"{name}_roughness.png"),
+        "height": ("Non-Color", f"{name}_height.png"),
+    }
+    images = {}
+    for channel, (color_space, filename) in channels.items():
+        image = bpy.data.images.load(str(folder / filename), check_existing=False)
+        image.colorspace_settings.name = color_space
+        image.pack()
+        images[channel] = image
+    return assemble_material(name, images["basecolor"], images["normal"], images["roughness"], images["height"])
+
+
 def save_preview(scene, material, output):
     bpy.ops.mesh.primitive_plane_add(size=64.0, location=(0.0, 0.0, 0.0))
     plane = bpy.context.object
@@ -162,7 +187,7 @@ def save_preview(scene, material, output):
         uv.data[loop.index].uv = (plane.data.vertices[loop.vertex_index].co.x / 64.0,
                                   plane.data.vertices[loop.vertex_index].co.y / 64.0)
 
-    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x = 1024
     scene.render.resolution_y = 768
     scene.render.resolution_percentage = 100
@@ -182,11 +207,32 @@ def save_preview(scene, material, output):
     light.data.energy = 5000
     light.data.shape = "DISK"
     light.data.size = 32
-    light.rotation_euler = (-0.5, 0.0, 0.0)
+    light.rotation_euler = (0.5, 0.0, 0.0)
+    base_image = next(
+        node.image for node in material.node_tree.nodes
+        if node.label == "Generated base color (sRGB)"
+    )
+    preview_material = bpy.data.materials.new("ENV_PREVIEW_BaseColor")
+    preview_material.use_nodes = True
+    preview_nodes = preview_material.node_tree.nodes
+    preview_nodes.clear()
+    preview_output = preview_nodes.new("ShaderNodeOutputMaterial")
+    emission = preview_nodes.new("ShaderNodeEmission")
+    texture = preview_nodes.new("ShaderNodeTexImage")
+    texture.image = base_image
+    preview_coordinates = preview_nodes.new("ShaderNodeTexCoord")
+    preview_material.node_tree.links.new(preview_coordinates.outputs["UV"], texture.inputs["Vector"])
+    preview_material.node_tree.links.new(texture.outputs["Color"], emission.inputs["Color"])
+    preview_material.node_tree.links.new(emission.outputs["Emission"], preview_output.inputs["Surface"])
+    plane.data.materials.clear()
+    plane.data.materials.append(preview_material)
     bpy.ops.render.render(write_still=True)
+    plane.data.materials.clear()
+    plane.data.materials.append(material)
+    bpy.data.materials.remove(preview_material)
     plane.select_set(True)
     bpy.context.view_layer.objects.active = plane
-    bpy.ops.wm.save_as_mainfile(filepath=str(output / "procedural_soils.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=str(output / "procedural_soils.blend"), check_existing=False)
 
 
 def digest(path):
@@ -202,9 +248,37 @@ def main():
         "sand": VIEWER_ASSETS / "procedural-sand-v1",
         "compacted_soil": VIEWER_ASSETS / "procedural-compacted-soil-v1",
     }
-    if output.exists() or any(folder.exists() for folder in viewer_folders.values()):
+    resume = output.exists()
+    archive_conflict = any(source.exists() and target.exists() for source, target in LEGACY_TEXTURES.items())
+    if archive_conflict or \
+            (not resume and any(folder.exists() for folder in viewer_folders.values())):
         raise FileExistsError("Procedural soil output already exists; preserve it and choose a new version before regenerating")
-    output.mkdir(parents=True, exist_ok=False)
+    if resume:
+        expected = [
+            output / name / f"{name}_{suffix}.png"
+            for name in ("sand", "compacted_soil")
+            for suffix in ("basecolor", "normal", "roughness", "height")
+        ]
+        if any(not path.is_file() for path in expected):
+            raise FileNotFoundError("Partial Blender output is missing one or more generated maps; inspect it before retrying")
+        previous_manifest = output / "generation_manifest.json"
+        preview = output / "preview_sand.png"
+        blend = output / "procedural_soils.blend"
+        if preview.exists() or blend.exists():
+            if not previous_manifest.is_file():
+                raise FileExistsError("Existing Blender preview or source has no manifest; preserve it before retrying")
+            previous = json.loads(previous_manifest.read_text(encoding="utf-8"))
+            for entry in previous["materials"].values():
+                for item in entry["files"]:
+                    path = output / item["path"]
+                    if not path.is_file() or path.stat().st_size != item["bytes"] or digest(path) != item["sha256"]:
+                        raise ValueError(f"Existing generated map failed its manifest check: {path}")
+            for item in (previous["blend"], previous["preview"]):
+                path = output / item["path"]
+                if not path.is_file() or path.stat().st_size != item["bytes"] or digest(path) != item["sha256"]:
+                    raise ValueError(f"Existing generated output failed its manifest check: {path}")
+    else:
+        output.mkdir(parents=True, exist_ok=False)
     scene = bpy.context.scene
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 1.0
@@ -218,9 +292,10 @@ def main():
     viewer_manifests = {}
     for name, config in descriptions.items():
         folder = output / name
-        folder.mkdir()
-        maps = make_maps(config["seed"], config["palette"], config["roughness"])
-        material = make_material(name, maps, folder)
+        folder.mkdir(exist_ok=resume)
+        material = load_material(name, folder) if resume else make_material(
+            name, make_maps(config["seed"], config["palette"], config["roughness"]), folder
+        )
         materials.append(material)
         filenames = [f"{name}_{suffix}.png" for suffix in ("basecolor", "normal", "roughness", "height")]
         records[name] = {
@@ -236,12 +311,17 @@ def main():
                        "sha256": digest(output / name / filename)} for filename in filenames],
         }
         viewer_folder = viewer_folders[name]
-        viewer_folder.mkdir(parents=True, exist_ok=False)
+        viewer_folder.mkdir(parents=True, exist_ok=resume)
         viewer_files = []
         for suffix in ("basecolor", "normal", "roughness"):
             filename = f"{name}_{suffix}.png"
             source_path = folder / filename
-            shutil.copyfile(source_path, viewer_folder / filename)
+            viewer_path = viewer_folder / filename
+            if viewer_path.exists():
+                if digest(viewer_path) != digest(source_path):
+                    raise ValueError(f"Existing Viewer texture does not match Blender output: {viewer_path}")
+            else:
+                shutil.copyfile(source_path, viewer_path)
             viewer_files.append({
                 "path": filename,
                 "bytes": source_path.stat().st_size,
@@ -285,7 +365,16 @@ def main():
     (output / "generation_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     for name, viewer_manifest in viewer_manifests.items():
         path = viewer_folders[name] / "manifest.json"
-        path.write_text(json.dumps(viewer_manifest, indent=2) + "\n", encoding="utf-8")
+        if path.exists():
+            if path.read_text(encoding="utf-8") != json.dumps(viewer_manifest, indent=2) + "\n":
+                raise ValueError(f"Existing Viewer manifest differs from Blender output: {path}")
+        else:
+            path.write_text(json.dumps(viewer_manifest, indent=2) + "\n", encoding="utf-8")
+    archived = [(source, target) for source, target in LEGACY_TEXTURES.items() if source.exists()]
+    if archived:
+        ARCHIVE_ROOT.mkdir(parents=True, exist_ok=True)
+        for source, target in archived:
+            shutil.move(str(source), str(target))
     print(f"Generated Blender-authored soils at {output}", flush=True)
 
 

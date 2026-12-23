@@ -18,8 +18,9 @@ export function createSoilBlendWorld(data, sand, dirt) {
   let sectionMaterials = []
   const wires = []
   try {
+    const resolutions = data.size >= 256 ? [[128, 64], [64, 128]] : [[32, 16], [16, 32]]
     grid = createStitchedTerrainGrid({
-      size: data.size, resolutions: [[128, 64], [64, 128]], heightAt: createLandformHeight(data),
+      size: data.size, resolutions, heightAt: createLandformHeight(data),
     })
     material = createSoilBlendMaterial(sand, dirt)
     wireMaterial = new THREE.LineBasicMaterial({ color: '#253932', transparent: true, opacity: 0.65 })

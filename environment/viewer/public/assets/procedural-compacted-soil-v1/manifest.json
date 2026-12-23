@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "project-procedural-compacted-soil",
+  "version": "1.0.0",
+  "kind": "textures",
+  "entrypoint": "compacted_soil_basecolor.png",
+  "source": "Project-authored Blender procedural generator",
+  "license": "project-authored; no third-party texture incorporated",
+  "tileMeters": 256.0,
+  "generator": {
+    "script": "environment/production/blender/tools/create_procedural_soils.py",
+    "seed": 19731,
+    "blenderVersion": "5.3.0",
+    "resolution": [
+      1024,
+      1024
+    ],
+    "normalConvention": "OpenGL tangent space",
+    "colorSpaces": {
+      "basecolor": "sRGB",
+      "normal": "linear",
+      "roughness": "linear"
+    }
+  },
+  "externalTextureSources": [],
+  "files": [
+    {
+      "path": "compacted_soil_basecolor.png",
+      "bytes": 396206,
+      "sha256": "28bc242771a182d8d7e26080f3ae857fe9283b221bf9354fc9d9ecf6d1ef115c"
+    },
+    {
+      "path": "compacted_soil_normal.png",
+      "bytes": 224972,
+      "sha256": "a9356fd7466f6e525a880114191dc211a5905bcf6c12d83895710e0643952268"
+    },
+    {
+      "path": "compacted_soil_roughness.png",
+      "bytes": 297477,
+      "sha256": "c7d4f3e746e412cee2d90d7d176042f0e4c44d62c848283fe227a71ef3e2fc86"
+    }
+  ]
+}

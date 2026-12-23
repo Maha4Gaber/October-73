@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "generator": "project-authored Blender Python procedural noise",
+  "blenderVersion": "5.3.0",
+  "externalTextureSources": [],
+  "license": "project-authored; no third-party texture incorporated",
+  "tileMeters": 256.0,
+  "materials": {
+    "sand": {
+      "id": "project-procedural-sand",
+      "version": "1.0.0",
+      "generator": "create_procedural_soils.py",
+      "seed": 1973,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "tileMeters": 256.0,
+      "normalConvention": "OpenGL tangent space",
+      "colorSpaces": {
+        "basecolor": "sRGB",
+        "normal": "linear",
+        "roughness": "linear",
+        "height": "linear"
+      },
+      "files": [
+        {
+          "path": "sand/sand_basecolor.png",
+          "bytes": 464225,
+          "sha256": "e29c686112435d32b7f241c8e2ee4e03c1cab91a2131dea7abe2ee10b562864b"
+        },
+        {
+          "path": "sand/sand_normal.png",
+          "bytes": 221794,
+          "sha256": "bd319a20fcefd8d91b5605fbf266b402377c1df52ef8a2bcf82bf7b5311285df"
+        },
+        {
+          "path": "sand/sand_roughness.png",
+          "bytes": 301144,
+          "sha256": "479e562091e82698b0172f5b64212350129688295bfaa33f626fa8750e04f571"
+        },
+        {
+          "path": "sand/sand_height.png",
+          "bytes": 585845,
+          "sha256": "25ad54787e80188925884e6ee373e656baf2eb444c6c4aaef25f97e5557b308c"
+        }
+      ]
+    },
+    "compacted_soil": {
+      "id": "project-procedural-compacted_soil",
+      "version": "1.0.0",
+      "generator": "create_procedural_soils.py",
+      "seed": 19731,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "tileMeters": 256.0,
+      "normalConvention": "OpenGL tangent space",
+      "colorSpaces": {
+        "basecolor": "sRGB",
+        "normal": "linear",
+        "roughness": "linear",
+        "height": "linear"
+      },
+      "files": [
+        {
+          "path": "compacted_soil/compacted_soil_basecolor.png",
+          "bytes": 396206,
+          "sha256": "28bc242771a182d8d7e26080f3ae857fe9283b221bf9354fc9d9ecf6d1ef115c"
+        },
+        {
+          "path": "compacted_soil/compacted_soil_normal.png",
+          "bytes": 224972,
+          "sha256": "a9356fd7466f6e525a880114191dc211a5905bcf6c12d83895710e0643952268"
+        },
+        {
+          "path": "compacted_soil/compacted_soil_roughness.png",
+          "bytes": 297477,
+          "sha256": "c7d4f3e746e412cee2d90d7d176042f0e4c44d62c848283fe227a71ef3e2fc86"
+        },
+        {
+          "path": "compacted_soil/compacted_soil_height.png",
+          "bytes": 584743,
+          "sha256": "9922eca2da924aa096000d93a74560c28841f2d8c0da5d23a3f5cd60435c083a"
+        }
+      ]
+    }
+  },
+  "blend": {
+    "path": "procedural_soils.blend",
+    "bytes": 1981392,
+    "sha256": "728f2bed04262fad4a0c17d355c0bcbb52f25cea04999c1059d5c3a2b0e90086"
+  },
+  "preview": {
+    "path": "preview_sand.png",
+    "bytes": 642245,
+    "sha256": "2e365aa348f2c01c2dcf02255bfcf4d13310c043c2047eeaafe8f7572456da14"
+  }
+}

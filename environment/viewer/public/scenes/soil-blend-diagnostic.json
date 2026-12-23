@@ -3,6 +3,7 @@
   "kind": "soil-blend",
   "seed": 1973,
   "size": 1024,
+  "extentMeters": 2048,
   "amplitude": 42,
   "frequency": 0.0015,
   "color": "#ffffff"

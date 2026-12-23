@@ -120,6 +120,12 @@ export function validateScene(value) {
     frequency: value.frequency,
     color: value.color,
   }
+  if (['sand', 'soil-blend'].includes(value.kind)) {
+    if (!Number.isFinite(value.extentMeters) || value.extentMeters !== value.size * 2) {
+      throw new Error('امتداد مشهد التربة بالمتر غير متسق.')
+    }
+    scene.extentMeters = value.extentMeters
+  }
   if (value.kind === 'sand') scene.kind = 'sand'
   if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks', 'sand', 'soil-blend'].includes(value.kind)) {
     scene.kind = value.kind

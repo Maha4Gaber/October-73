@@ -1,4 +1,4 @@
-import { webcrypto } from 'node:crypto'
+import { createHash, webcrypto } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
@@ -82,4 +82,18 @@ describe('Blender-authored soil materials', () => {
       textures.forEach((texture) => texture.dispose())
     }
   }, 30000)
+
+  it('preserves the former licensed texture packages byte-for-byte outside Viewer', async () => {
+    const packages = ['polyhaven-sand-01', 'polyhaven-dirt-aerial-03']
+    for (const name of packages) {
+      const root = new URL(`../../production/source-assets/external-textures/${name}/`, import.meta.url)
+      const manifest = JSON.parse(await readFile(new URL('manifest.json', root), 'utf8'))
+      expect(manifest.license).toBe('CC0-1.0')
+      for (const file of manifest.files) {
+        const content = await readFile(new URL(file.path, root))
+        expect(content.byteLength).toBe(file.bytes)
+        expect(createHash('sha256').update(content).digest('hex')).toBe(file.sha256)
+      }
+    }
+  })
 })
