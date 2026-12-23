@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "hash_algorithm": "SHA-256",
+  "objects": [
+    {
+      "oid": "b964513dde8686061b9f56e49f0b618b41cd83478e132770e28fbe248afcce14",
+      "size_bytes": 81216515,
+      "package_path": "lfs/objects/b9/64/b964513dde8686061b9f56e49f0b618b41cd83478e132770e28fbe248afcce14",
+      "git_path": "docs/vedios/october-73-sc01-2026-12-11T18-36-33-068Z.mp4"
+    },
+    {
+      "oid": "b77e666ae7ae9b93ed6c6fdf3eeaf20998e42811e5ee9cd904d44d754e7af348",
+      "size_bytes": 39045028,
+      "package_path": "lfs/objects/b7/7e/b77e666ae7ae9b93ed6c6fdf3eeaf20998e42811e5ee9cd904d44d754e7af348",
+      "git_path": "docs/vedios/scene-01-full-walkthrough (1) - Copy.mp4"
+    },
+    {
+      "oid": "0b9526ccf0e771a9e8e9b7a65f4c163520786ba8f4726622de87321ac2d70022",
+      "size_bytes": 115618959,
+      "package_path": "lfs/objects/0b/95/0b9526ccf0e771a9e8e9b7a65f4c163520786ba8f4726622de87321ac2d70022",
+      "git_path": "docs/vedios/scene01.mp4"
+    },
+    {
+      "oid": "dc030887ed4ff8fc92c2c8278eada9a895c0416d5590c7c1e6e38cd318d1d0ba",
+      "size_bytes": 253861682,
+      "package_path": "lfs/objects/dc/03/dc030887ed4ff8fc92c2c8278eada9a895c0416d5590c7c1e6e38cd318d1d0ba",
+      "git_path": "docs/vedios/test 1.mp4"
+    },
+    {
+      "oid": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "package_path": "lfs/objects/e3/b0/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_path": "maps/Fayid_Airport_500/Tests/maps_phase2_npm_check_exit.txt",
+      "source_note": "The original local LFS cache lacked this object. Its identical empty content was copied from an existing zero-byte worktree file and verified against the LFS object ID."
+    }
+  ]
+}

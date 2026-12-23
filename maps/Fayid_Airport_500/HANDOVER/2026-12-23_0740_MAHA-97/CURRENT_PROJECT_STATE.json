@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "handover_status": "BLOCKED",
+  "observed_at": "2026-12-23T07:48:37+02:00",
+  "computer_identifier": "MAHA-97",
+  "project_directory": "E:\\Games\\October-73",
+  "git": {
+    "branch": "main",
+    "head": "fd5a9d9f2f09ec3510c927dc58fe4866ca01032e",
+    "origin_main_observed": "fd5a9d9f2f09ec3510c927dc58fe4866ca01032e",
+    "origin_checkpoint": "37e6283d96c619e40c61f69c95e604814c3ebd7d",
+    "checkpoint_is_ancestor_of_head": true,
+    "worktree_before_handover": "clean, including staged and untracked files",
+    "handover_changes": "new untracked documents in this package; large bundle and LFS payload ignored by this package's local .gitignore",
+    "commit_created_during_handover": false,
+    "push_performed_during_handover": false,
+    "remote_contains_new_handover_documents": false
+  },
+  "transfer": {
+    "type": "local Git bundle and separate LFS objects",
+    "bundle_path": "source-history.bundle",
+    "bundle_size_bytes": 351139594,
+    "bundle_sha256": "4fd790b1593c3cdae1dd3afbd177f24657c406c2de7baab71b7cfaad278648c5",
+    "bundle_ref": "refs/heads/main",
+    "bundle_verify_exit_code": 0,
+    "checkpoint_ref_in_bundle": false,
+    "checkpoint_commit_in_main_history": true,
+    "lfs_manifest": "LFS_MANIFEST.json",
+    "lfs_object_count": 5,
+    "lfs_total_bytes": 489742184,
+    "must_copy_entire_package": true,
+    "copied_to_other_computer": false
+  },
+  "maps": {
+    "phase": 3,
+    "status": "IN_PROGRESS",
+    "approved": false,
+    "approved_baseline": {
+      "blend": "maps/Fayid_Airport_500/Blender/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.blend",
+      "blend_size_bytes": 29994465,
+      "blend_sha256": "3b1eab22239ae57b0a0046b5867f56c494351ebd9beb3f6aab805cf4a81abd8f",
+      "glb": "maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.glb",
+      "glb_size_bytes": 12827316,
+      "glb_sha256": "1922c8b9bf0609279ba58065762d15d9626fb236fa71c456825958edeeacc690",
+      "backup_blend": "maps/Fayid_Airport_500/Backup/Fayid_Airport_500_MapsPhase3_Baseline_v7.blend",
+      "backup_glb": "maps/Fayid_Airport_500/Backup/Fayid_Airport_500_MapsPhase3_Baseline_v7.glb"
+    },
+    "experimental_latest": {
+      "version": "Phase 3 v4",
+      "approved": false,
+      "blend": "maps/Fayid_Airport_500/Blender/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.blend",
+      "blend_size_bytes": 48036328,
+      "blend_sha256": "24a953079087a8043e4918a4bbf0a0c6357cc437aae817ea8103d592cb273825",
+      "glb": "maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.glb",
+      "glb_size_bytes": 29125644,
+      "glb_sha256": "2f8d100d88203e0ebbf766e0b5618e13ef1a3b7656added26f563fdf2e96ba2d",
+      "blend_opened_without_saving_exit_code": 0,
+      "glb_imported_without_saving_exit_code": 0,
+      "visual_approval": false
+    },
+    "previously_recorded_last_map_file_edited": "maps/Fayid_Airport_500/MAPS_PHASE3_DESERT_GROUND_MATERIALS_REPORT.md",
+    "previously_recorded_last_map_check": "Focused ESLint timed out after 50 seconds; no exit code.",
+    "previously_recorded_last_success": "Loaded v4 GLB in R3F and switched TOP to PLAYER to TOP.",
+    "v5_present_at_checked_paths": false,
+    "main_preview": "http://localhost:5173/?fayid-500-preview",
+    "comparison_preview": "http://localhost:5173/maps/Fayid_Airport_500/Preview/phase3_comparison.html?view=overview",
+    "preview_selection": "Phase 3 v4 for inspection only, not approved"
+  },
+  "environment_library": {
+    "status": "NEEDS_REVISION",
+    "report": "environment/docs/VIEWER_FOUNDATION_REPORT.md",
+    "production_biomes_complete": false,
+    "full_isolation_verified": false
+  },
+  "missing_gis_sources": {
+    "vrt": "research/qgis/expanded_world_dem_modern.vrt",
+    "base_directory": "research/qgis/expanded_dem_tiles",
+    "missing_count": 23,
+    "files": [
+      "Copernicus_DSM_COG_10_N27_00_E032_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N27_00_E033_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N27_00_E034_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N27_00_E035_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N28_00_E032_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N28_00_E033_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N28_00_E034_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N28_00_E035_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N29_00_E031_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N29_00_E032_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N29_00_E033_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N29_00_E034_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N29_00_E035_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N30_00_E031_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N30_00_E032_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N30_00_E033_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N30_00_E034_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N30_00_E035_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N31_00_E031_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N31_00_E032_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N31_00_E033_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N31_00_E034_00_DEM.tif",
+      "Copernicus_DSM_COG_10_N31_00_E035_00_DEM.tif"
+    ]
+  },
+  "validation": {
+    "during_handover": "Bundle verification, asset and LFS hashes, v4 Blender open and GLB import passed; no new full game test or visual approval.",
+    "previous_uppercase_drive_vitest": "exit 0; 33 files, 175 tests",
+    "previous_lowercase_drive_vitest": "exit 1; duplicate Vite ESM runner state",
+    "previous_viewer": "4 tests, lint and build passed; build emitted a chunk-size warning",
+    "previous_focused_eslint_timeout": "50 seconds; no exit code",
+    "gis_completeness": "23 of 23 VRT source tiles missing at their expected paths"
+  },
+  "unresolved": [
+    "The 23 referenced GIS source tiles are absent; their effect on current map work has not been determined.",
+    "The earlier computer's uncommitted and untracked inventory was never established.",
+    "The original lowercase-drive Vitest failure has no verified permanent fix.",
+    "The complete package has not been copied to or verified on the destination computer."
+  ]
+}
