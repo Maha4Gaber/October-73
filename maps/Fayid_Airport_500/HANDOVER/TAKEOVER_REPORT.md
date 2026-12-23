@@ -123,3 +123,98 @@ inventory with this checkout and resolve or explicitly accept the test-runner
 limitation. Preserve both computers' work. No Phase 4 or V5 work was started.
 
 **BLOCKED — DO NOT CONTINUE DEVELOPMENT**
+
+---
+
+## Additional verification on 2026-12-23
+
+This section preserves the historical MAHA-97 report above. The active
+workspace for this verification is **LP2ASU0047** at
+`D:\react three\october-73`, not the requested `E:\Games\October-73`.
+The latter path was not available from this session. These findings do not
+verify the current contents of the other computer.
+
+### Git and handover
+
+- Before this report update, `git status --porcelain=v1 --branch
+  --untracked-files=all` exited 0 and showed a clean `main`. There were no
+  staged or unstaged differences. This does not inventory ignored files.
+- The current local `HEAD` and fetched `origin/main` are both
+  `2cc2e367fde972cbf4f05fc6cec3885c20069cc7`; `git fetch --no-tags origin`
+  and `git ls-remote --heads origin` both exited 0. No merge, checkout,
+  rebase or integration was performed.
+- Earlier `2c540b1d8ba9493cfb8faa300bc708e4b6d2928d` and the MAHA-97
+  takeover commit `890f725726db792e06ee3e75c128256def084703` are both
+  ancestors of current `HEAD` (`git merge-base --is-ancestor`, exit 0).
+  Commit `5aa05464377eb988433d86a8f005cb3f2a3e7ef8` contains the three
+  original handover documents and the Phase 3 preview/report updates.
+- A newer snapshot from MAHA-97 is in
+  `2026-12-23_0740_MAHA-97/`. Its documents are present in commit
+  `2cc2e36`, but its ignored `source-history.bundle` and five packaged LFS
+  objects are absent in this workspace. The bundle could not be verified
+  here. The five corresponding working-tree files were hashed separately
+  and all matched the snapshot's LFS manifest. This is not a verified
+  transfer of the complete offline package.
+- The current workspace has ignored data, including
+  `Blender/Fayid_Airport_500_Corrected.blend1`,
+  `Tests/phase3-build-check/`, and GIS data. A clean Git status must not be
+  interpreted as proof that ignored work has been transferred.
+
+### Assets and environment
+
+The six files below exist here. Times are local filesystem times, not
+evidence of when content was authored.
+
+| Asset under `maps/Fayid_Airport_500` | Bytes | Local modification time (+02:00) | SHA-256 |
+|---|---:|---|---|
+| `Blender/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.blend` | 29994465 | 2026-12-22 13:48:34 | `3b1eab22239ae57b0a0046b5867f56c494351ebd9beb3f6aab805cf4a81abd8f` |
+| `Exports/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.glb` | 12827316 | 2026-12-22 13:49:05 | `1922c8b9bf0609279ba58065762d15d9626fb236fa71c456825958edeeacc690` |
+| `Backup/Fayid_Airport_500_MapsPhase3_Baseline_v7.blend` | 29994465 | 2026-12-22 14:19:04 | `3b1eab22239ae57b0a0046b5867f56c494351ebd9beb3f6aab805cf4a81abd8f` |
+| `Backup/Fayid_Airport_500_MapsPhase3_Baseline_v7.glb` | 12827316 | 2026-12-22 14:19:05 | `1922c8b9bf0609279ba58065762d15d9626fb236fa71c456825958edeeacc690` |
+| `Blender/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.blend` | 48036328 | 2026-12-22 15:29:42 | `24a953079087a8043e4918a4bbf0a0c6357cc437aae817ea8103d592cb273825` |
+| `Exports/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.glb` | 29125644 | 2026-12-22 15:30:06 | `2f8d100d88203e0ebbf766e0b5618e13ef1a3b7656added26f563fdf2e96ba2d` |
+
+The v4 hashes match both handovers; the v7 files match their backups.
+The three named v4 preview PNGs and comparison HTML exist. No v5 revision
+was found at the checked Blender and export filename patterns.
+
+Blender 5.3.0 at `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`
+opened both v4 and v7 with automatic script execution disabled, without
+saving (both exit 0; 1,721 objects each). All 18 v4 and 21 v7 file-image
+datablocks were packed. A v4 GLB import into an unsaved factory scene exited
+0, with 1,702 objects including defaults and 16 packed images. The GLB header
+declared its actual size and its JSON listed 16 embedded image buffer views.
+These checks do not prove full geometry, surface-contact or visual validity.
+
+Node `v22.23.4`, `npm.cmd` `10.9.9`, and `npm.cmd ls --depth=0` (exit 0)
+were observed; free space on D: was 396,432,965,632 bytes. The existing
+Vite configuration was not changed. The source still selects experimental
+v4 for `?fayid-500-preview`, and offers the v7 baseline separately; the
+live page was not retested during this verification.
+
+### GIS and checks
+
+- All 23 GIS TIFF paths that the MAHA-97 snapshot reported missing exist
+  here and are nonempty, totaling 785,294,035 bytes. Their content,
+  provenance and suitability have not been verified. They are ignored by
+  Git and have **not** been transferred to MAHA-97 by this operation.
+- The uppercase-drive Vitest smoke test exited 0. The lowercase-drive
+  smoke test reproduced the existing `config` failure (exit 1).
+- Full Vitest `run --maxWorkers=2` timed out after 170 seconds; TypeScript
+  `--noEmit` timed out after 120 seconds. Neither has a successful exit
+  code. The earlier MAHA-97 passing results remain historical only.
+- Direct PowerShell execution failed with `OpenThread failed: Access is
+  denied`; Git and checks above ran through the selected Python interpreter.
+
+### Stopping point and next action
+
+Phase 2 v7 remains the approved baseline; Phase 3 v4 remains experimental
+and unapproved. The last confirmed map operation was displaying v4 in R3F
+and switching the views; v5 improvements and validation remain unfinished.
+No development was started during this verification.
+
+**BLOCKED — DO NOT CONTINUE DEVELOPMENT.** The active session is not on
+the requested other computer; reconcile its current worktree with this
+workspace and verify the missing offline package and any needed GIS sources
+on that actual computer before claiming a complete takeover. Preserve both
+copies and obtain provenance before transferring GIS files.
