@@ -8,6 +8,8 @@ import { createTerrainGridWorld } from './terrainGridWorld.jsx'
 import { createTerrainTransitionWorld } from './terrainTransitionWorld.jsx'
 import { createTerrainAdaptiveWorld } from './terrainAdaptiveWorld.jsx'
 import { loadFixtureWorld } from './fixture.jsx'
+import { loadVerifiedGltf } from './assetLoader.jsx'
+import { createRockWorld } from './rockWorld.jsx'
 import './style.css'
 
 function element(id) {
@@ -29,6 +31,7 @@ function startViewer() {
   const showVegetation = element('show-vegetation')
   const showWater = element('show-water')
   const showRoad = element('show-road')
+  const showRocks = element('show-rocks')
   const showElevation = element('show-elevation')
   const roughness = element('roughness')
   const roughnessValue = element('roughness-value')
@@ -99,6 +102,7 @@ function startViewer() {
     world.setVegetationVisible(showVegetation.checked)
     world.setWaterVisible(showWater.checked)
     world.setRoadVisible(showRoad.checked)
+    if (world.setRocksVisible) world.setRocksVisible(showRocks.checked)
     world.setAppearance(Number(roughness.value), wet.checked, showElevation.checked)
   }
 
@@ -193,10 +197,22 @@ function startViewer() {
         signal: controller.signal,
       })
       if (controller.signal.aborted || disposed || loadController !== controller) return
-      const nextWorld = data.kind === 'lod' ? createTerrainLodWorld(data)
-        : data.kind === 'lod-grid' ? createTerrainGridWorld(data)
-          : data.kind === 'lod-morph' ? createTerrainTransitionWorld(data)
-            : data.kind === 'lod-adaptive' ? createTerrainAdaptiveWorld(data) : createDiagnosticWorld(data)
+      let nextWorld
+      if (data.kind === 'rocks') {
+        const gltf = await loadVerifiedGltf('assets/rock-07/', {
+          base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
+        })
+        nextWorld = createRockWorld(data, gltf)
+      } else {
+        nextWorld = data.kind === 'lod' ? createTerrainLodWorld(data)
+          : data.kind === 'lod-grid' ? createTerrainGridWorld(data)
+            : data.kind === 'lod-morph' ? createTerrainTransitionWorld(data)
+              : data.kind === 'lod-adaptive' ? createTerrainAdaptiveWorld(data) : createDiagnosticWorld(data)
+      }
+      if (controller.signal.aborted || disposed || loadController !== controller) {
+        nextWorld.dispose()
+        return
+      }
       installWorld(nextWorld, selected.description, false)
       setStatus('المشهد التجريبي جاهز. لا توجد بيئة إنتاجية محمّلة.')
     } catch (error) {
@@ -311,7 +327,7 @@ function startViewer() {
     }
     resetCamera()
   })
-  for (const control of [showTerrain, showWire, showVegetation, showWater, showRoad, showElevation, roughness, wet]) {
+  for (const control of [showTerrain, showWire, showVegetation, showWater, showRoad, showRocks, showElevation, roughness, wet]) {
     listen(control, 'input', applySettings)
   }
   listen(element('reset-settings'), 'click', () => {
@@ -320,6 +336,7 @@ function startViewer() {
     showVegetation.checked = true
     showWater.checked = true
     showRoad.checked = true
+    showRocks.checked = true
     showElevation.checked = false
     roughness.value = '0.85'
     wet.checked = false

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "kind": "rocks",
+  "seed": 1973,
+  "size": 64,
+  "amplitude": 3,
+  "frequency": 0.08,
+  "color": "#a58b6a"
+}

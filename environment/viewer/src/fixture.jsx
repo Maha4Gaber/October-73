@@ -1,4 +1,6 @@
 import * as THREE from 'three'
+import { sha256 } from './digest.jsx'
+import { disposeScene } from './sceneResources.jsx'
 
 export const FIXTURE_HASH = '0ebac359df42594cf428fe92b0ee31415ac655b656c03560837e0078379a0d9f'
 
@@ -15,30 +17,10 @@ export async function verifyFixtureFiles(files, expectedHash = FIXTURE_HASH) {
       metadata.glbSha256 !== expectedHash || metadata.glbBytes !== model.size) {
     throw new Error('بيانات العينة لا تطابق الإصدار المتوقع.')
   }
-  if (!globalThis.crypto || !globalThis.crypto.subtle) throw new Error('فحص البصمة غير متاح.')
   const buffer = await model.arrayBuffer()
-  const hash = Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', buffer)))
-    .map((byte) => byte.toString(16).padStart(2, '0')).join('')
+  const hash = await sha256(buffer)
   if (hash !== expectedHash) throw new Error('بصمة ملف GLB لا تطابق العينة المعروفة.')
   return buffer
-}
-
-function disposeScene(scene) {
-  const geometries = new Set()
-  const materials = new Set()
-  const textures = new Set()
-  scene.traverse((object) => {
-    if (object.geometry) geometries.add(object.geometry)
-    if (object.material) {
-      for (const material of Array.isArray(object.material) ? object.material : [object.material]) materials.add(material)
-    }
-  })
-  materials.forEach((material) => {
-    Object.values(material).forEach((value) => { if (value && value.isTexture) textures.add(value) })
-    material.dispose()
-  })
-  textures.forEach((texture) => texture.dispose())
-  geometries.forEach((geometry) => geometry.dispose())
 }
 
 export function createFixtureWorld(gltf) {
