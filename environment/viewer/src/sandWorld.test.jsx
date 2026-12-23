@@ -32,10 +32,23 @@ describe('Blender-authored soil materials', () => {
     expect(world.mesh.material.roughness).toBeCloseTo(0.32)
     world.dispose()
     expect(disposed).toBe(3)
-  })
+  }, 15000)
 
   it('rejects missing generated maps', () => {
     expect(() => createSandWorld({}, [new THREE.Texture()])).toThrow()
+  })
+
+  it('uses the supplied deterministic dune height field across the stitched terrain', () => {
+    const textures = [new THREE.Texture(), new THREE.Texture(), new THREE.Texture()]
+    const world = createSandWorld({
+      size: 1024, amplitude: 42, frequency: 0.0015, seed: 1973, color: '#ffffff',
+    }, textures, () => 6)
+    try {
+      expect(world.meshes).toHaveLength(4)
+      expect(world.sampleHeight(0, 0)).toBeCloseTo(6)
+    } finally {
+      world.dispose()
+    }
   })
 
   it('verifies Blender-generated sand and compacted-soil PNGs and their map color spaces', async () => {

@@ -1,5 +1,28 @@
 import * as THREE from 'three'
 
+const evidenceStatuses = ['VERIFIED', 'INTERPRETED', 'UNVERIFIED']
+
+function isCalendarDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const date = new Date(`${value}T00:00:00.000Z`)
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
+}
+
+function validateEvidence(evidence) {
+  if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence) ||
+      !evidenceStatuses.includes(evidence.status) ||
+      typeof evidence.source !== 'string' || !evidence.source.trim() ||
+      !(evidence.sourceDate === null || isCalendarDate(evidence.sourceDate)) ||
+      !(evidence.reference === null || (typeof evidence.reference === 'string' && evidence.reference.trim())) ||
+      typeof evidence.note !== 'string' || !evidence.note.trim()) {
+    throw new Error('Invalid soil profile evidence')
+  }
+  if (evidence.status !== 'UNVERIFIED' &&
+      (!isCalendarDate(evidence.sourceDate) || typeof evidence.reference !== 'string' || !evidence.reference.trim())) {
+    throw new Error('Verified or interpreted soil data requires a dated reference')
+  }
+}
+
 export function validateSoilProfile(layers) {
   if (!Array.isArray(layers) || layers.length < 1 || layers.length > 16) throw new Error('Invalid soil profile')
   const ids = new Set()
@@ -7,12 +30,12 @@ export function validateSoilProfile(layers) {
   for (const layer of layers) {
     if (!layer || typeof layer.id !== 'string' || !/^[a-z0-9-]+$/.test(layer.id) || ids.has(layer.id) ||
         typeof layer.category !== 'string' || !/^[a-z0-9-]+$/.test(layer.category) ||
-        typeof layer.source !== 'string' || !layer.source.trim() ||
         !Number.isFinite(layer.thickness) || layer.thickness <= 0 ||
         !Number.isFinite(layer.moisture) || layer.moisture < 0 || layer.moisture > 1 ||
         typeof layer.color !== 'string' || !/^#[0-9a-f]{6}$/i.test(layer.color)) {
       throw new Error('Invalid soil profile layer')
     }
+    validateEvidence(layer.evidence)
     ids.add(layer.id)
     total += layer.thickness
     if (!Number.isFinite(total) || total > 1000) throw new Error('Invalid soil profile depth')

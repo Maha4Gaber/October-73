@@ -23,11 +23,15 @@ describe('scene data boundaries', () => {
     expect(validateScene({ ...valid, kind: 'lod-adaptive', seed: 1 }).kind).toBe('lod-adaptive')
     expect(validateScene({ ...valid, kind: 'rocks', seed: 1 }).kind).toBe('rocks')
     expect(validateScene({ ...valid, kind: 'sand', seed: 1, extentMeters: 128 }).kind).toBe('sand')
+    expect(validateScene({ ...valid, kind: 'dunes', seed: 1, extentMeters: 128 }).kind).toBe('dunes')
     expect(validateScene({ ...valid, kind: 'soil-blend', seed: 1, extentMeters: 128 }).kind).toBe('soil-blend')
     expect(() => validateScene({ ...valid, kind: 'soil-blend' })).toThrow()
     expect(validateScene({
       ...valid, size: 1024, amplitude: 42, frequency: 0.0015, kind: 'sand', seed: 1973, extentMeters: 2048,
     })).toMatchObject({ size: 1024, amplitude: 42, frequency: 0.0015, seed: 1973, extentMeters: 2048 })
+    expect(() => validateScene({
+      ...valid, size: 1024, kind: 'dunes', seed: 1973, extentMeters: 1024,
+    })).toThrow()
     expect(() => validateScene({ ...valid, size: 2049 })).toThrow()
     expect(() => validateScene({ ...valid, frequency: 0.00001 })).toThrow()
   })

@@ -3,6 +3,9 @@
 ## طبقات وخامات
 
 لكل تربة تصنيف ومصدر وعمق تقديري ورطوبة ونطاقات قابلية توزيع ومواد وmask.
+كل طبقة تحمل evidence status: `VERIFIED` أو `INTERPRETED` أو `UNVERIFIED`،
+ومصدرًا وملاحظة؛ يلزم تاريخ ومرجع لكل بيانات موثقة أو تفسيرية. البيانات
+الاصطناعية توسم `UNVERIFIED` ولا تمثل موقعًا جغرافيًا.
 الأنواع: fine/coarse sand، clay/wet clay، mud dry/wet، gravel، rocky/dry/
 wet/mixed soil، coastal sand وagricultural/fertile/sandy soil، وcompacted
 vehicle paths. الطبقات الأرضية بيانات وحجوم/مقاطع حيث يلزم، لا سطوح متراكبة

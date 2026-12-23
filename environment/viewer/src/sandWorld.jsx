@@ -47,10 +47,11 @@ export function loadProceduralSoilTextures(options) {
     ['compacted_soil_basecolor.png', 'compacted_soil_normal.png', 'compacted_soil_roughness.png'], options)
 }
 
-export function createSandWorld(data, textures) {
+export function createSandWorld(data, textures, heightAt = createLandformHeight(data)) {
   if (textures.length !== 3 || textures.some((texture) => !texture.isTexture)) {
     throw new Error('خرائط الرمل الإجرائية غير مكتملة.')
   }
+  if (typeof heightAt !== 'function') throw new Error('ارتفاع سطح الرمل غير صالح.')
   let grid
   let material
   let wireMaterial
@@ -59,7 +60,7 @@ export function createSandWorld(data, textures) {
     grid = createStitchedTerrainGrid({
       size: data.size,
       resolutions: [[128, 64], [64, 128]],
-      heightAt: createLandformHeight(data),
+      heightAt,
     })
     material = new THREE.MeshStandardMaterial({
       map: textures[0], normalMap: textures[1], roughnessMap: textures[2],

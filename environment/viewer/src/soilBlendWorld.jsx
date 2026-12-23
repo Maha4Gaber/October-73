@@ -5,9 +5,27 @@ import { applySoilAttributes, createSoilBlendMaterial } from './soilBlend.jsx'
 import { createSoilSection } from './soilProfile.jsx'
 
 const diagnosticLayers = [
-  { id: 'surface-sand', category: 'sand', source: 'synthetic-fixture', thickness: 0.8, moisture: 0.1, color: '#b89c6d' },
-  { id: 'mixed-dirt', category: 'mixed-soil', source: 'synthetic-fixture', thickness: 1.4, moisture: 0.2, color: '#846a4f' },
-  { id: 'subsoil', category: 'rocky-soil', source: 'synthetic-fixture', thickness: 2, moisture: 0.1, color: '#655849' },
+  {
+    id: 'surface-sand', category: 'sand', thickness: 0.8, moisture: 0.1, color: '#b89c6d',
+    evidence: {
+      status: 'UNVERIFIED', source: 'project-synthetic-fixture', sourceDate: null, reference: null,
+      note: 'بيانات اصطناعية للمعاينة وليست وصفًا جيولوجيًا لموقع حقيقي.',
+    },
+  },
+  {
+    id: 'mixed-dirt', category: 'mixed-soil', thickness: 1.4, moisture: 0.2, color: '#846a4f',
+    evidence: {
+      status: 'UNVERIFIED', source: 'project-synthetic-fixture', sourceDate: null, reference: null,
+      note: 'بيانات اصطناعية للمعاينة وليست وصفًا جيولوجيًا لموقع حقيقي.',
+    },
+  },
+  {
+    id: 'subsoil', category: 'rocky-soil', thickness: 2, moisture: 0.1, color: '#655849',
+    evidence: {
+      status: 'UNVERIFIED', source: 'project-synthetic-fixture', sourceDate: null, reference: null,
+      note: 'بيانات اصطناعية للمعاينة وليست وصفًا جيولوجيًا لموقع حقيقي.',
+    },
+  },
 ]
 
 export function createSoilBlendWorld(data, sand, dirt) {

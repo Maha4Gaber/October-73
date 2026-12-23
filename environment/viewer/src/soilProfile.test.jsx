@@ -2,8 +2,20 @@ import { describe, expect, it } from 'vitest'
 import { createSoilSection, sampleSoilProfile, validateSoilProfile } from './soilProfile.jsx'
 
 const layers = [
-  { id: 'sand', category: 'sand', source: 'fixture', thickness: 1, moisture: 0.1, color: '#b89c6d' },
-  { id: 'soil', category: 'mixed-soil', source: 'fixture', thickness: 2, moisture: 0.3, color: '#846a4f' },
+  {
+    id: 'sand', category: 'sand', thickness: 1, moisture: 0.1, color: '#b89c6d',
+    evidence: {
+      status: 'UNVERIFIED', source: 'synthetic-test-fixture', sourceDate: null, reference: null,
+      note: 'Synthetic test data; not a geographic observation.',
+    },
+  },
+  {
+    id: 'soil', category: 'mixed-soil', thickness: 2, moisture: 0.3, color: '#846a4f',
+    evidence: {
+      status: 'INTERPRETED', source: 'test survey', sourceDate: '2024-02-29', reference: 'fixture:survey-1',
+      note: 'Test-only interpretation with a dated reference.',
+    },
+  },
 ]
 
 describe('soil profiles and sections', () => {
@@ -16,6 +28,13 @@ describe('soil profiles and sections', () => {
     expect(() => validateSoilProfile([layers[0], layers[0]])).toThrow()
     expect(() => validateSoilProfile([{ ...layers[0], moisture: 1.1 }])).toThrow()
     expect(() => validateSoilProfile([{ ...layers[0], thickness: 0 }])).toThrow()
+    expect(() => validateSoilProfile([{ ...layers[0], evidence: undefined }])).toThrow()
+    expect(() => validateSoilProfile([{
+      ...layers[1], evidence: { ...layers[1].evidence, sourceDate: '2023-02-29' },
+    }])).toThrow()
+    expect(() => validateSoilProfile([{
+      ...layers[1], evidence: { ...layers[1].evidence, reference: null },
+    }])).toThrow('dated reference')
   })
 
   it('constructs separate depth bands following the measured surface', () => {

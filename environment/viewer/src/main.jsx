@@ -11,6 +11,7 @@ import { loadFixtureWorld } from './fixture.jsx'
 import { loadVerifiedGltf } from './assetLoader.jsx'
 import { createRockWorld } from './rockWorld.jsx'
 import { createSandWorld, loadProceduralSandTextures, loadProceduralSoilTextures } from './sandWorld.jsx'
+import { createDuneHeight } from './dunes.jsx'
 import { createSoilBlendWorld } from './soilBlendWorld.jsx'
 import './style.css'
 
@@ -18,6 +19,12 @@ function element(id) {
   const result = document.getElementById(id)
   if (!result) throw new Error(`Missing viewer element: ${id}`)
   return result
+}
+
+const evidenceStatusLabels = {
+  VERIFIED: 'موثق',
+  INTERPRETED: 'تفسير',
+  UNVERIFIED: 'غير موثق',
 }
 
 function startViewer() {
@@ -114,7 +121,8 @@ function startViewer() {
     if (world.setSoilSectionVisible) world.setSoilSectionVisible(showSoilSection.checked)
     soilSectionInfo.hidden = !world.soilProfile || !showSoilSection.checked
     soilSectionInfo.textContent = world.soilProfile
-      ? `طبقات اصطناعية غير تاريخية: ${world.soilProfile.map((layer) => `${layer.category}: ${layer.thickness} م، رطوبة ${Math.round(layer.moisture * 100)}%`).join(' · ')}`
+      ? `مقطع تشخيصي غير جغرافي: ${world.soilProfile.map((layer) =>
+        `${layer.category} (${evidenceStatusLabels[layer.evidence.status]}، ${layer.evidence.source}): ${layer.thickness} م، رطوبة ${Math.round(layer.moisture * 100)}%`).join(' · ')}`
       : ''
     if (world.setSoilBlend) world.setSoilBlend(Number(soilBlend.value))
     if (world.setSoilBlendMask) world.setSoilBlendMask(soilBlendMask.checked)
@@ -226,11 +234,12 @@ function startViewer() {
           base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
         })
         nextWorld = createRockWorld(data, gltf)
-      } else if (data.kind === 'sand') {
+      } else if (data.kind === 'sand' || data.kind === 'dunes') {
         const textures = await loadProceduralSandTextures({
           base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
         })
-        nextWorld = createSandWorld(data, textures)
+        const heightAt = data.kind === 'dunes' ? createDuneHeight(data) : undefined
+        nextWorld = createSandWorld(data, textures, heightAt)
       } else if (data.kind === 'soil-blend') {
         const options = { base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal }
         const sand = await loadProceduralSandTextures(options)
