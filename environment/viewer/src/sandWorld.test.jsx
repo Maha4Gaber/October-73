@@ -51,6 +51,18 @@ describe('Blender-authored soil materials', () => {
     }
   })
 
+  it('samples terrain above the old fixed 200 m ray origin', () => {
+    const textures = [new THREE.Texture(), new THREE.Texture(), new THREE.Texture()]
+    const world = createSandWorld({
+      size: 1024, amplitude: 42, frequency: 0.0015, seed: 1973, color: '#ffffff',
+    }, textures, () => 300)
+    try {
+      expect(world.sampleHeight(0, 0)).toBeCloseTo(300)
+    } finally {
+      world.dispose()
+    }
+  })
+
   it('verifies Blender-generated sand and compacted-soil PNGs and their map color spaces', async () => {
     vi.stubGlobal('crypto', webcrypto)
     vi.spyOn(THREE.TextureLoader.prototype, 'loadAsync').mockImplementation(async () => {

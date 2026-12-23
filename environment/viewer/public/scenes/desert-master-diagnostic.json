@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "kind": "desert-master",
+  "seed": 1973,
+  "size": 2048,
+  "extentMeters": 4096,
+  "amplitude": 70,
+  "frequency": 0.001,
+  "color": "#ffffff"
+}

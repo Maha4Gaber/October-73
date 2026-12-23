@@ -23,7 +23,7 @@ describe('diagnostic dry shrub world', () => {
       textures, { scene, animations: [] })
     try {
       expect(world.shrubs.children).toHaveLength(5)
-      expect(world.viewDistance).toBe(45)
+      expect(world.initialPosition).toEqual({ x: world.placements[0].x, z: world.placements[0].z })
       for (const [index, shrub] of world.shrubs.children.entries()) {
         expect(shrub.position.y).toBeCloseTo(world.sampleHeight(shrub.position.x, shrub.position.z), 5)
         expect(shrub.children[0].children[0].geometry).toBe(geometry)

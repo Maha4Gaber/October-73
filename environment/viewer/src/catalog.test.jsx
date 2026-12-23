@@ -1,9 +1,18 @@
 import { describe, expect, it, vi } from 'vitest'
-import { loadSceneData, resolveSceneUrl, validateScene } from './catalog.jsx'
+import { loadSceneData, resolveSceneUrl, sceneCategories, scenes, scenesInCategory, validateScene } from './catalog.jsx'
 
 const valid = { schemaVersion: 1, size: 64, amplitude: 3, frequency: 0.13, color: '#a58b6a' }
 
 describe('scene data boundaries', () => {
+  it('organizes every existing scene into a known category without losing scenes', () => {
+    const all = sceneCategories.flatMap((category) => scenesInCategory(category.id))
+    expect(all).toHaveLength(scenes.length)
+    expect(new Set(all.map((scene) => scene.id)).size).toBe(scenes.length)
+    expect(scenesInCategory('vegetation').map((scene) => scene.id)).toEqual(['palms', 'shrubs'])
+    expect(scenesInCategory('weather')).toEqual([])
+    expect(() => scenesInCategory('unknown')).toThrow()
+  })
+
   it('accepts a documented scene and rejects unsupported or invalid data', () => {
     expect(validateScene(valid)).toEqual({ size: 64, amplitude: 3, frequency: 0.13, color: '#a58b6a' })
     expect(() => validateScene({ ...valid, schemaVersion: 2 })).toThrow()
@@ -24,6 +33,7 @@ describe('scene data boundaries', () => {
     expect(validateScene({ ...valid, kind: 'rocks', seed: 1 }).kind).toBe('rocks')
     expect(validateScene({ ...valid, kind: 'sand', seed: 1, extentMeters: 128 }).kind).toBe('sand')
     expect(validateScene({ ...valid, kind: 'dunes', seed: 1, extentMeters: 128 }).kind).toBe('dunes')
+    expect(validateScene({ ...valid, kind: 'desert-master', seed: 1, extentMeters: 128 }).kind).toBe('desert-master')
     expect(validateScene({ ...valid, kind: 'palms', seed: 1, extentMeters: 128 }).kind).toBe('palms')
     expect(validateScene({ ...valid, kind: 'shrubs', seed: 1, extentMeters: 128 }).kind).toBe('shrubs')
     expect(() => validateScene({ ...valid, kind: 'shrubs', seed: 1 })).toThrow()

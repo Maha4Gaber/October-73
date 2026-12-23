@@ -51,7 +51,8 @@ export function createShrubWorld(data, textures, gltf) {
     world.group.add(shrubs)
     return {
       ...world,
-      viewDistance: 45,
+      viewDistance: 3,
+      initialPosition: { x: placements.instances[0].x, z: placements.instances[0].z },
       shrubs,
       placements: placements.instances,
       setVegetationVisible(visible) { shrubs.visible = visible },

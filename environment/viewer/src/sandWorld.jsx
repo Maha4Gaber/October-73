@@ -83,6 +83,7 @@ export function createSandWorld(data, textures, heightAt = createLandformHeight(
     const ray = new THREE.Raycaster()
     const origin = new THREE.Vector3()
     const down = new THREE.Vector3(0, -1, 0)
+    const rayHeight = Math.max(...meshes.map((mesh) => mesh.geometry.boundingBox.max.y)) + 1
     return {
       group,
       mesh: meshes[0],
@@ -92,7 +93,7 @@ export function createSandWorld(data, textures, heightAt = createLandformHeight(
       sampleHeight(x, z) {
         if (Math.abs(x) > data.size || Math.abs(z) > data.size) return null
         group.updateMatrixWorld(true)
-        ray.set(origin.set(x, 200, z), down)
+        ray.set(origin.set(x, rayHeight, z), down)
         const hit = ray.intersectObjects(meshes, false)[0]
         return hit ? hit.point.y : null
       },

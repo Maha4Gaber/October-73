@@ -13,9 +13,37 @@
         <h1>معمل البيئات</h1>
         <p class="intro">معاينة مستقلة للمشاهد التجريبية. لا توجد بيئات إنتاجية بعد.</p>
 
-        <label for="scene-select">مشهد الاختبار</label>
+        <label for="environment-select">البيئة الرئيسية</label>
+        <select id="environment-select">
+          <option value="desert">الصحراء — عينات تجريبية</option>
+          <option value="agricultural" disabled>زراعية وطينية — غير متاحة</option>
+          <option value="coastal" disabled>ساحلية وبحرية — غير متاحة</option>
+          <option value="modern-city" disabled>مدينة حديثة — غير متاحة</option>
+          <option value="historic-city" disabled>مدينة ساحلية تاريخية — غير متاحة</option>
+        </select>
+        <p class="hint">الصحراء تضم عينات فحص فقط؛ البيئات المكتملة غير متاحة بعد.</p>
+        <label for="category-select">فئة الاختبار</label>
+        <select id="category-select"></select>
+        <label for="scene-select">المشهد داخل الفئة</label>
         <select id="scene-select"></select>
         <p id="scene-info" class="hint">جارٍ تجهيز المشهد…</p>
+
+        <details id="region-tools" hidden>
+          <summary>اقتطاع تضاريس العينة التجريبية</summary>
+          <p class="hint">حدود X وZ بالمتر بين -2048 و2048. تُقتطع التضاريس والخامة فقط؛ لا تشمل نباتات أو طرقًا أو تصادمًا. الأصل لا يتغير.</p>
+          <label for="region-min-x">بداية X</label>
+          <input id="region-min-x" type="number" step="any" value="-512">
+          <label for="region-max-x">نهاية X</label>
+          <input id="region-max-x" type="number" step="any" value="512">
+          <label for="region-min-z">بداية Z</label>
+          <input id="region-min-z" type="number" step="any" value="-512">
+          <label for="region-max-z">نهاية Z</label>
+          <input id="region-max-z" type="number" step="any" value="512">
+          <button id="region-export" type="button">إنشاء GLB وفحص إعادة استيراده</button>
+          <p id="region-status" class="hint" role="status" aria-live="polite"></p>
+          <a id="region-download" hidden download>حفظ GLB التجريبي</a>
+          <p class="hint">بعد الإنشاء، احفظي الملف داخل مجلد environment باسم جديد؛ إعدادات المتصفح تحدد مكان الحفظ.</p>
+        </details>
 
         <details>
           <summary>فحص عينة Blender المحلية</summary>

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { scenes, loadSceneData } from './catalog.jsx'
+import { scenes, sceneCategories, scenesInCategory, loadSceneData } from './catalog.jsx'
 import { createDiagnosticWorld } from './world.jsx'
 import { nextUnderwaterState } from './water.jsx'
 import { createTerrainLodWorld } from './terrainLodWorld.jsx'
@@ -12,6 +12,7 @@ import { loadVerifiedGltf } from './assetLoader.jsx'
 import { createRockWorld } from './rockWorld.jsx'
 import { createSandWorld, loadProceduralSandTextures, loadProceduralSoilTextures } from './sandWorld.jsx'
 import { createDuneHeight } from './dunes.jsx'
+import { createDesertMasterHeight } from './desertMasterDiagnostic.jsx'
 import { createSoilBlendWorld } from './soilBlendWorld.jsx'
 import { createPalmWorld } from './palmWorld.jsx'
 import { createShrubWorld } from './shrubWorld.jsx'
@@ -32,6 +33,7 @@ const evidenceStatusLabels = {
 function startViewer() {
   const viewport = element('viewport')
   const status = element('status')
+  const categorySelect = element('category-select')
   const sceneSelect = element('scene-select')
   const sceneInfo = element('scene-info')
   const fixtureFiles = element('fixture-files')
@@ -53,6 +55,11 @@ function startViewer() {
   const soilBlendMask = element('soil-blend-mask')
   const wet = element('wet')
   const stats = element('stats')
+  const regionTools = element('region-tools')
+  const regionExport = element('region-export')
+  const regionDownload = element('region-download')
+  const regionStatus = element('region-status')
+  const regionInputs = ['region-min-x', 'region-max-x', 'region-min-z', 'region-max-z'].map(element)
   const cleanupListeners = []
 
   const setStatus = (message, isError = false) => {
@@ -106,9 +113,22 @@ function startViewer() {
   let statsStart = 0
   let frames = 0
   let underwater = false
+  let regionBounds = null
+  let regionUrl = null
+  let regionGeneration = 0
   const target = new THREE.Vector3()
   const pressed = new Set()
   const lookTarget = new THREE.Vector3()
+
+  const clearRegion = () => {
+    regionGeneration += 1
+    if (regionUrl) URL.revokeObjectURL(regionUrl)
+    regionUrl = null
+    regionDownload.removeAttribute('href')
+    regionDownload.hidden = true
+    regionStatus.textContent = ''
+    regionExport.disabled = !regionBounds
+  }
 
   const applySettings = () => {
     roughnessValue.textContent = Number(roughness.value).toFixed(2)
@@ -183,11 +203,20 @@ function startViewer() {
     camera.updateProjectionMatrix()
   }
 
+  const startingPoint = (candidate) => {
+    const position = candidate.initialPosition || { x: 0, z: 0 }
+    if (!Number.isFinite(position.x) || !Number.isFinite(position.z)) {
+      throw new Error('موضع بداية المشهد غير صالح.')
+    }
+    const height = candidate.sampleHeight(position.x, position.z)
+    if (!Number.isFinite(height)) throw new Error('لم يمكن إيجاد سطح المشهد عند نقطة البداية.')
+    return new THREE.Vector3(position.x, height, position.z)
+  }
+
   const installWorld = (nextWorld, description, isFixture) => {
-    let height
+    let start
     try {
-      height = nextWorld.sampleHeight(0, 0)
-      if (height === null) throw new Error('لم يمكن إيجاد سطح المشهد عند نقطة البداية.')
+      start = startingPoint(nextWorld)
     } catch (error) {
       nextWorld.dispose()
       throw error
@@ -198,7 +227,7 @@ function startViewer() {
     }
     world = nextWorld
     scene.add(world.group)
-    target.set(0, height, 0)
+    target.copy(start)
     const viewDistance = nextWorld.viewDistance || 38
     controls.maxDistance = Math.max(160, viewDistance * 5)
     camera.far = Math.max(500, viewDistance * 8)
@@ -219,6 +248,9 @@ function startViewer() {
       setStatus('المشهد المختار غير معروف.', true)
       return
     }
+    regionBounds = null
+    regionTools.hidden = true
+    clearRegion()
     if (loadController) loadController.abort()
     const controller = new AbortController()
     loadController = controller
@@ -236,7 +268,7 @@ function startViewer() {
           base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
         })
         nextWorld = createRockWorld(data, gltf)
-      } else if (data.kind === 'sand' || data.kind === 'dunes' || data.kind === 'palms' || data.kind === 'shrubs') {
+      } else if (['sand', 'dunes', 'desert-master', 'palms', 'shrubs'].includes(data.kind)) {
         const textures = await loadProceduralSandTextures({
           base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
         })
@@ -253,7 +285,8 @@ function startViewer() {
           nextWorld = data.kind === 'palms'
             ? createPalmWorld(data, textures, gltf) : createShrubWorld(data, textures, gltf)
         } else {
-          const heightAt = data.kind === 'dunes' ? createDuneHeight(data) : undefined
+          const heightAt = data.kind === 'dunes' ? createDuneHeight(data)
+            : data.kind === 'desert-master' ? createDesertMasterHeight(data) : undefined
           nextWorld = createSandWorld(data, textures, heightAt)
         }
       } else if (data.kind === 'soil-blend') {
@@ -278,6 +311,11 @@ function startViewer() {
         return
       }
       installWorld(nextWorld, selected.description, false)
+      if (data.kind === 'desert-master') {
+        regionBounds = { minX: -data.size, maxX: data.size, minZ: -data.size, maxZ: data.size }
+        regionTools.hidden = false
+        regionExport.disabled = false
+      }
       setStatus('المشهد التجريبي جاهز. لا توجد بيئة إنتاجية محمّلة.')
     } catch (error) {
       if (controller.signal.aborted || disposed) return
@@ -289,6 +327,9 @@ function startViewer() {
   }
 
   const loadFixture = async () => {
+    regionBounds = null
+    regionTools.hidden = true
+    clearRegion()
     if (loadController) loadController.abort()
     const controller = new AbortController()
     loadController = controller
@@ -360,14 +401,69 @@ function startViewer() {
     }
   }
 
-  for (const item of scenes) {
+  for (const item of sceneCategories) {
     const option = document.createElement('option')
     option.value = item.id
     option.textContent = item.name
-    sceneSelect.appendChild(option)
+    option.disabled = scenesInCategory(item.id).length === 0
+    categorySelect.appendChild(option)
   }
+  categorySelect.value = 'tests'
+  const selectCategory = () => {
+    const available = scenesInCategory(categorySelect.value)
+    if (!available.length) {
+      setStatus('لا توجد مشاهد متاحة لهذه الفئة بعد.', true)
+      return
+    }
+    sceneSelect.replaceChildren()
+    for (const item of available) {
+      const option = document.createElement('option')
+      option.value = item.id
+      option.textContent = item.name
+      sceneSelect.appendChild(option)
+    }
+    void loadScene(sceneSelect.value)
+  }
+  listen(categorySelect, 'change', selectCategory)
   listen(sceneSelect, 'change', () => { void loadScene(sceneSelect.value) })
   listen(element('load-fixture'), 'click', () => { void loadFixture() })
+  regionInputs.forEach((input) => listen(input, 'input', clearRegion))
+  for (const input of [roughness, wet]) listen(input, 'input', clearRegion)
+  listen(regionExport, 'click', () => {
+    void (async () => {
+      if (!world || !regionBounds) return
+      clearRegion()
+      const generation = regionGeneration
+      const values = regionInputs.map((input) => input.value.trim() ? Number(input.value) : NaN)
+      const bounds = { minX: values[0], maxX: values[1], minZ: values[2], maxZ: values[3] }
+      regionExport.disabled = true
+      regionStatus.textContent = 'جارٍ قص التضاريس وتصديرها ثم إعادة استيرادها للفحص…'
+      let region
+      try {
+        const [{ extractTerrainRegion }, { exportAndCheckTerrainRegion }] = await Promise.all([
+          import('./terrainRegion.jsx'), import('./terrainRegionGlb.jsx'),
+        ])
+        if (generation !== regionGeneration || disposed) return
+        await new Promise((resolve) => window.requestAnimationFrame(resolve))
+        if (generation !== regionGeneration || disposed) return
+        region = extractTerrainRegion(world.meshes, bounds, regionBounds)
+        const buffer = await exportAndCheckTerrainRegion(region)
+        if (generation !== regionGeneration || disposed) return
+        regionUrl = URL.createObjectURL(new globalThis.Blob([buffer], { type: 'model/gltf-binary' }))
+        regionDownload.href = regionUrl
+        regionDownload.download = `desert-diagnostic-region-${Date.now()}.glb`
+        regionDownload.hidden = false
+        regionStatus.textContent = `نجح فحص إعادة الاستيراد: ${region.triangleCount} مثلث. الملف تجريبي ولا يشمل سوى التضاريس والخامة.`
+      } catch (error) {
+        if (generation !== regionGeneration || disposed) return
+        console.error('Environment Lab terrain region export failed:', error)
+        regionStatus.textContent = `فشل الاقتطاع أو فحص GLB: ${error.message}`
+      } finally {
+        if (region) region.dispose()
+        if (generation === regionGeneration && !disposed) regionExport.disabled = !regionBounds
+      }
+    })()
+  })
   listen(cameraSelect, 'change', () => {
     if ((mode === 'orbit' || mode === 'top') && world) {
       const height = world.sampleHeight(controls.target.x, controls.target.z)
@@ -382,12 +478,13 @@ function startViewer() {
   })
   listen(element('reset-camera'), 'click', () => {
     if (world) {
-      const height = world.sampleHeight(0, 0)
-      if (height === null) {
+      try {
+        target.copy(startingPoint(world))
+      } catch (error) {
+        console.error('Environment Lab camera reset failed:', error)
         setStatus('تعذر إعادة الكاميرا: نقطة بداية السطح غير متاحة.', true)
         return
       }
-      target.set(0, height, 0)
     }
     resetCamera()
   })
@@ -395,6 +492,7 @@ function startViewer() {
     listen(control, 'input', applySettings)
   }
   listen(element('reset-settings'), 'click', () => {
+    clearRegion()
     showTerrain.checked = true
     showWire.checked = false
     showVegetation.checked = true
@@ -451,6 +549,7 @@ function startViewer() {
   listen(window, 'resize', resize)
   listen(window, 'beforeunload', () => {
     disposed = true
+    clearRegion()
     if (loadController) loadController.abort()
     renderer.setAnimationLoop(null)
     controls.dispose()
@@ -465,7 +564,7 @@ function startViewer() {
   resize()
   resetCamera()
   renderer.setAnimationLoop(render)
-  void loadScene(sceneSelect.value)
+  selectCategory()
 }
 
 startViewer()
