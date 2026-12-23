@@ -218,3 +218,152 @@ the requested other computer; reconcile its current worktree with this
 workspace and verify the missing offline package and any needed GIS sources
 on that actual computer before claiming a complete takeover. Preserve both
 copies and obtain provenance before transferring GIS files.
+
+---
+
+## Takeover on MAHA-97, 2026-12-23
+
+- Verification started at 20:30 +02:00 according to this computer's clock.
+  Workspace: `E:\Games\October-73`; computer: `MAHA-97`.
+- **Status: BLOCKED — DO NOT CONTINUE DEVELOPMENT.** The tracked history and
+  named map assets are present, but the newer offline package is absent and
+  its ignored-file inventory is not fully restored. This section appends new
+  evidence without erasing either historical report above.
+
+### Git and handover
+
+- The newer handover from `LP2ASU0047` recorded branch `main` and commit
+  `8e396bba3753bdaf28f30bfdbc6ccf5f37439609`. It reported that commit as
+  one ahead of the then-observed remote; that statement was accurate only for
+  its earlier observation. It is now an ancestor of the current commit.
+- Before this takeover the destination was clean, including staged,
+  unstaged, deleted and untracked non-ignored files. Current `main` and
+  `origin/main` both point to
+  `f797736d0ca7856a986483bbbcde2c4c57c9b10e`; its parent is the source
+  handover's `8e396bb`, and it adds the newer handover documents. A
+  non-interactive `git fetch --no-tags origin` exited 0; local/remote
+  ahead/behind counts are `0 0`. No merge, checkout, rebase or integration
+  was necessary, so no safety branch was created. No push was performed.
+- The newer handover documentation and its manifest are present. The manifest
+  SHA-256 is
+  `eeb053b6358332a9019085d12f3ec5bc4cb805112f2b22e76436d973a1655f78`,
+  matching the source report. Its `source-history.bundle`,
+  `ignored-work.zip`, empty `working-tree.patch`, and `lfs-objects/`
+  directory are **not present** at the expected package paths. Consequently
+  their claimed hashes and archive contents cannot be verified here, and
+  nothing was extracted or applied.
+- The older MAHA-97 bundle does exist; its SHA-256 is
+  `4fd790b1593c3cdae1dd3afbd177f24657c406c2de7baab71b7cfaad278648c5`.
+  `git bundle verify` exited 0 and showed `main` at `fd5a9d9`; it is not the
+  missing newer bundle and cannot supply the source's later ignored data.
+  The current Git history already contains the newer tracked work.
+- The five nonempty LFS working files recorded in the newer manifest were
+  each checked for size and SHA-256 and matched. This does not mean the
+  separately packaged LFS directory was transferred.
+
+### Source inventory comparison and conflicts
+
+Each of the 479 ignored-source file entries was compared at its corresponding
+destination path: **101 match by size and SHA-256, 377 are missing, and one
+differs**. The complete missing-path list and the differing file's two hashes
+are in [TAKEOVER_FILE_COMPARISON_2026-12-23_2030.json](./TAKEOVER_FILE_COMPARISON_2026-12-23_2030.json);
+the source expectations are in
+[PAYLOAD_MANIFEST.json](./2026-12-23_1646_LP2ASU0047/PAYLOAD_MANIFEST.json).
+This comparison does not imply that every missing entry is needed for every
+task. Source `node_modules` directories were excluded from the source
+archive, not counted among these 479 entries.
+
+- Missing entries by top-level directory: `research` 237, `maps` 113,
+  `dist` 10, `environment` 9, `public` 7 and `.vscode` 1. These include
+  source/backup files and generated build output; do not treat them all as
+  interchangeable or automatically regenerate them.
+- `research/qgis/expanded_world_dem_modern.vrt` has 23 source references, all
+  absent at their expected `expanded_dem_tiles` paths on this computer.
+  The source computer reported nonempty copies; their provenance and
+  suitability have not been independently established. The effect on the
+  current v4 preview is unverified.
+- Both ignored Environment Lab terrain fixture candidate directories are
+  missing, including their `.blend`, `.glb`, metadata and validation files.
+  The v1 procedural-soil `.blend1`, a Fayid `.blend1` backup,
+  `public/assets/terrain/regional_detail.f32`, and several source ZIPs are
+  also absent. The full list is in the comparison JSON.
+- `dist/index.html` exists on both computers but differs: destination
+  489 bytes, SHA-256
+  `2e64efcdc6398d4e9e068d71fa8e5f533cbf574accbb6b90283b69c537647e5d`;
+  source 421 bytes, SHA-256
+  `bdf9ad1e54a000af97596e09c54b93f73d7d22772a30d368db8b68e1dd1dc53e`.
+  Destination modification time was 2026-12-20 23:04:49 local. The intended
+  version cannot be determined from those facts alone; neither was replaced.
+
+### Map assets, preview and stopping point
+
+All six named assets exist, and their sizes and SHA-256 values match the
+newer handover. Local modification times are filesystem times, not authoring
+dates.
+
+| Asset under `maps/Fayid_Airport_500` | Bytes | Local modification time | SHA-256 |
+|---|---:|---|---|
+| `Blender/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.blend` | 29994465 | 2026-12-22 19:54:32 | `3b1eab22239ae57b0a0046b5867f56c494351ebd9beb3f6aab805cf4a81abd8f` |
+| `Exports/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.glb` | 12827316 | 2026-12-22 19:54:42 | `1922c8b9bf0609279ba58065762d15d9626fb236fa71c456825958edeeacc690` |
+| `Backup/Fayid_Airport_500_MapsPhase3_Baseline_v7.blend` | 29994465 | 2026-12-22 19:54:28 | Same as v7 blend |
+| `Backup/Fayid_Airport_500_MapsPhase3_Baseline_v7.glb` | 12827316 | 2026-12-22 19:54:28 | Same as v7 GLB |
+| `Blender/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.blend` | 48036328 | 2026-12-22 19:54:35 | `24a953079087a8043e4918a4bbf0a0c6357cc437aae817ea8103d592cb273825` |
+| `Exports/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.glb` | 29125644 | 2026-12-22 19:54:43 | `2f8d100d88203e0ebbf766e0b5618e13ef1a3b7656added26f563fdf2e96ba2d` |
+
+Blender 5.3.1 opened v7 and v4 in background with autoexec disabled and
+without saving (exit 0 each; 1,721 objects each; respectively 21/21 and
+18/18 file images packed). Each GLB was imported into a separate unsaved
+factory scene, exit 0: 1,702 objects including defaults, with respectively
+15/15 and 16/16 file images packed. No missing external file images were
+reported. These are readability and texture-availability checks, not
+artistic or geometry approval.
+
+The approved baseline is **Maps Phase 2 v7**. Phase 3 remains
+**IN_PROGRESS and unapproved**; v4 is the latest identified experimental
+map work, with draft/v2/v3 preserved. No v5 was found in the checked Blender
+and export filenames. The last confirmed map operation in the prior report
+was loading v4 in R3F and switching TOP -> PLAYER -> TOP. V5 ground detail,
+rock/prop contact, protected surfaces, export and visual acceptance remain
+unfinished. The most recent non-map work was the Environment Lab dry-shrub
+diagnostic and Orbit distance change in `8e396bb`; close visual review of
+that camera change remained open in its handover.
+
+Current source still routes `?fayid-500-preview` to the inspection page
+selecting v4, explicitly labelled unapproved; the v7 baseline remains
+separately selectable. The named comparison page and preview PNGs exist.
+An HTTP check at `127.0.0.1:5173` could not connect; no server was started
+and this takeover did not repeat the live visual inspection. Do not change
+the selection or rerun the v4 builder.
+
+### Environment and checks
+
+- Node `v26.15.0`, `npm.cmd` `10.8.2`, Git LFS `3.0.1`, Blender 5.3.1 at
+  `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`.
+  `npm.cmd ls --depth=0` exited 0 for both the root and Environment Viewer;
+  no dependencies or configurations were changed. Free space observed:
+  E: 51,475,611,648 bytes; C: 8,946,589,696 bytes.
+- Root `npm.cmd test -- --maxWorkers=2`: exit 0; 33 files, 175 tests.
+  Three.js CommonJS deprecation warnings remain.
+- Environment Viewer `npm.cmd --prefix environment\viewer run test --
+  --maxWorkers=2 --testTimeout=15000`: exit 0; 21 files, 67 tests.
+  Viewer lint and root TypeScript check each exited 0. Focused ESLint on
+  `Preview/phase7_preview.tsx` exited 0.
+- The historical Vitest drive-case issue was reproduced: uppercase `E:`
+  smoke test exit 0; lowercase `e:` entry point exit 1 before tests with
+  `Cannot read properties of undefined (reading 'config')`. This is an
+  existing baseline failure, not a proven new regression; it has no verified
+  permanent fix.
+- No production build or full lint was run here. In particular, the
+  differing existing `dist/index.html` was not overwritten. Prior timeouts
+  and older checks remain historical evidence, not current passes.
+
+### Next safe action
+
+Obtain the **complete** `2026-12-23_1646_LP2ASU0047` package from the source
+computer via a private transfer, verify the package and each candidate
+against its manifest, and compare before restoring anything. Preserve the
+different local `dist/index.html` and any other existing work; do not extract
+over it. Resolve the missing GIS and fixture data and the transfer inventory
+before declaring the takeover complete. No new development was started.
+
+**BLOCKED — DO NOT CONTINUE DEVELOPMENT**
