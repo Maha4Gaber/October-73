@@ -22,6 +22,7 @@ function startViewer() {
   const showWire = element('show-wire')
   const showVegetation = element('show-vegetation')
   const showWater = element('show-water')
+  const showRoad = element('show-road')
   const showElevation = element('show-elevation')
   const roughness = element('roughness')
   const roughnessValue = element('roughness-value')
@@ -91,6 +92,7 @@ function startViewer() {
     world.setWireVisible(showWire.checked)
     world.setVegetationVisible(showVegetation.checked)
     world.setWaterVisible(showWater.checked)
+    world.setRoadVisible(showRoad.checked)
     world.setAppearance(Number(roughness.value), wet.checked, showElevation.checked)
   }
 
@@ -257,7 +259,7 @@ function startViewer() {
     }
     resetCamera()
   })
-  for (const control of [showTerrain, showWire, showVegetation, showWater, showElevation, roughness, wet]) {
+  for (const control of [showTerrain, showWire, showVegetation, showWater, showRoad, showElevation, roughness, wet]) {
     listen(control, 'input', applySettings)
   }
   listen(element('reset-settings'), 'click', () => {
@@ -265,6 +267,7 @@ function startViewer() {
     showWire.checked = false
     showVegetation.checked = true
     showWater.checked = true
+    showRoad.checked = true
     showElevation.checked = false
     roughness.value = '0.85'
     wet.checked = false

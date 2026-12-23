@@ -4,9 +4,10 @@ import { createLandformHeight } from './landforms.jsx'
 import { diagnosticSoilWeights } from './soil.jsx'
 import { distributeVegetation } from './vegetation.jsx'
 import { createDiagnosticWater } from './water.jsx'
+import { createDiagnosticRoadGeometry } from './road.jsx'
 
 export function createDiagnosticWorld(data) {
-  const heightAt = data.kind === 'landforms' || data.kind === 'water'
+  const heightAt = ['landforms', 'water', 'road'].includes(data.kind)
     ? createLandformHeight(data)
     : (x, z) => data.amplitude * (
       0.6 * Math.sin(x * data.frequency) * Math.cos(z * data.frequency * 0.7)
@@ -101,6 +102,25 @@ export function createDiagnosticWorld(data) {
   if (vegetation) group.add(vegetation)
   const water = data.kind === 'water' ? createDiagnosticWater(data.size, data.waterLevel) : null
   if (water) group.add(water.mesh)
+  let road = null
+  if (data.kind === 'road') {
+    const scale = data.size / 128
+    const points = [
+      { x: -50 * scale, z: 25 * scale }, { x: -28 * scale, z: 12 * scale },
+      { x: -12 * scale, z: 16 * scale }, { x: 8 * scale, z: -6 * scale },
+      { x: 28 * scale, z: -10 * scale }, { x: 50 * scale, z: -25 * scale },
+    ]
+    const roadData = createDiagnosticRoadGeometry({
+      points, width: 4, shoulder: 1,
+      terrain: { size: data.size, segments: field.segments, centerX: 0, centerZ: 0 },
+      sampleHeight: (x, z) => {
+        const sample = field.sample(x, z)
+        return sample ? sample.height : null
+      },
+    })
+    road = new THREE.Mesh(roadData.geometry, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }))
+    group.add(road)
+  }
 
   const raycaster = new THREE.Raycaster()
   const origin = new THREE.Vector3()
@@ -118,15 +138,17 @@ export function createDiagnosticWorld(data) {
     mesh,
     vegetation,
     water,
+    road,
     sampleHeight,
     setTerrainVisible(visible) { mesh.visible = visible },
     setWireVisible(visible) { wire.visible = visible },
     setVegetationVisible(visible) { if (vegetation) vegetation.visible = visible },
     setWaterVisible(visible) { if (water) water.mesh.visible = visible },
+    setRoadVisible(visible) { if (road) road.visible = visible },
     update(time) { if (water) water.update(time) },
     setAppearance(roughness, wet, elevation) {
       material.roughness = wet ? roughness * 0.4 : roughness
-      const vertexColors = elevation || data.kind === 'landforms' || data.kind === 'water'
+      const vertexColors = elevation || ['landforms', 'water', 'road'].includes(data.kind)
       if (vertexColors) {
         colors.array.set(elevation ? elevationColors : soilColors)
         colors.needsUpdate = true
@@ -149,6 +171,10 @@ export function createDiagnosticWorld(data) {
         vegetation.dispose()
       }
       if (water) water.dispose()
+      if (road) {
+        road.geometry.dispose()
+        road.material.dispose()
+      }
     },
   }
 }

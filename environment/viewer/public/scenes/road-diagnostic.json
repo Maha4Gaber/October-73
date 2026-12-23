@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "kind": "road",
+  "seed": 1973,
+  "size": 128,
+  "amplitude": 8,
+  "frequency": 0.08,
+  "color": "#a58b6a"
+}
