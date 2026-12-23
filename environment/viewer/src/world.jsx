@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { createTerrainChunkGeometry } from './terrainChunk.jsx'
 import { createLandformHeight } from './landforms.jsx'
 import { diagnosticSoilWeights } from './soil.jsx'
+import { distributeVegetation } from './vegetation.jsx'
 
 export function createDiagnosticWorld(data) {
   const heightAt = data.kind === 'landforms'
@@ -43,6 +44,44 @@ export function createDiagnosticWorld(data) {
   const colors = new THREE.BufferAttribute(elevationColors.slice(), 3)
   geometry.setAttribute('color', colors)
 
+  let vegetation = null
+  if (data.kind === 'landforms') {
+    const half = data.size / 2
+    const placement = distributeVegetation({
+      seed: data.seed,
+      count: 160,
+      maxCandidates: 4000,
+      bounds: { minX: -half, maxX: half, minZ: -half, maxZ: half },
+      maxSlopeRadians: 0.45,
+      minMoisture: 0.15,
+      isExcluded: (x, z) => Math.hypot(x, z) < 3,
+      sampleSurface: (x, z) => {
+        const sample = field.sample(x, z)
+        if (!sample) return null
+        return {
+          ...sample,
+          moisture: data.amplitude === 0 ? 0.5 : THREE.MathUtils.clamp(0.5 - sample.height / (2 * data.amplitude), 0, 1),
+        }
+      },
+    })
+    if (placement.instances.length !== 160) {
+      geometry.dispose()
+      throw new Error(`Insufficient diagnostic vegetation placements: ${placement.instances.length}/160`)
+    }
+    const plantGeometry = new THREE.ConeGeometry(0.25, 0.9, 5)
+    const plantMaterial = new THREE.MeshStandardMaterial({ color: '#706d42', roughness: 1 })
+    vegetation = new THREE.InstancedMesh(plantGeometry, plantMaterial, placement.instances.length)
+    const instance = new THREE.Object3D()
+    placement.instances.forEach((plant, index) => {
+      instance.position.set(plant.x, plant.y + 0.45 * plant.scale, plant.z)
+      instance.rotation.y = plant.rotation
+      instance.scale.setScalar(plant.scale)
+      instance.updateMatrix()
+      vegetation.setMatrixAt(index, instance.matrix)
+    })
+    vegetation.instanceMatrix.needsUpdate = true
+  }
+
   const material = new THREE.MeshStandardMaterial({
     color: data.color,
     roughness: 0.85,
@@ -58,6 +97,7 @@ export function createDiagnosticWorld(data) {
   wire.visible = false
   const group = new THREE.Group()
   group.add(mesh, wire)
+  if (vegetation) group.add(vegetation)
 
   const raycaster = new THREE.Raycaster()
   const origin = new THREE.Vector3()
@@ -73,9 +113,11 @@ export function createDiagnosticWorld(data) {
   return {
     group,
     mesh,
+    vegetation,
     sampleHeight,
     setTerrainVisible(visible) { mesh.visible = visible },
     setWireVisible(visible) { wire.visible = visible },
+    setVegetationVisible(visible) { if (vegetation) vegetation.visible = visible },
     setAppearance(roughness, wet, elevation) {
       material.roughness = wet ? roughness * 0.4 : roughness
       const vertexColors = elevation || data.kind === 'landforms'
@@ -95,6 +137,11 @@ export function createDiagnosticWorld(data) {
       material.dispose()
       wireGeometry.dispose()
       wireMaterial.dispose()
+      if (vegetation) {
+        vegetation.geometry.dispose()
+        vegetation.material.dispose()
+        vegetation.dispose()
+      }
     },
   }
 }

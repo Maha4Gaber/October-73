@@ -36,6 +36,9 @@ describe('diagnostic landforms', () => {
       expect(world.mesh.geometry.getAttribute('color').array).not.toEqual(soil)
       world.setAppearance(0.85, false, false)
       expect(world.mesh.geometry.getAttribute('color').array).toEqual(soil)
+      expect(world.vegetation.count).toBe(160)
+      world.setVegetationVisible(false)
+      expect(world.vegetation.visible).toBe(false)
     } finally {
       world.dispose()
     }
