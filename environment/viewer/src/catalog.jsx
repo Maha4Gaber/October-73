@@ -47,6 +47,12 @@ export const scenes = [
     description: 'انتقال دوري تجريبي بين دقتين على أربع قطع؛ لا يقلل المثلثات أثناء العرض.',
     path: 'scenes/lod-morph-diagnostic.json',
   },
+  {
+    id: 'lod-adaptive',
+    name: 'اختبار LOD المتكيف',
+    description: 'شبكة تجريبية تغير دقة القطع حسب بُعد الكاميرا مع انتقال سلس؛ الأداء غير معتمد.',
+    path: 'scenes/lod-adaptive-diagnostic.json',
+  },
 ]
 
 export function resolveSceneUrl(base, relativePath, origin) {
@@ -83,10 +89,10 @@ export function validateScene(value) {
   if (typeof value.color !== 'string' || !/^#[0-9a-f]{6}$/i.test(value.color)) {
     throw new Error('لون المشهد غير صالح.')
   }
-  if (value.kind !== undefined && !['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph'].includes(value.kind)) {
+  if (value.kind !== undefined && !['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive'].includes(value.kind)) {
     throw new Error('نوع سطح المشهد غير مدعوم.')
   }
-  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph'].includes(value.kind) &&
+  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive'].includes(value.kind) &&
       (!Number.isInteger(value.seed) || value.seed < 0 || value.seed > 0xffffffff)) {
     throw new Error('بذرة التشكيلات الأرضية غير صالحة.')
   }
@@ -96,7 +102,7 @@ export function validateScene(value) {
     frequency: value.frequency,
     color: value.color,
   }
-  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph'].includes(value.kind)) {
+  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive'].includes(value.kind)) {
     scene.kind = value.kind
     scene.seed = value.seed
   }

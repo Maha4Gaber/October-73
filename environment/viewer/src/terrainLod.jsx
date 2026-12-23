@@ -12,6 +12,24 @@ export function selectTerrainLod(current, distance, nearDistance, farDistance) {
   return current
 }
 
+export function selectTerrainGridLevels(grid, current, camera, nearDistance, farDistance) {
+  if (!grid || !Array.isArray(grid.chunks) || grid.chunks.length === 0 || !Array.isArray(current) ||
+      current.length !== grid.chunks.length || !Number.isFinite(grid.size) || grid.size <= 0 ||
+      !camera || !Number.isFinite(camera.x) || !Number.isFinite(camera.z) ||
+      !Number.isFinite(nearDistance) || nearDistance < 0 ||
+      !Number.isFinite(farDistance) || farDistance <= nearDistance) {
+    throw new Error('Invalid terrain grid LOD selection')
+  }
+  return grid.chunks.map((chunk, index) => {
+    if (!Number.isFinite(chunk.centerX) || !Number.isFinite(chunk.centerZ)) {
+      throw new Error('Invalid terrain grid chunk position')
+    }
+    const dx = Math.max(0, Math.abs(camera.x - chunk.centerX) - grid.size / 2)
+    const dz = Math.max(0, Math.abs(camera.z - chunk.centerZ) - grid.size / 2)
+    return selectTerrainLod(current[index], Math.hypot(dx, dz), nearDistance, farDistance)
+  })
+}
+
 export function createStitchedTerrainPair({
   size, fineSegments, coarseSegments, heightAt, axis = 'x', centerX = 0, centerZ = 0,
 }) {

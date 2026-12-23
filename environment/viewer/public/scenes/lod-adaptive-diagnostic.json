@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "kind": "lod-adaptive",
+  "seed": 1973,
+  "size": 32,
+  "amplitude": 8,
+  "frequency": 0.08,
+  "color": "#a58b6a"
+}
