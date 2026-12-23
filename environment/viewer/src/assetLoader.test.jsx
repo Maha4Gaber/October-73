@@ -46,6 +46,14 @@ describe('verified local asset loading', () => {
     })).toThrow()
   })
 
+  it('accepts a GLB entry point without allowing unsafe paths', () => {
+    const glb = { ...manifest, entrypoint: 'model.glb', files: [{ ...manifest.files[0], path: 'model.glb' }] }
+    expect(validateAssetManifest(glb)).toBe(glb)
+    expect(() => validateAssetManifest({
+      ...glb, files: [{ ...glb.files[0], path: '../model.glb' }],
+    })).toThrow()
+  })
+
   it('checks each file hash and surfaces missing or changed resources', async () => {
     vi.stubGlobal('crypto', webcrypto)
     const fetchImpl = vi.fn(async (url) => url.pathname.endsWith('manifest.json')

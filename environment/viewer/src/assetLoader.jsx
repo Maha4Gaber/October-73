@@ -20,7 +20,7 @@ export function validateAssetManifest(value) {
   let total = 0
   for (const file of value.files) {
     if (!file || typeof file.path !== 'string' ||
-        !/^(?:textures\/)?[a-z0-9_]+\.(?:gltf|bin|jpg|png|exr)$/.test(file.path) ||
+        !/^(?:textures\/)?[a-z0-9_]+\.(?:gltf|glb|bin|jpg|png|exr)$/.test(file.path) ||
         paths.has(file.path) || !Number.isInteger(file.bytes) || file.bytes < 1 || file.bytes > 20 * 1024 * 1024 ||
         typeof file.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(file.sha256)) {
       throw new Error('ملفات الأصل أو بصماتها غير صالحة.')
@@ -29,7 +29,7 @@ export function validateAssetManifest(value) {
     total += file.bytes
   }
   const validEntry = value.kind === 'textures' ? /\.(?:jpg|png)$/.test(value.entrypoint)
-    : value.kind === undefined && value.entrypoint.endsWith('.gltf')
+    : value.kind === undefined && /\.(?:gltf|glb)$/.test(value.entrypoint)
   if (!paths.has(value.entrypoint) || !validEntry || total > 40 * 1024 * 1024) {
     throw new Error('نقطة دخول الأصل أو حجمه غير صالح.')
   }
@@ -62,18 +62,21 @@ export async function loadVerifiedGltf(assetPath, options) {
   const manager = new THREE.LoadingManager()
   const urls = new Map()
   try {
+    const isGlb = manifest.entrypoint.endsWith('.glb')
     for (const [url, buffer] of files) {
       const type = url.endsWith('.jpg') ? 'image/jpeg'
         : url.endsWith('.png') ? 'image/png' : 'application/octet-stream'
       urls.set(url, URL.createObjectURL(new globalThis.Blob([buffer], { type })))
     }
     manager.setURLModifier((url) => {
+      if (isGlb && url.startsWith('blob:')) return url
       const resolved = new URL(url, root).href
       if (!urls.has(resolved)) throw new Error(`مرجع أصل غير مسموح: ${resolved}`)
       return urls.get(resolved)
     })
-    const text = new globalThis.TextDecoder().decode(files.get(new URL(manifest.entrypoint, root).href))
-    return await new GLTFLoader(manager).parseAsync(text, root.href)
+    const data = files.get(new URL(manifest.entrypoint, root).href)
+    const input = isGlb ? data : new globalThis.TextDecoder().decode(data)
+    return await new GLTFLoader(manager).parseAsync(input, root.href)
   } finally {
     urls.forEach((url) => URL.revokeObjectURL(url))
   }

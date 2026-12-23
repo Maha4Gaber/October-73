@@ -45,7 +45,7 @@ export function createSoilBlendWorld(data, sand, dirt) {
     const group = new THREE.Group()
     const meshes = []
     for (const chunk of grid.chunks) {
-      applySoilAttributes(chunk.geometry, chunk.centerX, chunk.centerZ)
+      applySoilAttributes(chunk.geometry, chunk.centerX, chunk.centerZ, 32)
       const mesh = new THREE.Mesh(chunk.geometry, material)
       mesh.position.set(chunk.centerX, 0, chunk.centerZ)
       const wire = new THREE.LineSegments(new THREE.WireframeGeometry(chunk.geometry), wireMaterial)

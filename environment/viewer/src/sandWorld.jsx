@@ -38,12 +38,12 @@ async function loadTextureSet(assetPath, id, tileMeters, names, options) {
 }
 
 export function loadProceduralSandTextures(options) {
-  return loadTextureSet('assets/procedural-sand-v1/', 'project-procedural-sand', 256,
+  return loadTextureSet('assets/procedural-sand-v2/', 'project-procedural-sand', 32,
     ['sand_basecolor.png', 'sand_normal.png', 'sand_roughness.png'], options)
 }
 
 export function loadProceduralSoilTextures(options) {
-  return loadTextureSet('assets/procedural-compacted-soil-v1/', 'project-procedural-compacted-soil', 256,
+  return loadTextureSet('assets/procedural-compacted-soil-v2/', 'project-procedural-compacted-soil', 32,
     ['compacted_soil_basecolor.png', 'compacted_soil_normal.png', 'compacted_soil_roughness.png'], options)
 }
 
@@ -70,7 +70,7 @@ export function createSandWorld(data, textures, heightAt = createLandformHeight(
     const group = new THREE.Group()
     const meshes = []
     for (const chunk of grid.chunks) {
-      applySoilAttributes(chunk.geometry, chunk.centerX, chunk.centerZ)
+      applySoilAttributes(chunk.geometry, chunk.centerX, chunk.centerZ, 32)
       const mesh = new THREE.Mesh(chunk.geometry, material)
       mesh.position.set(chunk.centerX, 0, chunk.centerZ)
       const wire = new THREE.LineSegments(new THREE.WireframeGeometry(chunk.geometry), wireMaterial)

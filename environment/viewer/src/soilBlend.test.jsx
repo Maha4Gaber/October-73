@@ -10,12 +10,12 @@ describe('diagnostic soil blend', () => {
       size: 24, resolutions: [[32, 16], [32, 16]], heightAt: (x, z) => Math.sin(x / 8) * Math.cos(z / 9),
     })
     try {
-      grid.chunks.forEach((chunk) => applySoilAttributes(chunk.geometry, chunk.centerX, chunk.centerZ))
+      grid.chunks.forEach((chunk) => applySoilAttributes(chunk.geometry, chunk.centerX, chunk.centerZ, 32))
       const firstChunk = grid.chunks[0]
       const position = firstChunk.geometry.getAttribute('position')
       const uv = firstChunk.geometry.getAttribute('uv')
-      expect(uv.getX(0)).toBeCloseTo((position.getX(0) + firstChunk.centerX) / 256, 6)
-      expect(uv.getY(0)).toBeCloseTo(-(position.getZ(0) + firstChunk.centerZ) / 256, 6)
+      expect(uv.getX(0)).toBeCloseTo((position.getX(0) + firstChunk.centerX) / 32, 6)
+      expect(uv.getY(0)).toBeCloseTo(-(position.getZ(0) + firstChunk.centerZ) / 32, 6)
       const check = (a, b) => {
         const first = a.chunk.geometry.getAttribute('uv')
         const second = b.chunk.geometry.getAttribute('uv')

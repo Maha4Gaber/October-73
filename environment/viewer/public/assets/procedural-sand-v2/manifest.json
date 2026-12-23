@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "project-procedural-sand",
+  "version": "2.0.0",
+  "kind": "textures",
+  "entrypoint": "sand_basecolor.png",
+  "source": "Project-authored Blender procedural generator",
+  "license": "project-authored; no third-party texture incorporated",
+  "tileMeters": 32.0,
+  "generator": {
+    "script": "environment/production/blender/tools/create_procedural_soils_v2.py",
+    "seed": 1973,
+    "blenderVersion": "5.3.0",
+    "resolution": [
+      1024,
+      1024
+    ],
+    "normalConvention": "OpenGL tangent space",
+    "colorSpaces": {
+      "basecolor": "sRGB",
+      "normal": "linear",
+      "roughness": "linear"
+    }
+  },
+  "externalTextureSources": [],
+  "files": [
+    {
+      "path": "sand_basecolor.png",
+      "bytes": 589008,
+      "sha256": "42e7a20014c9b0f85bae1644a51a4089c86a84b4d83c963ecd7dd0ab3a937e25"
+    },
+    {
+      "path": "sand_normal.png",
+      "bytes": 232402,
+      "sha256": "6b17176d65910ca7aa085758c3b6a767bef89f587650ae4da19268e7f584de85"
+    },
+    {
+      "path": "sand_roughness.png",
+      "bytes": 301016,
+      "sha256": "d2f63636dbd735896c07b9da0a8a3b082fcc3055be03a004843d83369a556059"
+    }
+  ]
+}

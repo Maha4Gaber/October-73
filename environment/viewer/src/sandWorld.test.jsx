@@ -19,8 +19,8 @@ describe('Blender-authored soil materials', () => {
     }, textures)
     const position = world.mesh.geometry.getAttribute('position')
     const uv = world.mesh.geometry.getAttribute('uv')
-    expect(uv.getX(0)).toBeCloseTo((position.getX(0) + world.mesh.position.x) / 256, 5)
-    expect(uv.getY(0)).toBeCloseTo(-(position.getZ(0) + world.mesh.position.z) / 256, 5)
+    expect(uv.getX(0)).toBeCloseTo((position.getX(0) + world.mesh.position.x) / 32, 5)
+    expect(uv.getY(0)).toBeCloseTo(-(position.getZ(0) + world.mesh.position.z) / 32, 5)
     expect(world.mesh.material.map).toBe(textures[0])
     expect(world.mesh.material.normalMap).toBe(textures[1])
     expect(world.mesh.material.roughnessMap).toBe(textures[2])
@@ -60,12 +60,12 @@ describe('Blender-authored soil materials', () => {
     })
     const packages = [
       {
-        folder: 'procedural-sand-v1',
+        folder: 'procedural-sand-v2',
         load: loadProceduralSandTextures,
         id: 'project-procedural-sand',
       },
       {
-        folder: 'procedural-compacted-soil-v1',
+        folder: 'procedural-compacted-soil-v2',
         load: loadProceduralSoilTextures,
         id: 'project-procedural-compacted-soil',
       },
@@ -82,7 +82,8 @@ describe('Blender-authored soil materials', () => {
       }
       const manifest = JSON.parse(await readFile(new URL('manifest.json', root), 'utf8'))
       expect(manifest.id).toBe(item.id)
-      expect(manifest.tileMeters).toBe(256)
+      expect(manifest.tileMeters).toBe(32)
+      expect(manifest.version).toBe('2.0.0')
       expect(manifest.externalTextureSources).toEqual([])
       expect(manifest.generator.resolution).toEqual([1024, 1024])
       const textures = await item.load({

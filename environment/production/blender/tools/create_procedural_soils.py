@@ -239,17 +239,21 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main():
+def main(*, descriptions=None, viewer_folders=None, legacy_textures=None,
+         version="1.0.0", generator_script="create_procedural_soils.py"):
     if not bpy.app.background:
         raise RuntimeError("Run procedural soil generation in a separate background Blender process")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     output = OUTPUT_ROOT.resolve()
-    viewer_folders = {
-        "sand": VIEWER_ASSETS / "procedural-sand-v1",
-        "compacted_soil": VIEWER_ASSETS / "procedural-compacted-soil-v1",
-    }
+    if viewer_folders is None:
+        viewer_folders = {
+            "sand": VIEWER_ASSETS / "procedural-sand-v1",
+            "compacted_soil": VIEWER_ASSETS / "procedural-compacted-soil-v1",
+        }
+    if legacy_textures is None:
+        legacy_textures = LEGACY_TEXTURES
     resume = output.exists()
-    archive_conflict = any(source.exists() and target.exists() for source, target in LEGACY_TEXTURES.items())
+    archive_conflict = any(source.exists() and target.exists() for source, target in legacy_textures.items())
     if archive_conflict or \
             (not resume and any(folder.exists() for folder in viewer_folders.values())):
         raise FileExistsError("Procedural soil output already exists; preserve it and choose a new version before regenerating")
@@ -283,10 +287,11 @@ def main():
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 1.0
 
-    descriptions = {
-        "sand": {"seed": 1973, "palette": (0.48, 0.345, 0.205), "roughness": 0.91},
-        "compacted_soil": {"seed": 19731, "palette": (0.29, 0.215, 0.145), "roughness": 0.83},
-    }
+    if descriptions is None:
+        descriptions = {
+            "sand": {"seed": 1973, "palette": (0.48, 0.345, 0.205), "roughness": 0.91},
+            "compacted_soil": {"seed": 19731, "palette": (0.29, 0.215, 0.145), "roughness": 0.83},
+        }
     records = {}
     materials = []
     viewer_manifests = {}
@@ -300,8 +305,8 @@ def main():
         filenames = [f"{name}_{suffix}.png" for suffix in ("basecolor", "normal", "roughness", "height")]
         records[name] = {
             "id": f"project-procedural-{name}",
-            "version": "1.0.0",
-            "generator": "create_procedural_soils.py",
+            "version": version,
+            "generator": generator_script,
             "seed": config["seed"],
             "resolution": [SIZE, SIZE],
             "tileMeters": TILE_METERS,
@@ -330,14 +335,14 @@ def main():
         viewer_manifests[name] = {
             "schemaVersion": 1,
             "id": f"project-procedural-{name.replace('_', '-')}",
-            "version": "1.0.0",
+            "version": version,
             "kind": "textures",
             "entrypoint": f"{name}_basecolor.png",
             "source": "Project-authored Blender procedural generator",
             "license": "project-authored; no third-party texture incorporated",
             "tileMeters": TILE_METERS,
             "generator": {
-                "script": "environment/production/blender/tools/create_procedural_soils.py",
+                "script": f"environment/production/blender/tools/{generator_script}",
                 "seed": config["seed"],
                 "blenderVersion": bpy.app.version_string,
                 "resolution": [SIZE, SIZE],
@@ -370,7 +375,7 @@ def main():
                 raise ValueError(f"Existing Viewer manifest differs from Blender output: {path}")
         else:
             path.write_text(json.dumps(viewer_manifest, indent=2) + "\n", encoding="utf-8")
-    archived = [(source, target) for source, target in LEGACY_TEXTURES.items() if source.exists()]
+    archived = [(source, target) for source, target in legacy_textures.items() if source.exists()]
     if archived:
         ARCHIVE_ROOT.mkdir(parents=True, exist_ok=True)
         for source, target in archived:

@@ -40,7 +40,7 @@ export function createSoilBlendMaterial(sand, dirt) {
     shader.fragmentShader = replaceChunk(shader.fragmentShader, 'common',
       '#include <common>\nuniform float blendStrength;\nuniform float showBlendMask;\nuniform sampler2D dirtMap;\nuniform sampler2D dirtNormalMap;\nuniform sampler2D dirtRoughnessMap;')
     shader.fragmentShader = replaceChunk(shader.fragmentShader, 'map_fragment', `
-      float soilWeight = clamp(0.5 + 0.32 * sin(vMapUv.x * 2.8) + 0.18 * cos(vMapUv.y * 2.4), 0.0, 1.0) * blendStrength;
+      float soilWeight = clamp(0.5 + 0.32 * sin(vMapUv.x * 0.35) + 0.18 * cos(vMapUv.y * 0.3), 0.0, 1.0) * blendStrength;
       vec4 sandColor = texture2D(map, vMapUv);
       vec4 dirtColor = texture2D(dirtMap, vMapUv);
       vec4 blendedColor = mix(sandColor, dirtColor, soilWeight);

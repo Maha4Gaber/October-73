@@ -13,6 +13,7 @@ import { createRockWorld } from './rockWorld.jsx'
 import { createSandWorld, loadProceduralSandTextures, loadProceduralSoilTextures } from './sandWorld.jsx'
 import { createDuneHeight } from './dunes.jsx'
 import { createSoilBlendWorld } from './soilBlendWorld.jsx'
+import { createPalmWorld } from './palmWorld.jsx'
 import './style.css'
 
 function element(id) {
@@ -234,12 +235,25 @@ function startViewer() {
           base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
         })
         nextWorld = createRockWorld(data, gltf)
-      } else if (data.kind === 'sand' || data.kind === 'dunes') {
+      } else if (data.kind === 'sand' || data.kind === 'dunes' || data.kind === 'palms') {
         const textures = await loadProceduralSandTextures({
           base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
         })
-        const heightAt = data.kind === 'dunes' ? createDuneHeight(data) : undefined
-        nextWorld = createSandWorld(data, textures, heightAt)
+        if (data.kind === 'palms') {
+          let gltf
+          try {
+            gltf = await loadVerifiedGltf('assets/date-palm/', {
+              base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
+            })
+          } catch (error) {
+            textures.forEach((texture) => texture.dispose())
+            throw error
+          }
+          nextWorld = createPalmWorld(data, textures, gltf)
+        } else {
+          const heightAt = data.kind === 'dunes' ? createDuneHeight(data) : undefined
+          nextWorld = createSandWorld(data, textures, heightAt)
+        }
       } else if (data.kind === 'soil-blend') {
         const options = { base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal }
         const sand = await loadProceduralSandTextures(options)

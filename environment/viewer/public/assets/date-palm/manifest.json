@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "date-palm",
+  "version": "1.0.0",
+  "entrypoint": "date_palm_tree.glb",
+  "source": "Mint - Date Palm Tree",
+  "sourceUrl": "https://mint.gg/free-3d-models/date-palm-tree",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "path": "date_palm_tree.glb",
+      "bytes": 3662212,
+      "sha256": "ec0afed5e6d6ca5857fc5e8f4db1b5413b42a05f1f11a1da1a2a0119d8f6c7c0"
+    }
+  ]
+}
