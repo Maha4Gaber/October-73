@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "handover_status": "BLOCKED",
+  "observed_at": "2026-12-23T16:54:29+02:00",
+  "computer": "LP2ASU0047",
+  "source_project": "D:\\react three\\october-73",
+  "requested_destination": "E:\\Games\\October-73",
+  "destination_inspected": false,
+  "git": {
+    "branch": "main",
+    "head": "8e396bba3753bdaf28f30bfdbc6ccf5f37439609",
+    "remote": "origin",
+    "remote_main_live": "f9db8176b9c8958ad4cb8bb6656cb3aff1ce08a4",
+    "remote_query_exit": 0,
+    "local_commits_ahead": 1,
+    "status_before_handover": "clean, including staged and untracked non-ignored files",
+    "status_after_handover": "new handover files untracked; large payload ignored by local .gitignore",
+    "commit_created": false,
+    "push_performed": false,
+    "remote_contains_head_verified": false
+  },
+  "transfer": {
+    "type": "local package; not yet transferred to or verified on destination",
+    "bundle": {
+      "path": "source-history.bundle",
+      "bytes": 506099893,
+      "sha256": "c4ef1086bd0311a49c742ec4766f9f9c90be185c99596cc74cf1bbb10a48086e",
+      "create_exit": 0,
+      "verify_exit": 0,
+      "main_ref": "8e396bba3753bdaf28f30bfdbc6ccf5f37439609",
+      "all_refs_count": 385,
+      "includes_agent_refs": true
+    },
+    "ignored_archive": {
+      "path": "ignored-work.zip",
+      "bytes": 3028187235,
+      "sha256": "dff25ba0ec1c90624e6cc399351ea9888365561abcac096a42e200a54e5d2c7e",
+      "file_count": 479,
+      "source_bytes": 3028057993,
+      "individual_sha256_verified": true,
+      "excludes": ["node_modules directories", "this handover package"]
+    },
+    "patch": {"path": "working-tree.patch", "bytes": 0, "reason": "tracked worktree clean before handover"},
+    "lfs": {"directory": "lfs-objects", "object_count": 5, "bytes": 524679431, "source_and_copy_oid_verified": true},
+    "payload_manifest": "PAYLOAD_MANIFEST.json",
+    "payload_manifest_sha256": "eeb053b6358332a9019085d12f3ec5bc4cb805112f2b22e76436d973a1655f78"
+  },
+  "map": {
+    "phase": "Maps Phase 3",
+    "status": "IN_PROGRESS",
+    "approved": false,
+    "approved_baseline": {
+      "blend": "maps/Fayid_Airport_500/Blender/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.blend",
+      "blend_bytes": 29994465,
+      "blend_sha256": "3b1eab22239ae57b0a0046b5867f56c494351ebd9beb3f6aab805cf4a81abd8f",
+      "glb": "maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase2_Visual_Correction_v7.glb",
+      "glb_bytes": 12827316,
+      "glb_sha256": "1922c8b9bf0609279ba58065762d15d9626fb236fa71c456825958edeeacc690",
+      "backup_blend": "maps/Fayid_Airport_500/Backup/Fayid_Airport_500_MapsPhase3_Baseline_v7.blend",
+      "backup_glb": "maps/Fayid_Airport_500/Backup/Fayid_Airport_500_MapsPhase3_Baseline_v7.glb",
+      "backups_match_originals": true
+    },
+    "experimental_latest": {
+      "version": "v4",
+      "approved": false,
+      "blend_saved": true,
+      "blend": "maps/Fayid_Airport_500/Blender/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.blend",
+      "blend_bytes": 48036328,
+      "blend_sha256": "24a953079087a8043e4918a4bbf0a0c6357cc437aae817ea8103d592cb273825",
+      "glb_exported": true,
+      "glb": "maps/Fayid_Airport_500/Exports/Fayid_Airport_500_MapsPhase3_Ground_Revision_v4.glb",
+      "glb_bytes": 29125644,
+      "glb_sha256": "2f8d100d88203e0ebbf766e0b5618e13ef1a3b7656added26f563fdf2e96ba2d",
+      "previous_r3f_load_and_view_switch": "recorded successful; not rechecked during handover",
+      "visual_approval": false,
+      "v5_generated": "not found in earlier checked paths; no evidence of creation"
+    },
+    "preview": {
+      "main_url": "http://localhost:5173/?fayid-500-preview",
+      "source_selection": "Phase 3 v4 unless maps-phase2-baseline is selected",
+      "comparison": "maps/Fayid_Airport_500/Preview/phase3_comparison.html",
+      "images": [
+        "maps/Fayid_Airport_500/Preview/maps_phase3_v4_blender_overview.png",
+        "maps/Fayid_Airport_500/Preview/maps_phase3_v4_blender_tracks_eye.png",
+        "maps/Fayid_Airport_500/Preview/maps_phase3_v4_r3f_tracks_eye.png"
+      ]
+    },
+    "last_completed_map_operation_recorded": "v4 loaded in R3F and TOP to PLAYER to TOP switched",
+    "last_unfinished_map_operation": "v5 ground revision and acceptance validation",
+    "last_map_script": "unknown after takeover; earlier focused ESLint timed out after 50 seconds",
+    "next_action": "verify package on destination, preserve existing checkout, then inspect v4 and Phase 3 report before development"
+  },
+  "recent_non_map_work": {
+    "last_file_edited_before_handover": "environment/docs/ENVIRONMENT_VALIDATION_REPORT.md",
+    "last_validation_before_handover": "Environment Viewer lint and build exit 0; targeted tests 6 of 6 passed after camera change",
+    "earlier_full_tests": "67 of 67 passed before camera change",
+    "last_failed_check": "Python-launched Vitest failed before tests with undefined config; subsequent VS Code task passed targeted tests",
+    "latest_visual_check": "shrub scene seen before camera change; close follow-up interrupted by user input"
+  },
+  "historical_map_validation": {
+    "other_pc_vitest": "exit 0; 33 files and 175 tests",
+    "other_pc_typecheck": "exit 0",
+    "other_pc_focused_eslint": "exit 0",
+    "lowercase_drive_vitest": "exit 1; duplicate ESM runner state",
+    "source_pc_full_vitest": "timeout 170 seconds; no successful exit",
+    "source_pc_typecheck": "timeout 120 seconds; no successful exit",
+    "blender_open_and_glb_import": "previously recorded exit 0; not rerun during handover"
+  },
+  "warnings": [
+    "Remote is reachable but the latest local commit and new handover documents are not verified on the remote.",
+    "Destination files and restoration have not been verified.",
+    "Latest direct PowerShell git status attempt failed before execution with OpenThread access denied; status succeeded through Python.",
+    "Bundle contains internal agent refs; package may contain material with restricted redistribution rights.",
+    "git count-objects reported four temporary garbage files; none were deleted.",
+    "Environment Viewer build warned about a 666.80 kB main chunk.",
+    "Contact, protected surfaces, materials, performance, controls, and artistic approval remain open."
+  ]
+}
