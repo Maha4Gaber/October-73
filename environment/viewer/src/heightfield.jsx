@@ -9,6 +9,15 @@ export function createHeightfield({ size, segments, heightAt, centerX = 0, cente
   const step = size / segments
   const minX = centerX - size / 2
   const minZ = centerZ - size / 2
+  const maxX = minX + size
+  const maxZ = minZ + size
+  if (!Number.isFinite(step) || step <= 0 ||
+      !Number.isFinite(minX) || !Number.isFinite(minZ) ||
+      !Number.isFinite(maxX) || !Number.isFinite(maxZ) ||
+      minX + step <= minX || minZ + step <= minZ ||
+      maxX - step >= maxX || maxZ - step >= maxZ) {
+    throw new Error('Heightfield bounds or spacing cannot be represented')
+  }
   const side = segments + 1
   const heights = new Float32Array(side * side)
   for (let row = 0; row < side; row += 1) {
@@ -33,7 +42,7 @@ export function createHeightfield({ size, segments, heightAt, centerX = 0, cente
     if (!Number.isFinite(x) || !Number.isFinite(z)) {
       throw new Error('Heightfield coordinates must be finite')
     }
-    if (x < minX || x > minX + size || z < minZ || z > minZ + size) return null
+    if (x < minX || x > maxX || z < minZ || z > maxZ) return null
     const gx = Math.min(segments, Math.max(0, (x - minX) / step))
     const gz = Math.min(segments, Math.max(0, (z - minZ) / step))
     const column = Math.min(Math.floor(gx), segments - 1)

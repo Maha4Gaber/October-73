@@ -25,6 +25,9 @@ describe('heightfield', () => {
   it('rejects invalid parameters, samples and generated values', () => {
     expect(() => createHeightfield({ size: 0, segments: 1, heightAt: () => 0 })).toThrow()
     expect(() => createHeightfield({ size: 2, segments: 2, heightAt: () => NaN })).toThrow()
+    expect(() => createHeightfield({ size: Number.MIN_VALUE, segments: 2, heightAt: () => 0 })).toThrow()
+    expect(() => createHeightfield({ size: Number.MAX_VALUE, segments: 1, centerX: Number.MAX_VALUE, heightAt: () => 0 })).toThrow()
+    expect(() => createHeightfield({ size: 2, segments: 1, centerX: Number.MAX_VALUE, heightAt: () => 0 })).toThrow()
     const field = createHeightfield({ size: 2, segments: 1, heightAt: () => 0 })
     expect(() => field.sample(NaN, 0)).toThrow()
     expect(() => field.vertexHeight(2, 0)).toThrow()
