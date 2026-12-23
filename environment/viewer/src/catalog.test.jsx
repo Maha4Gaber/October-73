@@ -23,6 +23,8 @@ describe('scene data boundaries', () => {
     expect(validateScene({ ...valid, kind: 'lod-adaptive', seed: 1 }).kind).toBe('lod-adaptive')
     expect(validateScene({ ...valid, kind: 'rocks', seed: 1 }).kind).toBe('rocks')
     expect(validateScene({ ...valid, kind: 'sand' }).kind).toBe('sand')
+    expect(validateScene({ ...valid, kind: 'soil-blend', seed: 1 }).kind).toBe('soil-blend')
+    expect(() => validateScene({ ...valid, kind: 'soil-blend' })).toThrow()
   })
 
   it('allows only local scene paths under the viewer base', () => {

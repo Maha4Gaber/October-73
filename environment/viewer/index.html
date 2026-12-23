@@ -50,8 +50,10 @@
           <summary>فحص الخامة</summary>
           <label for="roughness">الخشونة <output id="roughness-value">0.85</output></label>
           <input id="roughness" type="range" min="0.05" max="1" step="0.01" value="0.85">
+          <label for="soil-blend">قوة مزج التربة <output id="soil-blend-value">1.00</output></label>
+          <input id="soil-blend" type="range" min="0" max="1" step="0.01" value="1" disabled>
           <label class="check"><input id="wet" type="checkbox"> مظهر رطب تجريبي</label>
-          <p class="hint">عينة الرمل فقط تستخدم خرائط اللون وnormal والخشونة؛ مزج الخامات غير متاح بعد.</p>
+          <p class="hint">عينتا الرمل ومزج التربة تستخدمان خرائط اللون وnormal والخشونة؛ المزج تجريبي.</p>
         </details>
 
         <details>

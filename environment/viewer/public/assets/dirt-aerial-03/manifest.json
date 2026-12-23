@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "polyhaven-dirt-aerial-03",
+  "version": "1.0.0",
+  "kind": "textures",
+  "entrypoint": "dirt_aerial_03_diff_2k.jpg",
+  "source": "https://polyhaven.com/a/dirt_aerial_03",
+  "creator": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "tileMeters": 25,
+  "files": [
+    { "path": "dirt_aerial_03_diff_2k.jpg", "bytes": 1115831, "sha256": "ababa6da0b641cc44c54837c5166fd0ed37eb5408013a9d339b84b2d958a8822" },
+    { "path": "dirt_aerial_03_nor_gl_2k.jpg", "bytes": 1325847, "sha256": "0145bb07748fce16bc7fd59ec1a6c68de50777c4c3af7bab983f35d263efc3df" },
+    { "path": "dirt_aerial_03_rough_2k.jpg", "bytes": 802443, "sha256": "3077539edf223fb13994992992a1ad0959d02ff229bbde1efc3e8920e768e5bc" }
+  ]
+}

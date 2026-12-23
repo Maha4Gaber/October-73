@@ -65,6 +65,12 @@ export const scenes = [
     description: 'خرائط Sand 01 المرخصة فوق سطح اصطناعي بمقياس 1.5 متر؛ ليست بيئة إنتاجية.',
     path: 'scenes/sand-diagnostic.json',
   },
+  {
+    id: 'soil-blend',
+    name: 'اختبار مزج التربة',
+    description: 'مزج تجريبي بين الرمل والتراب المرخّصين على أربع قطع؛ التوزيع اصطناعي.',
+    path: 'scenes/soil-blend-diagnostic.json',
+  },
 ]
 
 export function resolveSceneUrl(base, relativePath, origin) {
@@ -101,10 +107,10 @@ export function validateScene(value) {
   if (typeof value.color !== 'string' || !/^#[0-9a-f]{6}$/i.test(value.color)) {
     throw new Error('لون المشهد غير صالح.')
   }
-  if (value.kind !== undefined && !['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks', 'sand'].includes(value.kind)) {
+  if (value.kind !== undefined && !['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks', 'sand', 'soil-blend'].includes(value.kind)) {
     throw new Error('نوع سطح المشهد غير مدعوم.')
   }
-  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks'].includes(value.kind) &&
+  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks', 'soil-blend'].includes(value.kind) &&
       (!Number.isInteger(value.seed) || value.seed < 0 || value.seed > 0xffffffff)) {
     throw new Error('بذرة التشكيلات الأرضية غير صالحة.')
   }
@@ -115,7 +121,7 @@ export function validateScene(value) {
     color: value.color,
   }
   if (value.kind === 'sand') scene.kind = 'sand'
-  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks'].includes(value.kind)) {
+  if (['landforms', 'water', 'road', 'lod', 'lod-grid', 'lod-morph', 'lod-adaptive', 'rocks', 'soil-blend'].includes(value.kind)) {
     scene.kind = value.kind
     scene.seed = value.seed
   }

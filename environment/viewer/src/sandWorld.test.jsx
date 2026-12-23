@@ -2,7 +2,7 @@ import { webcrypto } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { createSandWorld, loadSandTextures } from './sandWorld.jsx'
+import { createSandWorld, loadDirtTextures, loadSandTextures } from './sandWorld.jsx'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -53,6 +53,26 @@ describe('diagnostic sand material', () => {
     expect(textures[1].image.width).toBe(2048)
     expect(textures[1].image.height).toBe(2048)
     expect(textures[1].flipY).toBe(false)
+    textures.forEach((texture) => texture.dispose())
+  }, 20000)
+
+  it('verifies the separate dirt files and configures their color spaces', async () => {
+    vi.stubGlobal('crypto', webcrypto)
+    vi.spyOn(THREE.TextureLoader.prototype, 'loadAsync').mockImplementation(async () => new THREE.Texture())
+    const root = new URL('../public/assets/dirt-aerial-03/', import.meta.url)
+    const fetchImpl = async (url) => {
+      const data = await readFile(new URL(url.pathname.split('/').pop(), root))
+      return {
+        ok: true,
+        json: async () => JSON.parse(data.toString('utf8')),
+        arrayBuffer: async () => data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength),
+      }
+    }
+    const textures = await loadDirtTextures({
+      base: '/environment-lab/', origin: 'http://127.0.0.1:5183', fetchImpl,
+    })
+    expect(textures.map((texture) => texture.colorSpace))
+      .toEqual([THREE.SRGBColorSpace, THREE.NoColorSpace, THREE.NoColorSpace])
     textures.forEach((texture) => texture.dispose())
   }, 20000)
 })

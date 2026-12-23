@@ -10,7 +10,8 @@ import { createTerrainAdaptiveWorld } from './terrainAdaptiveWorld.jsx'
 import { loadFixtureWorld } from './fixture.jsx'
 import { loadVerifiedGltf } from './assetLoader.jsx'
 import { createRockWorld } from './rockWorld.jsx'
-import { createSandWorld, loadSandTextures } from './sandWorld.jsx'
+import { createSandWorld, loadSandTextures, loadDirtTextures } from './sandWorld.jsx'
+import { createSoilBlendWorld } from './soilBlendWorld.jsx'
 import './style.css'
 
 function element(id) {
@@ -36,6 +37,8 @@ function startViewer() {
   const showElevation = element('show-elevation')
   const roughness = element('roughness')
   const roughnessValue = element('roughness-value')
+  const soilBlend = element('soil-blend')
+  const soilBlendValue = element('soil-blend-value')
   const wet = element('wet')
   const stats = element('stats')
   const cleanupListeners = []
@@ -97,6 +100,7 @@ function startViewer() {
 
   const applySettings = () => {
     roughnessValue.textContent = Number(roughness.value).toFixed(2)
+    soilBlendValue.textContent = Number(soilBlend.value).toFixed(2)
     if (!world) return
     world.setTerrainVisible(showTerrain.checked)
     world.setWireVisible(showWire.checked)
@@ -104,6 +108,7 @@ function startViewer() {
     world.setWaterVisible(showWater.checked)
     world.setRoadVisible(showRoad.checked)
     if (world.setRocksVisible) world.setRocksVisible(showRocks.checked)
+    if (world.setSoilBlend) world.setSoilBlend(Number(soilBlend.value))
     world.setAppearance(Number(roughness.value), wet.checked, showElevation.checked)
   }
 
@@ -176,6 +181,7 @@ function startViewer() {
     target.set(0, height, 0)
     sceneInfo.textContent = description
     showElevation.disabled = isFixture || nextWorld.supportsElevation === false
+    soilBlend.disabled = !nextWorld.setSoilBlend
     if (showElevation.disabled) showElevation.checked = false
     applySettings()
     resetCamera()
@@ -209,6 +215,17 @@ function startViewer() {
           base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
         })
         nextWorld = createSandWorld(data, textures)
+      } else if (data.kind === 'soil-blend') {
+        const options = { base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal }
+        const sand = await loadSandTextures(options)
+        let dirt
+        try {
+          dirt = await loadDirtTextures(options)
+        } catch (error) {
+          sand.forEach((texture) => texture.dispose())
+          throw error
+        }
+        nextWorld = createSoilBlendWorld(data, sand, dirt)
       } else {
         nextWorld = data.kind === 'lod' ? createTerrainLodWorld(data)
           : data.kind === 'lod-grid' ? createTerrainGridWorld(data)
@@ -333,7 +350,7 @@ function startViewer() {
     }
     resetCamera()
   })
-  for (const control of [showTerrain, showWire, showVegetation, showWater, showRoad, showRocks, showElevation, roughness, wet]) {
+  for (const control of [showTerrain, showWire, showVegetation, showWater, showRoad, showRocks, showElevation, roughness, soilBlend, wet]) {
     listen(control, 'input', applySettings)
   }
   listen(element('reset-settings'), 'click', () => {
@@ -345,6 +362,7 @@ function startViewer() {
     showRocks.checked = true
     showElevation.checked = false
     roughness.value = '0.85'
+    soilBlend.value = '1'
     wet.checked = false
     applySettings()
   })

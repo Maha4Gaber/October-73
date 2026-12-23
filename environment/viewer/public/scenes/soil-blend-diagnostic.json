@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "kind": "soil-blend",
+  "seed": 1973,
+  "size": 24,
+  "amplitude": 3,
+  "frequency": 0.08,
+  "color": "#ffffff"
+}

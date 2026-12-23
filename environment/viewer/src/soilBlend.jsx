@@ -1,0 +1,59 @@
+import * as THREE from 'three'
+
+export function applySoilAttributes(geometry, centerX, centerZ) {
+  if (!Number.isFinite(centerX) || !Number.isFinite(centerZ)) throw new Error('Invalid soil chunk position')
+  const positions = geometry.getAttribute('position')
+  const uv = geometry.getAttribute('uv')
+  if (!positions || !uv || positions.count !== uv.count) throw new Error('Missing soil chunk attributes')
+  for (let i = 0; i < positions.count; i += 1) {
+    const x = positions.getX(i) + centerX
+    const z = positions.getZ(i) + centerZ
+    uv.setXY(i, x / 1.5, -z / 1.5)
+  }
+  uv.needsUpdate = true
+}
+
+function replaceChunk(source, chunk, replacement) {
+  const token = `#include <${chunk}>`
+  if (!source.includes(token)) throw new Error(`Missing soil shader chunk: ${chunk}`)
+  return source.replace(token, replacement)
+}
+
+export function createSoilBlendMaterial(sand, dirt) {
+  if (sand.length !== 3 || dirt.length !== 3 || [...sand, ...dirt].some((texture) => !texture.isTexture)) {
+    throw new Error('Missing soil blend maps')
+  }
+  const material = new THREE.MeshStandardMaterial({
+    map: sand[0], normalMap: sand[1], roughnessMap: sand[2], roughness: 1, metalness: 0,
+  })
+  const blendStrength = { value: 1 }
+  material.userData.blendStrength = blendStrength
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.dirtMap = { value: dirt[0] }
+    shader.uniforms.dirtNormalMap = { value: dirt[1] }
+    shader.uniforms.dirtRoughnessMap = { value: dirt[2] }
+    shader.uniforms.blendStrength = blendStrength
+    shader.fragmentShader = replaceChunk(shader.fragmentShader, 'common',
+      '#include <common>\nuniform float blendStrength;\nuniform sampler2D dirtMap;\nuniform sampler2D dirtNormalMap;\nuniform sampler2D dirtRoughnessMap;')
+    shader.fragmentShader = replaceChunk(shader.fragmentShader, 'map_fragment', `
+      float soilWeight = clamp(0.5 + 0.32 * sin(vMapUv.x * 0.18) + 0.18 * cos(vMapUv.y * 0.255), 0.0, 1.0) * blendStrength;
+      vec4 sandColor = texture2D(map, vMapUv);
+      vec4 dirtColor = texture2D(dirtMap, vMapUv * 0.06);
+      diffuseColor *= mix(sandColor, dirtColor, soilWeight);
+    `)
+    shader.fragmentShader = replaceChunk(shader.fragmentShader, 'roughnessmap_fragment', `
+      float roughnessFactor = roughness * mix(
+        texture2D(roughnessMap, vRoughnessMapUv).g,
+        texture2D(dirtRoughnessMap, vRoughnessMapUv * 0.06).g, soilWeight);
+    `)
+    shader.fragmentShader = replaceChunk(shader.fragmentShader, 'normal_fragment_maps', `
+      vec3 sandNormal = texture2D(normalMap, vNormalMapUv).xyz * 2.0 - 1.0;
+      vec3 dirtNormal = texture2D(dirtNormalMap, vNormalMapUv * 0.06).xyz * 2.0 - 1.0;
+      vec3 mapN = normalize(mix(sandNormal, dirtNormal, soilWeight));
+      mapN.xy *= normalScale;
+      normal = normalize(tbn * mapN);
+    `)
+  }
+  material.customProgramCacheKey = () => 'diagnostic-soil-blend-v1'
+  return material
+}

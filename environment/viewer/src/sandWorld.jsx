@@ -2,21 +2,19 @@ import * as THREE from 'three'
 import { readVerifiedAsset } from './assetLoader.jsx'
 import { createDiagnosticWorld } from './world.jsx'
 
-const names = ['sand_01_diff_2k.jpg', 'sand_01_nor_gl_2k.exr', 'sand_01_rough_2k.jpg']
-
-export async function loadSandTextures(options) {
-  const { root, manifest, files } = await readVerifiedAsset('assets/sand-01/', options)
-  if (manifest.kind !== 'textures' || manifest.id !== 'polyhaven-sand-01' ||
-      manifest.tileMeters !== 1.5 || names.some((name) => !files.has(new URL(name, root).href))) {
-    throw new Error('بيانات خرائط الرمل غير مطابقة.')
+async function loadTextureSet(assetPath, id, tileMeters, names, options) {
+  const { root, manifest, files } = await readVerifiedAsset(assetPath, options)
+  if (manifest.kind !== 'textures' || manifest.id !== id ||
+      manifest.tileMeters !== tileMeters || names.some((name) => !files.has(new URL(name, root).href))) {
+    throw new Error('بيانات خرائط التربة غير مطابقة.')
   }
   const textures = []
   try {
-    const { EXRLoader } = await import('three/examples/jsm/loaders/EXRLoader.js')
     for (const name of names) {
       const buffer = files.get(new URL(name, root).href)
       let texture
       if (name.endsWith('.exr')) {
+        const { EXRLoader } = await import('three/examples/jsm/loaders/EXRLoader.js')
         texture = new EXRLoader().createDataTexture(buffer)
       } else {
         const url = URL.createObjectURL(new globalThis.Blob([buffer], { type: 'image/jpeg' }))
@@ -39,6 +37,16 @@ export async function loadSandTextures(options) {
     textures.forEach((texture) => texture.dispose())
     throw error
   }
+}
+
+export function loadSandTextures(options) {
+  return loadTextureSet('assets/sand-01/', 'polyhaven-sand-01', 1.5,
+    ['sand_01_diff_2k.jpg', 'sand_01_nor_gl_2k.exr', 'sand_01_rough_2k.jpg'], options)
+}
+
+export function loadDirtTextures(options) {
+  return loadTextureSet('assets/dirt-aerial-03/', 'polyhaven-dirt-aerial-03', 25,
+    ['dirt_aerial_03_diff_2k.jpg', 'dirt_aerial_03_nor_gl_2k.jpg', 'dirt_aerial_03_rough_2k.jpg'], options)
 }
 
 export function createSandWorld(data, textures) {
