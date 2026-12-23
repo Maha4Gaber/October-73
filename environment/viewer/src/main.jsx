@@ -10,6 +10,7 @@ import { createTerrainAdaptiveWorld } from './terrainAdaptiveWorld.jsx'
 import { loadFixtureWorld } from './fixture.jsx'
 import { loadVerifiedGltf } from './assetLoader.jsx'
 import { createRockWorld } from './rockWorld.jsx'
+import { createSandWorld, loadSandTextures } from './sandWorld.jsx'
 import './style.css'
 
 function element(id) {
@@ -137,6 +138,11 @@ function startViewer() {
     } else if (mode === 'orbit') {
       camera.position.set(target.x + 38, target.y + 28, target.z + 38)
       controls.update()
+    } else if (data.kind === 'sand') {
+      const textures = await loadSandTextures({
+        base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
+      })
+      nextWorld = createSandWorld(data, textures)
     } else {
       updateWalkingCamera()
     }

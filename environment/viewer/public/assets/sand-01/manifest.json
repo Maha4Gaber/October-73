@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "polyhaven-sand-01",
+  "version": "1.0.0",
+  "kind": "textures",
+  "entrypoint": "sand_01_diff_2k.jpg",
+  "source": "https://polyhaven.com/a/sand_01",
+  "creator": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "tileMeters": 1.5,
+  "files": [
+    { "path": "sand_01_diff_2k.jpg", "bytes": 1984816, "sha256": "f311767ab68e132cb9de4160493a71ff17ec765c699d411facd5154d9a9a9c18" },
+    { "path": "sand_01_nor_gl_2k.exr", "bytes": 6419633, "sha256": "70ca522aeb43d8f673e9cd69b172f558be00ba0d7cde565434aeb134fd60849f" },
+    { "path": "sand_01_rough_2k.jpg", "bytes": 757435, "sha256": "60ec73993d245be5dab83f9debb67cab4303a0af9d4cec3f28868a58f939f8db" }
+  ]
+}

@@ -20,7 +20,7 @@ export function validateAssetManifest(value) {
   let total = 0
   for (const file of value.files) {
     if (!file || typeof file.path !== 'string' ||
-        !/^(?:textures\/)?[a-z0-9_]+\.(?:gltf|bin|jpg)$/.test(file.path) ||
+        !/^(?:textures\/)?[a-z0-9_]+\.(?:gltf|bin|jpg|exr)$/.test(file.path) ||
         paths.has(file.path) || !Number.isInteger(file.bytes) || file.bytes < 1 || file.bytes > 20 * 1024 * 1024 ||
         typeof file.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(file.sha256)) {
       throw new Error('ملفات الأصل أو بصماتها غير صالحة.')
@@ -28,7 +28,9 @@ export function validateAssetManifest(value) {
     paths.add(file.path)
     total += file.bytes
   }
-  if (!paths.has(value.entrypoint) || !value.entrypoint.endsWith('.gltf') || total > 40 * 1024 * 1024) {
+  const validEntry = value.kind === 'textures' ? value.entrypoint.endsWith('.jpg')
+    : value.kind === undefined && value.entrypoint.endsWith('.gltf')
+  if (!paths.has(value.entrypoint) || !validEntry || total > 40 * 1024 * 1024) {
     throw new Error('نقطة دخول الأصل أو حجمه غير صالح.')
   }
   return value
@@ -55,6 +57,7 @@ export async function readVerifiedAsset(assetPath, { base, origin, signal, fetch
 
 export async function loadVerifiedGltf(assetPath, options) {
   const { root, manifest, files } = await readVerifiedAsset(assetPath, options)
+  if (manifest.kind === 'textures') throw new Error('الأصل ليس نموذج glTF.')
   const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
   const manager = new THREE.LoadingManager()
   const urls = new Map()
