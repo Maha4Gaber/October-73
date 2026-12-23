@@ -5,6 +5,7 @@ import { createDiagnosticWorld } from './world.jsx'
 import { nextUnderwaterState } from './water.jsx'
 import { createTerrainLodWorld } from './terrainLodWorld.jsx'
 import { createTerrainGridWorld } from './terrainGridWorld.jsx'
+import { createTerrainTransitionWorld } from './terrainTransitionWorld.jsx'
 import { loadFixtureWorld } from './fixture.jsx'
 import './style.css'
 
@@ -168,8 +169,8 @@ function startViewer() {
     scene.add(world.group)
     target.set(0, height, 0)
     sceneInfo.textContent = description
-    showElevation.disabled = isFixture
-    if (isFixture) showElevation.checked = false
+    showElevation.disabled = isFixture || nextWorld.supportsElevation === false
+    if (showElevation.disabled) showElevation.checked = false
     applySettings()
     resetCamera()
   }
@@ -192,7 +193,8 @@ function startViewer() {
       })
       if (controller.signal.aborted || disposed || loadController !== controller) return
       const nextWorld = data.kind === 'lod' ? createTerrainLodWorld(data)
-        : data.kind === 'lod-grid' ? createTerrainGridWorld(data) : createDiagnosticWorld(data)
+        : data.kind === 'lod-grid' ? createTerrainGridWorld(data)
+          : data.kind === 'lod-morph' ? createTerrainTransitionWorld(data) : createDiagnosticWorld(data)
       installWorld(nextWorld, selected.description, false)
       setStatus('المشهد التجريبي جاهز. لا توجد بيئة إنتاجية محمّلة.')
     } catch (error) {
@@ -250,6 +252,12 @@ function startViewer() {
     updateMovement(delta)
     if (controls.enabled) controls.update()
     if (world) world.update(time / 1000, camera.position, mode)
+    if (world && world.animatedTerrain && (mode === 'first' || mode === 'third')) {
+      const height = world.sampleHeight(target.x, target.z)
+      if (height === null) setStatus('سطح الانتقال غير متاح عند موضع الكاميرا.', true)
+      else target.y = height
+      updateWalkingCamera()
+    }
     const surface = world && world.water && world.water.mesh.visible
       ? world.water.surfaceHeight(camera.position.x, camera.position.z) : null
     const nextUnderwater = nextUnderwaterState(underwater, camera.position.y, surface)

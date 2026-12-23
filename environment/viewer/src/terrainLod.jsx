@@ -194,7 +194,7 @@ export function createStitchedTerrainGrid({ size, resolutions, heightAt, centerX
       }
       normals.needsUpdate = true
     }
-    return { chunks, rows, columns, dispose() { chunks.forEach((chunk) => chunk.geometry.dispose()) } }
+    return { chunks, rows, columns, size, dispose() { chunks.forEach((chunk) => chunk.geometry.dispose()) } }
   } catch (error) {
     chunks.forEach((chunk) => chunk.geometry.dispose())
     throw error
