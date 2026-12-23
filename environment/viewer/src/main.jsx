@@ -138,11 +138,6 @@ function startViewer() {
     } else if (mode === 'orbit') {
       camera.position.set(target.x + 38, target.y + 28, target.z + 38)
       controls.update()
-    } else if (data.kind === 'sand') {
-      const textures = await loadSandTextures({
-        base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
-      })
-      nextWorld = createSandWorld(data, textures)
     } else {
       updateWalkingCamera()
     }
@@ -209,6 +204,11 @@ function startViewer() {
           base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
         })
         nextWorld = createRockWorld(data, gltf)
+      } else if (data.kind === 'sand') {
+        const textures = await loadSandTextures({
+          base: import.meta.env.BASE_URL, origin: window.location.origin, signal: controller.signal,
+        })
+        nextWorld = createSandWorld(data, textures)
       } else {
         nextWorld = data.kind === 'lod' ? createTerrainLodWorld(data)
           : data.kind === 'lod-grid' ? createTerrainGridWorld(data)

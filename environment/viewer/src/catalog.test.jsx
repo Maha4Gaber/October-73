@@ -22,6 +22,7 @@ describe('scene data boundaries', () => {
     expect(validateScene({ ...valid, kind: 'lod-morph', seed: 1 }).kind).toBe('lod-morph')
     expect(validateScene({ ...valid, kind: 'lod-adaptive', seed: 1 }).kind).toBe('lod-adaptive')
     expect(validateScene({ ...valid, kind: 'rocks', seed: 1 }).kind).toBe('rocks')
+    expect(validateScene({ ...valid, kind: 'sand' }).kind).toBe('sand')
   })
 
   it('allows only local scene paths under the viewer base', () => {

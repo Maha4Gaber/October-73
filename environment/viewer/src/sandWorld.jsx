@@ -17,12 +17,9 @@ export async function loadSandTextures(options) {
       const buffer = files.get(new URL(name, root).href)
       let texture
       if (name.endsWith('.exr')) {
-        const image = new EXRLoader().parse(buffer)
-        texture = new THREE.DataTexture(image.data, image.width, image.height, image.format, image.type)
-        texture.flipY = true
-        texture.needsUpdate = true
+        texture = new EXRLoader().createDataTexture(buffer)
       } else {
-        const url = URL.createObjectURL(new Blob([buffer], { type: 'image/jpeg' }))
+        const url = URL.createObjectURL(new globalThis.Blob([buffer], { type: 'image/jpeg' }))
         try {
           texture = await new THREE.TextureLoader().loadAsync(url)
         } finally {

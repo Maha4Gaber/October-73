@@ -1,6 +1,13 @@
-import { describe, expect, it } from 'vitest'
+import { webcrypto } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
-import { createSandWorld } from './sandWorld.jsx'
+import { createSandWorld, loadSandTextures } from './sandWorld.jsx'
+
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
 
 describe('diagnostic sand material', () => {
   it('uses metre-scaled UVs, PBR maps and disposes resources', () => {
@@ -24,4 +31,28 @@ describe('diagnostic sand material', () => {
   it('rejects missing maps', () => {
     expect(() => createSandWorld({}, [new THREE.Texture()])).toThrow()
   })
+
+  it('verifies real files and configures color spaces and EXR orientation', async () => {
+    vi.stubGlobal('crypto', webcrypto)
+    vi.spyOn(THREE.TextureLoader.prototype, 'loadAsync').mockImplementation(async () => new THREE.Texture())
+    const root = new URL('../public/assets/sand-01/', import.meta.url)
+    const fetchImpl = async (url) => {
+      const data = await readFile(new URL(url.pathname.split('/').pop(), root))
+      return {
+        ok: true,
+        json: async () => JSON.parse(data.toString('utf8')),
+        arrayBuffer: async () => data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength),
+      }
+    }
+    const textures = await loadSandTextures({
+      base: '/environment-lab/', origin: 'http://127.0.0.1:5183', fetchImpl,
+    })
+    expect(textures.map((texture) => texture.colorSpace))
+      .toEqual([THREE.SRGBColorSpace, THREE.NoColorSpace, THREE.NoColorSpace])
+    expect(textures.every((texture) => texture.wrapS === THREE.RepeatWrapping)).toBe(true)
+    expect(textures[1].image.width).toBe(2048)
+    expect(textures[1].image.height).toBe(2048)
+    expect(textures[1].flipY).toBe(false)
+    textures.forEach((texture) => texture.dispose())
+  }, 20000)
 })
