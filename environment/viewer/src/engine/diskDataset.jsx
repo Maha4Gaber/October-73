@@ -41,8 +41,9 @@ export async function openDiskDataset(id, { verify = false } = {}) {
   const store = new TileStore(manifest, (level, tx, tz) => read(`tiles/L${level}/${tx}_${tz}.bin`),
     { maxTiles: 400, concurrency: 8 })
   await store.init()
-  const roadsData = readPublicJson(`${prefix}roads.json`)
-  const features = readPublicJson(`${prefix}features.json`)
+  const decoder = new globalThis.TextDecoder()
+  const roadsData = JSON.parse(decoder.decode(await read(manifest.roads.file)))
+  const features = JSON.parse(decoder.decode(await read(manifest.features)))
   return { id, manifest, records, read, store, roadsData, features }
 }
 

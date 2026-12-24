@@ -54,7 +54,7 @@ def write_json(path, data, compact=False):
     path = inside_environment(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, separators=(",", ":")) if compact else json.dumps(data, indent=2)
-    path.write_text(text + "\n", encoding="utf-8")
+    path.write_bytes((text + "\n").encode("utf-8"))
     return path
 
 

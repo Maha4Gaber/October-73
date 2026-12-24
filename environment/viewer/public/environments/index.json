@@ -17,7 +17,7 @@
       "seaLevel": null,
       "instanceCount": 110516,
       "roadLengthMeters": 59592.2,
-      "bytes": 64985238
+      "bytes": 64985236
     },
     {
       "id": "desert-mixed",
@@ -35,7 +35,7 @@
       "seaLevel": null,
       "instanceCount": 6357,
       "roadLengthMeters": 9243.8,
-      "bytes": 7255576
+      "bytes": 7255574
     },
     {
       "id": "agri-land",
@@ -53,7 +53,7 @@
       "seaLevel": null,
       "instanceCount": 16490,
       "roadLengthMeters": 36832.0,
-      "bytes": 20333262
+      "bytes": 20333260
     },
     {
       "id": "coast-harbor",
@@ -71,7 +71,7 @@
       "seaLevel": 0.0,
       "instanceCount": 7639,
       "roadLengthMeters": 5387.0,
-      "bytes": 7205092
+      "bytes": 7205090
     },
     {
       "id": "city-egyptian-modern",
@@ -89,7 +89,7 @@
       "seaLevel": null,
       "instanceCount": 8004,
       "roadLengthMeters": 80119.8,
-      "bytes": 20351863
+      "bytes": 20351861
     },
     {
       "id": "historic-stone-port",
@@ -107,7 +107,7 @@
       "seaLevel": 0.0,
       "instanceCount": 3735,
       "roadLengthMeters": 16038.0,
-      "bytes": 19936683
+      "bytes": 19936681
     }
   ]
 }

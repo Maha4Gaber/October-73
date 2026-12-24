@@ -698,13 +698,13 @@
     },
     {
       "path": "roads.json",
-      "bytes": 33769,
-      "sha256": "0f2256954de83353e16e80d941df9d26a7a9d160d744f82f92e11f81694288cb"
+      "bytes": 33768,
+      "sha256": "c519e0792651423fe26a82f011bb8a2314edbc61dde162c66f1994e5ff0a8f84"
     },
     {
       "path": "features.json",
-      "bytes": 3225,
-      "sha256": "db408860c9b6867d17f3df2c5bd2fb573b053ae5d1aca81ad472ac06daff809f"
+      "bytes": 3224,
+      "sha256": "a7d8b42931ea53bb45b0c7e49519b63f6c0650409e207ae0cd2900f1ce82d4a6"
     }
   ]
 }

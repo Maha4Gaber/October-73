@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { openDiskCollision, openDiskDataset, readPublicJson } from './diskDataset.jsx'
+import { listPublishedIds, openDiskCollision, openDiskDataset, readPublicJson } from './diskDataset.jsx'
 import { NODE_CELLS, nodeSize, nodeTile, rootLevel, selectNodes } from './quadtree.jsx'
 import { resolveLibraryUrl, validateManifest } from './dataset.jsx'
 import { clipRoad } from './roadGeometry.jsx'
@@ -7,6 +7,17 @@ import { clipRoad } from './roadGeometry.jsx'
 const SAMPLE = 'desert-mixed'
 
 describe('dataset contract', () => {
+  it.each(listPublishedIds())('verifies every published file of %s, including JSON metadata', async (id) => {
+    const dataset = await openDiskDataset(id, { verify: true })
+    try {
+      for (const record of dataset.manifest.files) await dataset.read(record.path)
+      const entry = readPublicJson('environments/index.json').environments.find((item) => item.id === id)
+      expect(entry.bytes).toBe(dataset.manifest.files.reduce((sum, record) => sum + record.bytes, 0))
+    } finally {
+      dataset.store.dispose()
+    }
+  }, 30000)
+
   it('rejects unsafe library paths', () => {
     for (const path of ['../secret.json', 'environments/../../x.bin', '/abs.json', 'environments/a/b.exe']) {
       expect(() => resolveLibraryUrl('/environment-lab/', 'http://127.0.0.1:5183', path)).toThrow()
