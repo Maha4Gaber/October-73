@@ -1,0 +1,633 @@
+{
+  "schemaVersion": 1,
+  "id": "historic-stone-port",
+  "version": "1.0.0",
+  "kind": "variant",
+  "variantOf": "historic-city",
+  "title": {
+    "en": "Stone-built walled port town",
+    "ar": "\u0628\u0644\u062f\u0629 \u0645\u064a\u0646\u0627\u0621 \u062d\u062c\u0631\u064a\u0629 \u0645\u0633\u0648\u0651\u0631\u0629"
+  },
+  "releaseStatus": "CANDIDATE",
+  "evidence": "INTERPRETED",
+  "coordinateNote": "Fictional local grid in metres; not survey or GIS data.",
+  "units": "metre",
+  "axes": {
+    "x": "east",
+    "y": "up",
+    "z": "south",
+    "blender": "X east, Y north (= -z), Z up"
+  },
+  "extentMeters": 2048.0,
+  "spacingMeters": 2.0,
+  "tileCells": 256,
+  "levels": 3,
+  "height": {
+    "min": -7.0,
+    "max": 49.0,
+    "encoding": "uint16-le",
+    "metersPerUnit": 0.0008545052262149996
+  },
+  "rasters": {
+    "size": 1025,
+    "splatA": "splat_a.bin",
+    "splatB": "splat_b.bin",
+    "normal": "normal.bin",
+    "fields": "fields.bin",
+    "fieldChannels": [
+      "moisture",
+      "waterDepthCode",
+      "cavity",
+      "vegetation"
+    ],
+    "maxDepthMeters": 64.0
+  },
+  "layers": [
+    {
+      "index": 0,
+      "material": "cobblestone",
+      "tileMeters": 4.0,
+      "role": "cobbled lanes and yards"
+    },
+    {
+      "index": 1,
+      "material": "stone_paving",
+      "tileMeters": 4.0,
+      "role": "paved plazas and main streets"
+    },
+    {
+      "index": 2,
+      "material": "earth_packed",
+      "tileMeters": 4.0,
+      "role": "packed earth outside the walls"
+    },
+    {
+      "index": 3,
+      "material": "harbor_stone",
+      "tileMeters": 5.0,
+      "role": "harbour quay stone"
+    },
+    {
+      "index": 4,
+      "material": "sand_beach_dry",
+      "tileMeters": 3.0,
+      "role": "beach sand"
+    },
+    {
+      "index": 5,
+      "material": "rock_coastal",
+      "tileMeters": 6.0,
+      "role": "coastal and seabed rock"
+    },
+    {
+      "index": 6,
+      "material": "seabed_sand",
+      "tileMeters": 4.0,
+      "role": "seabed sand"
+    },
+    {
+      "index": 7,
+      "material": "soil_sandy_mix",
+      "tileMeters": 4.0,
+      "role": "hinterland sandy soil"
+    }
+  ],
+  "seaLevel": 0.0,
+  "instances": {
+    "file": "instances.bin",
+    "count": 3735,
+    "stride": 6,
+    "fields": [
+      "x",
+      "y",
+      "z",
+      "rotY",
+      "scale",
+      "type"
+    ],
+    "cellMeters": 512.0,
+    "cellsPerSide": 4,
+    "cells": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        23
+      ],
+      [
+        23,
+        29
+      ],
+      [
+        52,
+        0
+      ],
+      [
+        52,
+        167
+      ],
+      [
+        219,
+        567
+      ],
+      [
+        786,
+        527
+      ],
+      [
+        1313,
+        155
+      ],
+      [
+        1468,
+        224
+      ],
+      [
+        1692,
+        463
+      ],
+      [
+        2155,
+        440
+      ],
+      [
+        2595,
+        242
+      ],
+      [
+        2837,
+        233
+      ],
+      [
+        3070,
+        210
+      ],
+      [
+        3280,
+        225
+      ],
+      [
+        3505,
+        230
+      ]
+    ],
+    "types": [
+      {
+        "index": 0,
+        "asset": "hst_fountain_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 1,
+        "asset": "hst_dome_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 2,
+        "asset": "hst_stall_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 3,
+        "asset": "hst_house_b",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 4,
+        "asset": "hst_house_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 5,
+        "asset": "hst_house_d",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 6,
+        "asset": "hst_house_c",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 7,
+        "asset": "hst_arch_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 8,
+        "asset": "hst_wall_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 9,
+        "asset": "hst_gate_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 10,
+        "asset": "hst_tower_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 11,
+        "asset": "res_house_rural_b",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 12,
+        "asset": "res_house_rural_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 13,
+        "asset": "hst_quay_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 14,
+        "asset": "prt_bollard_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 15,
+        "asset": "hst_stairs_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 16,
+        "asset": "hst_shop_row_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 17,
+        "asset": "hst_khan_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 18,
+        "asset": "prt_breakwater_a",
+        "category": "rock",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 19,
+        "asset": "prt_jetty_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 20,
+        "asset": "prt_boat_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 21,
+        "asset": "tree_palm_date_a",
+        "category": "tree",
+        "sink": 0.02,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 22,
+        "asset": "tree_broadleaf_a",
+        "category": "tree",
+        "sink": 0.02,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 23,
+        "asset": "shrub_tamarisk_a",
+        "category": "shrub",
+        "sink": 0.04,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 24,
+        "asset": "rock_coastal_a",
+        "category": "rock",
+        "sink": 0.25,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 25,
+        "asset": "rock_seabed_a",
+        "category": "rock",
+        "sink": 0.25,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 26,
+        "asset": "seaweed_kelp_a",
+        "category": "shrub",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      }
+    ],
+    "countsByAsset": {
+      "hst_fountain_a": 1,
+      "hst_dome_a": 2,
+      "hst_stall_a": 23,
+      "hst_house_b": 361,
+      "hst_house_a": 461,
+      "hst_house_d": 403,
+      "hst_house_c": 44,
+      "hst_arch_a": 39,
+      "hst_wall_a": 83,
+      "hst_gate_a": 4,
+      "hst_tower_a": 14,
+      "res_house_rural_b": 34,
+      "res_house_rural_a": 48,
+      "hst_quay_a": 14,
+      "prt_bollard_a": 7,
+      "hst_stairs_a": 2,
+      "hst_shop_row_a": 2,
+      "hst_khan_a": 1,
+      "prt_breakwater_a": 22,
+      "prt_jetty_a": 2,
+      "prt_boat_a": 5,
+      "tree_palm_date_a": 596,
+      "tree_broadleaf_a": 339,
+      "shrub_tamarisk_a": 1131,
+      "rock_coastal_a": 59,
+      "rock_seabed_a": 8,
+      "seaweed_kelp_a": 30
+    }
+  },
+  "roads": {
+    "file": "roads.json",
+    "count": 225,
+    "totalLengthMeters": 16038.0
+  },
+  "features": "features.json",
+  "generator": {
+    "pipelineVersion": "1.0.0",
+    "seed": 6101,
+    "params": {
+      "id": "historic-stone-port",
+      "version": "1.0.0",
+      "kind": "variant",
+      "extent": 2048.0,
+      "spacing": 2.0,
+      "macro_spacing": 8.0,
+      "splat": 1025,
+      "seed": 6101,
+      "city_radius": [
+        520.0,
+        390.0
+      ],
+      "walls": true,
+      "stone": 0.85,
+      "density": 1.0,
+      "hill": 20.0,
+      "domes": 2,
+      "alley_spacing": 40.0,
+      "suburbs": 1.0,
+      "variantOf": "historic-city"
+    },
+    "generatedAt": "2026-12-24T01:01:26+02:00",
+    "blenderVersion": null,
+    "interpreter": "blender-bundled-python",
+    "script": "environment/production/blender/tools/build_environment.py"
+  },
+  "notes": [
+    "Synthetic INTERPRETED old town; no real city or documented architectural style is reproduced.",
+    "Building ids are generic archetypes with weathering variants."
+  ],
+  "files": [
+    {
+      "path": "tiles/L0/0_0.bin",
+      "bytes": 132098,
+      "sha256": "9621489cfa10f974aed075bc7afebe16697b479214315ef5e2abfa8c2dce2f91"
+    },
+    {
+      "path": "tiles/L0/1_0.bin",
+      "bytes": 132098,
+      "sha256": "21af2f2edd7fd1d7b0d2fcbae8a891e094b11038211f2f0ab02fadc3e9c1c812"
+    },
+    {
+      "path": "tiles/L0/2_0.bin",
+      "bytes": 132098,
+      "sha256": "8c1ee8b21276ccb583c005619703ac15790623305c3f58029f7dbf7faed72c1f"
+    },
+    {
+      "path": "tiles/L0/3_0.bin",
+      "bytes": 132098,
+      "sha256": "9621489cfa10f974aed075bc7afebe16697b479214315ef5e2abfa8c2dce2f91"
+    },
+    {
+      "path": "tiles/L0/0_1.bin",
+      "bytes": 132098,
+      "sha256": "0596ef79305e32ba2e6534a10f73a7699d67ee90e82d918e01c308743b74d76a"
+    },
+    {
+      "path": "tiles/L0/1_1.bin",
+      "bytes": 132098,
+      "sha256": "0fba127cc606c138fdd6417929c4ea201f0152d6fe3b69358a0f161f063e4e25"
+    },
+    {
+      "path": "tiles/L0/2_1.bin",
+      "bytes": 132098,
+      "sha256": "c463138a703c3ac437451bc8569e138ae2dddc7d04e37eb71c4f0029db8ba22e"
+    },
+    {
+      "path": "tiles/L0/3_1.bin",
+      "bytes": 132098,
+      "sha256": "bdc9f3643f605523b25bf733eff6c7afb5e189f22d2c7846f760e4083ace16f3"
+    },
+    {
+      "path": "tiles/L0/0_2.bin",
+      "bytes": 132098,
+      "sha256": "10d2789f92846e0d6c8b3bef0e19db3a25100118b958d3cf467402a492f1f92b"
+    },
+    {
+      "path": "tiles/L0/1_2.bin",
+      "bytes": 132098,
+      "sha256": "1ee16f59414850997fa63001df01fd84cb5bf92665f7c4b47729442e298cd368"
+    },
+    {
+      "path": "tiles/L0/2_2.bin",
+      "bytes": 132098,
+      "sha256": "11dc9c1da38c21ec604ebe9c72c9a2514540f10802c6a7f14cc9aea6931d5755"
+    },
+    {
+      "path": "tiles/L0/3_2.bin",
+      "bytes": 132098,
+      "sha256": "9023c7ca1f9898a35bb8427c9d701f5500cc11af984098d5b9598d04e491ea98"
+    },
+    {
+      "path": "tiles/L0/0_3.bin",
+      "bytes": 132098,
+      "sha256": "6b34cd31d80e7b59e0d9b2cbd5196cc5eded7e207cb295ef174db61487f9fb7a"
+    },
+    {
+      "path": "tiles/L0/1_3.bin",
+      "bytes": 132098,
+      "sha256": "0e57c0cc7a8ce1317d6272db3cceabc09994887e06b96d2ad16f590156b5ac03"
+    },
+    {
+      "path": "tiles/L0/2_3.bin",
+      "bytes": 132098,
+      "sha256": "02a2e575af53a532437b49217d690040019e3e19cc20fe39433bca5fa953cdf0"
+    },
+    {
+      "path": "tiles/L0/3_3.bin",
+      "bytes": 132098,
+      "sha256": "44f1c009842edcf77e9cdd14459f2da53a764f7ebf2d4eddf1470256633a2d5f"
+    },
+    {
+      "path": "tiles/L1/0_0.bin",
+      "bytes": 132098,
+      "sha256": "a230e8feacae49c128ba912f7dbfb7ed64dbbe947535d716236fd888901fd007"
+    },
+    {
+      "path": "tiles/L1/1_0.bin",
+      "bytes": 132098,
+      "sha256": "a6a585e460e690b89ba9e4a1ec2f57b79fe929a1bac27d45c96268774003456d"
+    },
+    {
+      "path": "tiles/L1/0_1.bin",
+      "bytes": 132098,
+      "sha256": "8c3442b8275e24028d4e6ae65565ec88eebdfd75745d2f558f7b7f3f3c3eda22"
+    },
+    {
+      "path": "tiles/L1/1_1.bin",
+      "bytes": 132098,
+      "sha256": "82ccdf7cf0e2ebadc1d9d2912eb055476f8b580c3c132ef67d1d54be571007f8"
+    },
+    {
+      "path": "tiles/L2/0_0.bin",
+      "bytes": 132098,
+      "sha256": "755bf160750a626cf73c54fd2fb5bd4c9c902b9a3ab29143c0deffa0be01e213"
+    },
+    {
+      "path": "splat_a.bin",
+      "bytes": 4202500,
+      "sha256": "9bb389e9876fa49ab390c8ce7bab9f0f8855235d5923eae6406a2e6504666d94"
+    },
+    {
+      "path": "splat_b.bin",
+      "bytes": 4202500,
+      "sha256": "3344cc104784970f18ac98921b4b22bee7a5f693fce548ee09ba806fc46e619f"
+    },
+    {
+      "path": "normal.bin",
+      "bytes": 4202500,
+      "sha256": "527ac567d056084199f1457ff2a9220e8f0d62f4489b141e41cdaffb5c56c755"
+    },
+    {
+      "path": "fields.bin",
+      "bytes": 4202500,
+      "sha256": "873ea61b86bbf4d704a88d6abfc22a178f287c7f6d82c68815c04fff259d0105"
+    },
+    {
+      "path": "instances.bin",
+      "bytes": 89640,
+      "sha256": "640db13c86d7233864f06ff59e46f00ca564582a5fc112dd100f68d56879399e"
+    },
+    {
+      "path": "roads.json",
+      "bytes": 259307,
+      "sha256": "eeb7976b513dd441d0f42e19fb3ab94a1dc8d3e9c4eb624abbf844627d4fbedb"
+    },
+    {
+      "path": "features.json",
+      "bytes": 3678,
+      "sha256": "09385a1ad68efc2e65596800165cf6b84827f83786ab425f65ac1996caa36f77"
+    }
+  ]
+}

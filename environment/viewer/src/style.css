@@ -71,3 +71,32 @@ summary { cursor: pointer; font-size: 14px; font-weight: bold; }
   #viewport { min-height: 52dvh; }
   .panel { width: 100%; max-height: none; flex: auto; padding: 22px; border-left: 0; border-top: 1px solid #354646; }
 }
+
+/* ---- Environment Lab master viewer ---- */
+.panel { width: 380px; flex: 0 0 380px; }
+#controls a, .hint a { color: #e8c884; }
+.field { margin: 0 0 4px; }
+.field.half label { margin-top: 8px; }
+.section-body { padding: 4px 0 6px; }
+.submenus { border: 1px solid #354646; border-radius: 8px; padding: 0 12px 8px; margin-top: 14px; background: #152020; }
+.submenus > details:first-child { border-top: 0; margin-top: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.row { display: flex; gap: 8px; margin-top: 8px; }
+.row button { flex: 1; margin-top: 0; }
+button { margin-top: 8px; }
+input[type="text"] { width: 100%; padding: 10px 12px; border: 1px solid #52675f; border-radius: 6px; color: #eef0e6; background: #203331; font: inherit; direction: ltr; }
+.list { display: grid; gap: 6px; }
+.list-item { display: flex; align-items: center; gap: 10px; text-align: right; background: #203331; margin-top: 0; padding: 8px 10px; font-size: 12px; direction: ltr; justify-content: flex-end; }
+.list-item span:last-child { flex: 1; text-align: left; }
+.swatch { width: 26px; height: 26px; border-radius: 4px; border: 1px solid #0006; flex: 0 0 26px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 8px 0; direction: ltr; }
+table.data th, table.data td { border-bottom: 1px solid #2c3c3b; padding: 4px 6px; text-align: left; vertical-align: top; }
+table.data th { color: #d3b474; font-weight: bold; }
+pre.stats { direction: rtl; white-space: pre-wrap; font: 11.5px/1.7 Tahoma, Arial, sans-serif; color: #cbd8d1; background: #132021; border-radius: 6px; padding: 8px 10px; margin: 6px 0 10px; }
+.label { margin: 12px 0 0; font-size: 12px; font-weight: bold; color: #d3b474; }
+.hint.ok { color: #9fe0b4; }
+.hint.error { color: #ffb9a8; }
+.links { display: grid; gap: 6px; margin: 8px 0; }
+.links a { color: #e8c884; font-size: 13px; }
+.viewport-label { left: 20px; right: auto; direction: rtl; max-width: calc(100% - 40px); }
+@media (max-width: 720px) { .panel { width: 100%; flex: auto; } }

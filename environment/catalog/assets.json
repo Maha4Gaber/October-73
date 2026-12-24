@@ -1,0 +1,6303 @@
+{
+  "schemaVersion": 1,
+  "libraryVersion": "1.0.0",
+  "assets": [
+    {
+      "id": "rock_boulder_a",
+      "version": "1.0.0",
+      "category": "rock",
+      "size": [
+        3.2,
+        2.8,
+        2.2
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "rock_bedrock",
+      "materials": [
+        "rock_bedrock"
+      ],
+      "file": "rock_boulder_a.glb",
+      "bytes": 59968,
+      "sha256": "51443b87b395b40e3958c7c191ae5aaa6774084309135ad70d460609d1b9630c",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1280,
+          "vertices": 642
+        },
+        {
+          "level": 1,
+          "triangles": 320,
+          "vertices": 162
+        },
+        {
+          "level": 2,
+          "triangles": 80,
+          "vertices": 42
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.6,
+          0.0,
+          -1.4
+        ],
+        "max": [
+          1.6,
+          2.2,
+          1.4
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3842,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "rock_boulder_b",
+      "version": "1.0.0",
+      "category": "rock",
+      "size": [
+        4.8,
+        4.2,
+        3.4
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "rock_bedrock",
+      "materials": [
+        "rock_bedrock"
+      ],
+      "file": "rock_boulder_b.glb",
+      "bytes": 60080,
+      "sha256": "d062f8f187cac3ac441e40d925eb5c299a14a14bc31bd00681e921c47a13bbfd",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1280,
+          "vertices": 642
+        },
+        {
+          "level": 1,
+          "triangles": 320,
+          "vertices": 162
+        },
+        {
+          "level": 2,
+          "triangles": 80,
+          "vertices": 42
+        }
+      ],
+      "bounds": {
+        "min": [
+          -2.4,
+          0.0,
+          -2.1
+        ],
+        "max": [
+          2.4,
+          3.4,
+          2.1
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3858,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "rock_boulder_c",
+      "version": "1.0.0",
+      "category": "rock",
+      "size": [
+        1.8,
+        1.6,
+        1.2
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "rock_eroded",
+      "materials": [
+        "rock_eroded"
+      ],
+      "file": "rock_boulder_c.glb",
+      "bytes": 62056,
+      "sha256": "c5c5a6d4d59f83cee4d6a7861a2228deeb1cc18d19dd3163c04ea6ee7ffd7442",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1280,
+          "vertices": 642
+        },
+        {
+          "level": 1,
+          "triangles": 320,
+          "vertices": 162
+        },
+        {
+          "level": 2,
+          "triangles": 80,
+          "vertices": 42
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.9,
+          0.0,
+          -0.8
+        ],
+        "max": [
+          0.9,
+          1.2,
+          0.8
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3874,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "rock_slab_a",
+      "version": "1.0.0",
+      "category": "rock",
+      "size": [
+        5.5,
+        3.6,
+        1.1
+      ],
+      "collide": "box",
+      "primaryMaterial": "rock_bedrock",
+      "materials": [
+        "rock_bedrock"
+      ],
+      "file": "rock_slab_a.glb",
+      "bytes": 55920,
+      "sha256": "21c20ce1e37303b9d8cf26499ff837907215bc68dc489d607c05e59c319e5e9a",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1280,
+          "vertices": 642
+        },
+        {
+          "level": 1,
+          "triangles": 320,
+          "vertices": 162
+        },
+        {
+          "level": 2,
+          "triangles": 80,
+          "vertices": 42
+        }
+      ],
+      "bounds": {
+        "min": [
+          -2.75,
+          0.0,
+          -1.8
+        ],
+        "max": [
+          2.75,
+          1.1,
+          1.8
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 8929,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "rock_outcrop_a",
+      "version": "1.0.0",
+      "category": "rock",
+      "size": [
+        11.0,
+        8.0,
+        6.5
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "rock_bedrock",
+      "materials": [
+        "rock_bedrock"
+      ],
+      "file": "rock_outcrop_a.glb",
+      "bytes": 86956,
+      "sha256": "17d5fa25023cb6b742c3e1597ff1642634cc7104c74d0726ca3b528f6659d640",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1920,
+          "vertices": 972
+        },
+        {
+          "level": 1,
+          "triangles": 320,
+          "vertices": 168
+        },
+        {
+          "level": 2,
+          "triangles": 160,
+          "vertices": 84
+        }
+      ],
+      "bounds": {
+        "min": [
+          -5.5,
+          0.0,
+          -4.0
+        ],
+        "max": [
+          5.5,
+          6.5,
+          4.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 4161,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "rock_rubble_a",
+      "version": "1.0.0",
+      "category": "rock",
+      "size": [
+        2.6,
+        2.4,
+        0.7
+      ],
+      "collide": null,
+      "primaryMaterial": "rock_eroded",
+      "materials": [
+        "rock_eroded"
+      ],
+      "file": "rock_rubble_a.glb",
+      "bytes": 49556,
+      "sha256": "56e1f97ad83a86b00ae577e64ef2ed6e0816c36be5b6c6a2a5747c624eba99dd",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 960,
+          "vertices": 504
+        },
+        {
+          "level": 1,
+          "triangles": 140,
+          "vertices": 84
+        },
+        {
+          "level": 2,
+          "triangles": 80,
+          "vertices": 48
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.3,
+          0.0,
+          -1.2
+        ],
+        "max": [
+          1.3,
+          0.7,
+          1.2
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2032,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "rock_pebbles_a",
+      "version": "1.0.0",
+      "category": "micro",
+      "size": [
+        0.9,
+        0.9,
+        0.12
+      ],
+      "collide": null,
+      "primaryMaterial": "rock_eroded",
+      "materials": [
+        "rock_eroded"
+      ],
+      "file": "rock_pebbles_a.glb",
+      "bytes": 26116,
+      "sha256": "150c40464b8271711708172e773d966bbdebc5524173b5e3c2a357c67ed32758",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 240,
+          "vertices": 144
+        },
+        {
+          "level": 1,
+          "triangles": 140,
+          "vertices": 84
+        },
+        {
+          "level": 2,
+          "triangles": 80,
+          "vertices": 48
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.45,
+          0.0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          0.12,
+          0.45
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3674,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "rock_coastal_a",
+      "version": "1.0.0",
+      "category": "rock",
+      "size": [
+        3.4,
+        3.0,
+        1.8
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "rock_coastal",
+      "materials": [
+        "rock_coastal"
+      ],
+      "file": "rock_coastal_a.glb",
+      "bytes": 52884,
+      "sha256": "802878322b8fa191f78b3401612e1a573f919d18752969d833e386b53defd7da",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1280,
+          "vertices": 642
+        },
+        {
+          "level": 1,
+          "triangles": 320,
+          "vertices": 162
+        },
+        {
+          "level": 2,
+          "triangles": 80,
+          "vertices": 42
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.7,
+          0.0,
+          -1.5
+        ],
+        "max": [
+          1.7,
+          1.8,
+          1.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3783,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "rock_coastal_b",
+      "version": "1.0.0",
+      "category": "rock",
+      "size": [
+        5.0,
+        4.0,
+        1.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "rock_coastal",
+      "materials": [
+        "rock_coastal"
+      ],
+      "file": "rock_coastal_b.glb",
+      "bytes": 56892,
+      "sha256": "5b1583c6381b5db402af4f5e8cb8f753f60852fd277a1034dfa08791d54e7d52",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1280,
+          "vertices": 642
+        },
+        {
+          "level": 1,
+          "triangles": 320,
+          "vertices": 162
+        },
+        {
+          "level": 2,
+          "triangles": 80,
+          "vertices": 42
+        }
+      ],
+      "bounds": {
+        "min": [
+          -2.5,
+          0.0,
+          -2.0
+        ],
+        "max": [
+          2.5,
+          1.0,
+          2.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3799,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "rock_seabed_a",
+      "version": "1.0.0",
+      "category": "rock",
+      "size": [
+        2.4,
+        2.2,
+        1.3
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "seabed_rock",
+      "materials": [
+        "seabed_rock"
+      ],
+      "file": "rock_seabed_a.glb",
+      "bytes": 52004,
+      "sha256": "c73e873a910bf4ee78b3372852ba77625ed62b60f71a7dbaad36db3caec760cb",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1280,
+          "vertices": 642
+        },
+        {
+          "level": 1,
+          "triangles": 320,
+          "vertices": 162
+        },
+        {
+          "level": 2,
+          "triangles": 80,
+          "vertices": 42
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.2,
+          0.0,
+          -1.1
+        ],
+        "max": [
+          1.2,
+          1.3,
+          1.1
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 1789,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "coral_head_a",
+      "version": "1.0.0",
+      "category": "rock",
+      "size": [
+        1.8,
+        1.8,
+        1.1
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "coral_reef",
+      "materials": [
+        "coral_reef"
+      ],
+      "file": "coral_head_a.glb",
+      "bytes": 61960,
+      "sha256": "cd0b6a711d159436c30e483fc6f2fcafe4c89e41b385e8f68256a3d0a7935fb9",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1280,
+          "vertices": 642
+        },
+        {
+          "level": 1,
+          "triangles": 320,
+          "vertices": 162
+        },
+        {
+          "level": 2,
+          "triangles": 80,
+          "vertices": 42
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.9,
+          0.0,
+          -0.9
+        ],
+        "max": [
+          0.9,
+          1.1,
+          0.9
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 242,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "shrub_desert_a",
+      "version": "1.0.0",
+      "category": "shrub",
+      "size": [
+        1.6,
+        1.6,
+        0.9
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_twig",
+      "materials": [
+        "veg_leaf_grey",
+        "veg_twig"
+      ],
+      "file": "shrub_desert_a.glb",
+      "bytes": 71732,
+      "sha256": "582f7104543b000ad1a35e505fe518c0ced50ead34ca4e3c04adae97fe9edc20",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 880,
+          "vertices": 1100
+        },
+        {
+          "level": 1,
+          "triangles": 256,
+          "vertices": 272
+        },
+        {
+          "level": 2,
+          "triangles": 72,
+          "vertices": 54
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.8,
+          0.0,
+          -0.8
+        ],
+        "max": [
+          0.8,
+          0.9,
+          0.8
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3976,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "shrub_desert_b",
+      "version": "1.0.0",
+      "category": "shrub",
+      "size": [
+        1.0,
+        1.0,
+        0.6
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_twig",
+      "materials": [
+        "veg_leaf_grey",
+        "veg_twig"
+      ],
+      "file": "shrub_desert_b.glb",
+      "bytes": 71216,
+      "sha256": "6efa46e89424947ab33f1fd0622516f5a2d71d45c1c04f9f9c84ee2e1bd936d6",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 880,
+          "vertices": 1100
+        },
+        {
+          "level": 1,
+          "triangles": 256,
+          "vertices": 272
+        },
+        {
+          "level": 2,
+          "triangles": 72,
+          "vertices": 54
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.5,
+          0.0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          0.6,
+          0.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3992,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "shrub_tamarisk_a",
+      "version": "1.0.0",
+      "category": "shrub",
+      "size": [
+        3.0,
+        3.0,
+        2.4
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_leaf_grey",
+      "materials": [
+        "veg_leaf_grey",
+        "veg_twig"
+      ],
+      "file": "shrub_tamarisk_a.glb",
+      "bytes": 73964,
+      "sha256": "02f92376ff366f777298e933817e7fc98bd69d47f8cc93c34eff63e5031cd2ef",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1456,
+          "vertices": 884
+        },
+        {
+          "level": 1,
+          "triangles": 204,
+          "vertices": 132
+        },
+        {
+          "level": 2,
+          "triangles": 60,
+          "vertices": 36
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.5,
+          0.0,
+          -1.5
+        ],
+        "max": [
+          1.5,
+          2.4,
+          1.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7633,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bush_hedge_a",
+      "version": "1.0.0",
+      "category": "shrub",
+      "size": [
+        1.8,
+        1.8,
+        1.3
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_leaf_green",
+      "materials": [
+        "veg_leaf_green",
+        "veg_twig"
+      ],
+      "file": "bush_hedge_a.glb",
+      "bytes": 73624,
+      "sha256": "d10006981316e1c142e1b39b9efd3c64428e3708ac5fa6757aa607521af225f8",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1456,
+          "vertices": 884
+        },
+        {
+          "level": 1,
+          "triangles": 204,
+          "vertices": 132
+        },
+        {
+          "level": 2,
+          "triangles": 60,
+          "vertices": 36
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.9,
+          0.0,
+          -0.9
+        ],
+        "max": [
+          0.9,
+          1.3,
+          0.9
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 332,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "weed_wild_a",
+      "version": "1.0.0",
+      "category": "micro",
+      "size": [
+        0.7,
+        0.7,
+        0.5
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_leaf_green",
+      "materials": [
+        "veg_leaf_green"
+      ],
+      "file": "weed_wild_a.glb",
+      "bytes": 6472,
+      "sha256": "4084cf2e5973a3dfcb2d7c7bb6cc733fec611f465ef8d0b866e1964767fc5d31",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 40,
+          "vertices": 60
+        },
+        {
+          "level": 1,
+          "triangles": 10,
+          "vertices": 20
+        },
+        {
+          "level": 2,
+          "triangles": 6,
+          "vertices": 12
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.35,
+          0.0,
+          -0.35
+        ],
+        "max": [
+          0.35,
+          0.5,
+          0.35
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9009,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "grass_tuft_dry_a",
+      "version": "1.0.0",
+      "category": "micro",
+      "size": [
+        0.5,
+        0.5,
+        0.35
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_grass_dry",
+      "materials": [
+        "veg_grass_dry"
+      ],
+      "file": "grass_tuft_dry_a.glb",
+      "bytes": 8532,
+      "sha256": "a71d0faa9a6887a8592a799e7bf0801e5ac777f2e0a8e2ca6a54b24f9882b898",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 64,
+          "vertices": 96
+        },
+        {
+          "level": 1,
+          "triangles": 14,
+          "vertices": 28
+        },
+        {
+          "level": 2,
+          "triangles": 8,
+          "vertices": 16
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.25,
+          0.0,
+          -0.25
+        ],
+        "max": [
+          0.25,
+          0.35,
+          0.25
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7902,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "grass_clump_a",
+      "version": "1.0.0",
+      "category": "micro",
+      "size": [
+        0.6,
+        0.6,
+        0.3
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_grass_green",
+      "materials": [
+        "veg_grass_green"
+      ],
+      "file": "grass_clump_a.glb",
+      "bytes": 9776,
+      "sha256": "1cf5cb70fac8a2f8b9a5d5193b02a5d40225a52bc0afd5c9f5597a72c3a87aad",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 80,
+          "vertices": 120
+        },
+        {
+          "level": 1,
+          "triangles": 16,
+          "vertices": 32
+        },
+        {
+          "level": 2,
+          "triangles": 8,
+          "vertices": 16
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.3,
+          0.0,
+          -0.3
+        ],
+        "max": [
+          0.3,
+          0.3,
+          0.3
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2339,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "grass_tall_a",
+      "version": "1.0.0",
+      "category": "micro",
+      "size": [
+        0.8,
+        0.8,
+        0.9
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_grass_green",
+      "materials": [
+        "veg_grass_green"
+      ],
+      "file": "grass_tall_a.glb",
+      "bytes": 9072,
+      "sha256": "58df60dce63a8d5590a32df2ae045e0012c515d59e552426741b69c14a047fa0",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 72,
+          "vertices": 108
+        },
+        {
+          "level": 1,
+          "triangles": 16,
+          "vertices": 32
+        },
+        {
+          "level": 2,
+          "triangles": 8,
+          "vertices": 16
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.4,
+          0.0,
+          -0.4
+        ],
+        "max": [
+          0.4,
+          0.9,
+          0.4
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 623,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "reed_a",
+      "version": "1.0.0",
+      "category": "shrub",
+      "size": [
+        1.4,
+        1.4,
+        2.4
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_reed",
+      "materials": [
+        "veg_grass_dry",
+        "veg_reed"
+      ],
+      "file": "reed_a.glb",
+      "bytes": 25216,
+      "sha256": "484c8f2695a3314273e11f7e388c654efa397d6995c051b6763aa70014a34473",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 364,
+          "vertices": 280
+        },
+        {
+          "level": 1,
+          "triangles": 144,
+          "vertices": 108
+        },
+        {
+          "level": 2,
+          "triangles": 6,
+          "vertices": 12
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.7,
+          0.0,
+          -0.7
+        ],
+        "max": [
+          0.7,
+          2.4,
+          0.7
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3292,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "crop_wheat_a",
+      "version": "1.0.0",
+      "category": "micro",
+      "size": [
+        1.0,
+        1.0,
+        0.8
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_crop_gold",
+      "materials": [
+        "veg_crop_gold"
+      ],
+      "file": "crop_wheat_a.glb",
+      "bytes": 37668,
+      "sha256": "c2c88dcb8181ad0f9ac39729442366fede9c99558c850c271e57caa5f117bc42",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 396,
+          "vertices": 352
+        },
+        {
+          "level": 1,
+          "triangles": 144,
+          "vertices": 126
+        },
+        {
+          "level": 2,
+          "triangles": 8,
+          "vertices": 16
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.5,
+          0.0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          0.8,
+          0.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 622,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "crop_maize_a",
+      "version": "1.0.0",
+      "category": "micro",
+      "size": [
+        0.9,
+        0.9,
+        2.1
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_crop_green",
+      "materials": [
+        "veg_crop_green"
+      ],
+      "file": "crop_maize_a.glb",
+      "bytes": 12332,
+      "sha256": "62bb17b87006009995a05b688d5bd6563ece59f67d31fa7eaa2e2e23e7fd0edb",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 120,
+          "vertices": 176
+        },
+        {
+          "level": 1,
+          "triangles": 36,
+          "vertices": 66
+        },
+        {
+          "level": 2,
+          "triangles": 12,
+          "vertices": 24
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.45,
+          0.0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          2.1,
+          0.45
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 614,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "crop_clover_a",
+      "version": "1.0.0",
+      "category": "micro",
+      "size": [
+        1.0,
+        1.0,
+        0.3
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_crop_green",
+      "materials": [
+        "veg_crop_green"
+      ],
+      "file": "crop_clover_a.glb",
+      "bytes": 8236,
+      "sha256": "4a5bfb47dde51ff63f94f50be5621219a0814e88807db7dbf34fc74ae942acb0",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 52,
+          "vertices": 104
+        },
+        {
+          "level": 1,
+          "triangles": 20,
+          "vertices": 40
+        },
+        {
+          "level": 2,
+          "triangles": 10,
+          "vertices": 20
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.5,
+          0.0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          0.3,
+          0.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2323,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "tree_acacia_a",
+      "version": "1.0.0",
+      "category": "tree",
+      "size": [
+        7.0,
+        7.0,
+        5.5
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "veg_leaf_grey",
+      "materials": [
+        "veg_bark",
+        "veg_leaf_grey"
+      ],
+      "file": "tree_acacia_a.glb",
+      "bytes": 107172,
+      "sha256": "1b84b3fc3922a3a647604907d8eceec406ab223676e913669aee226c7a989b36",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 2306,
+          "vertices": 1318
+        },
+        {
+          "level": 1,
+          "triangles": 324,
+          "vertices": 204
+        },
+        {
+          "level": 2,
+          "triangles": 126,
+          "vertices": 76
+        }
+      ],
+      "bounds": {
+        "min": [
+          -3.5,
+          0.0,
+          -3.5
+        ],
+        "max": [
+          3.5,
+          5.5,
+          3.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 1639,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "tree_palm_date_a",
+      "version": "1.0.0",
+      "category": "tree",
+      "size": [
+        6.5,
+        6.5,
+        10.0
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "veg_palm",
+      "materials": [
+        "veg_bark",
+        "veg_palm",
+        "veg_twig"
+      ],
+      "file": "tree_palm_date_a.glb",
+      "bytes": 145088,
+      "sha256": "208ef99136f78d706a69317e18a4f5b69916d65a085dcbbc1677d685c27929e4",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 2274,
+          "vertices": 3056
+        },
+        {
+          "level": 1,
+          "triangles": 296,
+          "vertices": 243
+        },
+        {
+          "level": 2,
+          "triangles": 114,
+          "vertices": 95
+        }
+      ],
+      "bounds": {
+        "min": [
+          -3.25,
+          0.0,
+          -3.25
+        ],
+        "max": [
+          3.25,
+          10.0,
+          3.25
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7170,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "tree_broadleaf_a",
+      "version": "1.0.0",
+      "category": "tree",
+      "size": [
+        9.0,
+        9.0,
+        8.5
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "veg_leaf_green",
+      "materials": [
+        "veg_bark",
+        "veg_leaf_green"
+      ],
+      "file": "tree_broadleaf_a.glb",
+      "bytes": 115824,
+      "sha256": "55b19c2d0f5ec5ba8fff92502442751d406184628a5eae10bc252397a4a6e6a8",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 2306,
+          "vertices": 1318
+        },
+        {
+          "level": 1,
+          "triangles": 324,
+          "vertices": 204
+        },
+        {
+          "level": 2,
+          "triangles": 126,
+          "vertices": 76
+        }
+      ],
+      "bounds": {
+        "min": [
+          -4.5,
+          0.0,
+          -4.5
+        ],
+        "max": [
+          4.5,
+          8.5,
+          4.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7060,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "tree_eucalyptus_a",
+      "version": "1.0.0",
+      "category": "tree",
+      "size": [
+        6.0,
+        6.0,
+        15.0
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "veg_leaf_grey",
+      "materials": [
+        "veg_bark",
+        "veg_leaf_grey"
+      ],
+      "file": "tree_eucalyptus_a.glb",
+      "bytes": 116180,
+      "sha256": "0b27d09ab2e9d645b44c18f33e7a96d643bfa0d821bd5d960bbd0f06f6541458",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 2306,
+          "vertices": 1318
+        },
+        {
+          "level": 1,
+          "triangles": 324,
+          "vertices": 204
+        },
+        {
+          "level": 2,
+          "triangles": 126,
+          "vertices": 76
+        }
+      ],
+      "bounds": {
+        "min": [
+          -3.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          3.0,
+          15.0,
+          3.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 109,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "tree_street_a",
+      "version": "1.0.0",
+      "category": "tree",
+      "size": [
+        5.5,
+        5.5,
+        6.5
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "veg_leaf_green",
+      "materials": [
+        "veg_bark",
+        "veg_leaf_green"
+      ],
+      "file": "tree_street_a.glb",
+      "bytes": 116436,
+      "sha256": "71e4ee17793575f878bad941fead0af8690304e1aff471dc833fb6d078cdd23a",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 2306,
+          "vertices": 1318
+        },
+        {
+          "level": 1,
+          "triangles": 324,
+          "vertices": 204
+        },
+        {
+          "level": 2,
+          "triangles": 126,
+          "vertices": 76
+        }
+      ],
+      "bounds": {
+        "min": [
+          -2.75,
+          0.0,
+          -2.75
+        ],
+        "max": [
+          2.75,
+          6.5,
+          2.75
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2327,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "seagrass_a",
+      "version": "1.0.0",
+      "category": "micro",
+      "size": [
+        0.8,
+        0.8,
+        0.55
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_seagrass",
+      "materials": [
+        "veg_seagrass"
+      ],
+      "file": "seagrass_a.glb",
+      "bytes": 7836,
+      "sha256": "c9370ef6c413d8687b5e087f32f09cc20bdf2182cd19d85764f6a639a7e15208",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 56,
+          "vertices": 84
+        },
+        {
+          "level": 1,
+          "triangles": 12,
+          "vertices": 24
+        },
+        {
+          "level": 2,
+          "triangles": 6,
+          "vertices": 12
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.4,
+          0.0,
+          -0.4
+        ],
+        "max": [
+          0.4,
+          0.55,
+          0.4
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7820,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "seaweed_kelp_a",
+      "version": "1.0.0",
+      "category": "shrub",
+      "size": [
+        1.0,
+        1.0,
+        1.8
+      ],
+      "collide": null,
+      "primaryMaterial": "veg_seaweed",
+      "materials": [
+        "veg_seaweed"
+      ],
+      "file": "seaweed_kelp_a.glb",
+      "bytes": 5376,
+      "sha256": "cff98b21b300a5d092be3ec461a9caf40a8c278a907ced08a3eef4a2f68544bd",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 36,
+          "vertices": 48
+        },
+        {
+          "level": 1,
+          "triangles": 16,
+          "vertices": 24
+        },
+        {
+          "level": 2,
+          "triangles": 4,
+          "vertices": 8
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.5,
+          0.0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.8,
+          0.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3678,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_streetlight_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        2.4,
+        0.4,
+        9.0
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "concrete_cast",
+        "glass_window",
+        "metal_painted"
+      ],
+      "file": "prop_streetlight_a.glb",
+      "bytes": 14552,
+      "sha256": "ed5f7a68ff0f9d8d349b7bed9a564a39495cb921c8347f6b6bd1d4491225c616",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 92,
+          "vertices": 88
+        },
+        {
+          "level": 1,
+          "triangles": 44,
+          "vertices": 40
+        },
+        {
+          "level": 2,
+          "triangles": 36,
+          "vertices": 32
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.16,
+          0.0,
+          -0.16
+        ],
+        "max": [
+          2.35,
+          8.74,
+          0.16
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2009,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_traffic_light_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        3.6,
+        0.4,
+        5.6
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "glass_window",
+        "metal_cast",
+        "metal_painted"
+      ],
+      "file": "prop_traffic_light_a.glb",
+      "bytes": 24572,
+      "sha256": "c6800b110e1f1a51e4f1ad7299e4478e6abff287d5ea1a7f189e40c4f0bc66c9",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 232,
+          "vertices": 248
+        },
+        {
+          "level": 1,
+          "triangles": 56,
+          "vertices": 48
+        },
+        {
+          "level": 2,
+          "triangles": 48,
+          "vertices": 40
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.16,
+          0.0,
+          -0.3
+        ],
+        "max": [
+          3.4,
+          5.4,
+          0.29
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 5976,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_bench_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        1.8,
+        0.6,
+        0.9
+      ],
+      "collide": "box",
+      "primaryMaterial": "wood_weathered",
+      "materials": [
+        "metal_cast",
+        "wood_weathered"
+      ],
+      "file": "prop_bench_a.glb",
+      "bytes": 23436,
+      "sha256": "358ee53d3c03a535e072e99a03409ef7403ebff4f6c989a5a29e1532e64177be",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 120,
+          "vertices": 80
+        },
+        {
+          "level": 1,
+          "triangles": 84,
+          "vertices": 56
+        },
+        {
+          "level": 2,
+          "triangles": 72,
+          "vertices": 48
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.9,
+          0.0,
+          -0.26
+        ],
+        "max": [
+          0.9,
+          0.9,
+          0.25
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 434,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_bin_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        0.5,
+        0.5,
+        0.95
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "metal_cast",
+        "metal_painted"
+      ],
+      "file": "prop_bin_a.glb",
+      "bytes": 11064,
+      "sha256": "9d82477e248879b29819777ff8bce3d7e1e6ca2ae82192b3804c22ddb519a85e",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 72,
+          "vertices": 80
+        },
+        {
+          "level": 1,
+          "triangles": 40,
+          "vertices": 48
+        },
+        {
+          "level": 2,
+          "triangles": 24,
+          "vertices": 32
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.262,
+          0.05,
+          -0.25
+        ],
+        "max": [
+          0.262,
+          0.95,
+          0.25
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7722,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_bus_shelter_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        4.2,
+        1.6,
+        2.6
+      ],
+      "collide": "box",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "glass_window",
+        "metal_painted",
+        "wood_weathered"
+      ],
+      "file": "prop_bus_shelter_a.glb",
+      "bytes": 20076,
+      "sha256": "0be83537021c74e23f5325012982df2b5b5233d22f55e3158b369af3946038be",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 84,
+          "vertices": 56
+        },
+        {
+          "level": 1,
+          "triangles": 72,
+          "vertices": 48
+        },
+        {
+          "level": 2,
+          "triangles": 72,
+          "vertices": 48
+        }
+      ],
+      "bounds": {
+        "min": [
+          -2.1,
+          0.0,
+          -0.8
+        ],
+        "max": [
+          2.1,
+          2.6,
+          0.8
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 1906,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_bollard_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        0.25,
+        0.25,
+        0.9
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "concrete_cast",
+      "materials": [
+        "concrete_cast"
+      ],
+      "file": "prop_bollard_a.glb",
+      "bytes": 6048,
+      "sha256": "21d23cc3eef76bc59ebc2c248112f27d5cfe8e0ba46c3c6d91796d5b7a52a0db",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 36,
+          "vertices": 40
+        },
+        {
+          "level": 1,
+          "triangles": 20,
+          "vertices": 24
+        },
+        {
+          "level": 2,
+          "triangles": 12,
+          "vertices": 16
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.125,
+          0.0,
+          -0.119
+        ],
+        "max": [
+          0.125,
+          0.9,
+          0.119
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3785,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_sign_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        0.9,
+        0.1,
+        2.8
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "metal_cast",
+        "metal_painted"
+      ],
+      "file": "prop_sign_a.glb",
+      "bytes": 10048,
+      "sha256": "87fc5df6d62027be98221f71d77795ee83efed58fbdf2529b4e5c8aba9939812",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 40,
+          "vertices": 40
+        },
+        {
+          "level": 1,
+          "triangles": 32,
+          "vertices": 32
+        },
+        {
+          "level": 2,
+          "triangles": 24,
+          "vertices": 24
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.375,
+          0.0,
+          -0.035
+        ],
+        "max": [
+          0.375,
+          2.8,
+          0.055
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9190,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_utility_pole_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        2.2,
+        0.3,
+        9.5
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "wood_weathered",
+      "materials": [
+        "glass_window",
+        "wood_weathered"
+      ],
+      "file": "prop_utility_pole_a.glb",
+      "bytes": 13616,
+      "sha256": "41731d16d74bddb9e5c8168b8c270a893ac1bfc9ee9041f582a71c0653d0fa12",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 120,
+          "vertices": 136
+        },
+        {
+          "level": 1,
+          "triangles": 32,
+          "vertices": 32
+        },
+        {
+          "level": 2,
+          "triangles": 24,
+          "vertices": 24
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.1,
+          0.0,
+          -0.14
+        ],
+        "max": [
+          1.1,
+          9.5,
+          0.14
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 4322,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_planter_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        1.4,
+        1.4,
+        0.7
+      ],
+      "collide": "box",
+      "primaryMaterial": "concrete_cast",
+      "materials": [
+        "concrete_cast",
+        "veg_leaf_green"
+      ],
+      "file": "prop_planter_a.glb",
+      "bytes": 11776,
+      "sha256": "b6e78b05753560a391dbfa3f68d0a625f2fe0e51b1e896013a347d1524598c4a",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 92,
+          "vertices": 50
+        },
+        {
+          "level": 1,
+          "triangles": 32,
+          "vertices": 20
+        },
+        {
+          "level": 2,
+          "triangles": 32,
+          "vertices": 20
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.7,
+          0.0,
+          -0.7
+        ],
+        "max": [
+          0.7,
+          0.902,
+          0.7
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 4037,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_hydrant_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        0.35,
+        0.35,
+        0.8
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "metal_cast",
+        "metal_painted"
+      ],
+      "file": "prop_hydrant_a.glb",
+      "bytes": 16812,
+      "sha256": "c4aea74b798ebd913c6a009dcc2b4cc6caf564abf91896552ed1ee62ed97a59e",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 136,
+          "vertices": 106
+        },
+        {
+          "level": 1,
+          "triangles": 60,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 52,
+          "vertices": 52
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.175,
+          -0.053,
+          -0.445
+        ],
+        "max": [
+          0.175,
+          0.77,
+          0.117
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 4081,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_kiosk_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        3.0,
+        2.4,
+        2.8
+      ],
+      "collide": "box",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "fabric_canvas",
+        "glass_window",
+        "metal_painted"
+      ],
+      "file": "prop_kiosk_a.glb",
+      "bytes": 13052,
+      "sha256": "fe6a861b2c2d4a565086f1b41fd9edaedf0518334a9ef33522cc66515394bf1e",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 36,
+          "vertices": 24
+        },
+        {
+          "level": 1,
+          "triangles": 36,
+          "vertices": 24
+        },
+        {
+          "level": 2,
+          "triangles": 36,
+          "vertices": 24
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.65,
+          0.0,
+          -1.32
+        ],
+        "max": [
+          1.65,
+          2.448,
+          2.28
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 764,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_manhole_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        0.9,
+        0.9,
+        0.03
+      ],
+      "collide": null,
+      "primaryMaterial": "metal_cast",
+      "materials": [
+        "metal_cast"
+      ],
+      "file": "prop_manhole_a.glb",
+      "bytes": 8312,
+      "sha256": "e6b6f2530d07f47cf07720828b3a69cba939ff8b4a8b06a10d182a567920b40c",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 60,
+          "vertices": 64
+        },
+        {
+          "level": 1,
+          "triangles": 36,
+          "vertices": 40
+        },
+        {
+          "level": 2,
+          "triangles": 28,
+          "vertices": 32
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.45,
+          0.0,
+          -0.45
+        ],
+        "max": [
+          0.45,
+          0.03,
+          0.45
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3827,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_drain_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        1.0,
+        0.45,
+        0.03
+      ],
+      "collide": null,
+      "primaryMaterial": "metal_cast",
+      "materials": [
+        "metal_cast",
+        "metal_painted"
+      ],
+      "file": "prop_drain_a.glb",
+      "bytes": 10588,
+      "sha256": "7ed3761b6fab5114016007a8a4db1cc10b7e595757438124edfb09ab167c5029",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 84,
+          "vertices": 56
+        },
+        {
+          "level": 1,
+          "triangles": 12,
+          "vertices": 8
+        },
+        {
+          "level": 2,
+          "triangles": 12,
+          "vertices": 8
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.004,
+          -0.225
+        ],
+        "max": [
+          0.5,
+          0.034,
+          0.225
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 575,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prop_speed_bump_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        3.4,
+        0.6,
+        0.08
+      ],
+      "collide": null,
+      "primaryMaterial": "asphalt_road",
+      "materials": [
+        "asphalt_road"
+      ],
+      "file": "prop_speed_bump_a.glb",
+      "bytes": 3772,
+      "sha256": "9c3781f11e670b796eaf545b8be8d7695f78449644452126c73368eb9cbaeec7",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 12,
+          "vertices": 14
+        },
+        {
+          "level": 1,
+          "triangles": 8,
+          "vertices": 10
+        },
+        {
+          "level": 2,
+          "triangles": 4,
+          "vertices": 6
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.7,
+          0.0,
+          -0.3
+        ],
+        "max": [
+          1.7,
+          0.08,
+          0.3
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9523,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bld_res_low_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        14.0,
+        12.0,
+        10.5
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_plaster",
+      "materials": [
+        "concrete_cast",
+        "facade_plaster",
+        "facade_plaster_bay",
+        "glass_window",
+        "metal_painted",
+        "roof_tar",
+        "wood_painted"
+      ],
+      "file": "bld_res_low_a.glb",
+      "bytes": 80224,
+      "sha256": "bae0465d03cafdde44487d364f2ccbfaa5723e707cbf1e2a74ec2eaaf052ca98",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1102,
+          "vertices": 1004
+        },
+        {
+          "level": 1,
+          "triangles": 90,
+          "vertices": 76
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -7.0,
+          -2.2,
+          -7.1
+        ],
+        "max": [
+          7.0,
+          12.0,
+          7.1
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2266,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bld_res_low_b",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        18.0,
+        12.0,
+        13.6
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_plaster",
+      "materials": [
+        "concrete_cast",
+        "facade_plaster",
+        "facade_plaster_bay",
+        "glass_window",
+        "metal_painted",
+        "roof_tar",
+        "wood_painted"
+      ],
+      "file": "bld_res_low_b.glb",
+      "bytes": 121688,
+      "sha256": "1bce5d2ce0cff703f7cce143fce3654a6ca855f2808b1067409a9dffd078988f",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1798,
+          "vertices": 1636
+        },
+        {
+          "level": 1,
+          "triangles": 102,
+          "vertices": 84
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -9.0,
+          -2.2,
+          -7.1
+        ],
+        "max": [
+          9.0,
+          15.1,
+          7.1
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2281,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bld_res_mid_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        22.0,
+        16.0,
+        22.9
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_concrete",
+      "materials": [
+        "concrete_cast",
+        "facade_concrete",
+        "facade_concrete_bay",
+        "glass_window",
+        "metal_painted",
+        "roof_tar",
+        "wood_painted"
+      ],
+      "file": "bld_res_mid_a.glb",
+      "bytes": 237684,
+      "sha256": "1667eafacd0a6271c3092f122a478fafdc77db466bf360b0125447d50c0474f0",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 3742,
+          "vertices": 3404
+        },
+        {
+          "level": 1,
+          "triangles": 138,
+          "vertices": 108
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -11.0,
+          -2.2,
+          -9.1
+        ],
+        "max": [
+          11.0,
+          24.4,
+          9.1
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 1958,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bld_res_mid_b",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        26.0,
+        14.0,
+        29.1
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_concrete",
+      "materials": [
+        "concrete_cast",
+        "facade_concrete",
+        "facade_concrete_bay",
+        "glass_window",
+        "metal_painted",
+        "roof_tar",
+        "wood_painted"
+      ],
+      "file": "bld_res_mid_b.glb",
+      "bytes": 301136,
+      "sha256": "36836d0736b31e07354f5c7c48dc31d053b36f4037c67fbd0b1052f1896285a9",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 4798,
+          "vertices": 4364
+        },
+        {
+          "level": 1,
+          "triangles": 162,
+          "vertices": 124
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -13.0,
+          -2.2,
+          -8.1
+        ],
+        "max": [
+          13.0,
+          30.6,
+          8.1
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 1973,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bld_res_high_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        24.0,
+        24.0,
+        50.8
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_concrete",
+      "materials": [
+        "concrete_cast",
+        "facade_concrete",
+        "facade_concrete_bay",
+        "glass_window",
+        "metal_painted",
+        "roof_tar",
+        "wood_painted"
+      ],
+      "file": "bld_res_high_a.glb",
+      "bytes": 651272,
+      "sha256": "1a86d0a37a53dedea86c9bfa99bc3615852897c046645186894c554e61582848",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 10798,
+          "vertices": 9772
+        },
+        {
+          "level": 1,
+          "triangles": 246,
+          "vertices": 180
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -12.0,
+          -2.2,
+          -13.1
+        ],
+        "max": [
+          12.0,
+          52.3,
+          13.1
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3590,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bld_com_low_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        30.0,
+        20.0,
+        9.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_stone",
+      "materials": [
+        "concrete_cast",
+        "facade_stone",
+        "facade_stone_bay",
+        "glass_window",
+        "metal_painted",
+        "roof_tar",
+        "wood_painted"
+      ],
+      "file": "bld_com_low_a.glb",
+      "bytes": 84284,
+      "sha256": "4145a8c7dc971b7d2a8e8b5784b3a2c94b9ee8fb8f35cb908d7da8cbc5f7e0ab",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 1234,
+          "vertices": 1108
+        },
+        {
+          "level": 1,
+          "triangles": 66,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -15.0,
+          -2.2,
+          -10.0
+        ],
+        "max": [
+          15.0,
+          10.5,
+          10.3
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2187,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bld_com_mid_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        28.0,
+        22.0,
+        24.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_stone",
+      "materials": [
+        "concrete_cast",
+        "facade_stone",
+        "facade_stone_bay",
+        "glass_window",
+        "metal_painted",
+        "roof_tar",
+        "wood_painted"
+      ],
+      "file": "bld_com_mid_a.glb",
+      "bytes": 216920,
+      "sha256": "0134c02945425f289b92950adb7b140276d2f12a0c493f0c040d0062d0dffcc5",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 3610,
+          "vertices": 3220
+        },
+        {
+          "level": 1,
+          "triangles": 66,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -14.0,
+          -2.2,
+          -11.0
+        ],
+        "max": [
+          14.0,
+          25.5,
+          11.3
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 1879,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bld_office_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        30.0,
+        30.0,
+        52.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_glass",
+      "materials": [
+        "concrete_cast",
+        "facade_glass",
+        "facade_stone",
+        "metal_cast",
+        "metal_painted",
+        "roof_tar"
+      ],
+      "file": "bld_office_a.glb",
+      "bytes": 27300,
+      "sha256": "ca63a11384bbfb9ea5d255cbaf4b23f93130fccd2b64d461854ad5c21eff5e8a",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 200,
+          "vertices": 268
+        },
+        {
+          "level": 1,
+          "triangles": 36,
+          "vertices": 52
+        },
+        {
+          "level": 2,
+          "triangles": 28,
+          "vertices": 44
+        }
+      ],
+      "bounds": {
+        "min": [
+          -15.25,
+          -2.2,
+          -15.25
+        ],
+        "max": [
+          15.25,
+          61.0,
+          15.25
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 278,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bld_office_b",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        24.0,
+        36.0,
+        80.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_glass",
+      "materials": [
+        "concrete_cast",
+        "facade_glass",
+        "facade_stone",
+        "metal_cast",
+        "metal_painted",
+        "roof_tar"
+      ],
+      "file": "bld_office_b.glb",
+      "bytes": 27300,
+      "sha256": "4a6dd937907c6dd4775c7523d7a333dc0d790664b7afc3bdc23c1372f3abae8d",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 200,
+          "vertices": 268
+        },
+        {
+          "level": 1,
+          "triangles": 36,
+          "vertices": 52
+        },
+        {
+          "level": 2,
+          "triangles": 28,
+          "vertices": 44
+        }
+      ],
+      "bounds": {
+        "min": [
+          -12.25,
+          -2.2,
+          -18.25
+        ],
+        "max": [
+          12.25,
+          89.0,
+          18.25
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 292,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bld_admin_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        40.0,
+        24.0,
+        20.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_concrete",
+      "materials": [
+        "concrete_cast",
+        "facade_concrete",
+        "facade_concrete_bay",
+        "glass_window",
+        "metal_painted",
+        "roof_tar",
+        "wood_painted"
+      ],
+      "file": "bld_admin_a.glb",
+      "bytes": 224120,
+      "sha256": "d540a7e4c46ac421f65c278d65774b23658928c387c8228b61c89fcd507fae6e",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 3742,
+          "vertices": 3340
+        },
+        {
+          "level": 1,
+          "triangles": 66,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -20.0,
+          -2.2,
+          -12.0
+        ],
+        "max": [
+          20.0,
+          21.5,
+          12.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 8917,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "bld_parking_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        36.0,
+        30.0,
+        12.6
+      ],
+      "collide": "box",
+      "primaryMaterial": "concrete_cast",
+      "materials": [
+        "concrete_cast",
+        "concrete_weathered"
+      ],
+      "file": "bld_parking_a.glb",
+      "bytes": 44716,
+      "sha256": "96bf13a52e60a0add4fe2f6cba89c5fb1cef08aa5300226fac9a6919fa1c4e97",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 400,
+          "vertices": 312
+        },
+        {
+          "level": 1,
+          "triangles": 108,
+          "vertices": 120
+        },
+        {
+          "level": 2,
+          "triangles": 76,
+          "vertices": 56
+        }
+      ],
+      "bounds": {
+        "min": [
+          -18.0,
+          -2.2,
+          -15.0
+        ],
+        "max": [
+          18.0,
+          12.9,
+          15.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2078,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_house_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        9.0,
+        8.0,
+        7.2
+      ],
+      "collide": "box",
+      "primaryMaterial": "stone_masonry",
+      "materials": [
+        "glass_window",
+        "hst_stone_bay",
+        "plaster_lime",
+        "stone_masonry",
+        "stone_weathered",
+        "wood_painted"
+      ],
+      "file": "hst_house_a.glb",
+      "bytes": 42416,
+      "sha256": "1c2530aafce184e728cb53d783561a4c10662914095cdbe7b575279939371c0a",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 474,
+          "vertices": 506
+        },
+        {
+          "level": 1,
+          "triangles": 66,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -4.55,
+          -2.2,
+          -4.05
+        ],
+        "max": [
+          4.55,
+          7.2,
+          4.06
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9253,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_house_b",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        8.0,
+        10.0,
+        10.4
+      ],
+      "collide": "box",
+      "primaryMaterial": "plaster_lime",
+      "materials": [
+        "glass_window",
+        "hst_plaster_bay",
+        "plaster_lime",
+        "stone_masonry",
+        "stone_weathered",
+        "wood_painted"
+      ],
+      "file": "hst_house_b.glb",
+      "bytes": 53952,
+      "sha256": "62118249362b4dafb904009aa83ae0114b5df3ba80d6598f9c754493943338d4",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 678,
+          "vertices": 734
+        },
+        {
+          "level": 1,
+          "triangles": 66,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -4.05,
+          -2.2,
+          -5.05
+        ],
+        "max": [
+          4.05,
+          10.4,
+          5.06
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9266,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_house_c",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        11.0,
+        9.0,
+        10.8
+      ],
+      "collide": "box",
+      "primaryMaterial": "plaster_weathered",
+      "materials": [
+        "glass_window",
+        "hst_plaster_bay",
+        "plaster_lime",
+        "plaster_weathered",
+        "stone_masonry",
+        "stone_weathered",
+        "wood_painted",
+        "wood_weathered"
+      ],
+      "file": "hst_house_c.glb",
+      "bytes": 63928,
+      "sha256": "05024742579eb9d6d698866934e5a09feedd6780a812aef3bf018f0c5b0b6ef2",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 806,
+          "vertices": 862
+        },
+        {
+          "level": 1,
+          "triangles": 66,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -5.55,
+          -2.2,
+          -4.55
+        ],
+        "max": [
+          5.55,
+          10.8,
+          5.445
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9279,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_house_d",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        7.0,
+        7.0,
+        7.4
+      ],
+      "collide": "box",
+      "primaryMaterial": "stone_masonry",
+      "materials": [
+        "glass_window",
+        "hst_stone_bay",
+        "plaster_lime",
+        "stone_masonry",
+        "stone_weathered",
+        "wood_painted"
+      ],
+      "file": "hst_house_d.glb",
+      "bytes": 34592,
+      "sha256": "de3b0132c72edf1a8350908e6452abda3326d8fca031bdc8323f3401f68fc4ce",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 338,
+          "vertices": 354
+        },
+        {
+          "level": 1,
+          "triangles": 66,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -3.55,
+          -2.2,
+          -3.55
+        ],
+        "max": [
+          3.55,
+          7.4,
+          3.56
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9292,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_shop_row_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        16.0,
+        7.0,
+        4.6
+      ],
+      "collide": "box",
+      "primaryMaterial": "stone_masonry",
+      "materials": [
+        "plaster_lime",
+        "stone_masonry",
+        "stone_weathered",
+        "wood_painted"
+      ],
+      "file": "hst_shop_row_a.glb",
+      "bytes": 27924,
+      "sha256": "d5ccd7a6f24ca633a8ce176f6ff2da73010516d5f022844c072fdc6f2810d5d8",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 138,
+          "vertices": 112
+        },
+        {
+          "level": 1,
+          "triangles": 90,
+          "vertices": 80
+        },
+        {
+          "level": 2,
+          "triangles": 90,
+          "vertices": 80
+        }
+      ],
+      "bounds": {
+        "min": [
+          -8.0,
+          -2.2,
+          -3.5
+        ],
+        "max": [
+          8.0,
+          4.6,
+          3.6
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 4204,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_khan_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        26.0,
+        22.0,
+        8.5
+      ],
+      "collide": "box",
+      "primaryMaterial": "stone_masonry",
+      "materials": [
+        "plaster_lime",
+        "stone_masonry",
+        "stone_paving",
+        "stone_weathered"
+      ],
+      "file": "hst_khan_a.glb",
+      "bytes": 26176,
+      "sha256": "525c5b8baf9935fd04828914a521f52d9e1ad9f9f00db1db52d5e8a6df2b3352",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 132,
+          "vertices": 148
+        },
+        {
+          "level": 1,
+          "triangles": 72,
+          "vertices": 108
+        },
+        {
+          "level": 2,
+          "triangles": 72,
+          "vertices": 108
+        }
+      ],
+      "bounds": {
+        "min": [
+          -13.0,
+          -2.2,
+          -11.0
+        ],
+        "max": [
+          13.0,
+          8.5,
+          11.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7685,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_tower_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        7.0,
+        7.0,
+        16.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "stone_weathered",
+      "materials": [
+        "glass_window",
+        "stone_paving",
+        "stone_weathered"
+      ],
+      "file": "hst_tower_a.glb",
+      "bytes": 36084,
+      "sha256": "5ec34b1ff8ca17c78b9ff2143e06c49cb79a3dd93321d169f0b7f0d8728ab1cc",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 234,
+          "vertices": 168
+        },
+        {
+          "level": 1,
+          "triangles": 210,
+          "vertices": 152
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 24
+        }
+      ],
+      "bounds": {
+        "min": [
+          -3.5,
+          -2.2,
+          -3.5
+        ],
+        "max": [
+          3.5,
+          16.0,
+          3.55
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9358,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_gate_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        14.0,
+        6.0,
+        11.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "stone_weathered",
+      "materials": [
+        "stone_paving",
+        "stone_weathered"
+      ],
+      "file": "hst_gate_a.glb",
+      "bytes": 34936,
+      "sha256": "e835e5c0191a9c1fdfb51c0e1c75802826eab9e0086447a7b6610d3807eb404b",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 216,
+          "vertices": 188
+        },
+        {
+          "level": 1,
+          "triangles": 200,
+          "vertices": 172
+        },
+        {
+          "level": 2,
+          "triangles": 48,
+          "vertices": 68
+        }
+      ],
+      "bounds": {
+        "min": [
+          -7.0,
+          -2.2,
+          -3.0
+        ],
+        "max": [
+          7.0,
+          11.0,
+          3.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7682,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_wall_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        20.0,
+        2.4,
+        8.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "stone_weathered",
+      "materials": [
+        "stone_paving",
+        "stone_weathered"
+      ],
+      "file": "hst_wall_a.glb",
+      "bytes": 19284,
+      "sha256": "e9c772d73e1e96ffff56cea10598650f58c11281988c92bd409b62c50e11fdbf",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 102,
+          "vertices": 80
+        },
+        {
+          "level": 1,
+          "triangles": 102,
+          "vertices": 80
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 24
+        }
+      ],
+      "bounds": {
+        "min": [
+          -10.0,
+          -2.2,
+          -1.2
+        ],
+        "max": [
+          10.0,
+          8.0,
+          1.2
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7792,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_arch_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        5.0,
+        1.2,
+        5.2
+      ],
+      "collide": null,
+      "primaryMaterial": "stone_masonry",
+      "materials": [
+        "stone_masonry",
+        "stone_paving",
+        "stone_weathered"
+      ],
+      "file": "hst_arch_a.glb",
+      "bytes": 15444,
+      "sha256": "ae7b4daebe2c731fa148d5b9b8637935f095f2e7de731119bcb910ffa9c5d4d1",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 64,
+          "vertices": 84
+        },
+        {
+          "level": 1,
+          "triangles": 48,
+          "vertices": 68
+        },
+        {
+          "level": 2,
+          "triangles": 40,
+          "vertices": 60
+        }
+      ],
+      "bounds": {
+        "min": [
+          -2.5,
+          0.0,
+          -0.6
+        ],
+        "max": [
+          2.5,
+          5.2,
+          0.6
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7653,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_stairs_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        6.0,
+        8.0,
+        3.2
+      ],
+      "collide": null,
+      "primaryMaterial": "stone_paving",
+      "materials": [
+        "stone_paving",
+        "stone_weathered"
+      ],
+      "file": "hst_stairs_a.glb",
+      "bytes": 26088,
+      "sha256": "f29cc6f4a2033726fd2816cb8b29482857d154fb1ef349cf5e26e3d0f0bfba64",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 180,
+          "vertices": 144
+        },
+        {
+          "level": 1,
+          "triangles": 100,
+          "vertices": 80
+        },
+        {
+          "level": 2,
+          "triangles": 40,
+          "vertices": 32
+        }
+      ],
+      "bounds": {
+        "min": [
+          -3.4,
+          0.0,
+          -4.0
+        ],
+        "max": [
+          3.4,
+          3.8,
+          4.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 832,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_quay_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        20.0,
+        6.0,
+        3.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "stone_weathered",
+      "materials": [
+        "stone_paving",
+        "stone_weathered"
+      ],
+      "file": "hst_quay_a.glb",
+      "bytes": 21276,
+      "sha256": "7831fd8cc084e4a851305f1db8d135d40749bbbe20768fc0f6b52d857cc74099",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 344,
+          "vertices": 192
+        },
+        {
+          "level": 1,
+          "triangles": 24,
+          "vertices": 24
+        },
+        {
+          "level": 2,
+          "triangles": 12,
+          "vertices": 16
+        }
+      ],
+      "bounds": {
+        "min": [
+          -10.0,
+          -3.0,
+          -3.0
+        ],
+        "max": [
+          10.0,
+          0.64,
+          3.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7941,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_fountain_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        3.6,
+        3.6,
+        2.2
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "stone_masonry",
+      "materials": [
+        "glass_window",
+        "stone_masonry"
+      ],
+      "file": "hst_fountain_a.glb",
+      "bytes": 23488,
+      "sha256": "2378c5eba9832c83e01ff0396395e5102ee3da01fe0093e44ba28db969de4b90",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 186,
+          "vertices": 162
+        },
+        {
+          "level": 1,
+          "triangles": 106,
+          "vertices": 120
+        },
+        {
+          "level": 2,
+          "triangles": 76,
+          "vertices": 90
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.8,
+          0.0,
+          -1.8
+        ],
+        "max": [
+          1.8,
+          2.22,
+          1.8
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 4026,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_stall_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        3.0,
+        2.0,
+        2.6
+      ],
+      "collide": "box",
+      "primaryMaterial": "wood_weathered",
+      "materials": [
+        "fabric_canvas",
+        "wood_painted",
+        "wood_weathered"
+      ],
+      "file": "hst_stall_a.glb",
+      "bytes": 20004,
+      "sha256": "d4b24a67fe5c7ff68350c77eab07e5cd7ff505cfb37a8652a14bc14589803d31",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 98,
+          "vertices": 68
+        },
+        {
+          "level": 1,
+          "triangles": 62,
+          "vertices": 44
+        },
+        {
+          "level": 2,
+          "triangles": 62,
+          "vertices": 44
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.7,
+          0.0,
+          -1.1
+        ],
+        "max": [
+          1.7,
+          2.6,
+          1.4
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9197,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "hst_dome_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        12.0,
+        12.0,
+        12.5
+      ],
+      "collide": "box",
+      "primaryMaterial": "plaster_lime",
+      "materials": [
+        "metal_cast",
+        "plaster_lime",
+        "stone_masonry",
+        "stone_weathered",
+        "wood_painted"
+      ],
+      "file": "hst_dome_a.glb",
+      "bytes": 32604,
+      "sha256": "7abfe27c7307c17e0c3a8de0939f48d6d506cf5f4f393200e383f1d845f8b1d4",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 328,
+          "vertices": 335
+        },
+        {
+          "level": 1,
+          "triangles": 148,
+          "vertices": 151
+        },
+        {
+          "level": 2,
+          "triangles": 74,
+          "vertices": 73
+        }
+      ],
+      "bounds": {
+        "min": [
+          -6.0,
+          -2.2,
+          -6.0
+        ],
+        "max": [
+          6.0,
+          12.5,
+          6.05
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7710,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "apt_hangar_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        40.0,
+        36.0,
+        14.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "metal_corrugated",
+      "materials": [
+        "concrete_cast",
+        "metal_corrugated",
+        "metal_painted"
+      ],
+      "file": "apt_hangar_a.glb",
+      "bytes": 16216,
+      "sha256": "183dd70ae53c16375595b5bde6be55390cf4ab0e60a2b5df9d12fb61f308d48f",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 79,
+          "vertices": 71
+        },
+        {
+          "level": 1,
+          "triangles": 67,
+          "vertices": 59
+        },
+        {
+          "level": 2,
+          "triangles": 19,
+          "vertices": 23
+        }
+      ],
+      "bounds": {
+        "min": [
+          -20.0,
+          -2.2,
+          -18.0
+        ],
+        "max": [
+          20.0,
+          14.0,
+          18.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 468,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "apt_tower_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        10.0,
+        10.0,
+        24.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_concrete",
+      "materials": [
+        "concrete_cast",
+        "facade_concrete",
+        "glass_window",
+        "metal_cast",
+        "roof_tar"
+      ],
+      "file": "apt_tower_a.glb",
+      "bytes": 27212,
+      "sha256": "e89c49788ff0e874fa87256f511fbdeac21d58b1e4a69bdb87ce311dfd841b24",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 106,
+          "vertices": 116
+        },
+        {
+          "level": 1,
+          "triangles": 106,
+          "vertices": 116
+        },
+        {
+          "level": 2,
+          "triangles": 70,
+          "vertices": 76
+        }
+      ],
+      "bounds": {
+        "min": [
+          -5.4,
+          -2.2,
+          -5.4
+        ],
+        "max": [
+          5.4,
+          24.0,
+          5.4
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9325,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "apt_terminal_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        60.0,
+        24.0,
+        9.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_concrete",
+      "materials": [
+        "concrete_cast",
+        "facade_concrete",
+        "facade_concrete_bay",
+        "facade_glass",
+        "roof_tar"
+      ],
+      "file": "apt_terminal_a.glb",
+      "bytes": 26652,
+      "sha256": "c4272dc89b6a7f825236f9b67801d7a378eefc0601f3ad8f1fb4cbcd57587879",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 186,
+          "vertices": 136
+        },
+        {
+          "level": 1,
+          "triangles": 78,
+          "vertices": 68
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -30.25,
+          -2.2,
+          -12.0
+        ],
+        "max": [
+          30.25,
+          9.1,
+          15.2
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3877,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "apt_fuel_tank_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        8.0,
+        8.0,
+        6.0
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "concrete_cast",
+        "metal_cast",
+        "metal_painted"
+      ],
+      "file": "apt_fuel_tank_a.glb",
+      "bytes": 20392,
+      "sha256": "f5754725f666e33d9c5c4e5a45c78a7336d179f26348224b07a79ceb28e44fc5",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 194,
+          "vertices": 196
+        },
+        {
+          "level": 1,
+          "triangles": 86,
+          "vertices": 92
+        },
+        {
+          "level": 2,
+          "triangles": 58,
+          "vertices": 64
+        }
+      ],
+      "bounds": {
+        "min": [
+          -4.12,
+          -2.2,
+          -4.12
+        ],
+        "max": [
+          4.12,
+          6.0,
+          4.12
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 5567,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "apt_revetment_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        24.0,
+        20.0,
+        5.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "concrete_cast",
+      "materials": [
+        "concrete_cast",
+        "concrete_slab"
+      ],
+      "file": "apt_revetment_a.glb",
+      "bytes": 12256,
+      "sha256": "da009ac01cc8cdcd54461ba54fc36ea59c957d49e53ec8efd3ff75276bd460d2",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 48,
+          "vertices": 32
+        },
+        {
+          "level": 1,
+          "triangles": 48,
+          "vertices": 32
+        },
+        {
+          "level": 2,
+          "triangles": 36,
+          "vertices": 24
+        }
+      ],
+      "bounds": {
+        "min": [
+          -12.0,
+          0.0,
+          -10.0
+        ],
+        "max": [
+          12.0,
+          5.0,
+          10.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 5940,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "apt_windsock_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        1.6,
+        0.3,
+        6.0
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "fabric_canvas",
+        "metal_cast"
+      ],
+      "file": "apt_windsock_a.glb",
+      "bytes": 9968,
+      "sha256": "e45c941d5b8397c50e69aa3379672d79a29dd42d841fdca58c91b0b0d7106063",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 44,
+          "vertices": 48
+        },
+        {
+          "level": 1,
+          "triangles": 32,
+          "vertices": 36
+        },
+        {
+          "level": 2,
+          "triangles": 20,
+          "vertices": 24
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.06,
+          0.0,
+          -0.28
+        ],
+        "max": [
+          1.501,
+          6.087,
+          0.28
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3938,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "mil_barracks_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        30.0,
+        9.0,
+        4.5
+      ],
+      "collide": "box",
+      "primaryMaterial": "plaster_weathered",
+      "materials": [
+        "glass_window",
+        "hst_plaster_bay",
+        "metal_corrugated",
+        "plaster_weathered",
+        "stone_masonry",
+        "stone_weathered",
+        "wood_painted"
+      ],
+      "file": "mil_barracks_a.glb",
+      "bytes": 34444,
+      "sha256": "ccad32fb61ab5ee193515bbdeaee1248e4a01b3db0e468594b66cb34ffa88d62",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 382,
+          "vertices": 366
+        },
+        {
+          "level": 1,
+          "triangles": 22,
+          "vertices": 36
+        },
+        {
+          "level": 2,
+          "triangles": 22,
+          "vertices": 36
+        }
+      ],
+      "bounds": {
+        "min": [
+          -15.3,
+          -2.2,
+          -4.8
+        ],
+        "max": [
+          15.3,
+          4.5,
+          4.8
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3745,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "mil_bunker_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        12.0,
+        9.0,
+        3.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "concrete_cast",
+      "materials": [
+        "concrete_cast",
+        "glass_window",
+        "metal_cast"
+      ],
+      "file": "mil_bunker_a.glb",
+      "bytes": 11592,
+      "sha256": "bb65b388b3114bd5f52013b99da51c9036df03929063f3d3965814bd0c2d0291",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 42,
+          "vertices": 32
+        },
+        {
+          "level": 1,
+          "triangles": 42,
+          "vertices": 32
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 16
+        }
+      ],
+      "bounds": {
+        "min": [
+          -6.0,
+          -2.2,
+          -4.5
+        ],
+        "max": [
+          6.0,
+          3.0,
+          4.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 638,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "mil_watchtower_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        4.0,
+        4.0,
+        10.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "wood_weathered",
+      "materials": [
+        "metal_corrugated",
+        "wood_weathered"
+      ],
+      "file": "mil_watchtower_a.glb",
+      "bytes": 26076,
+      "sha256": "72479b8fb06c6713a459b80dd5876397716c8d624bfd8389ceda834b42608848",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 126,
+          "vertices": 97
+        },
+        {
+          "level": 1,
+          "triangles": 112,
+          "vertices": 85
+        },
+        {
+          "level": 2,
+          "triangles": 64,
+          "vertices": 53
+        }
+      ],
+      "bounds": {
+        "min": [
+          -2.4,
+          -0.008,
+          -2.4
+        ],
+        "max": [
+          2.4,
+          10.0,
+          2.4
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7872,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "mil_sandbag_wall_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        6.0,
+        0.9,
+        1.2
+      ],
+      "collide": "box",
+      "primaryMaterial": "fabric_sandbag",
+      "materials": [
+        "fabric_sandbag"
+      ],
+      "file": "mil_sandbag_wall_a.glb",
+      "bytes": 8048,
+      "sha256": "c656b526a26011db020d24cf40fe26db3c9fd69eac11c425faf4cd50f608a589",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 46,
+          "vertices": 32
+        },
+        {
+          "level": 1,
+          "triangles": 22,
+          "vertices": 16
+        },
+        {
+          "level": 2,
+          "triangles": 10,
+          "vertices": 8
+        }
+      ],
+      "bounds": {
+        "min": [
+          -3.0,
+          0.0,
+          -0.45
+        ],
+        "max": [
+          3.0,
+          1.2,
+          0.45
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 1255,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "mil_tent_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        8.0,
+        5.0,
+        3.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "fabric_canvas",
+      "materials": [
+        "fabric_canvas"
+      ],
+      "file": "mil_tent_a.glb",
+      "bytes": 4732,
+      "sha256": "49e424a8db9e39246bc6a6389b5bcfa704e5b8dfbd8462214d2791811abd509d",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 14,
+          "vertices": 10
+        },
+        {
+          "level": 1,
+          "triangles": 14,
+          "vertices": 10
+        },
+        {
+          "level": 2,
+          "triangles": 14,
+          "vertices": 10
+        }
+      ],
+      "bounds": {
+        "min": [
+          -4.0,
+          0.0,
+          -2.5
+        ],
+        "max": [
+          4.0,
+          3.0,
+          2.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7836,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "mil_fence_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        10.0,
+        0.2,
+        2.6
+      ],
+      "collide": "box",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "metal_cast",
+        "metal_painted"
+      ],
+      "file": "mil_fence_a.glb",
+      "bytes": 38976,
+      "sha256": "61be67b142fdcdff58aaf47f1c6e5be68a600e827f2f2e61bb55cf579bc8dbfa",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 384,
+          "vertices": 256
+        },
+        {
+          "level": 1,
+          "triangles": 72,
+          "vertices": 48
+        },
+        {
+          "level": 2,
+          "triangles": 36,
+          "vertices": 24
+        }
+      ],
+      "bounds": {
+        "min": [
+          -5.04,
+          0.0,
+          -0.04
+        ],
+        "max": [
+          5.04,
+          2.6,
+          0.04
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 8871,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "mil_depot_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        20.0,
+        12.0,
+        6.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "metal_corrugated",
+      "materials": [
+        "concrete_cast",
+        "metal_corrugated",
+        "metal_painted"
+      ],
+      "file": "mil_depot_a.glb",
+      "bytes": 11560,
+      "sha256": "0864654fad39c373bf1c795282169f25d56c97c6e183ddd226920930cdef531d",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 34,
+          "vertices": 36
+        },
+        {
+          "level": 1,
+          "triangles": 34,
+          "vertices": 36
+        },
+        {
+          "level": 2,
+          "triangles": 22,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -10.4,
+          -2.2,
+          -6.4
+        ],
+        "max": [
+          10.4,
+          6.0,
+          6.4
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9160,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "mil_berm_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        12.0,
+        6.0,
+        3.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "sand_compacted",
+      "materials": [
+        "sand_compacted"
+      ],
+      "file": "mil_berm_a.glb",
+      "bytes": 16528,
+      "sha256": "77b831195d97f54dbfdfef58c2bad7b4fcd2c41558ebed269c86e509c67e0357",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 320,
+          "vertices": 162
+        },
+        {
+          "level": 1,
+          "triangles": 80,
+          "vertices": 42
+        },
+        {
+          "level": 2,
+          "triangles": 80,
+          "vertices": 42
+        }
+      ],
+      "bounds": {
+        "min": [
+          -6.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          6.0,
+          3.0,
+          3.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7676,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prt_warehouse_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        48.0,
+        24.0,
+        10.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "metal_corrugated",
+      "materials": [
+        "concrete_cast",
+        "metal_corrugated",
+        "metal_painted"
+      ],
+      "file": "prt_warehouse_a.glb",
+      "bytes": 16060,
+      "sha256": "ab166cab4de79cb1eb7761e7a8278aad0e771a03493dfba74dc6611a75a85341",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 94,
+          "vertices": 76
+        },
+        {
+          "level": 1,
+          "triangles": 34,
+          "vertices": 36
+        },
+        {
+          "level": 2,
+          "triangles": 22,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -24.4,
+          -2.2,
+          -12.4
+        ],
+        "max": [
+          24.4,
+          10.0,
+          12.4
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 5905,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prt_crane_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        14.0,
+        10.0,
+        30.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "metal_cast",
+        "metal_painted"
+      ],
+      "file": "prt_crane_a.glb",
+      "bytes": 24156,
+      "sha256": "9adff080bd6f90353c658313a0b990562102c150e7593fd8cfe0403acaac0cb8",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 113,
+          "vertices": 78
+        },
+        {
+          "level": 1,
+          "triangles": 113,
+          "vertices": 78
+        },
+        {
+          "level": 2,
+          "triangles": 84,
+          "vertices": 56
+        }
+      ],
+      "bounds": {
+        "min": [
+          -7.0,
+          0.0,
+          -7.0
+        ],
+        "max": [
+          7.0,
+          30.099,
+          19.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9032,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prt_bollard_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        0.6,
+        0.6,
+        0.7
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "metal_cast",
+      "materials": [
+        "metal_cast"
+      ],
+      "file": "prt_bollard_a.glb",
+      "bytes": 9652,
+      "sha256": "2c35131701b838ac00e35b94b5bb690afaf271d272844f568ca3fa780f0f2078",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 72,
+          "vertices": 80
+        },
+        {
+          "level": 1,
+          "triangles": 40,
+          "vertices": 48
+        },
+        {
+          "level": 2,
+          "triangles": 24,
+          "vertices": 32
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.3,
+          0.0,
+          -0.285
+        ],
+        "max": [
+          0.3,
+          0.7,
+          0.285
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2115,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prt_container_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        12.2,
+        2.44,
+        2.6
+      ],
+      "collide": "box",
+      "primaryMaterial": "metal_corrugated",
+      "materials": [
+        "metal_cast",
+        "metal_corrugated"
+      ],
+      "file": "prt_container_a.glb",
+      "bytes": 8124,
+      "sha256": "f789ea220e905b98bb2044de0964876c87b7f127440d03235e5f5a25364480ec",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 48,
+          "vertices": 32
+        },
+        {
+          "level": 1,
+          "triangles": 12,
+          "vertices": 8
+        },
+        {
+          "level": 2,
+          "triangles": 12,
+          "vertices": 8
+        }
+      ],
+      "bounds": {
+        "min": [
+          -6.1,
+          0.0,
+          -1.25
+        ],
+        "max": [
+          6.155,
+          2.6,
+          1.25
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 5750,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prt_quay_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        20.0,
+        8.0,
+        4.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "concrete_cast",
+      "materials": [
+        "concrete_cast",
+        "concrete_slab",
+        "wood_weathered"
+      ],
+      "file": "prt_quay_a.glb",
+      "bytes": 12220,
+      "sha256": "bd0bf7a167fab8598cf4ab417b4b42539a4fcba5772c92ff3f0d369800c278b7",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 72,
+          "vertices": 56
+        },
+        {
+          "level": 1,
+          "triangles": 24,
+          "vertices": 24
+        },
+        {
+          "level": 2,
+          "triangles": 12,
+          "vertices": 16
+        }
+      ],
+      "bounds": {
+        "min": [
+          -10.0,
+          -4.0,
+          -4.0
+        ],
+        "max": [
+          10.0,
+          0.35,
+          4.245
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7961,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prt_breakwater_a",
+      "version": "1.0.0",
+      "category": "rock",
+      "size": [
+        9.0,
+        7.0,
+        3.5
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "concrete_cast",
+      "materials": [
+        "concrete_cast"
+      ],
+      "file": "prt_breakwater_a.glb",
+      "bytes": 19276,
+      "sha256": "471ce924f8fa9c34356029c19035e79b44a848e8dcc319f638e17afd0eecd73f",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 132,
+          "vertices": 88
+        },
+        {
+          "level": 1,
+          "triangles": 72,
+          "vertices": 48
+        },
+        {
+          "level": 2,
+          "triangles": 36,
+          "vertices": 24
+        }
+      ],
+      "bounds": {
+        "min": [
+          -4.5,
+          0.0,
+          -3.5
+        ],
+        "max": [
+          4.5,
+          3.5,
+          3.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7636,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prt_jetty_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        30.0,
+        5.0,
+        3.5
+      ],
+      "collide": "box",
+      "primaryMaterial": "wood_weathered",
+      "materials": [
+        "wood_weathered"
+      ],
+      "file": "prt_jetty_a.glb",
+      "bytes": 50344,
+      "sha256": "f16973c45fd0acf34f3b066f497be9a0f6581d9ac4dad61531201abab2193aca",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 556,
+          "vertices": 584
+        },
+        {
+          "level": 1,
+          "triangles": 212,
+          "vertices": 248
+        },
+        {
+          "level": 2,
+          "triangles": 84,
+          "vertices": 104
+        }
+      ],
+      "bounds": {
+        "min": [
+          -15.0,
+          -2.5,
+          -2.5
+        ],
+        "max": [
+          15.0,
+          3.5,
+          2.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9428,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "prt_boat_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        8.0,
+        2.6,
+        2.4
+      ],
+      "collide": "box",
+      "primaryMaterial": "wood_painted",
+      "materials": [
+        "wood_painted",
+        "wood_weathered"
+      ],
+      "file": "prt_boat_a.glb",
+      "bytes": 15756,
+      "sha256": "e798ded1f06bab8bed8415fd3b9c546020d08a903d53f04ffc2ac878ddb41acf",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 112,
+          "vertices": 103
+        },
+        {
+          "level": 1,
+          "triangles": 82,
+          "vertices": 82
+        },
+        {
+          "level": 2,
+          "triangles": 42,
+          "vertices": 44
+        }
+      ],
+      "bounds": {
+        "min": [
+          -4.0,
+          0.0,
+          -1.28
+        ],
+        "max": [
+          4.0,
+          2.4,
+          1.28
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7758,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "ind_shed_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        50.0,
+        30.0,
+        11.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "metal_corrugated",
+      "materials": [
+        "concrete_cast",
+        "glass_window",
+        "metal_corrugated",
+        "metal_painted"
+      ],
+      "file": "ind_shed_a.glb",
+      "bytes": 17712,
+      "sha256": "8a44ffb5f406a3e791364d60c6ac8b111c58f3aa060178206bdf34eb41fe4b21",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 58,
+          "vertices": 74
+        },
+        {
+          "level": 1,
+          "triangles": 58,
+          "vertices": 74
+        },
+        {
+          "level": 2,
+          "triangles": 28,
+          "vertices": 36
+        }
+      ],
+      "bounds": {
+        "min": [
+          -25.0,
+          -2.2,
+          -15.0
+        ],
+        "max": [
+          25.0,
+          11.0,
+          15.155
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7580,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "ind_tank_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        12.0,
+        12.0,
+        10.0
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "concrete_cast",
+        "metal_cast",
+        "metal_painted"
+      ],
+      "file": "ind_tank_a.glb",
+      "bytes": 20364,
+      "sha256": "19c73cb15f79afc92b85b96927c3d630dc3fbf53981bb707f262d37b1784dc29",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 194,
+          "vertices": 196
+        },
+        {
+          "level": 1,
+          "triangles": 86,
+          "vertices": 92
+        },
+        {
+          "level": 2,
+          "triangles": 58,
+          "vertices": 64
+        }
+      ],
+      "bounds": {
+        "min": [
+          -6.18,
+          -2.2,
+          -6.18
+        ],
+        "max": [
+          6.18,
+          10.0,
+          6.18
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7682,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "ind_silo_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        6.0,
+        6.0,
+        18.0
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "concrete_cast",
+      "materials": [
+        "concrete_cast",
+        "metal_cast"
+      ],
+      "file": "ind_silo_a.glb",
+      "bytes": 26644,
+      "sha256": "2836363fd3ab46291063819bdd33802f5ef34eb2af20b9e1c5397b8f5b0af7cb",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 242,
+          "vertices": 228
+        },
+        {
+          "level": 1,
+          "triangles": 134,
+          "vertices": 124
+        },
+        {
+          "level": 2,
+          "triangles": 58,
+          "vertices": 64
+        }
+      ],
+      "bounds": {
+        "min": [
+          -3.09,
+          -2.2,
+          -3.09
+        ],
+        "max": [
+          3.09,
+          18.0,
+          3.1
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7761,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "ind_chimney_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        3.4,
+        3.4,
+        40.0
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "brick_fired",
+      "materials": [
+        "brick_fired",
+        "concrete_cast",
+        "metal_cast"
+      ],
+      "file": "ind_chimney_a.glb",
+      "bytes": 26628,
+      "sha256": "d6316ac404c20bca43113766aa4ffde5cbc0e90a858033a436ce7b8580942990",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 288,
+          "vertices": 296
+        },
+        {
+          "level": 1,
+          "triangles": 140,
+          "vertices": 152
+        },
+        {
+          "level": 2,
+          "triangles": 36,
+          "vertices": 40
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.751,
+          -2.2,
+          -1.751
+        ],
+        "max": [
+          1.751,
+          40.0,
+          1.8
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2192,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "ind_piperack_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        20.0,
+        3.0,
+        5.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "metal_cast",
+        "metal_painted"
+      ],
+      "file": "ind_piperack_a.glb",
+      "bytes": 40364,
+      "sha256": "d00e7cb519422a153b42be3f18012aa3ddffb66ec8863587f4935068934f3b21",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 292,
+          "vertices": 248
+        },
+        {
+          "level": 1,
+          "triangles": 168,
+          "vertices": 144
+        },
+        {
+          "level": 2,
+          "triangles": 96,
+          "vertices": 80
+        }
+      ],
+      "bounds": {
+        "min": [
+          -10.1,
+          0.0,
+          -1.5
+        ],
+        "max": [
+          10.1,
+          5.0,
+          1.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 3674,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "ind_workshop_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        24.0,
+        16.0,
+        7.0
+      ],
+      "collide": "box",
+      "primaryMaterial": "brick_fired",
+      "materials": [
+        "brick_fired",
+        "facade_concrete_bay",
+        "glass_window",
+        "metal_corrugated",
+        "stone_weathered",
+        "wood_painted"
+      ],
+      "file": "ind_workshop_a.glb",
+      "bytes": 53628,
+      "sha256": "ee3368b2f22e9acea1a87cdd8fee3b27722a3966383c486d6f2c99e0d87d00cc",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 754,
+          "vertices": 710
+        },
+        {
+          "level": 1,
+          "triangles": 22,
+          "vertices": 36
+        },
+        {
+          "level": 2,
+          "triangles": 22,
+          "vertices": 36
+        }
+      ],
+      "bounds": {
+        "min": [
+          -12.3,
+          -2.2,
+          -8.3
+        ],
+        "max": [
+          12.3,
+          7.0,
+          8.3
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 4170,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "res_house_rural_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        10.0,
+        9.0,
+        3.6
+      ],
+      "collide": "box",
+      "primaryMaterial": "mudbrick",
+      "materials": [
+        "earth_packed",
+        "glass_window",
+        "hst_stone_bay",
+        "mudbrick",
+        "stone_weathered",
+        "wood_painted"
+      ],
+      "file": "res_house_rural_a.glb",
+      "bytes": 30140,
+      "sha256": "ed658d85eed995dd2c99256be63198798b3074fd8bca0042c1c6e3c4954d071c",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 270,
+          "vertices": 278
+        },
+        {
+          "level": 1,
+          "triangles": 66,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -5.05,
+          -2.2,
+          -4.55
+        ],
+        "max": [
+          5.05,
+          3.6,
+          4.56
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9759,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "res_house_rural_b",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        12.0,
+        10.0,
+        6.8
+      ],
+      "collide": "box",
+      "primaryMaterial": "mudbrick",
+      "materials": [
+        "earth_packed",
+        "glass_window",
+        "hst_stone_bay",
+        "mudbrick",
+        "stone_weathered",
+        "wood_painted"
+      ],
+      "file": "res_house_rural_b.glb",
+      "bytes": 46080,
+      "sha256": "522c4a3b650eab039ba0162204ba729250338f36a8ea82800aaec4b3b926741d",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 542,
+          "vertices": 582
+        },
+        {
+          "level": 1,
+          "triangles": 66,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -6.05,
+          -2.2,
+          -5.05
+        ],
+        "max": [
+          6.05,
+          6.8,
+          5.06
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9778,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "res_villa_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        14.0,
+        12.0,
+        7.4
+      ],
+      "collide": "box",
+      "primaryMaterial": "facade_plaster",
+      "materials": [
+        "concrete_cast",
+        "facade_plaster",
+        "facade_plaster_bay",
+        "glass_window",
+        "metal_painted",
+        "roof_tar",
+        "wood_painted"
+      ],
+      "file": "res_villa_a.glb",
+      "bytes": 55232,
+      "sha256": "65bb07a8b9aa6821c82c60e00f3fdcf5dd77dc17b7b007bad48ded0aa65d603a",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 718,
+          "vertices": 652
+        },
+        {
+          "level": 1,
+          "triangles": 66,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -7.0,
+          -2.2,
+          -6.0
+        ],
+        "max": [
+          7.0,
+          8.9,
+          6.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9077,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "inf_pylon_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        8.0,
+        8.0,
+        24.0
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "metal_painted"
+      ],
+      "file": "inf_pylon_a.glb",
+      "bytes": 26552,
+      "sha256": "8b141ff2c3c6a3146c4d9687fc6300585c96c0e7bf4d4fce4c77f92220aa5710",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 228,
+          "vertices": 180
+        },
+        {
+          "level": 1,
+          "triangles": 88,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 88,
+          "vertices": 60
+        }
+      ],
+      "bounds": {
+        "min": [
+          -4.0,
+          -0.032,
+          -3.718
+        ],
+        "max": [
+          4.0,
+          24.003,
+          3.662
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9280,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "inf_water_tower_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        8.0,
+        8.0,
+        22.0
+      ],
+      "collide": "cylinder",
+      "primaryMaterial": "concrete_cast",
+      "materials": [
+        "concrete_cast"
+      ],
+      "file": "inf_water_tower_a.glb",
+      "bytes": 23676,
+      "sha256": "21f235dfb7bf3bf170549db87ad8985fbf432ccc06ae71ffb985e23279c6bc67",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 158,
+          "vertices": 149
+        },
+        {
+          "level": 1,
+          "triangles": 132,
+          "vertices": 129
+        },
+        {
+          "level": 2,
+          "triangles": 97,
+          "vertices": 97
+        }
+      ],
+      "bounds": {
+        "min": [
+          -4.085,
+          -0.02,
+          -4.0
+        ],
+        "max": [
+          4.085,
+          22.0,
+          4.0
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9873,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "inf_pump_house_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        5.0,
+        4.0,
+        3.2
+      ],
+      "collide": "box",
+      "primaryMaterial": "brick_fired",
+      "materials": [
+        "brick_fired",
+        "facade_concrete_bay",
+        "glass_window",
+        "plaster_lime",
+        "stone_weathered",
+        "wood_painted"
+      ],
+      "file": "inf_pump_house_a.glb",
+      "bytes": 23448,
+      "sha256": "8fd777cfc6074abd04cdff02359956c73a776b3593339fa72c2ac4bc46a12930",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 158,
+          "vertices": 154
+        },
+        {
+          "level": 1,
+          "triangles": 66,
+          "vertices": 60
+        },
+        {
+          "level": 2,
+          "triangles": 18,
+          "vertices": 28
+        }
+      ],
+      "bounds": {
+        "min": [
+          -2.5,
+          -2.2,
+          -2.05
+        ],
+        "max": [
+          2.55,
+          3.2,
+          2.06
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 7759,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "inf_transformer_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        3.0,
+        2.2,
+        2.4
+      ],
+      "collide": "box",
+      "primaryMaterial": "metal_painted",
+      "materials": [
+        "glass_window",
+        "metal_painted"
+      ],
+      "file": "inf_transformer_a.glb",
+      "bytes": 25724,
+      "sha256": "d8ad89f7ced5fa72bf73e7b65547fa9c4c2784bb21ef0d0aa0011681d755bf4f",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 168,
+          "vertices": 144
+        },
+        {
+          "level": 1,
+          "triangles": 168,
+          "vertices": 144
+        },
+        {
+          "level": 2,
+          "triangles": 12,
+          "vertices": 8
+        }
+      ],
+      "bounds": {
+        "min": [
+          -1.5,
+          0.0,
+          -1.1
+        ],
+        "max": [
+          1.5,
+          2.4,
+          1.1
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 9829,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "inf_culvert_a",
+      "version": "1.0.0",
+      "category": "prop",
+      "size": [
+        6.0,
+        12.0,
+        2.2
+      ],
+      "collide": null,
+      "primaryMaterial": "concrete_cast",
+      "materials": [
+        "concrete_cast"
+      ],
+      "file": "inf_culvert_a.glb",
+      "bytes": 13004,
+      "sha256": "7033c405ab9595ef63422f0aae49e28130feeaa7e7a0103651c4f27e36ddef46",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 60,
+          "vertices": 40
+        },
+        {
+          "level": 1,
+          "triangles": 60,
+          "vertices": 40
+        },
+        {
+          "level": 2,
+          "triangles": 36,
+          "vertices": 24
+        }
+      ],
+      "bounds": {
+        "min": [
+          -3.0,
+          -2.2,
+          -6.2
+        ],
+        "max": [
+          3.0,
+          0.6,
+          6.2
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 2415,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "inf_bridge_a",
+      "version": "1.0.0",
+      "category": "building",
+      "size": [
+        12.0,
+        9.0,
+        2.4
+      ],
+      "collide": null,
+      "primaryMaterial": "concrete_cast",
+      "materials": [
+        "asphalt_road",
+        "concrete_cast"
+      ],
+      "file": "inf_bridge_a.glb",
+      "bytes": 14660,
+      "sha256": "d2cec4adab9b10aa42477e352eafba2a902972717cf375cb258de92cc9a7b810",
+      "lods": [
+        {
+          "level": 0,
+          "triangles": 60,
+          "vertices": 48
+        },
+        {
+          "level": 1,
+          "triangles": 60,
+          "vertices": 48
+        },
+        {
+          "level": 2,
+          "triangles": 36,
+          "vertices": 32
+        }
+      ],
+      "bounds": {
+        "min": [
+          -6.0,
+          -6.9,
+          -4.5
+        ],
+        "max": [
+          6.0,
+          1.1,
+          4.5
+        ]
+      },
+      "front": "+Z in glTF (-Y in Blender)",
+      "evidence": "INTERPRETED",
+      "license": "project-authored procedural geometry",
+      "generator": {
+        "script": "environment/production/blender/tools/build_assets.py",
+        "definition": "envlib/asset_defs.py",
+        "seed": 343,
+        "blenderVersion": "5.3.1",
+        "pipelineVersion": "1.0.0"
+      }
+    }
+  ]
+}

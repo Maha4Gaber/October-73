@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "id": "coast-harbor",
+  "version": "1.0.0",
+  "kind": "variant",
+  "variantOf": "coastal",
+  "title": {
+    "en": "Harbour coast",
+    "ar": "\u0633\u0627\u062d\u0644 \u0645\u064a\u0646\u0627\u0621"
+  },
+  "releaseStatus": "CANDIDATE",
+  "evidence": "INTERPRETED",
+  "coordinateNote": "Fictional local grid in metres; not survey or GIS data.",
+  "units": "metre",
+  "axes": {
+    "x": "east",
+    "y": "up",
+    "z": "south",
+    "blender": "X east, Y north (= -z), Z up"
+  },
+  "extentMeters": 4096.0,
+  "spacingMeters": 4.0,
+  "tileCells": 256,
+  "levels": 3,
+  "height": {
+    "min": -7.0,
+    "max": 75.0,
+    "encoding": "uint16-le",
+    "metersPerUnit": 0.0012512397955291067
+  },
+  "rasters": {
+    "size": 513,
+    "splatA": "splat_a.bin",
+    "splatB": "splat_b.bin",
+    "normal": "normal.bin",
+    "fields": "fields.bin",
+    "fieldChannels": [
+      "moisture",
+      "waterDepthCode",
+      "cavity",
+      "vegetation"
+    ],
+    "maxDepthMeters": 64.0
+  },
+  "layers": [
+    {
+      "index": 0,
+      "material": "sand_beach_dry",
+      "tileMeters": 3.0,
+      "role": "dry beach and coastal plain sand"
+    },
+    {
+      "index": 1,
+      "material": "sand_beach_wet",
+      "tileMeters": 3.0,
+      "role": "wet swash-zone sand"
+    },
+    {
+      "index": 2,
+      "material": "sand_dune_coastal",
+      "tileMeters": 4.0,
+      "role": "coastal dunes"
+    },
+    {
+      "index": 3,
+      "material": "rock_coastal",
+      "tileMeters": 6.0,
+      "role": "coastal rock, cliffs and platforms"
+    },
+    {
+      "index": 4,
+      "material": "shingle_beach",
+      "tileMeters": 3.0,
+      "role": "shingle and pebble coves"
+    },
+    {
+      "index": 5,
+      "material": "seabed_sand",
+      "tileMeters": 4.0,
+      "role": "rippled seabed sand"
+    },
+    {
+      "index": 6,
+      "material": "seabed_rock",
+      "tileMeters": 6.0,
+      "role": "reef and seabed rock"
+    },
+    {
+      "index": 7,
+      "material": "seabed_silt",
+      "tileMeters": 5.0,
+      "role": "deep and lagoon silt"
+    }
+  ],
+  "seaLevel": 0.0,
+  "instances": {
+    "file": "instances.bin",
+    "count": 7639,
+    "stride": 6,
+    "fields": [
+      "x",
+      "y",
+      "z",
+      "rotY",
+      "scale",
+      "type"
+    ],
+    "cellMeters": 512.0,
+    "cellsPerSide": 8,
+    "cells": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        181
+      ],
+      [
+        182,
+        353
+      ],
+      [
+        535,
+        49
+      ],
+      [
+        584,
+        0
+      ],
+      [
+        584,
+        14
+      ],
+      [
+        598,
+        47
+      ],
+      [
+        645,
+        109
+      ],
+      [
+        754,
+        0
+      ],
+      [
+        754,
+        209
+      ],
+      [
+        963,
+        0
+      ],
+      [
+        963,
+        127
+      ],
+      [
+        1090,
+        33
+      ],
+      [
+        1123,
+        14
+      ],
+      [
+        1137,
+        22
+      ],
+      [
+        1159,
+        0
+      ],
+      [
+        1159,
+        2
+      ],
+      [
+        1161,
+        0
+      ],
+      [
+        1161,
+        50
+      ],
+      [
+        1211,
+        48
+      ],
+      [
+        1259,
+        3
+      ],
+      [
+        1262,
+        21
+      ],
+      [
+        1283,
+        11
+      ],
+      [
+        1294,
+        0
+      ],
+      [
+        1294,
+        52
+      ],
+      [
+        1346,
+        34
+      ],
+      [
+        1380,
+        36
+      ],
+      [
+        1416,
+        213
+      ],
+      [
+        1629,
+        121
+      ],
+      [
+        1750,
+        51
+      ],
+      [
+        1801,
+        114
+      ],
+      [
+        1915,
+        60
+      ],
+      [
+        1975,
+        115
+      ],
+      [
+        2090,
+        118
+      ],
+      [
+        2208,
+        85
+      ],
+      [
+        2293,
+        81
+      ],
+      [
+        2374,
+        83
+      ],
+      [
+        2457,
+        86
+      ],
+      [
+        2543,
+        123
+      ],
+      [
+        2666,
+        109
+      ],
+      [
+        2775,
+        208
+      ],
+      [
+        2983,
+        224
+      ],
+      [
+        3207,
+        237
+      ],
+      [
+        3444,
+        183
+      ],
+      [
+        3627,
+        147
+      ],
+      [
+        3774,
+        205
+      ],
+      [
+        3979,
+        186
+      ],
+      [
+        4165,
+        183
+      ],
+      [
+        4348,
+        239
+      ],
+      [
+        4587,
+        214
+      ],
+      [
+        4801,
+        211
+      ],
+      [
+        5012,
+        208
+      ],
+      [
+        5220,
+        225
+      ],
+      [
+        5445,
+        206
+      ],
+      [
+        5651,
+        160
+      ],
+      [
+        5811,
+        214
+      ],
+      [
+        6025,
+        192
+      ],
+      [
+        6217,
+        219
+      ],
+      [
+        6436,
+        215
+      ],
+      [
+        6651,
+        217
+      ],
+      [
+        6868,
+        200
+      ],
+      [
+        7068,
+        169
+      ],
+      [
+        7237,
+        180
+      ],
+      [
+        7417,
+        222
+      ]
+    ],
+    "types": [
+      {
+        "index": 0,
+        "asset": "rock_coastal_a",
+        "category": "rock",
+        "sink": 0.25,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 1,
+        "asset": "rock_coastal_b",
+        "category": "rock",
+        "sink": 0.2,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 2,
+        "asset": "rock_seabed_a",
+        "category": "rock",
+        "sink": 0.25,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 3,
+        "asset": "seaweed_kelp_a",
+        "category": "shrub",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 4,
+        "asset": "shrub_desert_b",
+        "category": "shrub",
+        "sink": 0.04,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 5,
+        "asset": "shrub_tamarisk_a",
+        "category": "shrub",
+        "sink": 0.04,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 6,
+        "asset": "tree_palm_date_a",
+        "category": "tree",
+        "sink": 0.02,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 7,
+        "asset": "prt_quay_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 8,
+        "asset": "prt_bollard_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 9,
+        "asset": "prt_warehouse_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 10,
+        "asset": "prt_crane_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 11,
+        "asset": "prt_container_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 12,
+        "asset": "prt_breakwater_a",
+        "category": "rock",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 13,
+        "asset": "prt_jetty_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 14,
+        "asset": "prt_boat_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      }
+    ],
+    "countsByAsset": {
+      "rock_coastal_a": 484,
+      "rock_coastal_b": 8,
+      "rock_seabed_a": 283,
+      "seaweed_kelp_a": 1420,
+      "shrub_desert_b": 3403,
+      "shrub_tamarisk_a": 1570,
+      "tree_palm_date_a": 398,
+      "prt_quay_a": 14,
+      "prt_bollard_a": 7,
+      "prt_warehouse_a": 3,
+      "prt_crane_a": 2,
+      "prt_container_a": 18,
+      "prt_breakwater_a": 22,
+      "prt_jetty_a": 2,
+      "prt_boat_a": 5
+    }
+  },
+  "roads": {
+    "file": "roads.json",
+    "count": 6,
+    "totalLengthMeters": 5387.0
+  },
+  "features": "features.json",
+  "generator": {
+    "pipelineVersion": "1.0.0",
+    "seed": 4105,
+    "params": {
+      "id": "coast-harbor",
+      "version": "1.0.0",
+      "kind": "variant",
+      "extent": 4096.0,
+      "spacing": 4.0,
+      "macro_spacing": 16.0,
+      "splat": 513,
+      "seed": 4105,
+      "headland": 0.7,
+      "dunes": 0.5,
+      "bay": 1.3,
+      "reefs": 1.0,
+      "fringing_reef": 0.0,
+      "cliffs": 1.0,
+      "shingle": 1.0,
+      "hills": 1.0,
+      "harbor": true,
+      "coral": 0.0,
+      "vegetation": 1.0,
+      "water": {
+        "shallow": "#4fb3a8",
+        "deep": "#0b3a5c",
+        "clarity": 0.3
+      },
+      "variantOf": "coastal"
+    },
+    "generatedAt": "2026-12-24T01:00:55+02:00",
+    "blenderVersion": null,
+    "interpreter": "blender-bundled-python",
+    "script": "environment/production/blender/tools/build_environment.py"
+  },
+  "notes": [
+    "Synthetic INTERPRETED coast; seabed depths are modelled, not surveyed.",
+    "Marine plant and coral ids are generic production labels."
+  ],
+  "files": [
+    {
+      "path": "tiles/L0/0_0.bin",
+      "bytes": 132098,
+      "sha256": "f9f05c066368e4363117bce7b3a5254d332d736bdda686b8b642db743adb812c"
+    },
+    {
+      "path": "tiles/L0/1_0.bin",
+      "bytes": 132098,
+      "sha256": "f9f05c066368e4363117bce7b3a5254d332d736bdda686b8b642db743adb812c"
+    },
+    {
+      "path": "tiles/L0/2_0.bin",
+      "bytes": 132098,
+      "sha256": "a34d09ca944db8858d0271736750f9636ea9e2bd1ca110218610ae7ccf7f789e"
+    },
+    {
+      "path": "tiles/L0/3_0.bin",
+      "bytes": 132098,
+      "sha256": "d9b72ea68411474a7f6db1e5b0194340023c82aaf30bb1b35b6a975a61b6b0f8"
+    },
+    {
+      "path": "tiles/L0/0_1.bin",
+      "bytes": 132098,
+      "sha256": "d4f5fff6ab7adf8b1db5333f94fae9c06ba34bbcd8d272d789ab8f0de0102b0e"
+    },
+    {
+      "path": "tiles/L0/1_1.bin",
+      "bytes": 132098,
+      "sha256": "7d976099e89945833f285acf1c58b50ec5fe678913f9df50be1050764a19a7cd"
+    },
+    {
+      "path": "tiles/L0/2_1.bin",
+      "bytes": 132098,
+      "sha256": "c25f9a4a396f741196c583f3c477d93ff5854b70d49ecfae378a47c4e144a3ee"
+    },
+    {
+      "path": "tiles/L0/3_1.bin",
+      "bytes": 132098,
+      "sha256": "3659dada18f73c9d8abbee379db64dfa9ad0b3a391fba67d9fbac10e64d6782f"
+    },
+    {
+      "path": "tiles/L0/0_2.bin",
+      "bytes": 132098,
+      "sha256": "4efeb15fa07e983ea399d7f19a4f76f71be2bdde0e5df661d310ce3654b1c5fd"
+    },
+    {
+      "path": "tiles/L0/1_2.bin",
+      "bytes": 132098,
+      "sha256": "12bf87adaabf0d09af98f795b8ebd96e0b9065d259ca36e7944579c06ba905cf"
+    },
+    {
+      "path": "tiles/L0/2_2.bin",
+      "bytes": 132098,
+      "sha256": "86bd49448bf644c09092dd34c057485315a3b8cd716537b0e407b4e843180413"
+    },
+    {
+      "path": "tiles/L0/3_2.bin",
+      "bytes": 132098,
+      "sha256": "d0e1b9fffae0f105ed0c619a08948ab3dc96c14770a7c0f94f55d0001eb1b000"
+    },
+    {
+      "path": "tiles/L0/0_3.bin",
+      "bytes": 132098,
+      "sha256": "4202823c4bf7af461ddd22324c3796a6dd45e52a8f5e602b69b61310ba80c657"
+    },
+    {
+      "path": "tiles/L0/1_3.bin",
+      "bytes": 132098,
+      "sha256": "e6d8e6f9143d542486bb202d84806a9eee1acd44f4c1014b9fcb5c60e25b692a"
+    },
+    {
+      "path": "tiles/L0/2_3.bin",
+      "bytes": 132098,
+      "sha256": "8d5b51b8fac5ded7034711a772d28ca970cfcf8fd1d1ab96e29affdab2121aa9"
+    },
+    {
+      "path": "tiles/L0/3_3.bin",
+      "bytes": 132098,
+      "sha256": "ee1b55b1ba3997252d2c4b4d3a2cfc80911aa2c47f580c77f6fb8e1a1e8330a0"
+    },
+    {
+      "path": "tiles/L1/0_0.bin",
+      "bytes": 132098,
+      "sha256": "80703be9323e8e953d9442cd3ac201f84f235020fe8c5d834a481146440c4c06"
+    },
+    {
+      "path": "tiles/L1/1_0.bin",
+      "bytes": 132098,
+      "sha256": "643be66d023ddd3ee916b5e7bf10b75444849756643c5c1c3a199c3bb0c9305a"
+    },
+    {
+      "path": "tiles/L1/0_1.bin",
+      "bytes": 132098,
+      "sha256": "adcef5d6c4f0c73e2926a51bb6d94dad1561fb78ddfb6d3671a76e634ed76fbe"
+    },
+    {
+      "path": "tiles/L1/1_1.bin",
+      "bytes": 132098,
+      "sha256": "f4d5b61c3ade3cf45f07f91f681a0f0d6ccfda05d194be657487e15e66bf735e"
+    },
+    {
+      "path": "tiles/L2/0_0.bin",
+      "bytes": 132098,
+      "sha256": "1f36fde7393f6e717e0a594b9dde08774c0e0653598d9ce4f48f759168d0a4ec"
+    },
+    {
+      "path": "splat_a.bin",
+      "bytes": 1052676,
+      "sha256": "643db771ef4007c5162f1b7cf0c19c0f862c079e73116a67bd32f702be7fd5e1"
+    },
+    {
+      "path": "splat_b.bin",
+      "bytes": 1052676,
+      "sha256": "794751c060629a60bdd846777149bce38632b4455f32274d4db039f9d9782885"
+    },
+    {
+      "path": "normal.bin",
+      "bytes": 1052676,
+      "sha256": "d15ad478465f6770916d81967297ec5cc3eaca134f5a7f90762fd9612419ffd7"
+    },
+    {
+      "path": "fields.bin",
+      "bytes": 1052676,
+      "sha256": "2a5ff154a4d1fa9e0b3a8641fbfb847954134a377d377f627478995911e2e96c"
+    },
+    {
+      "path": "instances.bin",
+      "bytes": 183336,
+      "sha256": "4593cef6983f65f17cf6eab2dc79f52d808dc0a55c56539a4ad8338857eaff21"
+    },
+    {
+      "path": "roads.json",
+      "bytes": 33769,
+      "sha256": "0f2256954de83353e16e80d941df9d26a7a9d160d744f82f92e11f81694288cb"
+    },
+    {
+      "path": "features.json",
+      "bytes": 3225,
+      "sha256": "db408860c9b6867d17f3df2c5bd2fb573b053ae5d1aca81ad472ac06daff809f"
+    }
+  ]
+}

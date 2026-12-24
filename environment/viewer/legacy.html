@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a1b">
+    <title>Environment Lab — Diagnostic fixtures | أكتوبر 73</title>
+  </head>
+  <body>
+    <main id="app">
+      <aside class="panel" aria-label="أدوات المعاينة">
+        <div class="brand">OCTOBER 73 <span>/ ENVIRONMENT LAB</span></div>
+        <h1>معمل البيئات</h1>
+        <p class="intro">معاينة مستقلة للأنظمة والمشاهد التشخيصية. البيئات المعروضة ليست إنتاجًا فنيًا معتمدًا بعد.</p>
+        <p class="hint"><a href="./">العودة إلى معمل البيئات الرئيسي</a> · هذه الصفحة تحفظ العينات التشخيصية السابقة كما هي.</p>
+        <label for="category-select">فئة الاختبار</label>
+        <select id="category-select"></select>
+        <label for="scene-select">المشهد داخل الفئة</label>
+        <select id="scene-select"></select>
+        <p id="scene-info" class="hint">جارٍ تجهيز المشهد…</p>
+
+        <details id="region-tools" hidden>
+          <summary>اقتطاع تضاريس العينة التجريبية</summary>
+          <p class="hint">حدود X وZ بالمتر بين -2048 و2048. تُقتطع التضاريس والخامة فقط؛ لا تشمل نباتات أو طرقًا أو تصادمًا. الأصل لا يتغير.</p>
+          <label for="region-min-x">بداية X</label>
+          <input id="region-min-x" type="number" step="any" value="-512">
+          <label for="region-max-x">نهاية X</label>
+          <input id="region-max-x" type="number" step="any" value="512">
+          <label for="region-min-z">بداية Z</label>
+          <input id="region-min-z" type="number" step="any" value="-512">
+          <label for="region-max-z">نهاية Z</label>
+          <input id="region-max-z" type="number" step="any" value="512">
+          <button id="region-export" type="button">إنشاء GLB وفحص إعادة استيراده</button>
+          <p id="region-status" class="hint" role="status" aria-live="polite"></p>
+          <a id="region-download" hidden download>حفظ GLB التجريبي</a>
+          <p class="hint">بعد الإنشاء، احفظي الملف داخل مجلد environment باسم جديد؛ إعدادات المتصفح تحدد مكان الحفظ.</p>
+        </details>
+
+        <details>
+          <summary>فحص عينة Blender المحلية</summary>
+          <label for="fixture-files">اختاري ملفي terrain.glb وmetadata.json معًا</label>
+          <input id="fixture-files" type="file" accept=".glb,.json" multiple>
+          <button id="load-fixture" type="button">فحص العينة المحلية</button>
+          <p class="hint">الإصدار التشخيصي المعروف فقط؛ لا تُرفع الملفات. إعادة التوزيع محظورة لحين تحديد الترخيص.</p>
+        </details>
+
+        <label for="camera-select">طريقة العرض</label>
+        <select id="camera-select">
+          <option value="orbit">كاميرا حرة — Orbit</option>
+          <option value="first">منظور أول — First Person</option>
+          <option value="third">منظور ثالث — Third Person</option>
+          <option value="top">من أعلى — Top Down</option>
+        </select>
+        <p id="camera-help" class="hint"></p>
+        <button id="reset-camera" type="button">إعادة ضبط الكاميرا</button>
+
+        <details open>
+          <summary>الطبقات</summary>
+          <label class="check"><input id="show-terrain" type="checkbox" checked> سطح الاختبار</label>
+          <label class="check"><input id="show-wire" type="checkbox"> خطوط الهندسة</label>
+              <label class="check"><input id="show-vegetation" type="checkbox" checked> نبات تشخيصي</label>
+              <label class="check"><input id="show-water" type="checkbox" checked> ماء تشخيصي</label>
+              <label class="check"><input id="show-road" type="checkbox" checked> طريق تشخيصي</label>
+              <label class="check"><input id="show-rocks" type="checkbox" checked> صخور مرخّصة</label>
+              <label class="check"><input id="show-soil-section" type="checkbox" disabled> مقطع تربة اصطناعي</label>
+              <p id="soil-section-info" class="hint" hidden></p>
+              <p class="hint">الطبقات تجريبية؛ الصخور متاحة في مشهدها فقط، والمباني لم تُنفذ بعد.</p>
+        </details>
+
+        <details>
+          <summary>فحص الخامة</summary>
+          <label for="roughness">الخشونة <output id="roughness-value">0.85</output></label>
+          <input id="roughness" type="range" min="0.05" max="1" step="0.01" value="0.85">
+          <label for="soil-blend">قوة مزج التربة <output id="soil-blend-value">1.00</output></label>
+          <input id="soil-blend" type="range" min="0" max="1" step="0.01" value="1" disabled>
+          <label class="check"><input id="soil-blend-mask" type="checkbox" disabled> عرض قناع المزج التقريبي</label>
+          <label class="check"><input id="wet" type="checkbox"> مظهر رطب تجريبي</label>
+          <p class="hint">عينتا الرمل ومزج التربة تستخدمان خرائط اللون وnormal والخشونة؛ المزج تجريبي.</p>
+        </details>
+
+        <details>
+          <summary>أدوات الفحص</summary>
+          <label class="check"><input id="show-elevation" type="checkbox"> تلوين الارتفاع</label>
+          <p id="stats" class="hint" aria-live="off">إحصاءات الرسم غير متاحة بعد.</p>
+        </details>
+        <button id="reset-settings" class="secondary" type="button">إعادة ضبط الإعدادات</button>
+
+        <div id="status" role="status" aria-live="polite">جارٍ بدء العارض…</div>
+      </aside>
+      <section id="viewport" aria-label="منطقة معاينة ثلاثية الأبعاد">
+        <div class="viewport-label">مشهد تشخيصي فقط · ليس بيئة مكتملة</div>
+        <div class="viewport-footer">اسحب للتدوير · عجلة الفأرة للتقريب</div>
+      </section>
+    </main>
+    <script type="module" src="./src/legacyMain.jsx"></script>
+  </body>
+</html>

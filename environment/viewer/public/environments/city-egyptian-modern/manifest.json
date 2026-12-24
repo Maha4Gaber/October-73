@@ -1,0 +1,721 @@
+{
+  "schemaVersion": 1,
+  "id": "city-egyptian-modern",
+  "version": "1.0.0",
+  "kind": "variant",
+  "variantOf": "modern-city",
+  "title": {
+    "en": "Modern Egyptian-style city district",
+    "ar": "\u062d\u064a \u0645\u062f\u064a\u0646\u0629 \u0645\u0635\u0631\u064a\u0629 \u062d\u062f\u064a\u062b\u0629"
+  },
+  "releaseStatus": "CANDIDATE",
+  "evidence": "INTERPRETED",
+  "coordinateNote": "Fictional local grid in metres; not survey or GIS data.",
+  "units": "metre",
+  "axes": {
+    "x": "east",
+    "y": "up",
+    "z": "south",
+    "blender": "X east, Y north (= -z), Z up"
+  },
+  "extentMeters": 2048.0,
+  "spacingMeters": 2.0,
+  "tileCells": 256,
+  "levels": 3,
+  "height": {
+    "min": 14.0,
+    "max": 30.0,
+    "encoding": "uint16-le",
+    "metersPerUnit": 0.00024414435034714275
+  },
+  "rasters": {
+    "size": 1025,
+    "splatA": "splat_a.bin",
+    "splatB": "splat_b.bin",
+    "normal": "normal.bin",
+    "fields": "fields.bin",
+    "fieldChannels": [
+      "moisture",
+      "waterDepthCode",
+      "cavity",
+      "vegetation"
+    ],
+    "maxDepthMeters": 64.0
+  },
+  "layers": [
+    {
+      "index": 0,
+      "material": "asphalt_road",
+      "tileMeters": 6.0,
+      "role": "road base, yards and parking"
+    },
+    {
+      "index": 1,
+      "material": "concrete_slab",
+      "tileMeters": 6.0,
+      "role": "plazas and hardstanding"
+    },
+    {
+      "index": 2,
+      "material": "pavement_tiles",
+      "tileMeters": 4.0,
+      "role": "sidewalks and paved lots"
+    },
+    {
+      "index": 3,
+      "material": "urban_soil",
+      "tileMeters": 4.0,
+      "role": "bare urban soil and vacant lots"
+    },
+    {
+      "index": 4,
+      "material": "grass_lawn",
+      "tileMeters": 3.0,
+      "role": "parks, medians and verges"
+    },
+    {
+      "index": 5,
+      "material": "gravel_urban",
+      "tileMeters": 3.0,
+      "role": "gravel yards"
+    },
+    {
+      "index": 6,
+      "material": "asphalt_patched",
+      "tileMeters": 6.0,
+      "role": "old patched asphalt"
+    },
+    {
+      "index": 7,
+      "material": "concrete_weathered",
+      "tileMeters": 5.0,
+      "role": "weathered industrial concrete"
+    }
+  ],
+  "seaLevel": null,
+  "instances": {
+    "file": "instances.bin",
+    "count": 8004,
+    "stride": 6,
+    "fields": [
+      "x",
+      "y",
+      "z",
+      "rotY",
+      "scale",
+      "type"
+    ],
+    "cellMeters": 512.0,
+    "cellsPerSide": 4,
+    "cells": [
+      [
+        0,
+        506
+      ],
+      [
+        506,
+        444
+      ],
+      [
+        950,
+        459
+      ],
+      [
+        1409,
+        427
+      ],
+      [
+        1836,
+        522
+      ],
+      [
+        2358,
+        590
+      ],
+      [
+        2948,
+        509
+      ],
+      [
+        3457,
+        448
+      ],
+      [
+        3905,
+        468
+      ],
+      [
+        4373,
+        541
+      ],
+      [
+        4914,
+        595
+      ],
+      [
+        5509,
+        623
+      ],
+      [
+        6132,
+        476
+      ],
+      [
+        6608,
+        432
+      ],
+      [
+        7040,
+        479
+      ],
+      [
+        7519,
+        485
+      ]
+    ],
+    "types": [
+      {
+        "index": 0,
+        "asset": "bld_res_mid_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 1,
+        "asset": "bld_res_low_b",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 2,
+        "asset": "bld_com_mid_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 3,
+        "asset": "bld_res_high_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 4,
+        "asset": "bld_res_mid_b",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 5,
+        "asset": "tree_street_a",
+        "category": "tree",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 6,
+        "asset": "tree_broadleaf_a",
+        "category": "tree",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 7,
+        "asset": "prop_bench_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 8,
+        "asset": "prop_bin_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 9,
+        "asset": "bld_office_b",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 10,
+        "asset": "bld_admin_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 11,
+        "asset": "bld_com_low_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 12,
+        "asset": "bld_parking_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 13,
+        "asset": "prop_kiosk_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 14,
+        "asset": "bld_office_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 15,
+        "asset": "prop_streetlight_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 16,
+        "asset": "prop_bus_shelter_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 17,
+        "asset": "prop_hydrant_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 18,
+        "asset": "prop_manhole_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 19,
+        "asset": "prop_drain_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 20,
+        "asset": "prop_speed_bump_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 21,
+        "asset": "prop_utility_pole_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 22,
+        "asset": "prop_traffic_light_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 23,
+        "asset": "tree_palm_date_a",
+        "category": "tree",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 24,
+        "asset": "prop_planter_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 25,
+        "asset": "prop_sign_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 26,
+        "asset": "inf_pylon_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 27,
+        "asset": "inf_water_tower_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 28,
+        "asset": "mil_fence_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 29,
+        "asset": "ind_shed_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 30,
+        "asset": "ind_workshop_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 31,
+        "asset": "ind_chimney_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 32,
+        "asset": "inf_transformer_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 33,
+        "asset": "ind_tank_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 34,
+        "asset": "ind_silo_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 35,
+        "asset": "ind_piperack_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      }
+    ],
+    "countsByAsset": {
+      "bld_res_mid_a": 73,
+      "bld_res_low_b": 80,
+      "bld_com_mid_a": 301,
+      "bld_res_high_a": 89,
+      "bld_res_mid_b": 77,
+      "tree_street_a": 2282,
+      "tree_broadleaf_a": 55,
+      "prop_bench_a": 84,
+      "prop_bin_a": 84,
+      "bld_office_b": 22,
+      "bld_admin_a": 18,
+      "bld_com_low_a": 8,
+      "bld_parking_a": 12,
+      "prop_kiosk_a": 18,
+      "bld_office_a": 16,
+      "prop_streetlight_a": 1675,
+      "prop_bus_shelter_a": 60,
+      "prop_hydrant_a": 197,
+      "prop_manhole_a": 918,
+      "prop_drain_a": 1338,
+      "prop_speed_bump_a": 72,
+      "prop_utility_pole_a": 308,
+      "prop_traffic_light_a": 52,
+      "tree_palm_date_a": 6,
+      "prop_planter_a": 1,
+      "prop_sign_a": 8,
+      "inf_pylon_a": 6,
+      "inf_water_tower_a": 2,
+      "mil_fence_a": 122,
+      "ind_shed_a": 3,
+      "ind_workshop_a": 2,
+      "ind_chimney_a": 2,
+      "inf_transformer_a": 1,
+      "ind_tank_a": 4,
+      "ind_silo_a": 3,
+      "ind_piperack_a": 5
+    }
+  },
+  "roads": {
+    "file": "roads.json",
+    "count": 141,
+    "totalLengthMeters": 80119.8
+  },
+  "features": "features.json",
+  "generator": {
+    "pipelineVersion": "1.0.0",
+    "seed": 5101,
+    "params": {
+      "id": "city-egyptian-modern",
+      "version": "1.0.0",
+      "kind": "variant",
+      "extent": 2048.0,
+      "spacing": 2.0,
+      "macro_spacing": 8.0,
+      "splat": 1025,
+      "seed": 5101,
+      "rotation_deg": 8.0,
+      "arterial": 512.0,
+      "block": 128.0,
+      "towers": 0.35,
+      "density": 1.0,
+      "parks": 0.04,
+      "lanes": 0.5,
+      "port": false,
+      "industrial": true,
+      "variantOf": "modern-city"
+    },
+    "generatedAt": "2026-12-24T01:01:04+02:00",
+    "blenderVersion": null,
+    "interpreter": "blender-bundled-python",
+    "script": "environment/production/blender/tools/build_environment.py"
+  },
+  "notes": [
+    "Synthetic INTERPRETED city plan; not a real city.",
+    "Building ids are generic archetypes."
+  ],
+  "files": [
+    {
+      "path": "tiles/L0/0_0.bin",
+      "bytes": 132098,
+      "sha256": "a4ff3f50b52d8a5db6e79378abc30ab86ae56c3a22ba018462b8ff88aeb9724e"
+    },
+    {
+      "path": "tiles/L0/1_0.bin",
+      "bytes": 132098,
+      "sha256": "4a10347600023692815eb2df8937d26d5ad7693b23ec8927af83eea65b6491c3"
+    },
+    {
+      "path": "tiles/L0/2_0.bin",
+      "bytes": 132098,
+      "sha256": "dc19d42775b134eaa5ea1cf0bff13821927db2c2a37681e510d3c133766b75f5"
+    },
+    {
+      "path": "tiles/L0/3_0.bin",
+      "bytes": 132098,
+      "sha256": "f23cdaa611786f2b300a10bd98b650b9024a878ca8065f0f27469954f0d3bb89"
+    },
+    {
+      "path": "tiles/L0/0_1.bin",
+      "bytes": 132098,
+      "sha256": "c40b8cc69e9fe5b8a299a7a9e51e466719783d4e96ec2699474b18a174a09326"
+    },
+    {
+      "path": "tiles/L0/1_1.bin",
+      "bytes": 132098,
+      "sha256": "c353a238c2bd8c09ac6b6ff8fa5342a1fbc550fba8f5ab14542085108bbeb83e"
+    },
+    {
+      "path": "tiles/L0/2_1.bin",
+      "bytes": 132098,
+      "sha256": "a38c62773d45c3495253e60c5836041a3046dacc67645dd5fd55346d70c30a7a"
+    },
+    {
+      "path": "tiles/L0/3_1.bin",
+      "bytes": 132098,
+      "sha256": "ba6c1864ef6c8b2e9ea73f9c170ee68b1fccfce860f23f881789776a6459e56a"
+    },
+    {
+      "path": "tiles/L0/0_2.bin",
+      "bytes": 132098,
+      "sha256": "28a4f1ee735c33be810d5103425ab3f083ff76fbf658654a4489c8e5311156cb"
+    },
+    {
+      "path": "tiles/L0/1_2.bin",
+      "bytes": 132098,
+      "sha256": "6666aca21b493b8102fb93a3179f4721d815c37a4a7209100dd6659dd3e0f053"
+    },
+    {
+      "path": "tiles/L0/2_2.bin",
+      "bytes": 132098,
+      "sha256": "830d69ae58aca0ac32976aadb8b652502ceadef6e53f490b722e648cedeed832"
+    },
+    {
+      "path": "tiles/L0/3_2.bin",
+      "bytes": 132098,
+      "sha256": "2e72c74fd9156608dcbfbb69851de3a65ea1d97be3bf92fc5af80265ce9dcdf5"
+    },
+    {
+      "path": "tiles/L0/0_3.bin",
+      "bytes": 132098,
+      "sha256": "a11449a3f63f93ce102c95888afa67c0cb0b7941944bb4de9e8e390031f0a519"
+    },
+    {
+      "path": "tiles/L0/1_3.bin",
+      "bytes": 132098,
+      "sha256": "63684f3f405f5508d4f6198c3cc77ee4e28f0e6b186664bc593e32f3066715be"
+    },
+    {
+      "path": "tiles/L0/2_3.bin",
+      "bytes": 132098,
+      "sha256": "e4aabceca9634a391c233fe3ddd4711bb661fa6088c4bf9c8a2e7cf1b494a20b"
+    },
+    {
+      "path": "tiles/L0/3_3.bin",
+      "bytes": 132098,
+      "sha256": "c58bb6f20eb3c3b393885bddf42e7f5296499577b8b96b36cb064724d6a3664f"
+    },
+    {
+      "path": "tiles/L1/0_0.bin",
+      "bytes": 132098,
+      "sha256": "67a90a0dfc5ad81a84d881db2436ae3a9bc70488d16361e32a01c37993a12362"
+    },
+    {
+      "path": "tiles/L1/1_0.bin",
+      "bytes": 132098,
+      "sha256": "489ed6025f0f4e1d6efd56004669888a2f28e1c80e02955135290640f012591c"
+    },
+    {
+      "path": "tiles/L1/0_1.bin",
+      "bytes": 132098,
+      "sha256": "241cccc178904efb43605f175280e18507cb9e3872f9655adcbeeda601f286fc"
+    },
+    {
+      "path": "tiles/L1/1_1.bin",
+      "bytes": 132098,
+      "sha256": "ba9104c4527fb999fabd83b497a7590b63760fde32ef29f814942dc6b9a76c01"
+    },
+    {
+      "path": "tiles/L2/0_0.bin",
+      "bytes": 132098,
+      "sha256": "155ccdc648e3e09f57bebe0698bd7bfb4a61066deb57fa8fdf74ebe4d6f20dd3"
+    },
+    {
+      "path": "splat_a.bin",
+      "bytes": 4202500,
+      "sha256": "29e76b17f5715b1db699c8aeb32aaef6326ec7ae83977bea04341499045d64b2"
+    },
+    {
+      "path": "splat_b.bin",
+      "bytes": 4202500,
+      "sha256": "eb3a2a5091a736eb65bfe31ccd57689c46a6e432cdcac6b5dacd615c678a8d97"
+    },
+    {
+      "path": "normal.bin",
+      "bytes": 4202500,
+      "sha256": "08b552fc7f3713ee05aa93a644f71dff286e4d74c56c2805749f9cf2410250fd"
+    },
+    {
+      "path": "fields.bin",
+      "bytes": 4202500,
+      "sha256": "255b143a81e7989005418b4a0358e240f4ca402bd8ef0785b1ba558ef4dda5f8"
+    },
+    {
+      "path": "instances.bin",
+      "bytes": 192096,
+      "sha256": "d1aa58a2b728258b2e8f99c108568fc136f1225fc901b3ffda2a86cadb0df5ba"
+    },
+    {
+      "path": "roads.json",
+      "bytes": 553057,
+      "sha256": "7168588e25a58aa077c838c3c4c290672657875a7fc17ced7e7039f13b913e7c"
+    },
+    {
+      "path": "features.json",
+      "bytes": 22652,
+      "sha256": "d1c43fd7b56e48416f69fb43de1ce68246c2ceba75fcd6a47a59b7ed207b7029"
+    }
+  ]
+}

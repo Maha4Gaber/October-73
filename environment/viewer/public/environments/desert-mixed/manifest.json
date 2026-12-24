@@ -1,0 +1,782 @@
+{
+  "schemaVersion": 1,
+  "id": "desert-mixed",
+  "version": "1.0.0",
+  "kind": "variant",
+  "variantOf": "desert",
+  "title": {
+    "en": "Mixed sand and rock desert",
+    "ar": "\u0635\u062d\u0631\u0627\u0621 \u0645\u062e\u062a\u0644\u0637\u0629 \u0631\u0645\u0644 \u0648\u0635\u062e\u0631"
+  },
+  "releaseStatus": "CANDIDATE",
+  "evidence": "INTERPRETED",
+  "coordinateNote": "Fictional local grid in metres; not survey or GIS data.",
+  "units": "metre",
+  "axes": {
+    "x": "east",
+    "y": "up",
+    "z": "south",
+    "blender": "X east, Y north (= -z), Z up"
+  },
+  "extentMeters": 4096.0,
+  "spacingMeters": 4.0,
+  "tileCells": 256,
+  "levels": 3,
+  "height": {
+    "min": 218.0,
+    "max": 603.0,
+    "encoding": "uint16-le",
+    "metersPerUnit": 0.005874723430228122
+  },
+  "rasters": {
+    "size": 513,
+    "splatA": "splat_a.bin",
+    "splatB": "splat_b.bin",
+    "normal": "normal.bin",
+    "fields": "fields.bin",
+    "fieldChannels": [
+      "moisture",
+      "waterDepthCode",
+      "cavity",
+      "vegetation"
+    ],
+    "maxDepthMeters": 64.0
+  },
+  "layers": [
+    {
+      "index": 0,
+      "material": "sand_fine",
+      "tileMeters": 3.0,
+      "role": "dune slip-face sand"
+    },
+    {
+      "index": 1,
+      "material": "sand_rippled",
+      "tileMeters": 4.0,
+      "role": "wind-rippled sand"
+    },
+    {
+      "index": 2,
+      "material": "sand_coarse",
+      "tileMeters": 3.0,
+      "role": "wadi bed and sand sheet"
+    },
+    {
+      "index": 3,
+      "material": "sand_gravel",
+      "tileMeters": 4.0,
+      "role": "gravel plain (reg)"
+    },
+    {
+      "index": 4,
+      "material": "sand_compacted",
+      "tileMeters": 4.0,
+      "role": "compacted ground, pads, verges"
+    },
+    {
+      "index": 5,
+      "material": "desert_soil",
+      "tileMeters": 5.0,
+      "role": "silty desert soil and playa crust"
+    },
+    {
+      "index": 6,
+      "material": "rock_bedrock",
+      "tileMeters": 9.0,
+      "role": "exposed bedrock"
+    },
+    {
+      "index": 7,
+      "material": "rock_eroded",
+      "tileMeters": 6.0,
+      "role": "weathered rock and scree"
+    }
+  ],
+  "seaLevel": null,
+  "instances": {
+    "file": "instances.bin",
+    "count": 6357,
+    "stride": 6,
+    "fields": [
+      "x",
+      "y",
+      "z",
+      "rotY",
+      "scale",
+      "type"
+    ],
+    "cellMeters": 512.0,
+    "cellsPerSide": 8,
+    "cells": [
+      [
+        0,
+        82
+      ],
+      [
+        82,
+        5
+      ],
+      [
+        87,
+        3
+      ],
+      [
+        90,
+        16
+      ],
+      [
+        106,
+        34
+      ],
+      [
+        140,
+        29
+      ],
+      [
+        169,
+        15
+      ],
+      [
+        184,
+        28
+      ],
+      [
+        212,
+        138
+      ],
+      [
+        350,
+        81
+      ],
+      [
+        431,
+        33
+      ],
+      [
+        464,
+        57
+      ],
+      [
+        521,
+        57
+      ],
+      [
+        578,
+        53
+      ],
+      [
+        631,
+        45
+      ],
+      [
+        676,
+        48
+      ],
+      [
+        724,
+        206
+      ],
+      [
+        930,
+        149
+      ],
+      [
+        1079,
+        167
+      ],
+      [
+        1246,
+        73
+      ],
+      [
+        1319,
+        50
+      ],
+      [
+        1369,
+        50
+      ],
+      [
+        1419,
+        51
+      ],
+      [
+        1470,
+        64
+      ],
+      [
+        1534,
+        192
+      ],
+      [
+        1726,
+        179
+      ],
+      [
+        1905,
+        168
+      ],
+      [
+        2073,
+        152
+      ],
+      [
+        2225,
+        48
+      ],
+      [
+        2273,
+        47
+      ],
+      [
+        2320,
+        56
+      ],
+      [
+        2376,
+        57
+      ],
+      [
+        2433,
+        215
+      ],
+      [
+        2648,
+        293
+      ],
+      [
+        2941,
+        289
+      ],
+      [
+        3230,
+        179
+      ],
+      [
+        3409,
+        42
+      ],
+      [
+        3451,
+        34
+      ],
+      [
+        3485,
+        44
+      ],
+      [
+        3529,
+        62
+      ],
+      [
+        3591,
+        327
+      ],
+      [
+        3918,
+        237
+      ],
+      [
+        4155,
+        253
+      ],
+      [
+        4408,
+        204
+      ],
+      [
+        4612,
+        2
+      ],
+      [
+        4614,
+        126
+      ],
+      [
+        4740,
+        36
+      ],
+      [
+        4776,
+        61
+      ],
+      [
+        4837,
+        196
+      ],
+      [
+        5033,
+        236
+      ],
+      [
+        5269,
+        252
+      ],
+      [
+        5521,
+        204
+      ],
+      [
+        5725,
+        5
+      ],
+      [
+        5730,
+        0
+      ],
+      [
+        5730,
+        31
+      ],
+      [
+        5761,
+        54
+      ],
+      [
+        5815,
+        91
+      ],
+      [
+        5906,
+        122
+      ],
+      [
+        6028,
+        91
+      ],
+      [
+        6119,
+        152
+      ],
+      [
+        6271,
+        3
+      ],
+      [
+        6274,
+        2
+      ],
+      [
+        6276,
+        24
+      ],
+      [
+        6300,
+        57
+      ]
+    ],
+    "types": [
+      {
+        "index": 0,
+        "asset": "rock_outcrop_a",
+        "category": "rock",
+        "sink": 0.3,
+        "alignToSlope": true,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 1,
+        "asset": "rock_boulder_b",
+        "category": "rock",
+        "sink": 0.25,
+        "alignToSlope": true,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 2,
+        "asset": "rock_boulder_a",
+        "category": "rock",
+        "sink": 0.22,
+        "alignToSlope": true,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 3,
+        "asset": "rock_slab_a",
+        "category": "rock",
+        "sink": 0.3,
+        "alignToSlope": true,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 4,
+        "asset": "rock_boulder_c",
+        "category": "rock",
+        "sink": 0.2,
+        "alignToSlope": true,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 5,
+        "asset": "rock_rubble_a",
+        "category": "rock",
+        "sink": 0.1,
+        "alignToSlope": true,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 6,
+        "asset": "shrub_desert_a",
+        "category": "shrub",
+        "sink": 0.04,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 7,
+        "asset": "shrub_desert_b",
+        "category": "shrub",
+        "sink": 0.04,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 8,
+        "asset": "shrub_tamarisk_a",
+        "category": "shrub",
+        "sink": 0.05,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 9,
+        "asset": "tree_acacia_a",
+        "category": "tree",
+        "sink": 0.03,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 10,
+        "asset": "mil_fence_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 11,
+        "asset": "mil_watchtower_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 12,
+        "asset": "mil_barracks_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 13,
+        "asset": "mil_depot_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 14,
+        "asset": "mil_bunker_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 15,
+        "asset": "mil_tent_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 16,
+        "asset": "mil_sandbag_wall_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 17,
+        "asset": "mil_berm_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 18,
+        "asset": "apt_fuel_tank_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 19,
+        "asset": "inf_water_tower_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 20,
+        "asset": "inf_transformer_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      }
+    ],
+    "countsByAsset": {
+      "rock_outcrop_a": 18,
+      "rock_boulder_b": 189,
+      "rock_boulder_a": 513,
+      "rock_slab_a": 108,
+      "rock_boulder_c": 1526,
+      "rock_rubble_a": 1954,
+      "shrub_desert_a": 1050,
+      "shrub_desert_b": 880,
+      "shrub_tamarisk_a": 0,
+      "tree_acacia_a": 0,
+      "mil_fence_a": 82,
+      "mil_watchtower_a": 4,
+      "mil_barracks_a": 4,
+      "mil_depot_a": 2,
+      "mil_bunker_a": 3,
+      "mil_tent_a": 6,
+      "mil_sandbag_wall_a": 4,
+      "mil_berm_a": 10,
+      "apt_fuel_tank_a": 2,
+      "inf_water_tower_a": 1,
+      "inf_transformer_a": 1
+    }
+  },
+  "roads": {
+    "file": "roads.json",
+    "count": 5,
+    "totalLengthMeters": 9243.8
+  },
+  "features": "features.json",
+  "generator": {
+    "pipelineVersion": "1.0.0",
+    "seed": 2107,
+    "params": {
+      "id": "desert-mixed",
+      "version": "1.0.0",
+      "kind": "variant",
+      "layout": "uniform",
+      "extent": 4096.0,
+      "spacing": 4.0,
+      "macro_spacing": 8.0,
+      "splat": 513,
+      "seed": 2107,
+      "base": 230.0,
+      "tilt": [
+        -0.004,
+        0.0032
+      ],
+      "mountains": 1.0,
+      "mountains_cover": 0.3,
+      "peak": 340.0,
+      "range_width": 1850.0,
+      "mountain_scale": 4200.0,
+      "massif_height": 560.0,
+      "plateau": 165.0,
+      "plateau_cover": 0.2,
+      "dunes": 1.0,
+      "dunes_cover": 0.5,
+      "dune_height": 24.0,
+      "dune_spacing": 420.0,
+      "wind_deg": 300.0,
+      "basin": 20.0,
+      "wadi_depth": 40.0,
+      "channel_area": 250000.0,
+      "rock_detail": 1.0,
+      "vegetation": 1.0,
+      "rocks": 1.0,
+      "cliffs": 1.0,
+      "palette": "mixed",
+      "variantOf": "desert",
+      "kit": "military_outpost"
+    },
+    "generatedAt": "2026-12-24T00:34:22+02:00",
+    "blenderVersion": null,
+    "interpreter": "blender-bundled-python",
+    "script": "environment/production/blender/tools/build_environment.py"
+  },
+  "notes": [
+    "Synthetic INTERPRETED desert; no survey data.",
+    "Vegetation and rock ids are generic labels."
+  ],
+  "files": [
+    {
+      "path": "tiles/L0/0_0.bin",
+      "bytes": 132098,
+      "sha256": "cb2ecd280a31c1b22f16e854d49b837d4504daed12ce5df1b1ab31f7d693e293"
+    },
+    {
+      "path": "tiles/L0/1_0.bin",
+      "bytes": 132098,
+      "sha256": "e67a189979f74f5567ceb75a1ae8fe0d15339fbc27b8b96564f5be58d97ff21c"
+    },
+    {
+      "path": "tiles/L0/2_0.bin",
+      "bytes": 132098,
+      "sha256": "f5b78e53778604f64917b538e2ad39530ecb89b56045e594d310cfa867ccfacc"
+    },
+    {
+      "path": "tiles/L0/3_0.bin",
+      "bytes": 132098,
+      "sha256": "b8c15df2875405f14bdc0488ef74bdef1c2037912133ba633f3b023af0326ffd"
+    },
+    {
+      "path": "tiles/L0/0_1.bin",
+      "bytes": 132098,
+      "sha256": "46a7fd7bc59aa654da8f09fa6d9be04f181277300f6042af54c61d4da0ddae6f"
+    },
+    {
+      "path": "tiles/L0/1_1.bin",
+      "bytes": 132098,
+      "sha256": "b6312fa5e718f9ec289b5370eb28455961fa5c85de9943636c8e1b741d9aef5b"
+    },
+    {
+      "path": "tiles/L0/2_1.bin",
+      "bytes": 132098,
+      "sha256": "e65a24e00d3308e6dc2959bcb195568f1d943adb173fae71bef48fdc9e0ba1ae"
+    },
+    {
+      "path": "tiles/L0/3_1.bin",
+      "bytes": 132098,
+      "sha256": "8cd2ac06f3d6c759680a4d078e960a2529ae19fb07abfd909c4d121e3abce809"
+    },
+    {
+      "path": "tiles/L0/0_2.bin",
+      "bytes": 132098,
+      "sha256": "35b7ebfdcf9691b0197673f6c9a3af1a7d751dfdd05a32916898da0039b90195"
+    },
+    {
+      "path": "tiles/L0/1_2.bin",
+      "bytes": 132098,
+      "sha256": "217bf8510a1fce501fb4c2a902db15ffd75e4ee45cf5eccd5113b150871cc678"
+    },
+    {
+      "path": "tiles/L0/2_2.bin",
+      "bytes": 132098,
+      "sha256": "b8f3f3e3bd57c32facf1b01361ea68451cd18a18403515b23d8567e7ce4b66d8"
+    },
+    {
+      "path": "tiles/L0/3_2.bin",
+      "bytes": 132098,
+      "sha256": "f03082d7ae855981b5f90a083d044ac57316d2c75ef0406694426b12ce8f0b6f"
+    },
+    {
+      "path": "tiles/L0/0_3.bin",
+      "bytes": 132098,
+      "sha256": "5c5b847020f7a078954567134e1f4d4dab3a3f2d51eafe46df14d208d5ea4d75"
+    },
+    {
+      "path": "tiles/L0/1_3.bin",
+      "bytes": 132098,
+      "sha256": "b2f67ccc32a0eb7795bd7947ceee783caf9efcba940c4509183bea5fc49b768a"
+    },
+    {
+      "path": "tiles/L0/2_3.bin",
+      "bytes": 132098,
+      "sha256": "f5323124dab9b5df581478a94dd41f66b2b0a5e137d6b6f6919f93221e433a9d"
+    },
+    {
+      "path": "tiles/L0/3_3.bin",
+      "bytes": 132098,
+      "sha256": "41d9001f32731eafd11f41e83020dbb186651b5b9aa5a65ff85310f75c4f92d3"
+    },
+    {
+      "path": "tiles/L1/0_0.bin",
+      "bytes": 132098,
+      "sha256": "957241663ef9215dd539247a057b4dee82f2be855419da882c619f92084c9dda"
+    },
+    {
+      "path": "tiles/L1/1_0.bin",
+      "bytes": 132098,
+      "sha256": "c0a84f6e9621e8c09dad8878435d9e38f72c1bf72aa6b6c522aa73793a5e65c4"
+    },
+    {
+      "path": "tiles/L1/0_1.bin",
+      "bytes": 132098,
+      "sha256": "212c1cfc61f8178b1e613cb0b529b2ae10025486b82f82c3747c45703675dcd1"
+    },
+    {
+      "path": "tiles/L1/1_1.bin",
+      "bytes": 132098,
+      "sha256": "30da608f11868b49203b0a72967661751dc32f988aafa731263fc047727d2563"
+    },
+    {
+      "path": "tiles/L2/0_0.bin",
+      "bytes": 132098,
+      "sha256": "1d1b6905aa685c18d6b5081f3e3184d9a98d92e488a6d100945a888fc608cc69"
+    },
+    {
+      "path": "splat_a.bin",
+      "bytes": 1052676,
+      "sha256": "c4a490200eb0d9a3c7d076dec856fb90243cef7323793c6be766842ac7a149da"
+    },
+    {
+      "path": "splat_b.bin",
+      "bytes": 1052676,
+      "sha256": "a664f09ed3a93ee384170f6d1219d8d3597dec54e6f3d4e05ac4e47884975144"
+    },
+    {
+      "path": "normal.bin",
+      "bytes": 1052676,
+      "sha256": "98a435b8d428637a45a20002bf410c0f568453d99f0daca54367eb35139a247e"
+    },
+    {
+      "path": "fields.bin",
+      "bytes": 1052676,
+      "sha256": "e8dbcc3675ead7f0f0e97cf5d8f4e592e0fc87659905d0fdfe4bf43299e0ed29"
+    },
+    {
+      "path": "instances.bin",
+      "bytes": 152568,
+      "sha256": "2936e75157e20ad026608743f0bea046780ab0a817d7de1201abc8439d277a85"
+    },
+    {
+      "path": "roads.json",
+      "bytes": 115708,
+      "sha256": "f0fdf8f93bc8f56ad5fc5c068da04bc5395f0f5462e6bcf500c2db0357cd7502"
+    },
+    {
+      "path": "features.json",
+      "bytes": 2538,
+      "sha256": "82c0081d9b3233b8050be3e982473049189cb0272054fe11925604d032483259"
+    }
+  ]
+}

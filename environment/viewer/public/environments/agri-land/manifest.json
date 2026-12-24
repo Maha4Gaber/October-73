@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 1,
+  "id": "agri-land",
+  "version": "1.0.0",
+  "kind": "variant",
+  "variantOf": "agricultural",
+  "title": {
+    "en": "Agricultural land",
+    "ar": "\u0623\u0631\u0627\u0636\u064d \u0632\u0631\u0627\u0639\u064a\u0629"
+  },
+  "releaseStatus": "CANDIDATE",
+  "evidence": "INTERPRETED",
+  "coordinateNote": "Fictional local grid in metres; not survey or GIS data.",
+  "units": "metre",
+  "axes": {
+    "x": "east",
+    "y": "up",
+    "z": "south",
+    "blender": "X east, Y north (= -z), Z up"
+  },
+  "extentMeters": 4096.0,
+  "spacingMeters": 4.0,
+  "tileCells": 256,
+  "levels": 3,
+  "height": {
+    "min": 2.0,
+    "max": 16.0,
+    "encoding": "uint16-le",
+    "metersPerUnit": 0.0002136263065537499
+  },
+  "rasters": {
+    "size": 1025,
+    "splatA": "splat_a.bin",
+    "splatB": "splat_b.bin",
+    "normal": "normal.bin",
+    "fields": "fields.bin",
+    "fieldChannels": [
+      "moisture",
+      "waterDepthCode",
+      "cavity",
+      "vegetation"
+    ],
+    "maxDepthMeters": 64.0
+  },
+  "layers": [
+    {
+      "index": 0,
+      "material": "soil_fertile",
+      "tileMeters": 4.0,
+      "role": "fertile cropped soil"
+    },
+    {
+      "index": 1,
+      "material": "soil_agricultural",
+      "tileMeters": 4.0,
+      "role": "ploughed and furrowed soil"
+    },
+    {
+      "index": 2,
+      "material": "mud_dry",
+      "tileMeters": 4.0,
+      "role": "dry cracked mud, bunds and yards"
+    },
+    {
+      "index": 3,
+      "material": "mud_wet",
+      "tileMeters": 4.0,
+      "role": "wet mud, irrigated ground and banks"
+    },
+    {
+      "index": 4,
+      "material": "soil_sandy_mix",
+      "tileMeters": 4.0,
+      "role": "sandy loam rise"
+    },
+    {
+      "index": 5,
+      "material": "mud_track",
+      "tileMeters": 4.0,
+      "role": "churned muddy ground"
+    },
+    {
+      "index": 6,
+      "material": "grass_field",
+      "tileMeters": 4.0,
+      "role": "ground cover, clover and levee grass"
+    },
+    {
+      "index": 7,
+      "material": "crop_stubble",
+      "tileMeters": 4.0,
+      "role": "harvested stubble"
+    }
+  ],
+  "seaLevel": null,
+  "instances": {
+    "file": "instances.bin",
+    "count": 16490,
+    "stride": 6,
+    "fields": [
+      "x",
+      "y",
+      "z",
+      "rotY",
+      "scale",
+      "type"
+    ],
+    "cellMeters": 512.0,
+    "cellsPerSide": 8,
+    "cells": [
+      [
+        0,
+        146
+      ],
+      [
+        146,
+        45
+      ],
+      [
+        191,
+        348
+      ],
+      [
+        539,
+        219
+      ],
+      [
+        758,
+        337
+      ],
+      [
+        1095,
+        466
+      ],
+      [
+        1561,
+        69
+      ],
+      [
+        1630,
+        90
+      ],
+      [
+        1720,
+        503
+      ],
+      [
+        2223,
+        214
+      ],
+      [
+        2437,
+        627
+      ],
+      [
+        3064,
+        469
+      ],
+      [
+        3533,
+        277
+      ],
+      [
+        3810,
+        391
+      ],
+      [
+        4201,
+        358
+      ],
+      [
+        4559,
+        254
+      ],
+      [
+        4813,
+        128
+      ],
+      [
+        4941,
+        142
+      ],
+      [
+        5083,
+        450
+      ],
+      [
+        5533,
+        304
+      ],
+      [
+        5837,
+        286
+      ],
+      [
+        6123,
+        105
+      ],
+      [
+        6228,
+        184
+      ],
+      [
+        6412,
+        105
+      ],
+      [
+        6517,
+        342
+      ],
+      [
+        6859,
+        85
+      ],
+      [
+        6944,
+        199
+      ],
+      [
+        7143,
+        292
+      ],
+      [
+        7435,
+        67
+      ],
+      [
+        7502,
+        503
+      ],
+      [
+        8005,
+        41
+      ],
+      [
+        8046,
+        130
+      ],
+      [
+        8176,
+        185
+      ],
+      [
+        8361,
+        406
+      ],
+      [
+        8767,
+        65
+      ],
+      [
+        8832,
+        110
+      ],
+      [
+        8942,
+        250
+      ],
+      [
+        9192,
+        377
+      ],
+      [
+        9569,
+        262
+      ],
+      [
+        9831,
+        264
+      ],
+      [
+        10095,
+        194
+      ],
+      [
+        10289,
+        179
+      ],
+      [
+        10468,
+        24
+      ],
+      [
+        10492,
+        14
+      ],
+      [
+        10506,
+        231
+      ],
+      [
+        10737,
+        332
+      ],
+      [
+        11069,
+        159
+      ],
+      [
+        11228,
+        37
+      ],
+      [
+        11265,
+        407
+      ],
+      [
+        11672,
+        407
+      ],
+      [
+        12079,
+        176
+      ],
+      [
+        12255,
+        490
+      ],
+      [
+        12745,
+        476
+      ],
+      [
+        13221,
+        545
+      ],
+      [
+        13766,
+        280
+      ],
+      [
+        14046,
+        468
+      ],
+      [
+        14514,
+        22
+      ],
+      [
+        14536,
+        169
+      ],
+      [
+        14705,
+        164
+      ],
+      [
+        14869,
+        50
+      ],
+      [
+        14919,
+        113
+      ],
+      [
+        15032,
+        563
+      ],
+      [
+        15595,
+        473
+      ],
+      [
+        16068,
+        422
+      ]
+    ],
+    "types": [
+      {
+        "index": 0,
+        "asset": "tree_palm_date_a",
+        "category": "tree",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 1,
+        "asset": "tree_broadleaf_a",
+        "category": "tree",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 2,
+        "asset": "inf_pylon_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 3,
+        "asset": "inf_pump_house_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 4,
+        "asset": "inf_transformer_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 5,
+        "asset": "res_villa_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 6,
+        "asset": "res_house_rural_b",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 7,
+        "asset": "res_house_rural_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 8,
+        "asset": "inf_water_tower_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 9,
+        "asset": "prop_utility_pole_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 10,
+        "asset": "reed_a",
+        "category": "shrub",
+        "sink": 0.05,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 11,
+        "asset": "bush_hedge_a",
+        "category": "shrub",
+        "sink": 0.04,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 12,
+        "asset": "shrub_tamarisk_a",
+        "category": "shrub",
+        "sink": 0.04,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      }
+    ],
+    "countsByAsset": {
+      "tree_palm_date_a": 207,
+      "tree_broadleaf_a": 9127,
+      "inf_pylon_a": 11,
+      "inf_pump_house_a": 4,
+      "inf_transformer_a": 4,
+      "res_villa_a": 9,
+      "res_house_rural_b": 12,
+      "res_house_rural_a": 13,
+      "inf_water_tower_a": 1,
+      "prop_utility_pole_a": 10,
+      "reed_a": 4913,
+      "bush_hedge_a": 2179,
+      "shrub_tamarisk_a": 0
+    }
+  },
+  "roads": {
+    "file": "roads.json",
+    "count": 14,
+    "totalLengthMeters": 36832.0
+  },
+  "features": "features.json",
+  "generator": {
+    "pipelineVersion": "1.0.0",
+    "seed": 3101,
+    "params": {
+      "id": "agri-land",
+      "version": "1.0.0",
+      "kind": "variant",
+      "extent": 4096.0,
+      "spacing": 4.0,
+      "macro_spacing": 16.0,
+      "splat": 1025,
+      "seed": 3101,
+      "marsh": 0.3,
+      "wetness": 0.0,
+      "canals": 1.0,
+      "villages": 1,
+      "irrigated": 0.22,
+      "fallow": 0.14,
+      "variantOf": "agricultural"
+    },
+    "generatedAt": "2026-12-24T01:00:18+02:00",
+    "blenderVersion": null,
+    "interpreter": "blender-bundled-python",
+    "script": "environment/production/blender/tools/build_environment.py"
+  },
+  "notes": [
+    "Synthetic INTERPRETED irrigated plain; parcel pattern is procedural, not cadastral data.",
+    "Crop and tree ids are generic production labels."
+  ],
+  "files": [
+    {
+      "path": "tiles/L0/0_0.bin",
+      "bytes": 132098,
+      "sha256": "829b8945346ff8aeb7784054ea5b6163d340d989ea763072d22d9ecb1f39a050"
+    },
+    {
+      "path": "tiles/L0/1_0.bin",
+      "bytes": 132098,
+      "sha256": "baf34663a56415b8c7a02323a0452fcc9e02e82328355633bc97d292f46b5409"
+    },
+    {
+      "path": "tiles/L0/2_0.bin",
+      "bytes": 132098,
+      "sha256": "da6a09adc867dbec135264f5a9fed34291b87b7673b49ff8a414471fe3a341ed"
+    },
+    {
+      "path": "tiles/L0/3_0.bin",
+      "bytes": 132098,
+      "sha256": "b805b89eede8bb7240d06c89f684d9ade1a4cf3324f7e4f49c105d38c957cafa"
+    },
+    {
+      "path": "tiles/L0/0_1.bin",
+      "bytes": 132098,
+      "sha256": "3d411a1656e04d2068891d57409446a4fee68eef899e442e3d31d20a52f80747"
+    },
+    {
+      "path": "tiles/L0/1_1.bin",
+      "bytes": 132098,
+      "sha256": "b3a1b59c18e2cca8b53b06a3209f9a4a531bf0a95e4e7af56f77c823e33454e3"
+    },
+    {
+      "path": "tiles/L0/2_1.bin",
+      "bytes": 132098,
+      "sha256": "fec1bdf6f86ee53296e3fdb3507904de2911315d9dea93253043a3f999f7b207"
+    },
+    {
+      "path": "tiles/L0/3_1.bin",
+      "bytes": 132098,
+      "sha256": "14dbb2a264cfab43c3325a9193af8758e44a441731fe3bc9997427dd41a179a7"
+    },
+    {
+      "path": "tiles/L0/0_2.bin",
+      "bytes": 132098,
+      "sha256": "0fceee1756b78253056474191dcaaca567d26fd5397ecb00371522e75a6a78d4"
+    },
+    {
+      "path": "tiles/L0/1_2.bin",
+      "bytes": 132098,
+      "sha256": "5726dd7bbea1aafe7fa23deb538cb357539bf15ac19d555aafc02608fa0f8863"
+    },
+    {
+      "path": "tiles/L0/2_2.bin",
+      "bytes": 132098,
+      "sha256": "0189ad1fca6c2d3148713e5a6c8754adc0a5b1d09633dc08eb6e5afd42b7c675"
+    },
+    {
+      "path": "tiles/L0/3_2.bin",
+      "bytes": 132098,
+      "sha256": "80f04a3c7fbe89b1a2ed3e068fcde425b38e41575c1ca9a55c5fa37558fa997b"
+    },
+    {
+      "path": "tiles/L0/0_3.bin",
+      "bytes": 132098,
+      "sha256": "0882b8e5a46c5c52de0aacb60e37645c0524774f8ecf91a068b544632e18a9b7"
+    },
+    {
+      "path": "tiles/L0/1_3.bin",
+      "bytes": 132098,
+      "sha256": "02083d48ddd77cb8274f25116dbfa13ccf4707ba437eab7f0afe84b3179be7da"
+    },
+    {
+      "path": "tiles/L0/2_3.bin",
+      "bytes": 132098,
+      "sha256": "3340648cc87f50da038c5d0652813725517d6340a171191f0c821387cc313536"
+    },
+    {
+      "path": "tiles/L0/3_3.bin",
+      "bytes": 132098,
+      "sha256": "a98cf546e81f5af63f0f1e1fd8bd61cd9c241302cd8dc3e1038e17c6a66333ae"
+    },
+    {
+      "path": "tiles/L1/0_0.bin",
+      "bytes": 132098,
+      "sha256": "e96a346f71148bdff556cd97837151916b0de9b49aea4693722558953c7f4814"
+    },
+    {
+      "path": "tiles/L1/1_0.bin",
+      "bytes": 132098,
+      "sha256": "9e73aac038131b3b3863d52f8f43442f8ab967778749acd70714f31099b644bc"
+    },
+    {
+      "path": "tiles/L1/0_1.bin",
+      "bytes": 132098,
+      "sha256": "c740b5a3109910c804f092dea91dcd13f05c23f12e8924fe7fd442cdd39a7c03"
+    },
+    {
+      "path": "tiles/L1/1_1.bin",
+      "bytes": 132098,
+      "sha256": "28c39eea65564467e608dc3bd605fa5bd5f34608a70f4c1b984987a3973cbbc0"
+    },
+    {
+      "path": "tiles/L2/0_0.bin",
+      "bytes": 132098,
+      "sha256": "b1b944e040bba5abbc3a3b154a415387cd8898849dc385657c53c0b9df63f434"
+    },
+    {
+      "path": "splat_a.bin",
+      "bytes": 4202500,
+      "sha256": "7da8fbde7cd45e895f9e14f8b3435935735f59805951f1cc354beccb5aabfa1f"
+    },
+    {
+      "path": "splat_b.bin",
+      "bytes": 4202500,
+      "sha256": "4200247d634ebe8be046f60ec958420953de9b405ae21db286aa09e8c1bb394e"
+    },
+    {
+      "path": "normal.bin",
+      "bytes": 4202500,
+      "sha256": "7afa6e7af50e8fd604d40d9c43665f3cc745e9046f9c57355b755e1e8db19507"
+    },
+    {
+      "path": "fields.bin",
+      "bytes": 4202500,
+      "sha256": "ff5a7059f54f4089b611db95226971c97e3810625e9311ac6c89f98cbff94a74"
+    },
+    {
+      "path": "instances.bin",
+      "bytes": 395760,
+      "sha256": "1cd2cd6674ee1d6d3f4626a0f48427298357136f0edb28f8836ea65a78a05190"
+    },
+    {
+      "path": "roads.json",
+      "bytes": 291766,
+      "sha256": "dceb44b470955ed6fe9c96564062059f4a677e768e4d96c627f7bb24daa29e1c"
+    },
+    {
+      "path": "features.json",
+      "bytes": 61678,
+      "sha256": "e201683646a41b817c2abe3233bd52e9df5f0ec734fe58c0d97b590084e7ee72"
+    }
+  ]
+}
