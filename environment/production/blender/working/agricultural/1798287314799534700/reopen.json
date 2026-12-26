@@ -1,0 +1,9 @@
+{
+  "id": "agricultural",
+  "level": 1,
+  "tiles": 16,
+  "roads": 17,
+  "water": 11,
+  "instances": 69056,
+  "materials": 33
+}

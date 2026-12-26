@@ -1,0 +1,1767 @@
+{
+  "schemaVersion": 1,
+  "id": "agricultural",
+  "version": "1.0.0",
+  "kind": "master",
+  "variantOf": null,
+  "title": {
+    "en": "Agricultural and Muddy Master Environment",
+    "ar": "\u0627\u0644\u0628\u064a\u0626\u0629 \u0627\u0644\u0632\u0631\u0627\u0639\u064a\u0629 \u0648\u0627\u0644\u0637\u064a\u0646\u064a\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"
+  },
+  "releaseStatus": "CANDIDATE",
+  "evidence": "INTERPRETED",
+  "coordinateNote": "Fictional local grid in metres; not survey or GIS data.",
+  "units": "metre",
+  "axes": {
+    "x": "east",
+    "y": "up",
+    "z": "south",
+    "blender": "X east, Y north (= -z), Z up"
+  },
+  "extentMeters": 8192.0,
+  "spacingMeters": 4.0,
+  "tileCells": 256,
+  "levels": 4,
+  "height": {
+    "min": 1.0,
+    "max": 16.0,
+    "encoding": "uint16-le",
+    "metersPerUnit": 0.00022888532845044633
+  },
+  "rasters": {
+    "size": 2049,
+    "splatA": "splat_a.bin",
+    "splatB": "splat_b.bin",
+    "normal": "normal.bin",
+    "fields": "fields.bin",
+    "fieldChannels": [
+      "moisture",
+      "waterDepthCode",
+      "cavity",
+      "vegetation"
+    ],
+    "maxDepthMeters": 64.0
+  },
+  "layers": [
+    {
+      "index": 0,
+      "material": "soil_fertile",
+      "tileMeters": 4.0,
+      "role": "fertile cropped soil"
+    },
+    {
+      "index": 1,
+      "material": "soil_agricultural",
+      "tileMeters": 4.0,
+      "role": "ploughed and furrowed soil"
+    },
+    {
+      "index": 2,
+      "material": "mud_dry",
+      "tileMeters": 4.0,
+      "role": "dry cracked mud, bunds and yards"
+    },
+    {
+      "index": 3,
+      "material": "mud_wet",
+      "tileMeters": 4.0,
+      "role": "wet mud, irrigated ground and banks"
+    },
+    {
+      "index": 4,
+      "material": "soil_sandy_mix",
+      "tileMeters": 4.0,
+      "role": "sandy loam rise"
+    },
+    {
+      "index": 5,
+      "material": "mud_track",
+      "tileMeters": 4.0,
+      "role": "churned muddy ground"
+    },
+    {
+      "index": 6,
+      "material": "grass_field",
+      "tileMeters": 4.0,
+      "role": "ground cover, clover and levee grass"
+    },
+    {
+      "index": 7,
+      "material": "crop_stubble",
+      "tileMeters": 4.0,
+      "role": "harvested stubble"
+    }
+  ],
+  "seaLevel": null,
+  "instances": {
+    "file": "instances.bin",
+    "count": 69056,
+    "stride": 6,
+    "fields": [
+      "x",
+      "y",
+      "z",
+      "rotY",
+      "scale",
+      "type"
+    ],
+    "cellMeters": 512.0,
+    "cellsPerSide": 16,
+    "cells": [
+      [
+        0,
+        190
+      ],
+      [
+        190,
+        309
+      ],
+      [
+        499,
+        0
+      ],
+      [
+        499,
+        99
+      ],
+      [
+        598,
+        461
+      ],
+      [
+        1059,
+        405
+      ],
+      [
+        1464,
+        223
+      ],
+      [
+        1687,
+        198
+      ],
+      [
+        1885,
+        291
+      ],
+      [
+        2176,
+        208
+      ],
+      [
+        2384,
+        139
+      ],
+      [
+        2523,
+        520
+      ],
+      [
+        3043,
+        28
+      ],
+      [
+        3071,
+        291
+      ],
+      [
+        3362,
+        427
+      ],
+      [
+        3789,
+        0
+      ],
+      [
+        3789,
+        161
+      ],
+      [
+        3950,
+        196
+      ],
+      [
+        4146,
+        211
+      ],
+      [
+        4357,
+        229
+      ],
+      [
+        4586,
+        10
+      ],
+      [
+        4596,
+        236
+      ],
+      [
+        4832,
+        14
+      ],
+      [
+        4846,
+        546
+      ],
+      [
+        5392,
+        293
+      ],
+      [
+        5685,
+        151
+      ],
+      [
+        5836,
+        456
+      ],
+      [
+        6292,
+        348
+      ],
+      [
+        6640,
+        52
+      ],
+      [
+        6692,
+        16
+      ],
+      [
+        6708,
+        437
+      ],
+      [
+        7145,
+        95
+      ],
+      [
+        7240,
+        32
+      ],
+      [
+        7272,
+        322
+      ],
+      [
+        7594,
+        34
+      ],
+      [
+        7628,
+        217
+      ],
+      [
+        7845,
+        63
+      ],
+      [
+        7908,
+        249
+      ],
+      [
+        8157,
+        57
+      ],
+      [
+        8214,
+        54
+      ],
+      [
+        8268,
+        117
+      ],
+      [
+        8385,
+        140
+      ],
+      [
+        8525,
+        20
+      ],
+      [
+        8545,
+        672
+      ],
+      [
+        9217,
+        1791
+      ],
+      [
+        11008,
+        1368
+      ],
+      [
+        12376,
+        529
+      ],
+      [
+        12905,
+        73
+      ],
+      [
+        12978,
+        365
+      ],
+      [
+        13343,
+        192
+      ],
+      [
+        13535,
+        463
+      ],
+      [
+        13998,
+        214
+      ],
+      [
+        14212,
+        514
+      ],
+      [
+        14726,
+        356
+      ],
+      [
+        15082,
+        365
+      ],
+      [
+        15447,
+        208
+      ],
+      [
+        15655,
+        328
+      ],
+      [
+        15983,
+        286
+      ],
+      [
+        16269,
+        224
+      ],
+      [
+        16493,
+        1562
+      ],
+      [
+        18055,
+        2284
+      ],
+      [
+        20339,
+        2126
+      ],
+      [
+        22465,
+        1233
+      ],
+      [
+        23698,
+        343
+      ],
+      [
+        24041,
+        34
+      ],
+      [
+        24075,
+        218
+      ],
+      [
+        24293,
+        303
+      ],
+      [
+        24596,
+        298
+      ],
+      [
+        24894,
+        173
+      ],
+      [
+        25067,
+        66
+      ],
+      [
+        25133,
+        140
+      ],
+      [
+        25273,
+        219
+      ],
+      [
+        25492,
+        51
+      ],
+      [
+        25543,
+        290
+      ],
+      [
+        25833,
+        156
+      ],
+      [
+        25989,
+        357
+      ],
+      [
+        26346,
+        1242
+      ],
+      [
+        27588,
+        873
+      ],
+      [
+        28461,
+        470
+      ],
+      [
+        28931,
+        269
+      ],
+      [
+        29200,
+        69
+      ],
+      [
+        29269,
+        17
+      ],
+      [
+        29286,
+        8
+      ],
+      [
+        29294,
+        79
+      ],
+      [
+        29373,
+        395
+      ],
+      [
+        29768,
+        561
+      ],
+      [
+        30329,
+        290
+      ],
+      [
+        30619,
+        0
+      ],
+      [
+        30619,
+        231
+      ],
+      [
+        30850,
+        452
+      ],
+      [
+        31302,
+        212
+      ],
+      [
+        31514,
+        63
+      ],
+      [
+        31577,
+        141
+      ],
+      [
+        31718,
+        535
+      ],
+      [
+        32253,
+        206
+      ],
+      [
+        32459,
+        626
+      ],
+      [
+        33085,
+        128
+      ],
+      [
+        33213,
+        57
+      ],
+      [
+        33270,
+        13
+      ],
+      [
+        33283,
+        374
+      ],
+      [
+        33657,
+        176
+      ],
+      [
+        33833,
+        62
+      ],
+      [
+        33895,
+        230
+      ],
+      [
+        34125,
+        255
+      ],
+      [
+        34380,
+        116
+      ],
+      [
+        34496,
+        424
+      ],
+      [
+        34920,
+        17
+      ],
+      [
+        34937,
+        71
+      ],
+      [
+        35008,
+        73
+      ],
+      [
+        35081,
+        105
+      ],
+      [
+        35186,
+        56
+      ],
+      [
+        35242,
+        379
+      ],
+      [
+        35621,
+        295
+      ],
+      [
+        35916,
+        162
+      ],
+      [
+        36078,
+        233
+      ],
+      [
+        36311,
+        198
+      ],
+      [
+        36509,
+        255
+      ],
+      [
+        36764,
+        326
+      ],
+      [
+        37090,
+        90
+      ],
+      [
+        37180,
+        131
+      ],
+      [
+        37311,
+        390
+      ],
+      [
+        37701,
+        45
+      ],
+      [
+        37746,
+        0
+      ],
+      [
+        37746,
+        61
+      ],
+      [
+        37807,
+        329
+      ],
+      [
+        38136,
+        122
+      ],
+      [
+        38258,
+        73
+      ],
+      [
+        38331,
+        6
+      ],
+      [
+        38337,
+        547
+      ],
+      [
+        38884,
+        377
+      ],
+      [
+        39261,
+        96
+      ],
+      [
+        39357,
+        330
+      ],
+      [
+        39687,
+        97
+      ],
+      [
+        39784,
+        139
+      ],
+      [
+        39923,
+        83
+      ],
+      [
+        40006,
+        207
+      ],
+      [
+        40213,
+        1009
+      ],
+      [
+        41222,
+        520
+      ],
+      [
+        41742,
+        291
+      ],
+      [
+        42033,
+        123
+      ],
+      [
+        42156,
+        146
+      ],
+      [
+        42302,
+        345
+      ],
+      [
+        42647,
+        288
+      ],
+      [
+        42935,
+        180
+      ],
+      [
+        43115,
+        389
+      ],
+      [
+        43504,
+        342
+      ],
+      [
+        43846,
+        219
+      ],
+      [
+        44065,
+        600
+      ],
+      [
+        44665,
+        184
+      ],
+      [
+        44849,
+        473
+      ],
+      [
+        45322,
+        6
+      ],
+      [
+        45328,
+        327
+      ],
+      [
+        45655,
+        458
+      ],
+      [
+        46113,
+        276
+      ],
+      [
+        46389,
+        254
+      ],
+      [
+        46643,
+        126
+      ],
+      [
+        46769,
+        45
+      ],
+      [
+        46814,
+        11
+      ],
+      [
+        46825,
+        183
+      ],
+      [
+        47008,
+        30
+      ],
+      [
+        47038,
+        500
+      ],
+      [
+        47538,
+        136
+      ],
+      [
+        47674,
+        247
+      ],
+      [
+        47921,
+        33
+      ],
+      [
+        47954,
+        75
+      ],
+      [
+        48029,
+        204
+      ],
+      [
+        48233,
+        156
+      ],
+      [
+        48389,
+        128
+      ],
+      [
+        48517,
+        422
+      ],
+      [
+        48939,
+        138
+      ],
+      [
+        49077,
+        198
+      ],
+      [
+        49275,
+        404
+      ],
+      [
+        49679,
+        70
+      ],
+      [
+        49749,
+        28
+      ],
+      [
+        49777,
+        309
+      ],
+      [
+        50086,
+        194
+      ],
+      [
+        50280,
+        492
+      ],
+      [
+        50772,
+        174
+      ],
+      [
+        50946,
+        97
+      ],
+      [
+        51043,
+        0
+      ],
+      [
+        51043,
+        89
+      ],
+      [
+        51132,
+        270
+      ],
+      [
+        51402,
+        262
+      ],
+      [
+        51664,
+        149
+      ],
+      [
+        51813,
+        10
+      ],
+      [
+        51823,
+        53
+      ],
+      [
+        51876,
+        167
+      ],
+      [
+        52043,
+        261
+      ],
+      [
+        52304,
+        57
+      ],
+      [
+        52361,
+        161
+      ],
+      [
+        52522,
+        49
+      ],
+      [
+        52571,
+        986
+      ],
+      [
+        53557,
+        82
+      ],
+      [
+        53639,
+        289
+      ],
+      [
+        53928,
+        139
+      ],
+      [
+        54067,
+        0
+      ],
+      [
+        54067,
+        361
+      ],
+      [
+        54428,
+        290
+      ],
+      [
+        54718,
+        18
+      ],
+      [
+        54736,
+        246
+      ],
+      [
+        54982,
+        480
+      ],
+      [
+        55462,
+        311
+      ],
+      [
+        55773,
+        581
+      ],
+      [
+        56354,
+        109
+      ],
+      [
+        56463,
+        319
+      ],
+      [
+        56782,
+        89
+      ],
+      [
+        56871,
+        155
+      ],
+      [
+        57026,
+        402
+      ],
+      [
+        57428,
+        412
+      ],
+      [
+        57840,
+        262
+      ],
+      [
+        58102,
+        313
+      ],
+      [
+        58415,
+        229
+      ],
+      [
+        58644,
+        305
+      ],
+      [
+        58949,
+        588
+      ],
+      [
+        59537,
+        207
+      ],
+      [
+        59744,
+        398
+      ],
+      [
+        60142,
+        277
+      ],
+      [
+        60419,
+        353
+      ],
+      [
+        60772,
+        348
+      ],
+      [
+        61120,
+        438
+      ],
+      [
+        61558,
+        284
+      ],
+      [
+        61842,
+        295
+      ],
+      [
+        62137,
+        426
+      ],
+      [
+        62563,
+        755
+      ],
+      [
+        63318,
+        202
+      ],
+      [
+        63520,
+        91
+      ],
+      [
+        63611,
+        162
+      ],
+      [
+        63773,
+        91
+      ],
+      [
+        63864,
+        30
+      ],
+      [
+        63894,
+        1
+      ],
+      [
+        63895,
+        181
+      ],
+      [
+        64076,
+        90
+      ],
+      [
+        64166,
+        193
+      ],
+      [
+        64359,
+        181
+      ],
+      [
+        64540,
+        526
+      ],
+      [
+        65066,
+        231
+      ],
+      [
+        65297,
+        242
+      ],
+      [
+        65539,
+        28
+      ],
+      [
+        65567,
+        11
+      ],
+      [
+        65578,
+        250
+      ],
+      [
+        65828,
+        319
+      ],
+      [
+        66147,
+        286
+      ],
+      [
+        66433,
+        81
+      ],
+      [
+        66514,
+        234
+      ],
+      [
+        66748,
+        427
+      ],
+      [
+        67175,
+        0
+      ],
+      [
+        67175,
+        0
+      ],
+      [
+        67175,
+        29
+      ],
+      [
+        67204,
+        84
+      ],
+      [
+        67288,
+        346
+      ],
+      [
+        67634,
+        24
+      ],
+      [
+        67658,
+        314
+      ],
+      [
+        67972,
+        70
+      ],
+      [
+        68042,
+        370
+      ],
+      [
+        68412,
+        528
+      ],
+      [
+        68940,
+        116
+      ]
+    ],
+    "types": [
+      {
+        "index": 0,
+        "asset": "tree_broadleaf_a",
+        "category": "tree",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 1,
+        "asset": "tree_palm_date_a",
+        "category": "tree",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 2,
+        "asset": "inf_pylon_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 3,
+        "asset": "inf_pump_house_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 4,
+        "asset": "inf_transformer_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 5,
+        "asset": "res_villa_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 6,
+        "asset": "res_house_rural_b",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 7,
+        "asset": "res_house_rural_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 8,
+        "asset": "inf_water_tower_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 9,
+        "asset": "prop_utility_pole_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 10,
+        "asset": "reed_a",
+        "category": "shrub",
+        "sink": 0.05,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 11,
+        "asset": "bush_hedge_a",
+        "category": "shrub",
+        "sink": 0.04,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 12,
+        "asset": "shrub_tamarisk_a",
+        "category": "shrub",
+        "sink": 0.04,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      }
+    ],
+    "countsByAsset": {
+      "tree_broadleaf_a": 38606,
+      "tree_palm_date_a": 431,
+      "inf_pylon_a": 24,
+      "inf_pump_house_a": 5,
+      "inf_transformer_a": 5,
+      "res_villa_a": 18,
+      "res_house_rural_b": 24,
+      "res_house_rural_a": 26,
+      "inf_water_tower_a": 2,
+      "prop_utility_pole_a": 20,
+      "reed_a": 21194,
+      "bush_hedge_a": 8240,
+      "shrub_tamarisk_a": 461
+    }
+  },
+  "roads": {
+    "file": "roads.json",
+    "count": 17,
+    "totalLengthMeters": 74071.4
+  },
+  "features": "features.json",
+  "generator": {
+    "pipelineVersion": "1.0.0",
+    "seed": 1952,
+    "params": {
+      "id": "agricultural",
+      "version": "1.0.0",
+      "kind": "master",
+      "extent": 8192.0,
+      "spacing": 4.0,
+      "macro_spacing": 16.0,
+      "splat": 2049,
+      "seed": 1952,
+      "marsh": 1.0,
+      "wetness": 0.0,
+      "canals": 1.0,
+      "villages": 2,
+      "irrigated": 0.22,
+      "fallow": 0.14
+    },
+    "generatedAt": "2026-12-26T14:14:37+02:00",
+    "blenderVersion": "5.3.0",
+    "interpreter": "blender",
+    "script": "environment/production/blender/tools/build_environment.py"
+  },
+  "notes": [
+    "Synthetic INTERPRETED irrigated plain; parcel pattern is procedural, not cadastral data.",
+    "Crop and tree ids are generic production labels."
+  ],
+  "files": [
+    {
+      "path": "tiles/L0/0_0.bin",
+      "bytes": 132098,
+      "sha256": "e8c117e4ea9a6b6f73c2a938542fc7e0a82a1ee3dbcd92c79601de1b9333767c"
+    },
+    {
+      "path": "tiles/L0/1_0.bin",
+      "bytes": 132098,
+      "sha256": "4fb6a8c12bb98a794139254b30c19bfb1cd57c073e3f8a344d1c15707513cde2"
+    },
+    {
+      "path": "tiles/L0/2_0.bin",
+      "bytes": 132098,
+      "sha256": "be0ae0241229e4e3d9f9980ab0e688801b50f4ebadc483d20d36f2b728b12477"
+    },
+    {
+      "path": "tiles/L0/3_0.bin",
+      "bytes": 132098,
+      "sha256": "c4a8f1fb6ef7ecba46d53972f759385e342b78aef20a438fc361fa9d6a33217f"
+    },
+    {
+      "path": "tiles/L0/4_0.bin",
+      "bytes": 132098,
+      "sha256": "d0304ec31987883dc754e885266f05b9c92c1adcacd075c7db85b7a452a5d145"
+    },
+    {
+      "path": "tiles/L0/5_0.bin",
+      "bytes": 132098,
+      "sha256": "89cdf39c5f8cd64cbd9d10a52b5898cff9402eda69f726170295ca8b186899aa"
+    },
+    {
+      "path": "tiles/L0/6_0.bin",
+      "bytes": 132098,
+      "sha256": "1ddfa556b6e0f1f450786d094194aae0054213c5ac6bdb364c0294571f215f08"
+    },
+    {
+      "path": "tiles/L0/7_0.bin",
+      "bytes": 132098,
+      "sha256": "23baa81d8c06d362b8962bfc1d2eb34d59fa35025f2219ab2df7c487f141fb0e"
+    },
+    {
+      "path": "tiles/L0/0_1.bin",
+      "bytes": 132098,
+      "sha256": "bfcc36648d8e56c0099982f9a88ad890f8cdc9dd5f0ff23944eeb00d478355b0"
+    },
+    {
+      "path": "tiles/L0/1_1.bin",
+      "bytes": 132098,
+      "sha256": "d4c163f3d29b70153673443994027f0d7dbc2af517aaffc8cfc924bc3a1c8ea8"
+    },
+    {
+      "path": "tiles/L0/2_1.bin",
+      "bytes": 132098,
+      "sha256": "54c9626dae3f5d83b0d0fd21bb8ae8fa66f6da40fc69159ca4fd118042f23cbf"
+    },
+    {
+      "path": "tiles/L0/3_1.bin",
+      "bytes": 132098,
+      "sha256": "55fe5c5b9699069711a48e359ae4fd9caddbd86e62372bee85f283be92cf53fb"
+    },
+    {
+      "path": "tiles/L0/4_1.bin",
+      "bytes": 132098,
+      "sha256": "5e531eefdd11ce311c567a66e46daa7ca310feab839edaf5c6316a6c233925bd"
+    },
+    {
+      "path": "tiles/L0/5_1.bin",
+      "bytes": 132098,
+      "sha256": "885c5f9daedb0262cc7208db4c5a6b1dadcc8047e7af78fb8878a702c4dd8c05"
+    },
+    {
+      "path": "tiles/L0/6_1.bin",
+      "bytes": 132098,
+      "sha256": "0f1e79018f661474c309be9044379869602f5575df3b0284d9a70b20e1a41310"
+    },
+    {
+      "path": "tiles/L0/7_1.bin",
+      "bytes": 132098,
+      "sha256": "3dd6e9351db2cb40ed0fa542f12ea85f4ac5eedac6d3ccc9e0335b160401e8d5"
+    },
+    {
+      "path": "tiles/L0/0_2.bin",
+      "bytes": 132098,
+      "sha256": "3c26fc58fc8b4605ff31570d9cd0015575d05b04f3515fb53b12e30eb4dbcfbc"
+    },
+    {
+      "path": "tiles/L0/1_2.bin",
+      "bytes": 132098,
+      "sha256": "15d77ee7a491b0293b336293a380007eebabd268e760017b2540ea2735293296"
+    },
+    {
+      "path": "tiles/L0/2_2.bin",
+      "bytes": 132098,
+      "sha256": "fee28c603ffd7bf026080aebf13974ac5a1736dc984df66835c2ad78889213ad"
+    },
+    {
+      "path": "tiles/L0/3_2.bin",
+      "bytes": 132098,
+      "sha256": "ec07d379aef627211995f2bf6f2e70cd6d4f3bda0a0ce715e35a8da8e2fdaf52"
+    },
+    {
+      "path": "tiles/L0/4_2.bin",
+      "bytes": 132098,
+      "sha256": "37ceee3ecc25f253516845f5e7e3278368fe971c74dcc37067f32f17c3cb8504"
+    },
+    {
+      "path": "tiles/L0/5_2.bin",
+      "bytes": 132098,
+      "sha256": "b9deb1135f14e4e6f18f20b6db4159b823ccf417d82daab35636da3e37413b0c"
+    },
+    {
+      "path": "tiles/L0/6_2.bin",
+      "bytes": 132098,
+      "sha256": "ef9599b039845452159a9b60c9fb7976c0cef8aae6209332932ca780cea48825"
+    },
+    {
+      "path": "tiles/L0/7_2.bin",
+      "bytes": 132098,
+      "sha256": "78cf52129e7bf451b66a53e81e137f613a6c740f8230af06e51fbca205950118"
+    },
+    {
+      "path": "tiles/L0/0_3.bin",
+      "bytes": 132098,
+      "sha256": "8e4729fec15bfa22a3027186db9069d3d8cf54cd9357063a7e2a683a7ce68681"
+    },
+    {
+      "path": "tiles/L0/1_3.bin",
+      "bytes": 132098,
+      "sha256": "2eb51ca0d2e9a77f87f58f2e6a4db1f1fc5e0c1cdeb7ba7c38cc23cdba703f8c"
+    },
+    {
+      "path": "tiles/L0/2_3.bin",
+      "bytes": 132098,
+      "sha256": "3604192b0fd4388a8a2ab99031762384abef1e134a0535ff2319221028434d64"
+    },
+    {
+      "path": "tiles/L0/3_3.bin",
+      "bytes": 132098,
+      "sha256": "0b9a679d96f3233c7bc94d28b6a8b8eeb2703b0e6c25633fc39ee0e1fbdb06af"
+    },
+    {
+      "path": "tiles/L0/4_3.bin",
+      "bytes": 132098,
+      "sha256": "f66afb3d3be5a420a956da358b3f61d2a30ac69b0ad07a461583f3210e68d039"
+    },
+    {
+      "path": "tiles/L0/5_3.bin",
+      "bytes": 132098,
+      "sha256": "c23c5eb353e9c00cfcb669f7a831998f952ef5971dcea0b68b82c8848ce6e702"
+    },
+    {
+      "path": "tiles/L0/6_3.bin",
+      "bytes": 132098,
+      "sha256": "f2ed1651c7188a9d124c2fb0121bde6fe6597fd891011ccab815ffb1205ba8f9"
+    },
+    {
+      "path": "tiles/L0/7_3.bin",
+      "bytes": 132098,
+      "sha256": "9cff1abbfc57b61b1523f773f0b6853395522083a517a5ce560f14d11c454635"
+    },
+    {
+      "path": "tiles/L0/0_4.bin",
+      "bytes": 132098,
+      "sha256": "588606617f8a6e7953a9c2b379526a2d4a2bdd2b1d7b40d1328235116a1e4976"
+    },
+    {
+      "path": "tiles/L0/1_4.bin",
+      "bytes": 132098,
+      "sha256": "eca9bdf91fa9ebcbd06828ad743323d6e2a63a33300dbc060a352ed6eee49c5c"
+    },
+    {
+      "path": "tiles/L0/2_4.bin",
+      "bytes": 132098,
+      "sha256": "fa9abf78037db23fcdfa7f01e872f0b8c5866a3625291516b1184fc6a7a04d29"
+    },
+    {
+      "path": "tiles/L0/3_4.bin",
+      "bytes": 132098,
+      "sha256": "4536a2c6798d1927a835ab54b5c87879ac66e176a46e53aec6b39f67e9812bd6"
+    },
+    {
+      "path": "tiles/L0/4_4.bin",
+      "bytes": 132098,
+      "sha256": "8cf681509a51ad9f10a7c54eaff30463cf4ce5f520bda05ac528108b74c3f719"
+    },
+    {
+      "path": "tiles/L0/5_4.bin",
+      "bytes": 132098,
+      "sha256": "116d23fa58b6b1fa530d0e50fad6f756c2b73ee5e2daed169eccd18a9f44a58a"
+    },
+    {
+      "path": "tiles/L0/6_4.bin",
+      "bytes": 132098,
+      "sha256": "98cf98194a60e232597632345938fdbb9aae50917b8788b6e6238f0e39ccf303"
+    },
+    {
+      "path": "tiles/L0/7_4.bin",
+      "bytes": 132098,
+      "sha256": "137e182e2e34aedc43a9886cd8c360411cac11fa9334d6457b5b10f286ff622e"
+    },
+    {
+      "path": "tiles/L0/0_5.bin",
+      "bytes": 132098,
+      "sha256": "79153f47e2a17206536f7f531f9efeb95692bc705f036a2d01563cbf3f3eebd6"
+    },
+    {
+      "path": "tiles/L0/1_5.bin",
+      "bytes": 132098,
+      "sha256": "a5f6b0448853d469a286fc3038c45a50283702196600e25b3b181114d0f6e702"
+    },
+    {
+      "path": "tiles/L0/2_5.bin",
+      "bytes": 132098,
+      "sha256": "3b278348e0addaf72295c9104fcb847b8f618c9bd42f0e6b1d7e04e79c3b1e34"
+    },
+    {
+      "path": "tiles/L0/3_5.bin",
+      "bytes": 132098,
+      "sha256": "4bc24921d2932cec9642343d878ddf027171ed194eced9cf8f489c4bc6fdeb5a"
+    },
+    {
+      "path": "tiles/L0/4_5.bin",
+      "bytes": 132098,
+      "sha256": "5216373495af2dc4fac6361072d2dddaad86f78ee0f4dae6d787120790520aa1"
+    },
+    {
+      "path": "tiles/L0/5_5.bin",
+      "bytes": 132098,
+      "sha256": "6927fe566b7ccec2dea6615ef4b705bd4cde6a216920aa1fce26721d8b62e5db"
+    },
+    {
+      "path": "tiles/L0/6_5.bin",
+      "bytes": 132098,
+      "sha256": "2f0bb333afedc282f11f50b8c9d8755c6adaae9f69d8f5c579f8afe8f1e3b6e6"
+    },
+    {
+      "path": "tiles/L0/7_5.bin",
+      "bytes": 132098,
+      "sha256": "ba7f14c75ace0c4c5eee6755844d464c39d045f5a45fe07613a9380f1de309bf"
+    },
+    {
+      "path": "tiles/L0/0_6.bin",
+      "bytes": 132098,
+      "sha256": "49ee032f23ed0faebcbe0d1f678bbb879492a42912aaad721c7c5f765963ba44"
+    },
+    {
+      "path": "tiles/L0/1_6.bin",
+      "bytes": 132098,
+      "sha256": "421d22d86058266ba12ab4f4b3a4371715a607fe127af39cc5adf80b0edec30c"
+    },
+    {
+      "path": "tiles/L0/2_6.bin",
+      "bytes": 132098,
+      "sha256": "8e86bbbc5ab403aff5692ae9878919a10e722b116e1f77170e57fbdae32f6949"
+    },
+    {
+      "path": "tiles/L0/3_6.bin",
+      "bytes": 132098,
+      "sha256": "6b2ca3b681f07265634a0088429b61a8190fd8911841afc87a04ded698f9afe4"
+    },
+    {
+      "path": "tiles/L0/4_6.bin",
+      "bytes": 132098,
+      "sha256": "e9083160513d1e7502660e28633149cceba37ed43c0bd6460aa3eba7e47b7fa1"
+    },
+    {
+      "path": "tiles/L0/5_6.bin",
+      "bytes": 132098,
+      "sha256": "2333e4315eea5ac0f26ba019130136b24133146a8ae2b977feef0da343ff6a11"
+    },
+    {
+      "path": "tiles/L0/6_6.bin",
+      "bytes": 132098,
+      "sha256": "bd7563c99e2480f341daa9c63375be9c20b04cc5a772308eb87499037c551550"
+    },
+    {
+      "path": "tiles/L0/7_6.bin",
+      "bytes": 132098,
+      "sha256": "6ecccbf0949b075481021222c96803dabe48d618173977e3fa9a1697fe94209f"
+    },
+    {
+      "path": "tiles/L0/0_7.bin",
+      "bytes": 132098,
+      "sha256": "ce84167d735e5675a35a1952bcdfdaefdf2daa858a70695c2f845822b4840515"
+    },
+    {
+      "path": "tiles/L0/1_7.bin",
+      "bytes": 132098,
+      "sha256": "2d83752e9b2dd2c66bdaf98ca614134ab99fb9af4f98f0c04cac8122ccdd728d"
+    },
+    {
+      "path": "tiles/L0/2_7.bin",
+      "bytes": 132098,
+      "sha256": "94dc379d508723c24b251e019752785c8e213560de88fd882470883724e9dcfe"
+    },
+    {
+      "path": "tiles/L0/3_7.bin",
+      "bytes": 132098,
+      "sha256": "600ff569dfb77b1825af4656eaa9ea59bd41ed8ad42de650f34c7f5687a8b78d"
+    },
+    {
+      "path": "tiles/L0/4_7.bin",
+      "bytes": 132098,
+      "sha256": "fa1b41c6de9a1d3df6b6959ffd4059f4af4a0718526ecbc85bd57f4ffce701de"
+    },
+    {
+      "path": "tiles/L0/5_7.bin",
+      "bytes": 132098,
+      "sha256": "9326cd20d5ad5256f8fb791b6f16896d2289bf155d402a8a898b3c6429f733c7"
+    },
+    {
+      "path": "tiles/L0/6_7.bin",
+      "bytes": 132098,
+      "sha256": "af22cc7dac31e187c4ebeec5f7b0dd4b7a966a9a6bedf92100f280921fd13ae6"
+    },
+    {
+      "path": "tiles/L0/7_7.bin",
+      "bytes": 132098,
+      "sha256": "9f96780c99094465915ac9eec4185b286a6d6d1e4914431f45f23ee8389b1228"
+    },
+    {
+      "path": "tiles/L1/0_0.bin",
+      "bytes": 132098,
+      "sha256": "96a0f3a08d3376304a5f4c87c8a40b042ce0b7941819b3c34b8afdb9ae4c4b11"
+    },
+    {
+      "path": "tiles/L1/1_0.bin",
+      "bytes": 132098,
+      "sha256": "c2f8444221fde53a00083582e121a8079fc1260f13c139f8a3a3ac6a6e6e6050"
+    },
+    {
+      "path": "tiles/L1/2_0.bin",
+      "bytes": 132098,
+      "sha256": "8154dfcd900ed34d07da9198c0f7c285a2ef78b564654295c6a2a80bedba4114"
+    },
+    {
+      "path": "tiles/L1/3_0.bin",
+      "bytes": 132098,
+      "sha256": "c851c3a9dfff58f0991471ef4a11de9d97e440b4d1009f79642514706e0a54fc"
+    },
+    {
+      "path": "tiles/L1/0_1.bin",
+      "bytes": 132098,
+      "sha256": "46d17a22925c2b66e0e7dfc9d57720bab50e31bd27992fc83beda8d14364f3b1"
+    },
+    {
+      "path": "tiles/L1/1_1.bin",
+      "bytes": 132098,
+      "sha256": "f10de6bd4350c43d85bc7fb350458b1233ca5b5d4689109d7a3224eb9e35e7af"
+    },
+    {
+      "path": "tiles/L1/2_1.bin",
+      "bytes": 132098,
+      "sha256": "5975139ad77bea9ffd797a39cf0b6f09594a2dba9d9e9a7bf155a6c0d09c70af"
+    },
+    {
+      "path": "tiles/L1/3_1.bin",
+      "bytes": 132098,
+      "sha256": "ca082300427c6e6dbe94ee05886ac6e5a9b3180e2d86390c2961827e9c147da4"
+    },
+    {
+      "path": "tiles/L1/0_2.bin",
+      "bytes": 132098,
+      "sha256": "2aee9d4c3c1292e520003cab6d6f0e982adf3e412121219163f31d5f0447bffc"
+    },
+    {
+      "path": "tiles/L1/1_2.bin",
+      "bytes": 132098,
+      "sha256": "e6aae7f091419f04382d8d9b407f6be66707f171ec6cb017f4fec86fb7b10c79"
+    },
+    {
+      "path": "tiles/L1/2_2.bin",
+      "bytes": 132098,
+      "sha256": "79b145484d7992505454aedd82404f71fe8a39b747ea7a01f8a1930838e1396d"
+    },
+    {
+      "path": "tiles/L1/3_2.bin",
+      "bytes": 132098,
+      "sha256": "06e5e3685228d3a43ce359b495228d06abeca8bd27dd7c35fc5314103f93e18e"
+    },
+    {
+      "path": "tiles/L1/0_3.bin",
+      "bytes": 132098,
+      "sha256": "875bce4324d53e20349107b04acb347bba0ac3a1f3eb4ab448c7765237fd0ce3"
+    },
+    {
+      "path": "tiles/L1/1_3.bin",
+      "bytes": 132098,
+      "sha256": "cfe2e4666dc63bc9a8597cad00f6d3ebd7427ce1d9b01be2c0968d1bf11b9870"
+    },
+    {
+      "path": "tiles/L1/2_3.bin",
+      "bytes": 132098,
+      "sha256": "b3b258605440e896a4781e0080cebff964fe980a4e3b4ed6f69c2d70935d8750"
+    },
+    {
+      "path": "tiles/L1/3_3.bin",
+      "bytes": 132098,
+      "sha256": "9acf0aa50506973a9f479bc328b15615b3ce67a4623b87b03aef750b3d6111bc"
+    },
+    {
+      "path": "tiles/L2/0_0.bin",
+      "bytes": 132098,
+      "sha256": "29fc741bde4df640cf70df7fdacced9b5fc4e7155b49e62eabc227b7ccb929ec"
+    },
+    {
+      "path": "tiles/L2/1_0.bin",
+      "bytes": 132098,
+      "sha256": "65e1ab277e53bee4ac36e5392916f5787b2320e6a5ff6591c9749d5b43f6726b"
+    },
+    {
+      "path": "tiles/L2/0_1.bin",
+      "bytes": 132098,
+      "sha256": "25b73e1f53c71ecbeff30b94305f0e8af18c4e7492b068620c8d8d61e1887bad"
+    },
+    {
+      "path": "tiles/L2/1_1.bin",
+      "bytes": 132098,
+      "sha256": "b781ffb3ad8a41a27734095510cf6c53d16b1fa6f9187db5b5f4bc23aa000e08"
+    },
+    {
+      "path": "tiles/L3/0_0.bin",
+      "bytes": 132098,
+      "sha256": "5c467df44fda43e539d038b7ba0efd6c4ffbe903e84300d41c0a2715d9bb54f5"
+    },
+    {
+      "path": "splat_a.bin",
+      "bytes": 16793604,
+      "sha256": "39448864265843e7f8f30c1f3da1d7d4b2d9c763f7b73758a4705115ddf7b9a2"
+    },
+    {
+      "path": "splat_b.bin",
+      "bytes": 16793604,
+      "sha256": "c6ffd0feefbbf876f2b179838b3ea771a0654f49338b19d728df7ff507dc68f5"
+    },
+    {
+      "path": "normal.bin",
+      "bytes": 16793604,
+      "sha256": "c190d4f381cb2b9b0caa603ace9990af13a65f5c55a46b011d840f3c1484674f"
+    },
+    {
+      "path": "fields.bin",
+      "bytes": 16793604,
+      "sha256": "a6137cf289165ae299b7579a9d843355b213bc86468445e3f72d5f23cdf54183"
+    },
+    {
+      "path": "instances.bin",
+      "bytes": 1657344,
+      "sha256": "a2febd5280c51dce2c98bf0426ce97355140bc747d78315a5234bb15aa36ecce"
+    },
+    {
+      "path": "roads.json",
+      "bytes": 589096,
+      "sha256": "72d354376b85c94925d22fe9dcf47a3910f10084cfb099b934930913b05ff9f0"
+    },
+    {
+      "path": "features.json",
+      "bytes": 118253,
+      "sha256": "0eab0d8ededd815f2900c7fcb7803b8fd0a37b00bb95a18f4eaf6f720ee74bb9"
+    }
+  ]
+}

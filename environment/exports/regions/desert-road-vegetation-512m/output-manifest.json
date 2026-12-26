@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "october73-environment-region-package",
+  "generatedAt": "2026-12-26T12:11:53.306160+00:00",
+  "status": "TECHNICALLY_VERIFIED",
+  "source": {
+    "id": "desert",
+    "version": "1.0.0",
+    "kind": "master",
+    "evidence": "INTERPRETED",
+    "manifestSha256": "5ec5c97483309cdf6a4f19d2368fd8c703fc9687628147dbed9e2951d63d724a"
+  },
+  "region": {
+    "name": "desert-road-vegetation-512m",
+    "boundsInMaster": {
+      "minX": 5808,
+      "maxX": 6320,
+      "minZ": 832,
+      "maxZ": 1344
+    },
+    "sizeMeters": [
+      512,
+      512
+    ],
+    "spacingMeters": 4,
+    "grid": [
+      129,
+      129
+    ],
+    "counts": {
+      "instances": 207,
+      "roads": 1,
+      "decals": 0,
+      "kitSites": 0,
+      "waterBodies": 0,
+      "byAsset": {
+        "rock_boulder_a": 26,
+        "rock_boulder_c": 68,
+        "rock_rubble_a": 86,
+        "shrub_desert_a": 10,
+        "shrub_desert_b": 11,
+        "rock_boulder_b": 5,
+        "rock_slab_a": 1
+      }
+    }
+  },
+  "files": {
+    "glb": {
+      "path": "desert-road-vegetation-512m.glb",
+      "bytes": 23211556,
+      "sha256": "7a498e9ea03393f845c12a7de43ed41ada9fd176d49640ce044ec43fd41e55c3"
+    },
+    "sidecar": {
+      "path": "desert-road-vegetation-512m.region.json",
+      "bytes": 410058,
+      "sha256": "761dbf0fb5f44ad41b57d9943fcd5e1b57ce263a0f0ec9ff132fa56a83cc4e10"
+    }
+  },
+  "verification": {
+    "viewerExportReimport": "PASS",
+    "savedGlbOpenedInViewer": "PASS",
+    "blender5_3Import": "PASS",
+    "terrainMaterialsAndMaps": "PASS",
+    "visualInspection": "PARTIAL - repeated micro-patterns and sparse visible surface detail remain",
+    "licenseReview": "NOT_REVIEWED"
+  },
+  "limitations": [
+    "Synthetic interpreted environment data; not verified geospatial data.",
+    "The GLB bakes terrain color, normal and roughness/occlusion maps; raw height and layer-weight grids are in the sidecar.",
+    "Collision descriptors are recorded for the 100 placements that have collision types; no separate collision mesh is exported.",
+    "Blender terrain uses dominant per-face material assignments; blended-shader parity is not verified."
+  ]
+}

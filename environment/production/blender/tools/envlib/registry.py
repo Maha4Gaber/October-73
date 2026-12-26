@@ -1,6 +1,6 @@
 """Index of published datasets for the viewer and the extraction tools."""
 
-from .common import PUBLISHED, log, read_json, write_json
+from .common import CATALOG, PUBLISHED, ensure_dir, log, read_json, sha256_file, write_json
 
 FAMILY_ORDER = ["desert", "agricultural", "coastal", "modern-city", "historic-city"]
 
@@ -29,6 +29,11 @@ def write_index():
         })
     entries.sort(key=lambda item: (FAMILY_ORDER.index(item["family"]) if item["family"] in FAMILY_ORDER else 99,
                                    item["kind"] != "master", item["id"]))
-    write_json(PUBLISHED / "index.json", {"schemaVersion": 1, "environments": entries})
+    index = PUBLISHED / "index.json"
+    if index.is_file():
+        archive = ensure_dir(CATALOG / "index-history") / f"{sha256_file(index)}.json"
+        if not archive.exists():
+            archive.write_bytes(index.read_bytes())
+    write_json(index, {"schemaVersion": 1, "environments": entries})
     log(f"index: {len(entries)} datasets")
     return entries

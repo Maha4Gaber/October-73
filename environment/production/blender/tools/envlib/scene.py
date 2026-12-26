@@ -1,0 +1,188 @@
+"""Author editable, self-contained Blender scenes from verified published grids."""
+
+import time
+
+import bpy
+import numpy as np
+
+from .common import (MATERIALS_PUBLIC, PRODUCTION, ensure_dir, file_record, log,
+                     read_json, sha256_file, write_json)
+from .published import Published
+
+
+def _append(folder, manifest_name, kind, names):
+    record = read_json(folder / manifest_name)["blend"]
+    path = folder / record["path"]
+    if sha256_file(path) != record["sha256"]:
+        raise ValueError(f"Source hash mismatch: {path}")
+    with bpy.data.libraries.load(str(path), link=False) as (source, dest):
+        missing = set(names) - set(getattr(source, kind))
+        if missing:
+            raise KeyError(f"{path}: missing {sorted(missing)}")
+        setattr(dest, kind, list(names))
+    return dict(zip(names, getattr(dest, kind), strict=True))
+
+
+def _object(collection, name, vertices, faces, materials=(), uv=None):
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(vertices, [], faces)
+    for material in materials:
+        mesh.materials.append(material)
+    mesh.update()
+    if uv is not None:
+        indices = np.empty(len(mesh.loops), dtype=np.int32)
+        mesh.loops.foreach_get("vertex_index", indices)
+        layer = mesh.uv_layers.new(name="UVMap")
+        layer.data.foreach_set("uv", np.asarray(uv, dtype=np.float32)[indices].ravel())
+    obj = bpy.data.objects.new(name, mesh)
+    collection.objects.link(obj)
+    return obj
+
+
+def _terrain(data, collection, level, materials):
+    layers = data.manifest["layers"]
+    step = data.spacing * (1 << level)
+    cells = data.tile_cells
+    n = cells + 1
+    i, j = np.meshgrid(np.arange(n), np.arange(n))
+    start = (j[:-1, :-1] * n + i[:-1, :-1]).ravel()
+    faces = np.column_stack((start, start + n, start + n + 1, start + 1)).tolist()
+    weights = data.splat()
+    for tz in range((data.level_nodes(level) - 1) // cells):
+        for tx in range((data.level_nodes(level) - 1) // cells):
+            x = (tx * cells + i) * step - data.half
+            z = (tz * cells + j) * step - data.half
+            y = data.tile(level, tx, tz) * data.h_scale + data.h_min
+            coords = np.column_stack((x.ravel(), -z.ravel(), y.ravel()))
+            obj = _object(collection, f"Terrain_L{level}_{tx}_{tz}", coords.tolist(), faces,
+                          [materials[layer["material"]] for layer in layers])
+            obj["collision"] = "heightfield"
+            obj["spacingMeters"] = step
+            sample = data.sample_raster(weights, x[:-1, :-1] + step / 2, z[:-1, :-1] + step / 2)
+            slots = np.argmax(sample, axis=2).ravel().astype(np.int32)
+            mesh = obj.data
+            mesh.polygons.foreach_set("material_index", slots)
+            mesh.polygons.foreach_set("use_smooth", np.ones(len(slots), dtype=bool))
+            uv = mesh.uv_layers.new(name="UVMap")
+            scales = np.asarray([layer["tileMeters"] for layer in layers])[slots]
+            uv.data.foreach_set("uv", (coords[np.asarray(faces), :2] / scales[:, None, None]).astype('f').ravel())
+            mesh.update()
+
+
+def _strip(collection, entry, material, tile, road=True):
+    points = np.asarray(entry["points"], dtype=float)
+    tangent = np.gradient(points[:, [0, 2]], axis=0)
+    tangent /= np.maximum(np.linalg.norm(tangent, axis=1, keepdims=True), 1e-8)
+    station = np.r_[0, np.cumsum(np.linalg.norm(np.diff(points[:, [0, 2]], axis=0), axis=1))]
+    half = entry["width"] / 2
+    vertices, faces, uv = [], [], []
+    for k, ((x, y, z), (dx, dz)) in enumerate(zip(points, tangent)):
+        for side in (-1, 0, 1):
+            crown = half * 0.02 if road and side == 0 else 0
+            vertices.append((x - dz * half * side, -z - dx * half * side, y + crown))
+            uv.append(((side + 1) / 2, station[k] / tile))
+        if k:
+            for a in (k * 3 - 3, k * 3 - 2):
+                faces.append((a, a + 1, a + 4, a + 3))
+    obj = _object(collection, entry["id"], vertices, faces, [material], uv)
+    if road:
+        obj["collision"] = "deck"
+        obj["friction"] = entry["friction"]
+
+
+def _instances(data, collection, prototypes):
+    # One point cloud per asset; the modifier keeps every placement editable without 100k objects.
+    points = data.instances
+    for spec in data.instance_types():
+        rows = points[points[:, 5] == spec["index"]]
+        if not len(rows):
+            continue
+        name = spec["asset"]
+        obj = _object(collection, name, np.column_stack((rows[:, 0], -rows[:, 2], rows[:, 1])).tolist(), [])
+        obj["collision"] = spec["collide"] or "none"
+        group = bpy.data.node_groups.new(f"Scatter_{name}", "GeometryNodeTree")
+        for direction in ("INPUT", "OUTPUT"):
+            group.interface.new_socket(name="Geometry", in_out=direction, socket_type="NodeSocketGeometry")
+        nodes, link = group.nodes, group.links.new
+        source = nodes.new("GeometryNodeObjectInfo")
+        source.inputs["Object"].default_value = prototypes[f"{name}_LOD1"]
+        scatter = nodes.new("GeometryNodeInstanceOnPoints")
+        link(nodes.new("NodeGroupInput").outputs[0], scatter.inputs["Points"])
+        link(source.outputs["Geometry"], scatter.inputs["Instance"])
+        for attr, col, socket in (("yaw", 3, "Rotation"), ("scale_factor", 4, "Scale")):
+            values = obj.data.attributes.new(attr, "FLOAT", "POINT")
+            values.data.foreach_set("value", rows[:, col].copy())
+            node = nodes.new("GeometryNodeInputNamedAttribute")
+            node.data_type = "FLOAT"
+            node.inputs["Name"].default_value = attr
+            output = node.outputs["Attribute"]
+            if col == 3:
+                rotation = nodes.new("ShaderNodeCombineXYZ")
+                link(output, rotation.inputs["Z"])
+                output = rotation.outputs[0]
+            link(output, scatter.inputs[socket])
+        link(scatter.outputs["Instances"], nodes.new("NodeGroupOutput").inputs[0])
+        obj.modifiers.new("Placements", "NODES").node_group = group
+
+
+def author_master(env_id, max_nodes=1025):
+    data = Published(env_id)
+    errors = data.verify_files()
+    if errors:
+        raise ValueError(errors[:5])
+    if not bpy.app.background:
+        raise RuntimeError("Run in a fresh background Blender process")
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.unit_settings.system = "METRIC"
+    level = data.level_for_nodes(max_nodes)
+    scene["dataset"] = env_id
+    scene["terrainLOD"] = level
+    scene["manifestSHA256"] = sha256_file(data.folder / "manifest.json")
+    scene["axes"] = "X east, Y north (-Z viewer), Z up; metres"
+    layers = {}
+    for name in ("Terrain", "Roads", "Instances", "Water"):
+        layers[name] = bpy.data.collections.new(name)
+        scene.collection.children.link(layers[name])
+    base = PRODUCTION / "blender"
+    tiles = {e["id"]: e["tileMeters"] for e in read_json(MATERIALS_PUBLIC / "index.json")["materials"]}
+    needed = {layer["material"] for layer in data.manifest["layers"]}
+    needed.update(road["material"] for road in data.roads["roads"])
+    mats = _append(base / "materials" / "library-v1", "library_manifest.json", "materials",
+                   [f"ENV_MAT_{name}" for name in sorted(needed)])
+    materials = {name.removeprefix("ENV_MAT_"): mat for name, mat in mats.items()}
+    _terrain(data, layers["Terrain"], level, materials)
+    for road in data.roads["roads"]:
+        _strip(layers["Roads"], road, materials[road["material"]], tiles[road["material"]])
+    prototypes = _append(base / "assets", "assets_manifest.json", "objects",
+                         [f"{t['asset']}_LOD1" for t in data.instance_types()])
+    _instances(data, layers["Instances"], prototypes)
+    sea = data.manifest["seaLevel"]
+    if sea is not None or data.features["water"]:
+        water = bpy.data.materials.new("Water")
+        water.use_nodes = True
+        shader = water.node_tree.nodes.get("Principled BSDF")
+        shader.inputs["Base Color"].default_value = (0.028, 0.18, 0.22, 1)
+        shader.inputs["Roughness"].default_value = 0.14
+        shader.inputs["Transmission Weight"].default_value = 0.55
+        if sea is not None:
+            h = data.half
+            _object(layers["Water"], "Sea", [(-h,-h,sea), (h,-h,sea), (h,h,sea), (-h,h,sea)],
+                    [(0, 1, 2, 3)], [water])
+        for body in data.features["water"]:
+            if "points" in body:
+                _strip(layers["Water"], body, water, 4, False)
+            elif "polygon" in body:
+                vertices = [(x, -z, body["level"]) for x, z in body["polygon"]]
+                _object(layers["Water"], body["id"], vertices, [tuple(range(len(vertices)))], [water])
+            else:
+                raise ValueError(f"Unsupported water body {body['id']}")
+    for name in ("manifest.json", "features.json", "roads.json"):
+        bpy.data.texts.new(name).write((data.folder / name).read_text(encoding="utf-8"))
+    folder = ensure_dir(base / "working" / env_id) / str(time.time_ns())
+    folder.mkdir()
+    path = folder / f"{env_id}.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
+    write_json(folder / "source.json", {"dataset": env_id, "manifestSHA256": scene["manifestSHA256"],
+               "level": level, "blend": file_record(folder, path), "blender": bpy.app.version_string})
+    log(f"Saved {path}")

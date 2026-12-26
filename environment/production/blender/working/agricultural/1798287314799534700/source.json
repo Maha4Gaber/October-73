@@ -1,0 +1,11 @@
+{
+  "dataset": "agricultural",
+  "manifestSHA256": "3f47f3b65e8e5c49bfb6744f2c73226eba82a08f9530a4e4d020d72a303521f2",
+  "level": 1,
+  "blend": {
+    "path": "agricultural.blend",
+    "bytes": 34025421,
+    "sha256": "23949510c6dca20e5e5977dfe9d23f6ee45928cd3ce34a14308ed4c5ae9ae6fa"
+  },
+  "blender": "5.3.0"
+}

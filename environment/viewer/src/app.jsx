@@ -10,6 +10,22 @@ import { Cutaway } from './engine/cutaway.jsx'
 import { checkRegion, extractRegion, normaliseBounds } from './engine/extraction.jsx'
 import { buildRegionScene, createRegionWorld, exportRegionGlb } from './engine/extractionGlb.jsx'
 
+function encodeBase64(bytes) {
+  let binary = ''
+  const chunkSize = 0x8000
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize))
+  }
+  return globalThis.btoa(binary)
+}
+
+function encodeFloat32LE(values) {
+  const bytes = new Uint8Array(values.length * 4)
+  const view = new DataView(bytes.buffer)
+  values.forEach((value, index) => view.setFloat32(index * 4, value, true))
+  return encodeBase64(bytes)
+}
+
 export const FAMILIES = [
   { id: 'desert', label: 'الصحراء — Desert' },
   { id: 'agricultural', label: 'الزراعية والطينية — Agricultural' },
@@ -438,9 +454,13 @@ export class EnvironmentLab {
     } finally {
       built.dispose()
     }
-    const sidecar = { metadata: region.metadata, roads: region.roads, decals: region.decals,
-      instances: region.instances, kitSites: region.kitSites, water: region.water, geology: region.geology,
-      soils: region.soils }
+    const sidecar = { metadata: region.metadata,
+      terrain: { heights: { encoding: 'float32-le-base64', count: region.heights.length, data: encodeFloat32LE(region.heights) },
+        splatWeights: { encoding: 'uint8-base64', channels: 8, count: region.splat.length, data: encodeBase64(region.splat) },
+        soilFields: { encoding: 'uint8-base64', channels: 4, count: region.fields.length, data: encodeBase64(region.fields) },
+        bakedMaterialMapsInGlb: true },
+      roads: region.roads, decals: region.decals, instances: region.instances, kitSites: region.kitSites,
+      water: region.water, geology: region.geology, soils: region.soils }
     this.region.last = { region, buffer: exported.buffer, checks: [...dataChecks, ...exported.checks],
       ok: dataChecks.every((check) => check.ok) && exported.ok, scene: exported.scene, sidecar,
       summary: exported.summary }

@@ -83,7 +83,7 @@ const FRAGMENT_SURFACE = /* glsl */`
   float w[8];
   w[0] = sa.r; w[1] = sa.g; w[2] = sa.b; w[3] = sa.a;
   w[4] = sb.r; w[5] = sb.g; w[6] = sb.b; w[7] = sb.a;
-  float steep = smoothstep(0.80, 0.60, baseN.y);
+  float steep = 1.0 - smoothstep(0.60, 0.80, baseN.y);
   float total = 0.0;
   for (int i = 0; i < 8; i++) {
     w[i] += steep * uLayerB[i].y * 1.6;
@@ -93,6 +93,10 @@ const FRAGMENT_SURFACE = /* glsl */`
   float nearF = 1.0 - smoothstep(uDetail.x, uDetail.y, tDist);
   vec2 gx = dFdx(wpos);
   vec2 gy = dFdy(wpos);
+  vec2 macroPos = wpos + 8.0 * sin(wpos.yx * 0.037 + sin(wpos * 0.021))
+                       + 19.0 * sin(wpos * 0.009 + wpos.yx * 0.013);
+  vec2 macroDx = dFdx(macroPos);
+  vec2 macroDy = dFdy(macroPos);
   float tiling = uInspect.y;
   float blendK = 7.0 * uSurface.y * nearF * uInspect.z;
   vec3 albedo = vec3(0.0);
@@ -110,8 +114,8 @@ const FRAGMENT_SURFACE = /* glsl */`
       vec3 uvw = vec3(wpos * s, float(i));
       vec4 nearA = textureGrad(tLayerAlbedo, uvw, gx * s, gy * s);
       float fs = s / uLayerA[i].y;
-      vec3 farA = textureGrad(tLayerAlbedo, vec3(wpos * fs + 0.37, float(i)), gx * fs, gy * fs).rgb;
-      vec3 layerColor = mix(farA, nearA.rgb, nearF * 0.8 + 0.1);
+      vec3 farA = textureGrad(tLayerAlbedo, vec3(macroPos * fs + 0.37, float(i)), macroDx * fs, macroDy * fs).rgb;
+      vec3 layerColor = mix(farA, nearA.rgb, nearF * 0.55 + 0.42);
       vec4 layerN = vec4(0.5, 0.5, 0.9, 0.0);
       if (nearF > 0.01) layerN = textureGrad(tLayerNormal, uvw, gx * s, gy * s);
       // Height-weighted blend: the taller material wins inside a transition.

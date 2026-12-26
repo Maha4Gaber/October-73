@@ -260,7 +260,8 @@ export async function buildRegionScene(region, { materials, assets, resolution, 
 
 function summarise(scene) {
   const summary = { meshes: 0, instancedMeshes: 0, instances: 0, triangles: 0, roads: 0, terrain: null, metadata: null,
-    water: false }
+    water: false, placementsByAsset: {} }
+  const placements = new Map()
   scene.traverse((object) => {
     if (object.userData && object.userData.kind === 'october73-environment-region') summary.metadata = object.userData
     if (!object.isMesh) return
@@ -269,7 +270,8 @@ function summarise(scene) {
     const triangles = (geometry.index ? geometry.index.count : geometry.getAttribute('position').count) / 3
     if (object.isInstancedMesh) {
       summary.instancedMeshes += 1
-      summary.instances += object.count
+      const { asset, count } = object.userData
+      if (asset && Number.isInteger(count) && count >= 0) placements.set(asset, Math.max(placements.get(asset) ?? 0, count))
       summary.triangles += triangles * object.count
     } else {
       summary.triangles += triangles
@@ -283,6 +285,8 @@ function summarise(scene) {
         hasNormalMap: Boolean(object.material.normalMap) }
     }
   })
+  summary.placementsByAsset = Object.fromEntries([...placements].sort(([a], [b]) => a.localeCompare(b)))
+  summary.instances = Object.values(summary.placementsByAsset).reduce((total, count) => total + count, 0)
   return summary
 }
 
@@ -313,6 +317,12 @@ export async function exportRegionGlb(region, root) {
   add('terrain maps present', after.terrain && after.terrain.hasUv && after.terrain.hasMap && after.terrain.hasNormalMap)
   add('road meshes', after.roads === before.roads && after.roads === region.roads.length, after.roads)
   add('instance count', after.instances === before.instances, `${after.instances}/${before.instances}`)
+  const expectedPlacements = Object.fromEntries([...region.instances.reduce((counts, item) => {
+    counts.set(item.asset, (counts.get(item.asset) ?? 0) + 1)
+    return counts
+  }, new Map())].sort(([a], [b]) => a.localeCompare(b)))
+  add('instance placements by asset', JSON.stringify(after.placementsByAsset) === JSON.stringify(expectedPlacements),
+    `${after.instances}/${region.instances.length}`)
   add('mesh count', after.meshes === before.meshes, `${after.meshes}/${before.meshes}`)
   add('water presence', after.water === before.water)
   return { buffer, checks, ok: checks.every((check) => check.ok), summary: after, scene: gltf.scene }

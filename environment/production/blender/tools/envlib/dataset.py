@@ -11,7 +11,6 @@ Published layout (under viewer/public/environments/<id>/):
 """
 
 import datetime
-import shutil
 
 import numpy as np
 
@@ -91,11 +90,11 @@ class Dataset:
 
     # ---- publishing --------------------------------------------------------
     def publish(self, folder=None, generator=None):
-        folder = ensure_dir(folder or PUBLISHED / self.id)
+        folder = folder or PUBLISHED / self.id
         release_guard(folder)
-        for stale in ("tiles",):
-            if (folder / stale).exists():
-                shutil.rmtree(folder / stale)
+        if folder.exists() and any(folder.iterdir()):
+            raise FileExistsError(f"Refusing to overwrite a dataset: {folder}")
+        folder = ensure_dir(folder)
         files = []
 
         def put(relative, data):

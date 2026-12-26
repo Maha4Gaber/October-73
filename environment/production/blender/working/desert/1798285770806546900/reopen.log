@@ -1,0 +1,13 @@
+00:17.578  blend            | Read blend: "d:\react three\october-73\environment\production\blender\working\desert\1798285770806546900\desert.blend"
+Traceback (most recent call last):
+  File "d:\react three\october-73\environment\production\blender\tools\verify_environment_scene.py", line 62, in <module>
+    verify()
+    ~~~~~~^^
+  File "d:\react three\october-73\environment\production\blender\tools\verify_environment_scene.py", line 22, in verify
+    raise ValueError("Unexpected external references")
+ValueError: Unexpected external references
+
+Error: script failed, file: 'd:\react three\october-73\environment\production\blender\tools\verify_environment_scene.py', exiting.
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

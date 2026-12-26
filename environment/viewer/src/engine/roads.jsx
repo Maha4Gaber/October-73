@@ -44,23 +44,33 @@ function patchRoadMaterial(material, style) {
           transformed.y += uLift * clamp((distance(cameraPosition, roadWorld) - 120.0) * 0.0035, 0.0, 8.0);
         }`)
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform float uMarking;')
+      .replace('#include <common>', `#include <common>
+        uniform float uMarking;
+        // Integrate the painted interval over a pixel instead of expanding thin lines at distance.
+        float stripe(float offset, float radius, float pixel) {
+          return max(0.0, min(offset + pixel * 0.5, radius) - max(offset - pixel * 0.5, -radius)) / pixel;
+        }
+        float dashCoverage(float phase) {
+          float span = max(fwidth(phase), 0.00001);
+          vec2 ends = phase + vec2(-0.5, 0.5) * span;
+          vec2 integral = floor(ends) * 0.5 + min(fract(ends), vec2(0.5));
+          return (integral.y - integral.x) / span;
+        }`)
       .replace('#include <map_fragment>', `#include <map_fragment>
         if (uMarking > 0.5) {
           vec2 ruv = vMapUv;
           float paint = 0.0;
           vec3 paintColor = vec3(0.86, 0.86, 0.82);
-          float aa = fwidth(ruv.x) * 1.5;
+          float aa = max(fwidth(ruv.x), 0.00001);
+          float offset = ruv.x - 0.5;
           if (uMarking < 1.5) {
-            float dash = step(fract(ruv.y * 0.5), 0.5);
-            paint = (1.0 - smoothstep(0.012, 0.012 + aa, abs(ruv.x - 0.5))) * dash;
-            paint = max(paint, 1.0 - smoothstep(0.011, 0.011 + aa, abs(abs(ruv.x - 0.5) - 0.455)));
+            paint = stripe(offset, 0.012, aa) * dashCoverage(ruv.y * 0.5);
+            paint += stripe(abs(offset) - 0.455, 0.011, aa);
           } else if (uMarking < 2.5) {
-            float dash = step(fract(ruv.y * 0.1), 0.5);
-            paint = (1.0 - smoothstep(0.01, 0.01 + aa, abs(ruv.x - 0.5))) * dash;
-            paint = max(paint, 1.0 - smoothstep(0.008, 0.008 + aa, abs(abs(ruv.x - 0.5) - 0.47)));
+            paint = stripe(offset, 0.01, aa) * dashCoverage(ruv.y * 0.1);
+            paint += stripe(abs(offset) - 0.47, 0.008, aa);
           } else {
-            paint = 1.0 - smoothstep(0.012, 0.012 + aa, abs(ruv.x - 0.5));
+            paint = stripe(offset, 0.012, aa);
             paintColor = vec3(0.86, 0.68, 0.12);
           }
           paint *= step(0.0, ruv.x) * step(ruv.x, 1.0);

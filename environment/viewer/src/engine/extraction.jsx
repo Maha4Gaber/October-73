@@ -112,7 +112,8 @@ export function extractRegion(source, requested, { stride = 1, name = 'region' }
           if (x < bounds.minX || x > bounds.maxX || z < bounds.minZ || z > bounds.maxZ) continue
           const type = info.types[data[i * 6 + 5]]
           instances.push({ asset: type.asset, category: type.category, x: x - bounds.minX, y: data[i * 6 + 1],
-            z: z - bounds.minZ, rotation: data[i * 6 + 3], scale: data[i * 6 + 4] })
+            z: z - bounds.minZ, rotation: data[i * 6 + 3], scale: data[i * 6 + 4],
+            collision: type.collide, sink: type.sink, alignToSlope: type.alignToSlope })
           counts[type.asset] = (counts[type.asset] ?? 0) + 1
         }
       }
