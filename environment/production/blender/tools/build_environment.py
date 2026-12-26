@@ -65,6 +65,8 @@ def main():
     parser.add_argument("--max-nodes", type=int, default=1025, help="maximum terrain nodes per axis in the editable scene")
     parser.add_argument("--new-id", default="", help="publish a new master id without replacing an existing dataset")
     parser.add_argument("--new-version", default="2.0.0", help="version for a dataset created with --new-id")
+    parser.add_argument("--warped-parcels", action="store_true",
+                        help="use gently curved parcels for a new agricultural master")
     args = parser.parse_args(argv)
     if args.env == "all":
         targets = all_ids()
@@ -86,6 +88,8 @@ def main():
         parser.error("--max-nodes must allow at least the root tile (257)")
     if args.new_id and (len(targets) != 1 or targets[0] not in FAMILIES):
         parser.error("--new-id requires exactly one master environment")
+    if args.warped_parcels and (not args.new_id or targets != ["agricultural"]):
+        parser.error("--warped-parcels requires --new-id and --env agricultural")
     for env_id in targets:
         started = time.time()
         module, params = resolve(env_id)
@@ -95,6 +99,8 @@ def main():
                 parser.error("--new-id must be a lowercase alphanumeric id with optional hyphens")
             params = dict(module.DEFAULTS)
             params.update({"id": target_id, "version": args.new_version, "family": env_id})
+            if args.warped_parcels:
+                params["parcel_warp_meters"] = 24.0
         target_folder = PUBLISHED / target_id
         manifest_path = target_folder / "manifest.json"
         if manifest_path.is_file():

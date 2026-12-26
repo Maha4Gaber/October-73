@@ -1,14 +1,15 @@
 /**
  * Map extraction: cut a rectangular region out of a Master Environment as a
- * self-contained data package (no rendering dependency).
+ * self-contained data package.
  *
  * Coordinates and scale are preserved: one unit is one metre, the region's
  * local origin is its minimum X/Z corner and `originInMaster` records where
  * that corner sits in the source environment.
  */
 import { clipRoad } from './roadGeometry.jsx'
+import { clipWaterGeometry, createWaterGeometry } from './waterGeometry.jsx'
 
-export const EXTRACTION_VERSION = '1.0.0'
+export const EXTRACTION_VERSION = '1.2.0'
 export const MAX_REGION_NODES = 1025
 
 export function normaliseBounds(manifest, bounds, stride = 1) {
@@ -57,10 +58,10 @@ function rasterSampler(manifest, raster, channels) {
 }
 
 /**
- * @param source { manifest, store, rasters:{splatA,splatB,fields}, instanceData, roadsData, features }
+ * @param source { manifest, store, rasters:{splatA,splatB,fields}, instanceData, roadsData, features, micro }
  * The store must already hold the needed level over the bounds (ensureArea).
  */
-export function extractRegion(source, requested, { stride = 1, name = 'region' } = {}) {
+export function extractRegion(source, requested, { stride = 1, name = 'region', includeInstances = true } = {}) {
   const { manifest, store } = source
   const bounds = normaliseBounds(manifest, requested, stride)
   const { nx, nz, step, level } = bounds
@@ -97,7 +98,7 @@ export function extractRegion(source, requested, { stride = 1, name = 'region' }
   const info = manifest.instances
   const instances = []
   const counts = {}
-  if (source.instanceData) {
+  if (includeInstances && source.instanceData) {
     const data = source.instanceData
     const side = info.cellsPerSide
     const clamp = (value) => Math.max(0, Math.min(side - 1, value))
@@ -142,10 +143,18 @@ export function extractRegion(source, requested, { stride = 1, name = 'region' }
   const kitSites = (features.kitSites ?? []).filter((site) => inside(site.x, site.z))
     .map((site) => ({ ...site, x: site.x - bounds.minX, z: site.z - bounds.minZ,
       pad: site.pad.map(([x, z]) => [x - bounds.minX, z - bounds.minZ]) }))
-  const water = (features.water ?? []).filter((body) => {
-    const points = body.polygon ?? (body.points ?? []).map((point) => [point[0], point[2]])
-    return points.some(([x, z]) => inside(x, z))
-  })
+  const water = []
+  for (const body of features.water ?? []) {
+    const geometry = createWaterGeometry(body)
+    if (!geometry) throw new Error(`تعذر إنشاء هندسة المسطح المائي ${body.id ?? body.name ?? ''}.`)
+    const surfacePositions = clipWaterGeometry(geometry, bounds)
+    geometry.dispose()
+    if (!surfacePositions.length) continue
+    water.push({ ...body,
+      ...(body.points ? { points: body.points.map(shift) } : {}),
+      ...(body.polygon ? { polygon: body.polygon.map(([x, z]) => [x - bounds.minX, z - bounds.minZ]) } : {}),
+      surfacePositions })
+  }
   const metadata = {
     schemaVersion: 1,
     kind: 'october73-environment-region',
@@ -166,8 +175,21 @@ export function extractRegion(source, requested, { stride = 1, name = 'region' }
       waterBodies: water.length, byAsset: counts },
     createdAt: new Date().toISOString(),
   }
-  return { metadata, bounds, heights, splat, fields, instances, roads, decals, kitSites, water,
+  const region = { metadata, bounds, heights, splat, fields, instances, roads, decals, kitSites, water,
     geology: features.geology ?? null, soils: features.soils ?? [] }
+  let microCount = 0
+  if (includeInstances && (features.micro ?? []).length) {
+    if (!source.micro) throw new Error('التفاصيل الدقيقة غير متاحة لتصدير المنطقة.')
+    const micro = source.micro.extract(bounds, regionSampler(region))
+    for (const item of micro) {
+      instances.push(item)
+      counts[item.asset] = (counts[item.asset] ?? 0) + 1
+    }
+    microCount = micro.length
+  }
+  metadata.counts.instances = instances.length
+  metadata.counts.microInstances = microCount
+  return region
 }
 
 /** Integrity checks on an extracted region; every item must be ok. */

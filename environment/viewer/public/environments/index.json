@@ -92,6 +92,24 @@
       "bytes": 80767727
     },
     {
+      "id": "agricultural-muddy-master-v4",
+      "kind": "master",
+      "family": "agricultural",
+      "version": "4.0.0",
+      "title": {
+        "en": "Agricultural and Muddy Master Environment",
+        "ar": "\u0627\u0644\u0628\u064a\u0626\u0629 \u0627\u0644\u0632\u0631\u0627\u0639\u064a\u0629 \u0648\u0627\u0644\u0637\u064a\u0646\u064a\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"
+      },
+      "extentMeters": 8192.0,
+      "spacingMeters": 4.0,
+      "releaseStatus": "CANDIDATE",
+      "evidence": "INTERPRETED",
+      "seaLevel": null,
+      "instanceCount": 68843,
+      "roadLengthMeters": 74071.4,
+      "bytes": 80762615
+    },
+    {
       "id": "agri-land",
       "kind": "variant",
       "family": "agricultural",

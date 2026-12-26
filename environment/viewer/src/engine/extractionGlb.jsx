@@ -160,6 +160,12 @@ function canvasTexture(pixels, resolution, srgb) {
 
 /** Assemble the exportable scene graph of a region. */
 export async function buildRegionScene(region, { materials, assets, resolution, includeInstances = true }) {
+  if (includeInstances && region.instances.length) {
+    if (!assets) throw new Error('مكتبة أصول المنطقة غير متاحة للتصدير.')
+    for (const assetId of new Set(region.instances.map((item) => item.asset))) {
+      if (!assets.has(assetId)) throw new Error(`أصل المنطقة غير متاح للتصدير: ${assetId}.`)
+    }
+  }
   const disposables = []
   const root = new THREE.Group()
   root.name = `ENV_region_${region.metadata.name}`
@@ -215,7 +221,7 @@ export async function buildRegionScene(region, { materials, assets, resolution, 
     root.add(roads)
   }
 
-  if (includeInstances && assets && region.instances.length) {
+  if (includeInstances && region.instances.length) {
     const group = new THREE.Group()
     group.name = 'instances'
     const byAsset = new Map()
@@ -224,7 +230,6 @@ export async function buildRegionScene(region, { materials, assets, resolution, 
       byAsset.get(item.asset).push(item)
     }
     for (const [assetId, items] of byAsset) {
-      if (!assets.has(assetId)) continue
       const asset = await assets.load(assetId)
       const parts = asset.lods[Math.min(1, asset.lods.length - 1)]
       parts.forEach((part, partIndex) => {
@@ -239,6 +244,24 @@ export async function buildRegionScene(region, { materials, assets, resolution, 
       })
     }
     root.add(group)
+  }
+
+  for (const body of region.water) {
+    if (!Array.isArray(body.surfacePositions) || !body.surfacePositions.length ||
+      body.surfacePositions.length % 9 !== 0 || body.surfacePositions.some((value) => !Number.isFinite(value))) {
+      throw new Error(`هندسة المسطح المائي المستخرج غير صالحة: ${body.id ?? body.name ?? ''}.`)
+    }
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(body.surfacePositions, 3))
+    geometry.computeVertexNormals()
+    const material = new THREE.MeshStandardMaterial({ color: body.shallow ?? '#6f8f6a', transparent: true,
+      opacity: 0.72, roughness: 0.12, metalness: 0, side: THREE.DoubleSide })
+    material.name = 'ENV_region_inland_water'
+    const mesh = new THREE.Mesh(geometry, material)
+    mesh.name = `water_${body.id ?? body.name ?? 'inland'}`
+    mesh.userData = { role: 'inlandWater', id: body.id ?? body.name ?? '' }
+    root.add(mesh)
+    disposables.push(geometry, material)
   }
 
   if (region.metadata.seaLevel !== null && region.metadata.heightRange[0] < region.metadata.seaLevel) {
@@ -260,7 +283,7 @@ export async function buildRegionScene(region, { materials, assets, resolution, 
 
 function summarise(scene) {
   const summary = { meshes: 0, instancedMeshes: 0, instances: 0, triangles: 0, roads: 0, terrain: null, metadata: null,
-    water: false, placementsByAsset: {} }
+    water: false, inlandWater: 0, placementsByAsset: {} }
   const placements = new Map()
   scene.traverse((object) => {
     if (object.userData && object.userData.kind === 'october73-environment-region') summary.metadata = object.userData
@@ -278,6 +301,7 @@ function summarise(scene) {
     }
     if (object.userData.role === 'road') summary.roads += 1
     if (object.userData.role === 'water') summary.water = true
+    if (object.userData.role === 'inlandWater') summary.inlandWater += 1
     if (object.userData.role === 'terrain') {
       geometry.computeBoundingBox()
       summary.terrain = { vertices: geometry.getAttribute('position').count, box: geometry.boundingBox.clone(),
@@ -323,15 +347,64 @@ export async function exportRegionGlb(region, root) {
   }, new Map())].sort(([a], [b]) => a.localeCompare(b)))
   add('instance placements by asset', JSON.stringify(after.placementsByAsset) === JSON.stringify(expectedPlacements),
     `${after.instances}/${region.instances.length}`)
+  const expectedMatrices = new Map()
+  for (const item of region.instances) {
+    if (!expectedMatrices.has(item.asset)) expectedMatrices.set(item.asset, [])
+    const matrix = new Float32Array(16)
+    writeInstanceMatrix(matrix, 0, item.x, item.y, item.z, item.rotation, item.scale)
+    expectedMatrices.get(item.asset).push(matrix)
+  }
+  let transformsMatch = true
+  const matrix = new THREE.Matrix4()
+  gltf.scene.updateMatrixWorld(true)
+  gltf.scene.traverse((object) => {
+    if (!object.isInstancedMesh || object.userData.role !== 'instances') return
+    const expected = expectedMatrices.get(object.userData.asset)
+    if (!expected || object.count !== expected.length) { transformsMatch = false; return }
+    for (let i = 0; i < object.count; i += 1) {
+      object.getMatrixAt(i, matrix)
+      matrix.premultiply(object.matrixWorld)
+      if (matrix.elements.some((value, j) =>
+        !Number.isFinite(value) || !Number.isFinite(expected[i][j]) || Math.abs(value - expected[i][j]) > 1e-4)) {
+        transformsMatch = false
+        break
+      }
+    }
+  })
+  add('instance transforms', transformsMatch && after.instances === region.instances.length,
+    `${after.instances}/${region.instances.length}`)
   add('mesh count', after.meshes === before.meshes, `${after.meshes}/${before.meshes}`)
   add('water presence', after.water === before.water)
+  const unmatchedWater = []
+  gltf.scene.traverse((object) => {
+    if (object.isMesh && object.userData.role === 'inlandWater') unmatchedWater.push(object)
+  })
+  const waterMatches = region.water.every((body) => {
+    const index = unmatchedWater.findIndex((mesh) => {
+      const positions = mesh.geometry.getAttribute('position')
+      if (mesh.userData.id !== (body.id ?? body.name ?? '') || !positions ||
+        positions.count * 3 !== body.surfacePositions.length ||
+        mesh.position.lengthSq() > 1e-10 || mesh.quaternion.angleTo(new THREE.Quaternion()) > 1e-5 ||
+        mesh.scale.distanceToSquared(new THREE.Vector3(1, 1, 1)) > 1e-10) return false
+      return body.surfacePositions.every((value, i) => positions.array[i] === Math.fround(value))
+    })
+    if (index < 0) return false
+    unmatchedWater.splice(index, 1)
+    return true
+  })
+  add('inland water geometry', waterMatches && unmatchedWater.length === 0,
+    `${after.inlandWater}/${region.water.length}`)
   return { buffer, checks, ok: checks.every((check) => check.ok), summary: after, scene: gltf.scene }
 }
 
 /** Minimal world wrapper to walk and inspect an extracted (or reopened) region. */
 export function createRegionWorld(scene, metadata) {
   let terrain = null
-  scene.traverse((object) => { if (object.isMesh && object.userData.role === 'terrain') terrain = object })
+  const inlandMeshes = []
+  scene.traverse((object) => {
+    if (object.isMesh && object.userData.role === 'terrain') terrain = object
+    if (object.isMesh && object.userData.role === 'inlandWater') inlandMeshes.push(object)
+  })
   if (!terrain || !metadata || metadata.kind !== 'october73-environment-region') {
     throw new Error('الملف ليس منطقة مستخرجة من Environment Library.')
   }
@@ -347,6 +420,29 @@ export function createRegionWorld(scene, metadata) {
   group.name = 'ENV_region_preview'
   scene.position.set(-width / 2, 0, -depth / 2)
   group.add(scene)
+  group.updateMatrixWorld(true)
+  const triangles = []
+  const groupInverse = group.matrixWorld.clone().invert()
+  for (const mesh of inlandMeshes) {
+    const position = mesh.geometry.getAttribute('position')
+    if (!position) throw new Error('هندسة المياه الداخلية في ملف المنطقة غير صالحة.')
+    const index = mesh.geometry.getIndex()
+    const count = index ? index.count : position.count
+    if (count % 3 !== 0) throw new Error('مثلثات المياه الداخلية في ملف المنطقة غير صالحة.')
+    const matrix = groupInverse.clone().multiply(mesh.matrixWorld)
+    for (let i = 0; i < count; i += 3) {
+      const points = [0, 1, 2].map((offset) => {
+        const vertex = index ? index.getX(i + offset) : i + offset
+        return new THREE.Vector3().fromBufferAttribute(position, vertex).applyMatrix4(matrix)
+      })
+      const [a, b, c] = points
+      const determinant = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z)
+      if (Math.abs(determinant) < 1e-10) continue
+      triangles.push({ a, b, c, determinant,
+        minX: Math.min(a.x, b.x, c.x), maxX: Math.max(a.x, b.x, c.x),
+        minZ: Math.min(a.z, b.z, c.z), maxZ: Math.max(a.z, b.z, c.z) })
+    }
+  }
   const outline = new THREE.Box3Helper(new THREE.Box3(
     new THREE.Vector3(-width / 2, metadata.heightRange[0], -depth / 2),
     new THREE.Vector3(width / 2, metadata.heightRange[1], depth / 2)), '#ffd24a')
@@ -363,7 +459,19 @@ export function createRegionWorld(scene, metadata) {
     groundHeight: ground,
     waterSurface(x, z) {
       const height = ground(x, z)
-      return metadata.seaLevel !== null && height !== null && height < metadata.seaLevel ? metadata.seaLevel : null
+      if (height === null) return null
+      let level = metadata.seaLevel !== null && height < metadata.seaLevel ? metadata.seaLevel : null
+      for (const triangle of triangles) {
+        const { a, b, c, determinant, minX, maxX, minZ, maxZ } = triangle
+        if (x < minX || x > maxX || z < minZ || z > maxZ) continue
+        const u = ((b.z - c.z) * (x - c.x) + (c.x - b.x) * (z - c.z)) / determinant
+        const v = ((c.z - a.z) * (x - c.x) + (a.x - c.x) * (z - c.z)) / determinant
+        const w = 1 - u - v
+        if (u < -1e-7 || v < -1e-7 || w < -1e-7) continue
+        const surface = u * a.y + v * b.y + w * c.y
+        if (level === null || surface > level) level = surface
+      }
+      return level
     },
     collision: {
       move(from, dx, dz) {

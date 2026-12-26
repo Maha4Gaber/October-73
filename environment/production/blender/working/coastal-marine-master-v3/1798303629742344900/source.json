@@ -1,0 +1,11 @@
+{
+  "dataset": "coastal-marine-master-v3",
+  "manifestSHA256": "e097286c7b5630898b08c35186112903433627250b49d08f63fac00aeddbb950",
+  "level": 1,
+  "blend": {
+    "path": "coastal-marine-master-v3.blend",
+    "bytes": 51413511,
+    "sha256": "37bd280b1b9e7d985bcb7365b4de1e1c3f3727fd28bff5e8a592a6c5b3d42a3d"
+  },
+  "blender": "5.3.0"
+}

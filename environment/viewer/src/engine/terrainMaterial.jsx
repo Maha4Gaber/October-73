@@ -42,15 +42,22 @@ uniform vec2 uHeightRange;
 vec3 terrainNormalWorld;
 float terrainRoughness;
 
+float causticHash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+float causticNoise(vec2 p) {
+  vec2 cell = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(causticHash(cell), causticHash(cell + vec2(1.0, 0.0)), f.x),
+             mix(causticHash(cell + vec2(0.0, 1.0)), causticHash(cell + 1.0), f.x), f.y);
+}
+
 float terrainCaustics(vec2 p, float t) {
-  p *= 0.33;
-  float c = 0.0;
-  for (int i = 0; i < 3; i++) {
-    p += vec2(sin(p.y * 1.7 + t * 0.9), cos(p.x * 1.3 - t * 0.7)) * 0.6;
-    c += abs(sin(p.x + p.y));
-  }
-  c = c / 3.0;
-  return c * c * c;
+  float broad = causticNoise(p * 0.11 + vec2(t * 0.05, -t * 0.04));
+  float detail = causticNoise(p * 0.23 + vec2(-t * 0.07, t * 0.06));
+  return smoothstep(0.25, 0.65, broad * detail) * 0.45;
 }
 
 vec3 terrainRamp(float t) {

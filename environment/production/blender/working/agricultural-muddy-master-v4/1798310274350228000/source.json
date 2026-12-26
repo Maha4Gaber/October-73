@@ -1,0 +1,11 @@
+{
+  "dataset": "agricultural-muddy-master-v4",
+  "manifestSHA256": "9140345c73308e90a103db054093188e72ea7cfca7f4eb7871362de75079e833",
+  "level": 1,
+  "blend": {
+    "path": "agricultural-muddy-master-v4.blend",
+    "bytes": 58008233,
+    "sha256": "a505a20b3fbc4af800d5cc7701b551075aa44ba2ece401acf87942a8296c2e61"
+  },
+  "blender": "5.3.0"
+}

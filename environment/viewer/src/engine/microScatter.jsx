@@ -1,6 +1,9 @@
 import * as THREE from 'three'
 import { writeInstanceMatrix } from './instances.jsx'
 
+export const MAX_EXTRACTED_MICRO_INSTANCES = 50000
+export const MAX_EXTRACTION_MICRO_CANDIDATES = 1000000
+
 function hash32(a, b, c) {
   let h = Math.imul(a, 0x9E3779B1) ^ Math.imul(b, 0x85EBCA77) ^ Math.imul(c, 0xC2B2AE3D)
   h ^= h >>> 15
@@ -75,7 +78,7 @@ export class MicroScatter {
     return this
   }
 
-  layerWeight(rule, x, z) {
+  layerWeight(rule, x, z, densityScale = this.density) {
     const size = this.manifest.rasters.size
     const u = Math.max(0, Math.min(size - 1, Math.round((x + this.half) / this.manifest.extentMeters * (size - 1))))
     const v = Math.max(0, Math.min(size - 1, Math.round((z + this.half) / this.manifest.extentMeters * (size - 1))))
@@ -87,7 +90,57 @@ export class MicroScatter {
     }
     if (rule.field === 'vegetation') density *= this.fields[offset + 3] / 255
     if (rule.field === 'moisture') density *= this.fields[offset] / 255
-    return density * this.density
+    return density * densityScale
+  }
+
+  extract(bounds, sampleHeight) {
+    if (this.records.length !== this.rules.length) {
+      throw new Error('بعض أصول التفاصيل الدقيقة غير متاحة؛ لا يمكن تصدير المنطقة كاملة.')
+    }
+    let candidates = 0
+    for (const { rule } of this.records) {
+      const cell = rule.cellMeters
+      if (!(Number.isFinite(cell) && cell > 0 && Number.isFinite(rule.maxDensity) && rule.maxDensity >= 0
+        && Number.isFinite(rule.sink) && Array.isArray(rule.scale) && rule.scale.length === 2
+        && rule.scale.every((scale) => Number.isFinite(scale) && scale > 0) && rule.scale[0] <= rule.scale[1]
+        && Array.isArray(rule.layerDensity) && rule.layerDensity.every(([layer, weight]) =>
+          Number.isInteger(layer) && layer >= 0 && layer < 8 && Number.isFinite(weight) && weight >= 0))) {
+        throw new Error(`قاعدة التفاصيل الدقيقة غير صالحة: ${rule.asset}.`)
+      }
+      const columns = Math.ceil(bounds.maxX / cell) - Math.floor(bounds.minX / cell)
+      const rows = Math.ceil(bounds.maxZ / cell) - Math.floor(bounds.minZ / cell)
+      candidates += columns * rows * Math.max(1, Math.round(rule.maxDensity * cell * cell))
+      if (candidates > MAX_EXTRACTION_MICRO_CANDIDATES) {
+        throw new Error(`المنطقة كبيرة لتصدير التفاصيل الدقيقة (الحد ${MAX_EXTRACTION_MICRO_CANDIDATES} محاولة)؛ صغّري المنطقة.`)
+      }
+    }
+    const instances = []
+    this.records.forEach(({ rule }, ruleIndex) => {
+      const cell = rule.cellMeters
+      for (let gz = Math.floor(bounds.minZ / cell); gz < Math.ceil(bounds.maxZ / cell); gz += 1) {
+        for (let gx = Math.floor(bounds.minX / cell); gx < Math.ceil(bounds.maxX / cell); gx += 1) {
+          const placed = placeMicroCell(rule, ruleIndex, gx, gz, (x, z) => this.layerWeight(rule, x, z, 1))
+          for (let i = 0; i < placed.length; i += 4) {
+            const x = placed[i]
+            const z = placed[i + 1]
+            if (x < bounds.minX || x >= bounds.maxX || z < bounds.minZ || z >= bounds.maxZ) continue
+            const y = sampleHeight(x - bounds.minX, z - bounds.minZ)
+            if (!Number.isFinite(y)) throw new Error('تعذر حساب ارتفاع التفاصيل الدقيقة على تضاريس المنطقة.')
+            if (rule.underwater !== undefined && this.manifest.seaLevel !== null) {
+              const submerged = y < this.manifest.seaLevel - 0.3
+              if (submerged !== rule.underwater) continue
+            }
+            if (instances.length >= MAX_EXTRACTED_MICRO_INSTANCES) {
+              throw new Error(`تجاوزت التفاصيل الدقيقة حد ${MAX_EXTRACTED_MICRO_INSTANCES} عنصر؛ صغّري المنطقة.`)
+            }
+            instances.push({ asset: rule.asset, category: rule.group, x: x - bounds.minX,
+              y: y - rule.sink * placed[i + 3], z: z - bounds.minZ, rotation: placed[i + 2],
+              scale: placed[i + 3], collision: false, sink: rule.sink, alignToSlope: false, micro: true })
+          }
+        }
+      }
+    })
+    return instances
   }
 
   setGroupVisible(group, visible) {

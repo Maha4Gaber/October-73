@@ -1,0 +1,9 @@
+{
+  "id": "coastal-marine-master-v3",
+  "level": 1,
+  "tiles": 16,
+  "roads": 6,
+  "water": 1,
+  "instances": 35501,
+  "materials": 21
+}

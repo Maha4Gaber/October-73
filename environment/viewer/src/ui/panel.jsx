@@ -406,7 +406,8 @@ export function buildPanel(app, root, hud) {
   backButton.hidden = true
   extraction.body.append(
     h('p', { class: 'hint', text: 'تُستخرج التضاريس وطبقات الخامات والطرق والصخور والنباتات والمباني ضمن الحدود، '
-      + 'مع الحفاظ على المقياس (وحدة = متر) وتسجيل موضع المنطقة داخل البيئة الرئيسية.' }),
+      + 'مع الحفاظ على المقياس (وحدة = متر) وتسجيل موضع المنطقة داخل البيئة الرئيسية. '
+      + 'تُصدّر التفاصيل الدقيقة بكثافتها الكاملة دون تأثير إعدادات العرض؛ للمناطق الكبيرة صغّري الحدود إذا ظهر حد التصدير.' }),
     h('div', { class: 'grid2' }, fields.minX.element, fields.maxX.element, fields.minZ.element, fields.maxZ.element),
     regionSize.element,
     button('ضبط الحدود حول نقطة التركيز', () => {
@@ -447,7 +448,7 @@ export function buildPanel(app, root, hud) {
         clear(result).append(
           h('p', { class: output.ok ? 'hint ok' : 'hint error', text: output.ok
             ? `نجح الاستخراج وإعادة الاستيراد: ${meta.sizeMeters.join('×')} م، ${meta.grid.join('×')} نقطة، `
-              + `${meta.counts.instances} عنصرًا، ${meta.counts.roads} مقطع طريق.`
+              + `${meta.counts.instances} عنصرًا (منها ${meta.counts.microInstances} تفاصيل دقيقة)، ${meta.counts.roads} مقطع طريق.`
             : 'فشل أحد فحوص المنطقة؛ راجعي الجدول.' }),
           table(['الفحص', 'النتيجة'], output.checks.map((check) =>
             [check.name, `${check.ok ? '✓' : '✗'} ${check.detail}`])), links,
@@ -464,7 +465,7 @@ export function buildPanel(app, root, hud) {
     }),
     h('div', { class: 'field' }, h('label', { text: 'إعادة فتح منطقة GLB محفوظة' }), fileInput), backButton, result,
     h('p', { class: 'hint', text: 'يحفظ المتصفح الملفات في مجلد التنزيلات؛ انقليها إلى environment/exports/regions. '
-      + 'للإنتاج المؤتمت استخدمي أداة Blender: extract_region.py.' }))
+      + 'أداة استخراج Blender المؤتمتة غير متاحة بعد.' }))
   root.append(extraction.element)
 
   // ---- world binding ---------------------------------------------------------

@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { nextUnderwaterState } from '../water.jsx'
+import { createWaterGeometry, createWaterSurfaceSampler } from './waterGeometry.jsx'
 
 const WAVES = [
   { angle: 0.0, length: 46.0, amplitude: 0.34 },
@@ -90,7 +91,9 @@ void main() {
   grad *= uShape.y * (0.25 + 0.75 * shoal);
   vec2 rip = vec2(noise(w * 0.9 + uTime * 0.7) - noise(w * 0.9 - vec2(0.31, 0.0) + uTime * 0.7),
                   noise(w * 0.9 + vec2(4.1, uTime * 0.6)) - noise(w * 0.9 + vec2(4.1, uTime * 0.6 - 0.31)));
-  grad += rip * 0.55 * detail * uShape.y;
+  float rippleFootprint = max(length(dFdx(w)), length(dFdy(w))) * 0.9;
+  float rippleFade = 1.0 - smoothstep(0.2, 0.65, rippleFootprint);
+  grad += rip * 0.55 * detail * rippleFade * uShape.y;
   vec3 n = normalize(vec3(-grad.x, 1.0, -grad.y));
   vec3 v = normalize(cameraPosition - vWorld);
   vec3 color;
@@ -217,11 +220,13 @@ export class WaterSystem {
       this.group.add(this.sea)
     }
     this.bodyMeshes = []
+    this.channelSamplers = []
     for (const body of bodies) {
       const mesh = this.buildBody(body)
       if (mesh) {
         this.bodyMeshes.push(mesh)
         this.group.add(mesh)
+        if (!body.polygon && body.points) this.channelSamplers.push(createWaterSurfaceSampler(mesh.geometry))
       }
     }
     this.particles = this.makeParticles()
@@ -252,44 +257,8 @@ export class WaterSystem {
       flat: true, shallow: body.shallow ?? '#6f8f6a', deep: body.deep ?? '#3d5a45',
       clarity: body.clarity ?? 1.4, foam: 0.2, depth: body.depth ?? 1.2, amplitude: body.amplitude ?? 0.08,
     })
-    let geometry
-    if (body.polygon) {
-      const shape = new THREE.Shape(body.polygon.map(([x, z]) => new THREE.Vector2(x, z)))
-      geometry = new THREE.ShapeGeometry(shape)
-      const position = geometry.getAttribute('position')
-      for (let i = 0; i < position.count; i += 1) {
-        const x = position.getX(i)
-        const z = position.getY(i)
-        position.setXYZ(i, x, body.level, z)
-      }
-      geometry.setIndex([...geometry.getIndex().array].reverse())
-    } else if (body.points && body.points.length > 1) {
-      const points = body.points
-      const half = body.width / 2
-      const positions = []
-      const indices = []
-      for (let i = 0; i < points.length; i += 1) {
-        const prev = points[Math.max(0, i - 1)]
-        const next = points[Math.min(points.length - 1, i + 1)]
-        let dx = next[0] - prev[0]
-        let dz = next[2] - prev[2]
-        const length = Math.hypot(dx, dz) || 1
-        dx /= length
-        dz /= length
-        positions.push(points[i][0] - dz * half, points[i][1], points[i][2] + dx * half,
-          points[i][0] + dz * half, points[i][1], points[i][2] - dx * half)
-        if (i < points.length - 1) {
-          const a = i * 2
-          indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2)
-        }
-      }
-      geometry = new THREE.BufferGeometry()
-      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
-      geometry.setIndex(indices)
-    } else {
-      return null
-    }
-    geometry.computeBoundingSphere()
+    const geometry = createWaterGeometry(body)
+    if (!geometry) return null
     const mesh = new THREE.Mesh(geometry, material)
     mesh.renderOrder = 5
     mesh.userData.body = body
@@ -328,18 +297,25 @@ export class WaterSystem {
 
   /** Water surface height at (x, z) or null when there is no water there. */
   surfaceAt(x, z) {
+    let level = null
     if (this.seaLevel !== null) {
       const ground = this.store.sample(x, z)
       if (ground !== null && ground < this.seaLevel + 0.6) {
         const depth = this.seaLevel - ground
         const shoal = THREE.MathUtils.smoothstep(depth, 0, 5)
-        return this.seaLevel + seaWaveHeight(x, z, this.time, this.windAngle, this.waveScale) * (0.25 + 0.75 * shoal)
+        level = this.seaLevel + seaWaveHeight(x, z, this.time, this.windAngle, this.waveScale) * (0.25 + 0.75 * shoal)
       }
     }
     for (const body of this.bodies) {
-      if (body.polygon && pointInPolygon(x, z, body.polygon)) return body.level
+      if (body.polygon && pointInPolygon(x, z, body.polygon) && (level === null || body.level > level)) {
+        level = body.level
+      }
     }
-    return null
+    for (const sample of this.channelSamplers) {
+      const surface = sample(x, z)
+      if (surface !== null && (level === null || surface > level)) level = surface
+    }
+    return level
   }
 
   depthAt(x, z) {

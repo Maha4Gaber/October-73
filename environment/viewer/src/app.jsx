@@ -445,7 +445,7 @@ export class EnvironmentLab {
     await world.store.ensureArea(snapped.level, snapped.minX, snapped.minZ, snapped.maxX, snapped.maxZ, -2)
     const region = extractRegion({ manifest: world.manifest, store: world.store, rasters: world.rasters,
       instanceData: world.instances ? world.instances.data : null, roadsData: world.roadsData,
-      features: world.features }, bounds, { stride, name })
+      features: world.features, micro: world.micro }, bounds, { stride, name, includeInstances })
     const dataChecks = checkRegion(region)
     const built = await buildRegionScene(region, { materials: this.materials, assets: this.assets, includeInstances })
     let exported

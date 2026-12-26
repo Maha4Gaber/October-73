@@ -12,7 +12,7 @@ import numpy as np
 from .. import kits
 from ..common import log
 from ..dataset import Dataset
-from ..noise import cells, fbm, hash01
+from ..noise import cells, fbm, hash01, warp
 from ..raster import World, accumulate_polyline, blur, slope_degrees, smoothstep, upsample_cubic
 from ..roads import Network, _gauss1d, carve
 from ..scatter import scatter
@@ -58,9 +58,17 @@ DEFAULTS = {
     "title": {"en": "Agricultural and Muddy Master Environment", "ar": "البيئة الزراعية والطينية الرئيسية"},
     "extent": 8192.0, "spacing": 4.0, "macro_spacing": 16.0, "splat": 2049, "seed": 1952,
     "marsh": 1.0, "wetness": 0.0, "canals": 1.0, "villages": 2, "irrigated": 0.22, "fallow": 0.14,
+    "parcel_warp_meters": 0.0,
 }
 
 CROPS = ["wheat", "clover", "maize", "fallow", "stubble", "orchard", "vegetables"]
+
+
+def parcel_coordinates(x, z, angle, seed, warp_meters):
+    if warp_meters:
+        x, z = warp(x, z, seed, scale=360.0, strength=warp_meters, octaves=2)
+    c, s = np.cos(angle), np.sin(angle)
+    return x * c + z * s, -x * s + z * c
 
 
 def channel(world, height, pts, levels, half, depth, road_dist=None, levee=0.45):
@@ -254,8 +262,7 @@ def build(params=None):
     angle = district * math.pi
     width = 52.0 + 60.0 * hash01(np.floor(district * 977).astype(np.int64), np.zeros_like(district, dtype=np.int64), seed + 31)
     length = 190.0 + 170.0 * hash01(np.floor(district * 977).astype(np.int64), np.ones_like(district, dtype=np.int64), seed + 32)
-    u = x * np.cos(angle) + z * np.sin(angle)
-    v = -x * np.sin(angle) + z * np.cos(angle)
+    u, v = parcel_coordinates(x, z, angle, seed + 35, p["parcel_warp_meters"])
     pu = np.floor(u / width)
     pv = np.floor(v / length)
     edge = np.minimum(np.minimum(u / width - pu, 1.0 - (u / width - pu)) * width,
@@ -409,6 +416,8 @@ def build(params=None):
     ds.atmosphere = {"preset": "haze", "windSpeed": 3.0, "windDirectionDeg": 320.0}
     ds.notes = ["Synthetic INTERPRETED irrigated plain; parcel pattern is procedural, not cadastral data.",
                 "Crop and tree ids are generic production labels."]
+    if p["parcel_warp_meters"]:
+        ds.notes.append("Field boundaries use a continuous world-coordinate warp; roads and canals retain their source layout.")
     slope = slope_degrees(ds.height, world.spacing)
     log(f"{ds.id}: height {ds.height.min():.1f}..{ds.height.max():.1f} m, max slope {slope.max():.0f} deg, "
         f"{len(ds.water)} water bodies, {len(roads)} roads")
