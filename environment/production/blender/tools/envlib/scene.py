@@ -166,7 +166,7 @@ def author_master(env_id, max_nodes=1025):
         needed.add("facade_glass_daylight")
     material_source = None
     missing_by_source = {}
-    for version in ("v4", "v3", "v2", "v1"):
+    for version in ("v5", "v4", "v3", "v2", "v1"):
         candidate = base / "materials" / f"library-{version}"
         manifest_path = candidate / "library_manifest.json"
         if not manifest_path.is_file():

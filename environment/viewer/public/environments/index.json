@@ -74,6 +74,24 @@
       "bytes": 80767727
     },
     {
+      "id": "agricultural-muddy-master-v3",
+      "kind": "master",
+      "family": "agricultural",
+      "version": "3.0.0",
+      "title": {
+        "en": "Agricultural and Muddy Master Environment",
+        "ar": "\u0627\u0644\u0628\u064a\u0626\u0629 \u0627\u0644\u0632\u0631\u0627\u0639\u064a\u0629 \u0648\u0627\u0644\u0637\u064a\u0646\u064a\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"
+      },
+      "extentMeters": 8192.0,
+      "spacingMeters": 4.0,
+      "releaseStatus": "CANDIDATE",
+      "evidence": "INTERPRETED",
+      "seaLevel": null,
+      "instanceCount": 69056,
+      "roadLengthMeters": 74071.4,
+      "bytes": 80767727
+    },
+    {
       "id": "agri-land",
       "kind": "variant",
       "family": "agricultural",
@@ -144,6 +162,24 @@
       "instanceCount": 34065,
       "roadLengthMeters": 299880.0,
       "bytes": 81440972
+    },
+    {
+      "id": "modern-urban-master-v3",
+      "kind": "master",
+      "family": "modern-city",
+      "version": "3.0.0",
+      "title": {
+        "en": "Modern Urban Master Environment",
+        "ar": "\u0627\u0644\u0628\u064a\u0626\u0629 \u0627\u0644\u062d\u0636\u0631\u064a\u0629 \u0627\u0644\u062d\u062f\u064a\u062b\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"
+      },
+      "extentMeters": 4096.0,
+      "spacingMeters": 2.0,
+      "releaseStatus": "CANDIDATE",
+      "evidence": "INTERPRETED",
+      "seaLevel": null,
+      "instanceCount": 33142,
+      "roadLengthMeters": 278760.0,
+      "bytes": 81260243
     },
     {
       "id": "city-egyptian-modern",

@@ -28,7 +28,7 @@ LAYERS = [
     {"index": 3, "material": "harbor_stone", "tileMeters": 5.0, "role": "harbour quay stone"},
     {"index": 4, "material": "sand_beach_dry", "tileMeters": 3.0, "role": "beach sand"},
     {"index": 5, "material": "rock_coastal", "tileMeters": 6.0, "role": "coastal and seabed rock"},
-    {"index": 6, "material": "seabed_sand", "tileMeters": 4.0, "role": "seabed sand"},
+    {"index": 6, "material": "seabed_sand_mottled", "tileMeters": 16.0, "role": "mottled seabed sand"},
     {"index": 7, "material": "soil_sandy_mix", "tileMeters": 4.0, "role": "hinterland sandy soil"},
 ]
 
@@ -39,7 +39,7 @@ SOILS = [
     {"layer": 3, "id": "quay_stone", "traction": 0.6, "sinkageCm": 0.0, "dust": 0.0, "bearing": "very high"},
     {"layer": 4, "id": "beach_sand", "traction": 0.4, "sinkageCm": 8.0, "dust": 0.4, "bearing": "low"},
     {"layer": 5, "id": "coastal_rock", "traction": 0.7, "sinkageCm": 0.0, "dust": 0.0, "bearing": "very high"},
-    {"layer": 6, "id": "seabed_sand", "traction": 0.4, "sinkageCm": 5.0, "dust": 0.0, "bearing": "low"},
+    {"layer": 6, "id": "seabed_sand_mottled", "traction": 0.4, "sinkageCm": 5.0, "dust": 0.0, "bearing": "low"},
     {"layer": 7, "id": "sandy_soil", "traction": 0.52, "sinkageCm": 3.0, "dust": 0.6, "bearing": "medium"},
 ]
 

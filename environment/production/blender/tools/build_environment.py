@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from envlib.common import PUBLISHED, log  # noqa: E402
+from envlib.common import PUBLISHED, log, read_json  # noqa: E402
 
 FAMILIES = {
     "desert": "envlib.envs.desert",
@@ -36,6 +36,11 @@ def resolve(env_id):
         module = importlib.import_module(module_name)
         if env_id in getattr(module, "VARIANTS", {}):
             return module, module.variant_params(env_id)
+    manifest_path = PUBLISHED / env_id / "manifest.json"
+    if manifest_path.is_file():
+        family = read_json(manifest_path).get("family")
+        if family in FAMILIES:
+            return importlib.import_module(FAMILIES[family]), None
     raise SystemExit(f"Unknown environment or variant id: {env_id}")
 
 

@@ -25,7 +25,7 @@ LAYERS = [
     {"index": 2, "material": "sand_dune_coastal", "tileMeters": 4.0, "role": "coastal dunes"},
     {"index": 3, "material": "rock_coastal", "tileMeters": 6.0, "role": "coastal rock, cliffs and platforms"},
     {"index": 4, "material": "shingle_beach", "tileMeters": 3.0, "role": "shingle and pebble coves"},
-    {"index": 5, "material": "seabed_sand", "tileMeters": 4.0, "role": "rippled seabed sand"},
+    {"index": 5, "material": "seabed_sand_mottled", "tileMeters": 16.0, "role": "mottled marine sand"},
     {"index": 6, "material": "seabed_rock", "tileMeters": 6.0, "role": "reef and seabed rock"},
     {"index": 7, "material": "seabed_silt", "tileMeters": 5.0, "role": "deep and lagoon silt"},
 ]
@@ -36,7 +36,7 @@ SOILS = [
     {"layer": 2, "id": "dune_sand", "traction": 0.36, "sinkageCm": 10.0, "dust": 0.7, "bearing": "low"},
     {"layer": 3, "id": "coastal_rock", "traction": 0.7, "sinkageCm": 0.0, "dust": 0.0, "bearing": "very high"},
     {"layer": 4, "id": "shingle", "traction": 0.5, "sinkageCm": 4.0, "dust": 0.0, "bearing": "medium"},
-    {"layer": 5, "id": "seabed_sand", "traction": 0.4, "sinkageCm": 5.0, "dust": 0.0, "bearing": "low"},
+    {"layer": 5, "id": "seabed_sand_mottled", "traction": 0.4, "sinkageCm": 5.0, "dust": 0.0, "bearing": "low"},
     {"layer": 6, "id": "seabed_rock", "traction": 0.6, "sinkageCm": 0.0, "dust": 0.0, "bearing": "very high"},
     {"layer": 7, "id": "seabed_silt", "traction": 0.2, "sinkageCm": 18.0, "dust": 0.0, "bearing": "very low"},
 ]

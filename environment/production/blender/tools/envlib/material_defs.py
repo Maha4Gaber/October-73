@@ -73,6 +73,19 @@ def sand(palette, grain=280.0, ripple=0.0, ripple_count=0, rough=(0.86, 0.97), s
     return recipe
 
 
+def seabed_sand_mottled(g):
+    macro = g.noise(2.4, 3.0, 0.62, distortion=0.35)
+    mid = g.noise(17.0, 4.0, 0.58, distortion=1.1, su=0.72, sv=1.0)
+    fine = g.noise(96.0, 1.0, 0.5)
+    grain = g.noise(260.0, 1.0, 0.5)
+    tone = g.add(g.mul(macro, 0.48), g.mul(mid, 0.32), g.mul(fine, 0.16), g.mul(grain, 0.04))
+    height = g.add(g.mul(macro, 0.46), g.mul(mid, 0.34), g.mul(fine, 0.16), g.mul(grain, 0.04))
+    palette = (C(150, 143, 119), C(190, 182, 155), C(218, 210, 183))
+    color = ramp3(g, tone, palette, 0.24, 0.76)
+    roughness = g.remap(fine, 0.28, 0.72, 0.72, 0.9)
+    return g.finish(color, roughness, height)
+
+
 DESERT = (C(186, 150, 104), C(210, 176, 128), C(228, 198, 152))
 mat("sand_fine", 3.0, 0.012, "terrain", sand(DESERT, 300.0, rough=(0.88, 0.97)), wet=0.45)
 mat("sand_rippled", 4.0, 0.03, "terrain", sand(DESERT, 260.0, ripple=0.6, ripple_count=24), wet=0.45)
@@ -92,6 +105,7 @@ mat("sand_dune_coastal", 4.0, 0.025, "terrain",
 mat("seabed_sand", 4.0, 0.05, "terrain",
     sand((C(176, 168, 140), C(200, 192, 164), C(218, 212, 188)), 240.0, ripple=0.7, ripple_count=9,
          speckle=0.05, speck_color=C(120, 116, 104), rough=(0.7, 0.85)), wet=0.1)
+mat("seabed_sand_mottled", 16.0, 0.025, "terrain", seabed_sand_mottled, wet=0.1)
 mat("soil_sandy_mix", 4.0, 0.02, "terrain",
     sand((C(120, 98, 68), C(150, 126, 90), C(176, 150, 110)), 220.0, speckle=0.1, gravel=0.08, gravel_f=44.0),
     wet=0.5)
