@@ -176,6 +176,7 @@ class Dataset:
             "id": self.id,
             "version": self.version,
             "kind": self.kind,
+            "family": self.params.get("family", self.variant_of or self.id),
             "variantOf": self.variant_of,
             "title": self.title,
             "releaseStatus": "CANDIDATE",

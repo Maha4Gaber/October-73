@@ -155,19 +155,21 @@ mat("earth_packed", 4.0, 0.02, "terrain",
          rough=(0.82, 0.92)), wet=0.45)
 
 
-def mud_dry(g):
-    macro = g.noise(2.0, 3.0, 0.55)
-    fine = g.noise(220.0, 1.0, 0.5)
-    edge = g.voronoi(9.0, "DISTANCE_TO_EDGE")
-    crack = g.inv(g.remap(edge, 0.0, 0.05, 0.0, 1.0, smooth=True))
-    hair = g.mul(g.cracks(30.0, 0.02), 0.45)
-    curl = g.remap(edge, 0.0, 0.22, 1.0, 0.55, smooth=True)
-    height = g.mul(g.add(g.mul(curl, 0.7), g.mul(macro, 0.2), g.mul(fine, 0.1)),
-                   g.inv(g.maximum(g.mul(crack, 0.9), g.mul(hair, 0.5))))
-    color = ramp3(g, g.add(g.mul(macro, 0.5), g.mul(curl, 0.2), g.mul(fine, 0.3)),
-                  (C(146, 124, 94), C(174, 150, 116), C(196, 174, 140)))
-    color = g.mixc(color, C(68, 54, 40), g.maximum(g.mul(crack, 0.9), hair))
-    return g.finish(color, g.remap(fine, 0.3, 0.7, 0.84, 0.94), height)
+def mud_dry_recipe(crack_frequency, hair_frequency, macro_frequency, distortion=0.0):
+    def recipe(g):
+        macro = g.noise(macro_frequency, 3.0, 0.55)
+        fine = g.noise(220.0, 1.0, 0.5)
+        edge = g.voronoi(crack_frequency, "DISTANCE_TO_EDGE", distortion=distortion)
+        crack = g.inv(g.remap(edge, 0.0, 0.05, 0.0, 1.0, smooth=True))
+        hair = g.mul(g.cracks(hair_frequency, 0.02), 0.45)
+        curl = g.remap(edge, 0.0, 0.22, 1.0, 0.55, smooth=True)
+        height = g.mul(g.add(g.mul(curl, 0.7), g.mul(macro, 0.2), g.mul(fine, 0.1)),
+                           g.inv(g.maximum(g.mul(crack, 0.9), g.mul(hair, 0.5))))
+        color = ramp3(g, g.add(g.mul(macro, 0.5), g.mul(curl, 0.2), g.mul(fine, 0.3)),
+                      (C(146, 124, 94), C(174, 150, 116), C(196, 174, 140)))
+        color = g.mixc(color, C(68, 54, 40), g.maximum(g.mul(crack, 0.9), hair))
+        return g.finish(color, g.remap(fine, 0.3, 0.7, 0.84, 0.94), height)
+    return recipe
 
 
 def mud_wet(churn=False, ruts=False):
@@ -186,7 +188,10 @@ def mud_wet(churn=False, ruts=False):
     return recipe
 
 
-mat("mud_dry", 4.0, 0.045, "terrain", mud_dry, wet=0.5)
+mat("mud_dry", 4.0, 0.045, "terrain", mud_dry_recipe(9.0, 30.0, 2.0), wet=0.5)
+mat("mud_dry_varied", 24.0, 0.045, "terrain", mud_dry_recipe(54.0, 180.0, 6.0), wet=0.5)
+mat("mud_dry_mottled", 24.0, 0.045, "terrain",
+    mud_dry_recipe(54.0, 180.0, 6.0, distortion=0.06), wet=0.5)
 mat("mud_wet", 4.0, 0.06, "terrain", mud_wet(), wet=0.15)
 mat("mud_track", 4.0, 0.1, "terrain", mud_wet(churn=True), wet=0.15)
 
@@ -420,6 +425,23 @@ def cobble(g):
 mat("cobblestone", 4.0, 0.05, "paved", cobble, wet=0.3)
 
 
+def cobblestone_setts(g):
+    edge, rnd = g.cell_edges(11.0, 0.82)
+    face = g.step(edge, 0.018, 0.06)
+    macro = g.noise(4.0, 2.0, 0.58)
+    fine = g.noise(180.0, 2.0, 0.55)
+    color = g.ramp(rnd, [(0.0, C(112, 108, 101)), (0.32, C(142, 135, 123)),
+                         (0.68, C(166, 157, 142)), (1.0, C(128, 122, 114))])
+    color = g.mixc(color, C(82, 77, 69), g.mul(macro, 0.18), "MULTIPLY")
+    color = g.mixc(color, C(69, 65, 59), g.inv(face))
+    height = g.add(g.mul(face, 0.72), g.mul(fine, 0.055), g.mul(macro, 0.08))
+    roughness = g.mix(0.95, g.remap(fine, 0.28, 0.72, 0.62, 0.86), face)
+    return g.finish(color, roughness, height)
+
+
+mat("cobblestone_setts", 4.0, 0.035, "paved", cobblestone_setts, wet=0.22)
+
+
 # ---------------------------------------------------------------------------
 # road strips: u runs across the carriageway, v along it
 # ---------------------------------------------------------------------------
@@ -606,6 +628,22 @@ def glass(panels=0):
 
 mat("glass_window", 2.0, 0.0, "surface", glass(), size=256, samples=1)
 mat("facade_glass", 3.0, 0.01, "surface", glass(panels=2), size=512)
+
+
+def glass_daylight(g):
+    tint = g.noise(2.0, 2.0, 0.5)
+    color = ramp3(g, tint, (C(82, 112, 122), C(112, 146, 156), C(150, 180, 188)))
+    frame = g.lines(2, 2, 0.012)
+    _, random = g.cells(2.2, 0.0)
+    pane_tone = g.step(random, 0.6, 0.62)
+    color = g.mixc(color, C(56, 82, 92), g.mul(pane_tone, 0.3))
+    color = g.mixc(color, C(128, 142, 146), frame)
+    roughness = g.mix(0.16, 0.42, frame)
+    height = g.mix(0.4, 0.7, frame)
+    return g.finish(color, roughness, height, metal=g.mul(frame, 0.35))
+
+
+mat("facade_glass_daylight", 3.0, 0.01, "surface", glass_daylight, size=512)
 
 
 def bay(wall, frame_color, glass_low, glass_high, width=0.5, height_frac=0.5, centre_v=0.55, arch=False,

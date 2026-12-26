@@ -43,8 +43,38 @@ def verify():
         coords = np.empty(tile.size * 3, dtype='f')
         obj.data.vertices.foreach_get("co", coords)
         np.testing.assert_allclose(coords[2::3], tile.ravel() * data.h_scale + data.h_min, atol=0.0001)
-        if len(obj.data.polygons) != data.tile_cells ** 2 or not obj.data.uv_layers:
+        if (len(obj.data.polygons) != data.tile_cells ** 2 or
+                not obj.data.uv_layers or len(obj.data.materials) != 1 or
+                obj.data.materials[0].name != "ENV_TerrainBlend"):
             raise ValueError(obj.name)
+        weight_sums = np.zeros(len(obj.data.vertices), dtype=np.float32)
+        for index, layer in enumerate(data.manifest["layers"]):
+            attribute = obj.data.attributes.get(f"envlib_weight_{index}")
+            uv_name = f"ENV_UV_{layer['material']}"
+            if (attribute is None or attribute.domain != "POINT" or
+                    len(attribute.data) != len(obj.data.vertices) or
+                    obj.data.uv_layers.get(uv_name) is None):
+                raise ValueError(f"{obj.name}: missing terrain weight or UV layer {index}")
+            values = np.empty(len(obj.data.vertices), dtype=np.float32)
+            attribute.data.foreach_get("value", values)
+            if not np.isfinite(values).all() or np.any(values < -1e-6) or np.any(values > 1.0 + 1e-6):
+                raise ValueError(f"{obj.name}: invalid terrain weights in layer {index}")
+            weight_sums += values
+        if not np.allclose(weight_sums, 1.0, rtol=0.0, atol=1e-4):
+            raise ValueError(f"{obj.name}: terrain weights are not normalized")
+    terrain_material = terrain[0].data.materials[0]
+    attribute_nodes = {
+        node.attribute_name for node in terrain_material.node_tree.nodes
+        if node.bl_idname == "ShaderNodeAttribute"
+    }
+    uv_nodes = {
+        node.uv_map for node in terrain_material.node_tree.nodes
+        if node.bl_idname == "ShaderNodeUVMap"
+    }
+    if any(f"envlib_weight_{index}" not in attribute_nodes for index in range(len(data.manifest["layers"]))):
+        raise ValueError("Terrain shader is missing splat-weight attribute nodes")
+    if any(f"ENV_UV_{layer['material']}" not in uv_nodes for layer in data.manifest["layers"]):
+        raise ValueError("Terrain shader is missing layer-specific UV nodes")
     roads = groups["Roads"].objects
     water = groups["Water"].objects
     if len(roads) != len(data.roads["roads"]) or len(water) != len(data.features["water"]) + int(data.manifest["seaLevel"] is not None):

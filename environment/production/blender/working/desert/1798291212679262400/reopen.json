@@ -1,0 +1,9 @@
+{
+  "id": "desert",
+  "level": 2,
+  "tiles": 16,
+  "roads": 13,
+  "water": 0,
+  "instances": 110516,
+  "materials": 28
+}

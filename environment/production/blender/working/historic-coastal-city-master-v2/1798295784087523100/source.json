@@ -1,0 +1,11 @@
+{
+  "dataset": "historic-coastal-city-master-v2",
+  "manifestSHA256": "c5999758fb8084bf01aeaac51abb0b22f52fc35796028eb471cb2f9236978f20",
+  "level": 1,
+  "blend": {
+    "path": "historic-coastal-city-master-v2.blend",
+    "bytes": 53012281,
+    "sha256": "f5d83fddc9cc51585441f7c0b4f7508fd65543ab144f5dd778eab874eca41f57"
+  },
+  "blender": "5.3.0"
+}

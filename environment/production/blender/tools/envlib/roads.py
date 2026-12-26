@@ -20,7 +20,7 @@ SURFACES = {
     "gravel": {"material": "road_gravel", "friction": 0.6, "rolling": 0.03},
     "dirt": {"material": "track_dirt", "friction": 0.55, "rolling": 0.045},
     "mud": {"material": "track_mud", "friction": 0.35, "rolling": 0.12},
-    "cobble": {"material": "cobblestone", "friction": 0.65, "rolling": 0.03},
+    "cobble": {"material": "cobblestone_setts", "friction": 0.65, "rolling": 0.03},
     "stone": {"material": "stone_paving", "friction": 0.7, "rolling": 0.025},
     "sand_track": {"material": "track_sand", "friction": 0.45, "rolling": 0.09},
 }

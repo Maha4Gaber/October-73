@@ -30,10 +30,12 @@ void main() {
   }
   float shoal = smoothstep(0.0, 5.0, depth);
   float fade = 1.0 - smoothstep(350.0, 900.0, distance(world.xz, cameraPosition.xz));
+  float waveCell = distance(world.xz, cameraPosition.xz) * 0.07; // radial cell size of the 128-ring sea mesh
   float h = 0.0;
   for (int i = 0; i < 4; i++) {
     float k = 6.2831853 / uWave[i].z;
-    h += uWave[i].w * sin(dot(uWave[i].xy, world.xz) * k - sqrt(9.81 * k) * uTime);
+    float waveFade = 1.0 - smoothstep(uWave[i].z * 0.45, uWave[i].z * 0.9, waveCell);
+    h += uWave[i].w * waveFade * sin(dot(uWave[i].xy, world.xz) * k - sqrt(9.81 * k) * uTime);
   }
   h *= uShape.y * (0.25 + 0.75 * shoal) * fade;
   world.y += h;
@@ -78,10 +80,12 @@ void main() {
   float dist = distance(cameraPosition, vWorld);
   float shoal = smoothstep(0.0, 5.0, depth);
   float detail = 1.0 - smoothstep(250.0, 1500.0, dist);
+  float waveCell = distance(cameraPosition.xz, w) * 0.07;
   vec2 grad = vec2(0.0);
   for (int i = 0; i < 4; i++) {
     float k = 6.2831853 / uWave[i].z;
-    grad += uWave[i].xy * (uWave[i].w * k * cos(dot(uWave[i].xy, w) * k - sqrt(9.81 * k) * uTime));
+    float waveFade = 1.0 - smoothstep(uWave[i].z * 0.45, uWave[i].z * 0.9, waveCell);
+    grad += uWave[i].xy * (uWave[i].w * waveFade * k * cos(dot(uWave[i].xy, w) * k - sqrt(9.81 * k) * uTime));
   }
   grad *= uShape.y * (0.25 + 0.75 * shoal);
   vec2 rip = vec2(noise(w * 0.9 + uTime * 0.7) - noise(w * 0.9 - vec2(0.31, 0.0) + uTime * 0.7),
@@ -126,7 +130,7 @@ void main() {
 }
 `
 
-function seaGeometry(rings = 56, segments = 96, inner = 3.0, outer = 14000.0) {
+function seaGeometry(rings = 128, segments = 192, inner = 3.0, outer = 14000.0) {
   const positions = []
   const indices = []
   positions.push(0, 0, 0)

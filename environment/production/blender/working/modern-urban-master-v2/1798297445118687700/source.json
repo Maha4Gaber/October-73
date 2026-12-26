@@ -1,0 +1,11 @@
+{
+  "dataset": "modern-urban-master-v2",
+  "manifestSHA256": "6a8fed9789c3026ccf91148ea6db9d6ec20e36ff9149cd3c7ad1ad5f424cdef8",
+  "level": 1,
+  "blend": {
+    "path": "modern-urban-master-v2.blend",
+    "bytes": 56819186,
+    "sha256": "889429514c193335ea333bd16d5c2767bfe0c4db4098e3787db137d373707c8f"
+  },
+  "blender": "5.3.0"
+}

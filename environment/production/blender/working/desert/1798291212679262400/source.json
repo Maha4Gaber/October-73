@@ -1,0 +1,11 @@
+{
+  "dataset": "desert",
+  "manifestSHA256": "5ec5c97483309cdf6a4f19d2368fd8c703fc9687628147dbed9e2951d63d724a",
+  "level": 2,
+  "blend": {
+    "path": "desert.blend",
+    "bytes": 59853901,
+    "sha256": "3354c797ecb72da65f9f554c825286dc7ede7fd7df949dca597b44f468c2eee1"
+  },
+  "blender": "5.3.0"
+}

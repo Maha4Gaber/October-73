@@ -35,19 +35,29 @@ def linear_to_srgb(a):
 class G:
     """Small node-graph builder; every method returns an output socket."""
 
-    def __init__(self, material, seed):
+    def __init__(self, material, seed, *, uv_layer=None, clear=True, create_surface=True):
         self.material = material
         self.tree = material.node_tree
         self.nodes = self.tree.nodes
         self.links = self.tree.links
-        self.nodes.clear()
+        if clear:
+            self.nodes.clear()
         self.seed = seed
         self.counter = 0
-        self.output = self.nodes.new("ShaderNodeOutputMaterial")
-        self.bsdf = self.nodes.new("ShaderNodeBsdfPrincipled")
-        self.links.new(self.bsdf.outputs[0], self.output.inputs["Surface"])
-        coords = self.nodes.new("ShaderNodeTexCoord")
-        self.uv = coords.outputs["UV"]
+        if create_surface:
+            self.output = self.nodes.new("ShaderNodeOutputMaterial")
+            self.bsdf = self.nodes.new("ShaderNodeBsdfPrincipled")
+            self.links.new(self.bsdf.outputs[0], self.output.inputs["Surface"])
+        else:
+            self.output = None
+            self.bsdf = None
+        if uv_layer is None:
+            coords = self.nodes.new("ShaderNodeTexCoord")
+            self.uv = coords.outputs["UV"]
+        else:
+            coords = self.nodes.new("ShaderNodeUVMap")
+            coords.uv_map = uv_layer
+            self.uv = coords.outputs["UV"]
         split = self.nodes.new("ShaderNodeSeparateXYZ")
         self.links.new(self.uv, split.inputs[0])
         self.u = split.outputs[0]
@@ -193,8 +203,29 @@ class G:
         node.inputs["Distortion"].default_value = distortion
         return node.outputs[0]
 
-    def voronoi(self, features, feature="F1", randomness=1.0, su=1.0, sv=1.0, output="Distance"):
+    def voronoi(self, features, feature="F1", randomness=1.0, su=1.0, sv=1.0, output="Distance", distortion=0.0):
         vector, w = self._coords(su, sv)
+        if distortion:
+            warp = self.nodes.new("ShaderNodeTexNoise")
+            warp.noise_dimensions = "4D"
+            self.links.new(vector, warp.inputs["Vector"])
+            self.links.new(w, warp.inputs["W"])
+            warp.inputs["Scale"].default_value = 1.0
+            warp.inputs["Detail"].default_value = 2.0
+            warp.inputs["Roughness"].default_value = 0.55
+            centered = self.nodes.new("ShaderNodeVectorMath")
+            centered.operation = "SUBTRACT"
+            self.links.new(warp.outputs["Color"], centered.inputs[0])
+            centered.inputs[1].default_value = (0.5, 0.5, 0.5)
+            scaled = self.nodes.new("ShaderNodeVectorMath")
+            scaled.operation = "SCALE"
+            self.links.new(centered.outputs["Vector"], scaled.inputs["Vector"])
+            scaled.inputs["Scale"].default_value = distortion
+            warped = self.nodes.new("ShaderNodeVectorMath")
+            warped.operation = "ADD"
+            self.links.new(vector, warped.inputs[0])
+            self.links.new(scaled.outputs["Vector"], warped.inputs[1])
+            vector = warped.outputs["Vector"]
         node = self.nodes.new("ShaderNodeTexVoronoi")
         node.voronoi_dimensions = "4D"
         node.feature = feature
@@ -217,6 +248,22 @@ class G:
         split = self.nodes.new("ShaderNodeSeparateColor")
         self.links.new(node.outputs["Color"], split.inputs[0])
         return node.outputs["Distance"], split.outputs[0]
+
+    def cell_edges(self, features, randomness=1.0, su=1.0, sv=1.0):
+        """Voronoi cell edges and a stable random value for each matching cell."""
+        vector, w = self._coords(su, sv)
+        edge_node = self.nodes.new("ShaderNodeTexVoronoi")
+        color_node = self.nodes.new("ShaderNodeTexVoronoi")
+        for node, feature in ((edge_node, "DISTANCE_TO_EDGE"), (color_node, "F1")):
+            node.voronoi_dimensions = "4D"
+            node.feature = feature
+            self.links.new(vector, node.inputs["Vector"])
+            self.links.new(w, node.inputs["W"])
+            node.inputs["Scale"].default_value = features / TAU
+            node.inputs["Randomness"].default_value = randomness
+        split = self.nodes.new("ShaderNodeSeparateColor")
+        self.links.new(color_node.outputs["Color"], split.inputs[0])
+        return edge_node.outputs["Distance"], split.outputs[0]
 
     def domes(self, features, radius=0.55, su=1.0, sv=1.0, randomness=1.0):
         """Rounded stones: 1 at the cell centre falling to 0 at ``radius``."""
@@ -269,19 +316,20 @@ class G:
     # ---- finishing ---------------------------------------------------------
     def finish(self, color, rough, height, metal=0.0, relief=0.02):
         """Wire the PBR surface (kept editable in the .blend) and return channels."""
-        self.links.new(color, self.bsdf.inputs["Base Color"])
-        self._set(self.bsdf.inputs["Roughness"], rough)
-        self._set(self.bsdf.inputs["Metallic"], metal)
-        bump = self.nodes.new("ShaderNodeBump")
-        bump.inputs["Strength"].default_value = 1.0
-        bump.inputs["Distance"].default_value = relief
-        self._set(bump.inputs["Height"], height)
-        self.links.new(bump.outputs[0], self.bsdf.inputs["Normal"])
-        displacement = self.nodes.new("ShaderNodeDisplacement")
-        displacement.inputs["Scale"].default_value = relief
-        displacement.inputs["Midlevel"].default_value = 0.5
-        self._set(displacement.inputs["Height"], height)
-        self.links.new(displacement.outputs[0], self.output.inputs["Displacement"])
+        if self.bsdf is not None and self.output is not None:
+            self.links.new(color, self.bsdf.inputs["Base Color"])
+            self._set(self.bsdf.inputs["Roughness"], rough)
+            self._set(self.bsdf.inputs["Metallic"], metal)
+            bump = self.nodes.new("ShaderNodeBump")
+            bump.inputs["Strength"].default_value = 1.0
+            bump.inputs["Distance"].default_value = relief
+            self._set(bump.inputs["Height"], height)
+            self.links.new(bump.outputs[0], self.bsdf.inputs["Normal"])
+            displacement = self.nodes.new("ShaderNodeDisplacement")
+            displacement.inputs["Scale"].default_value = relief
+            displacement.inputs["Midlevel"].default_value = 0.5
+            self._set(displacement.inputs["Height"], height)
+            self.links.new(displacement.outputs[0], self.output.inputs["Displacement"])
         return {"color": color, "rough": rough, "height": height, "metal": metal}
 
 
@@ -367,6 +415,63 @@ def create_material(definition, seed):
     material["relief_meters"] = definition["relief"]
     material["source"] = "Blender shader nodes authored by the Environment Library; no image textures"
     return material, graph, channels
+
+
+def create_blended_terrain_material(definitions, seed):
+    """Blend procedural terrain recipes using per-vertex weights and UV layers."""
+    if not definitions:
+        raise ValueError("A terrain blend needs at least one material definition")
+    material_ids = [definition["id"] for definition in definitions]
+    if len(set(material_ids)) != len(material_ids):
+        raise ValueError("Terrain material definitions must have unique ids")
+    if any(not definition.get("weight_attribute") or not definition.get("uv_layer")
+           for definition in definitions):
+        raise ValueError("Each terrain material needs a weight attribute and UV layer")
+
+    material = bpy.data.materials.new("ENV_TerrainBlend")
+    material.use_nodes = True
+    material.use_fake_user = True
+    root = G(material, seed)
+    maximum_relief = max(float(definition["relief"]) for definition in definitions)
+    maximum_relief = max(maximum_relief, 1e-6)
+    channels_by_layer = []
+    weights = []
+
+    for index, definition in enumerate(definitions):
+        layer_graph = G(material, seed + index + 1, uv_layer=definition["uv_layer"],
+                        clear=False, create_surface=False)
+        layer_channels = definition["recipe"](layer_graph)
+        relief_ratio = float(definition["relief"]) / maximum_relief
+        height = root.add(0.5, root.mul(root.sub(layer_channels["height"], 0.5), relief_ratio))
+        channels_by_layer.append({
+            "color": layer_channels["color"],
+            "rough": layer_channels["rough"],
+            "height": height,
+            "metal": layer_channels["metal"],
+        })
+        attribute = root.nodes.new("ShaderNodeAttribute")
+        attribute.attribute_type = "GEOMETRY"
+        attribute.attribute_name = definition["weight_attribute"]
+        weights.append(attribute.outputs["Fac"])
+
+    blended = dict(channels_by_layer[0])
+    accumulated_weight = weights[0]
+    for index in range(1, len(definitions)):
+        current_weight = weights[index]
+        denominator = root.maximum(root.add(accumulated_weight, current_weight), 1e-6)
+        factor = root.math("DIVIDE", current_weight, denominator)
+        current = channels_by_layer[index]
+        blended["color"] = root.mixc(blended["color"], current["color"], factor)
+        blended["rough"] = root.mix(blended["rough"], current["rough"], factor)
+        blended["height"] = root.mix(blended["height"], current["height"], factor)
+        blended["metal"] = root.mix(blended["metal"], current["metal"], factor)
+        accumulated_weight = root.add(accumulated_weight, current_weight)
+
+    root.finish(blended["color"], blended["rough"], blended["height"],
+                blended["metal"], relief=maximum_relief)
+    material["env_material_ids"] = ",".join(material_ids)
+    material["source"] = "Blender procedural Shader Node recipes blended by terrain splat weights"
+    return material
 
 
 def bake_material(plane, material, graph, channels, definition, size=None, samples=None):

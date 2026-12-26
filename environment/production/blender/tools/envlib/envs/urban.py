@@ -123,12 +123,22 @@ def build(params=None):
 
     def line_positions():
         count = int(reach / block)
+        ratio = max(1, int(round(arterial_step / block)))
+        segments = int(math.ceil(count / ratio))
         result = []
-        for i in range(-count, count + 1):
-            position = i * block + rng.uniform(-10.0, 10.0)
-            is_arterial = i % int(round(arterial_step / block)) == 0
-            result.append((position if not is_arterial else i * block, "arterial" if is_arterial else "street"))
-        return result
+        for segment in range(-segments, segments):
+            start = segment * arterial_step
+            result.append((start, "arterial"))
+            subdivisions = int(np.clip(round(ratio + rng.uniform(-1.0, 1.0)), 3, 5))
+            weights = rng.uniform(0.58, 1.42, subdivisions)
+            for fraction in np.cumsum(weights[:-1]) / weights.sum():
+                position = start + arterial_step * fraction
+                if -reach < position < reach:
+                    result.append((position, "street"))
+        end = segments * arterial_step
+        if end <= reach:
+            result.append((end, "arterial"))
+        return sorted(result)
 
     u_lines = line_positions()
     v_lines = line_positions()
@@ -200,7 +210,6 @@ def build(params=None):
     junctions = []
     centre_i = min(range(len(u_lines)), key=lambda k: abs(u_lines[k][0]))
     centre_j = min(range(len(v_lines)), key=lambda k: abs(v_lines[k][0]))
-    ratio = int(round(arterial_step / block))
     for i, (_, kind_u) in enumerate(u_lines):
         for j, (_, kind_v) in enumerate(v_lines):
             u = u_lines[i][0]
@@ -212,7 +221,13 @@ def build(params=None):
             if not inside(x, z):
                 continue
             both = kind_u == "arterial" and kind_v == "arterial"
-            roundabout = both and ((i == centre_i and j == centre_j) or (abs(i - centre_i) == 2 * ratio and abs(j - centre_j) == 2 * ratio))
+            offset_u = abs(u_lines[i][0] - u_lines[centre_i][0])
+            offset_v = abs(v_lines[j][0] - v_lines[centre_j][0])
+            outer_roundabout = (
+                math.isclose(offset_u, 2 * arterial_step, abs_tol=0.1)
+                and math.isclose(offset_v, 2 * arterial_step, abs_tol=0.1)
+            )
+            roundabout = both and ((i == centre_i and j == centre_j) or outer_roundabout)
             width = max(ROAD_CLASSES[kind_u][1], ROAD_CLASSES[kind_v][1])
             junctions.append({"x": round(x, 2), "z": round(z, 2), "y": 0.0, "radius": 24.0 if roundabout else width / 2 + 1.5,
                               "kind": "roundabout" if roundabout else ("signal" if both else "cross"),

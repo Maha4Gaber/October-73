@@ -7,6 +7,8 @@ import numpy as np
 
 from .common import (MATERIALS_PUBLIC, PRODUCTION, ensure_dir, file_record, log,
                      read_json, sha256_file, write_json)
+from .matlib import create_blended_terrain_material
+from .material_defs import DEFINITIONS
 from .published import Published
 
 
@@ -39,8 +41,10 @@ def _object(collection, name, vertices, faces, materials=(), uv=None):
     return obj
 
 
-def _terrain(data, collection, level, materials):
+def _terrain(data, collection, level, terrain_material):
     layers = data.manifest["layers"]
+    if len(layers) != 8:
+        raise ValueError(f"Expected 8 terrain splat layers, found {len(layers)}")
     step = data.spacing * (1 << level)
     cells = data.tile_cells
     n = cells + 1
@@ -55,17 +59,26 @@ def _terrain(data, collection, level, materials):
             y = data.tile(level, tx, tz) * data.h_scale + data.h_min
             coords = np.column_stack((x.ravel(), -z.ravel(), y.ravel()))
             obj = _object(collection, f"Terrain_L{level}_{tx}_{tz}", coords.tolist(), faces,
-                          [materials[layer["material"]] for layer in layers])
+                          [terrain_material])
             obj["collision"] = "heightfield"
             obj["spacingMeters"] = step
-            sample = data.sample_raster(weights, x[:-1, :-1] + step / 2, z[:-1, :-1] + step / 2)
-            slots = np.argmax(sample, axis=2).ravel().astype(np.int32)
             mesh = obj.data
-            mesh.polygons.foreach_set("material_index", slots)
-            mesh.polygons.foreach_set("use_smooth", np.ones(len(slots), dtype=bool))
-            uv = mesh.uv_layers.new(name="UVMap")
-            scales = np.asarray([layer["tileMeters"] for layer in layers])[slots]
-            uv.data.foreach_set("uv", (coords[np.asarray(faces), :2] / scales[:, None, None]).astype('f').ravel())
+            mesh.polygons.foreach_set("use_smooth", np.ones(len(faces), dtype=bool))
+            vertex_weights = data.sample_raster(weights, x, z).astype(np.float32)
+            totals = vertex_weights.sum(axis=2, keepdims=True)
+            vertex_weights /= np.maximum(totals, 1e-6)
+            face_vertices = np.asarray(faces, dtype=np.int32)
+            for index, layer in enumerate(layers):
+                if layer.get("index") != index:
+                    raise ValueError(f"Terrain layer order mismatch at index {index}")
+                attribute = mesh.attributes.new(
+                    name=f"envlib_weight_{index}", type="FLOAT", domain="POINT")
+                attribute.data.foreach_set("value", vertex_weights[..., index].ravel())
+                uv = mesh.uv_layers.new(name=f"ENV_UV_{layer['material']}")
+                uv.data.foreach_set(
+                    "uv",
+                    (coords[face_vertices, :2] / float(layer["tileMeters"])).astype(np.float32).ravel(),
+                )
             mesh.update()
 
 
@@ -146,16 +159,59 @@ def author_master(env_id, max_nodes=1025):
         scene.collection.children.link(layers[name])
     base = PRODUCTION / "blender"
     tiles = {e["id"]: e["tileMeters"] for e in read_json(MATERIALS_PUBLIC / "index.json")["materials"]}
-    needed = {layer["material"] for layer in data.manifest["layers"]}
-    needed.update(road["material"] for road in data.roads["roads"])
-    mats = _append(base / "materials" / "library-v1", "library_manifest.json", "materials",
+    instance_types = data.instance_types()
+    has_office = any(t["asset"].startswith("bld_office_") for t in instance_types)
+    needed = {road["material"] for road in data.roads["roads"]}
+    if has_office:
+        needed.add("facade_glass_daylight")
+    material_source = None
+    missing_by_source = {}
+    for version in ("v4", "v3", "v2", "v1"):
+        candidate = base / "materials" / f"library-{version}"
+        manifest_path = candidate / "library_manifest.json"
+        if not manifest_path.is_file():
+            continue
+        available = set(read_json(manifest_path)["materials"])
+        missing = needed - available
+        if not missing:
+            material_source = candidate
+            break
+        missing_by_source[version] = sorted(missing)
+    if material_source is None:
+        raise FileNotFoundError(
+            f"No material library contains all required materials {sorted(needed)}; "
+            f"missing by library: {missing_by_source}. Build the matching Blender material library "
+            "before authoring this scene")
+    source_manifest = read_json(material_source / "library_manifest.json")
+    mats = _append(material_source, "library_manifest.json", "materials",
                    [f"ENV_MAT_{name}" for name in sorted(needed)])
     materials = {name.removeprefix("ENV_MAT_"): mat for name, mat in mats.items()}
-    _terrain(data, layers["Terrain"], level, materials)
+    definitions = {definition["id"]: definition for definition in DEFINITIONS}
+    terrain_definitions = []
+    for index, layer in enumerate(data.manifest["layers"]):
+        definition = definitions.get(layer["material"])
+        if definition is None:
+            raise KeyError(f"No procedural material definition for terrain layer {layer['material']}")
+        terrain_definitions.append({
+            **definition,
+            "weight_attribute": f"envlib_weight_{index}",
+            "uv_layer": f"ENV_UV_{layer['material']}",
+        })
+    terrain_material = create_blended_terrain_material(
+        terrain_definitions, int(data.manifest["generator"]["seed"]))
+    _terrain(data, layers["Terrain"], level, terrain_material)
     for road in data.roads["roads"]:
         _strip(layers["Roads"], road, materials[road["material"]], tiles[road["material"]])
     prototypes = _append(base / "assets", "assets_manifest.json", "objects",
-                         [f"{t['asset']}_LOD1" for t in data.instance_types()])
+                         [f"{t['asset']}_LOD1" for t in instance_types])
+    if has_office:
+        daylight = materials["facade_glass_daylight"]
+        for name, prototype in prototypes.items():
+            if not name.startswith(("bld_office_a_", "bld_office_b_")):
+                continue
+            for index, material in enumerate(prototype.data.materials):
+                if material and material.name.removeprefix("ENV_MAT_") == "facade_glass":
+                    prototype.data.materials[index] = daylight
     _instances(data, layers["Instances"], prototypes)
     sea = data.manifest["seaLevel"]
     if sea is not None or data.features["water"]:

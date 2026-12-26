@@ -21,7 +21,8 @@ LAYER_COLORS = {
     "asphalt_road": (58, 60, 62), "concrete_slab": (150, 150, 146), "pavement_tiles": (168, 160, 150),
     "urban_soil": (120, 104, 84), "grass_lawn": (86, 122, 62), "gravel_urban": (140, 136, 128),
     "asphalt_patched": (70, 70, 72), "concrete_weathered": (128, 126, 120),
-    "cobblestone": (126, 116, 102), "stone_paving": (160, 148, 126), "plaster_ground": (190, 176, 150),
+    "cobblestone": (126, 116, 102), "cobblestone_setts": (138, 132, 122),
+    "stone_paving": (160, 148, 126), "plaster_ground": (190, 176, 150),
     "harbor_stone": (134, 128, 116), "earth_packed": (140, 118, 90),
 }
 ROAD_COLORS = {"asphalt": (40, 40, 44), "asphalt_old": (60, 58, 58), "concrete": (200, 200, 196),

@@ -69,7 +69,21 @@ def main():
     parser.add_argument("--samples", type=int, default=0)
     parser.add_argument("--skip-existing", action="store_true")
     parser.add_argument("--no-blend", action="store_true")
+    parser.add_argument("--library-version", default=LIBRARY_VERSION)
+    parser.add_argument("--source-library-version", default="v1")
+    parser.add_argument("--contact-sheet-name", default="contact_sheet.png")
+    parser.add_argument("--save-source", action="store_true")
     args = parser.parse_args(argv)
+    if not args.source_library_version.replace("-", "").replace("_", "").isalnum():
+        parser.error("--source-library-version must contain only letters, numbers, hyphens, or underscores")
+    if Path(args.contact_sheet_name).name != args.contact_sheet_name or not args.contact_sheet_name.endswith(".png"):
+        parser.error("--contact-sheet-name must be a PNG filename")
+    source_path = PRODUCTION / "blender" / "materials" / f"library-{args.source_library_version}"
+    if args.save_source and (source_path / "environment_materials.blend").exists():
+        raise FileExistsError(f"Refusing to overwrite material source: {source_path / 'environment_materials.blend'}")
+    contact_sheet_path = PREVIEWS / "materials" / args.contact_sheet_name
+    if args.contact_sheet_name != "contact_sheet.png" and contact_sheet_path.exists():
+        raise FileExistsError(f"Refusing to overwrite contact sheet: {contact_sheet_path}")
     only = {item for item in args.only.split(",") if item}
     unknown = only - {definition["id"] for definition in DEFINITIONS}
     if unknown:
@@ -102,7 +116,7 @@ def main():
         mean = matlib.linear_to_srgb(maps["mean_linear"])
         entries[material_id] = {
             "id": material_id,
-            "version": LIBRARY_VERSION,
+            "version": args.library_version,
             "category": definition["category"],
             "tileMeters": definition["tile"],
             "reliefMeters": definition["relief"],
@@ -126,7 +140,7 @@ def main():
         log(f"[{number + 1}/{len(DEFINITIONS)}] {material_id}: {maps['size']}px, "
             f"{len(material.node_tree.nodes)} nodes, {time.time() - t0:.1f}s")
     ordered = [entries[definition["id"]] for definition in DEFINITIONS if definition["id"] in entries]
-    write_json(index_path, {"schemaVersion": 1, "libraryVersion": LIBRARY_VERSION, "materials": ordered})
+    write_json(index_path, {"schemaVersion": 1, "libraryVersion": args.library_version, "materials": ordered})
     log(f"materials index: {len(ordered)} of {len(DEFINITIONS)} in {time.time() - started:.1f}s")
 
     columns = 10
@@ -137,19 +151,22 @@ def main():
         tile = thumbnail(MATERIALS_PUBLIC / entry["id"], size)
         r, c = divmod(position, columns)
         sheet[r * size:r * size + tile.shape[0], c * size:c * size + tile.shape[1]] = tile
-    sheet_path = write_png(ensure_dir(PREVIEWS / "materials") / "contact_sheet.png", sheet)
+    sheet_path = ensure_dir(PREVIEWS / "materials") / args.contact_sheet_name
+    write_png(sheet_path, sheet)
     log(f"contact sheet: {sheet_path}")
 
-    if not args.no_blend and not only and not args.size:
-        output = ensure_dir(PRODUCTION / "blender" / "materials" / "library-v1")
+    if args.save_source or (not args.no_blend and not only and not args.size):
+        output = ensure_dir(source_path)
         blend = output / "environment_materials.blend"
+        if blend.exists() and (args.save_source or args.source_library_version != "v1"):
+            raise FileExistsError(f"Refusing to overwrite material source: {blend}")
         if blend.exists():
             backup = output / f"environment_materials_{time.strftime('%Y%m%d-%H%M%S')}.blend"
             blend.rename(backup)
             log(f"kept previous source as {backup.name}")
         bpy.ops.wm.save_as_mainfile(filepath=str(blend), check_existing=False)
         write_json(output / "library_manifest.json", {
-            "schemaVersion": 1, "libraryVersion": LIBRARY_VERSION, "blenderVersion": bpy.app.version_string,
+            "schemaVersion": 1, "libraryVersion": args.library_version, "blenderVersion": bpy.app.version_string,
             "materials": [definition["id"] for definition in DEFINITIONS],
             "externalTextureSources": [],
             "blend": {"path": blend.name, "bytes": blend.stat().st_size, "sha256": sha256_file(blend)},

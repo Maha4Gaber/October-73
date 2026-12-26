@@ -21,7 +21,7 @@ from .base import Placer, along_polyline, curve
 LAYERS = [
     {"index": 0, "material": "soil_fertile", "tileMeters": 4.0, "role": "fertile cropped soil"},
     {"index": 1, "material": "soil_agricultural", "tileMeters": 4.0, "role": "ploughed and furrowed soil"},
-    {"index": 2, "material": "mud_dry", "tileMeters": 4.0, "role": "dry cracked mud, bunds and yards"},
+    {"index": 2, "material": "mud_dry_mottled", "tileMeters": 24.0, "role": "dry cracked mud, bunds and yards"},
     {"index": 3, "material": "mud_wet", "tileMeters": 4.0, "role": "wet mud, irrigated ground and banks"},
     {"index": 4, "material": "soil_sandy_mix", "tileMeters": 4.0, "role": "sandy loam rise"},
     {"index": 5, "material": "mud_track", "tileMeters": 4.0, "role": "churned muddy ground"},

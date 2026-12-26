@@ -5,6 +5,10 @@ const FOLIAGE = new Set(['shrub', 'tree', 'micro'])
 
 export const windUniforms = { uWind: { value: new THREE.Vector4(1, 0, 0.3, 0) } }
 
+export function resolveAssetMaterialId(materialId, category) {
+  return materialId === 'facade_glass' && category === 'building' ? 'facade_glass_daylight' : materialId
+}
+
 /** Bend foliage with the wind: displacement grows with height above the root. */
 function patchWind(material, height) {
   material.onBeforeCompile = (shader) => {
@@ -66,10 +70,11 @@ export class AssetLibrary {
   }
 
   async material(materialId, entry) {
+    const resolvedMaterialId = resolveAssetMaterialId(materialId, entry.category)
     const foliage = FOLIAGE.has(entry.category) && materialId.startsWith('veg_') && materialId !== 'veg_bark'
-    const key = `${materialId}|${foliage ? entry.size[2].toFixed(1) : 'solid'}`
+    const key = `${resolvedMaterialId}|${foliage ? entry.size[2].toFixed(1) : 'solid'}`
     if (!this.variants.has(key)) {
-      const promise = this.materials.standard(materialId).then((base) => {
+      const promise = this.materials.standard(resolvedMaterialId).then((base) => {
         if (!foliage) return base
         const material = base.clone()
         material.side = THREE.DoubleSide

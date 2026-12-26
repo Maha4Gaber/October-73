@@ -22,7 +22,7 @@ from ..scatter import scatter
 from .base import Occupancy, Placer, along_polyline, curve, paint_polyline, paint_rect, stamp_rect
 
 LAYERS = [
-    {"index": 0, "material": "cobblestone", "tileMeters": 4.0, "role": "cobbled lanes and yards"},
+    {"index": 0, "material": "cobblestone_setts", "tileMeters": 4.0, "role": "cobbled lanes and yards"},
     {"index": 1, "material": "stone_paving", "tileMeters": 4.0, "role": "paved plazas and main streets"},
     {"index": 2, "material": "earth_packed", "tileMeters": 4.0, "role": "packed earth outside the walls"},
     {"index": 3, "material": "harbor_stone", "tileMeters": 5.0, "role": "harbour quay stone"},
@@ -63,8 +63,8 @@ DEFAULTS = {
     "alley_spacing": 40.0, "suburbs": 1.0,
 }
 
-HOUSES_STONE = ["hst_house_a", "hst_house_d", "hst_house_a", "hst_house_b"]
-HOUSES_PLASTER = ["hst_house_b", "hst_house_c", "hst_house_b", "hst_house_d"]
+HOUSES_STONE = ["hst_house_a", "hst_house_d"]
+HOUSES_PLASTER = ["hst_house_b", "hst_house_c"]
 
 
 def build(params=None):
@@ -221,14 +221,16 @@ def build(params=None):
     def house_at(px, pz):
         return HOUSES_STONE if rng.random() < p["stone"] else HOUSES_PLASTER
 
-    def try_place(asset, px, pz, rotation, grow=0.0, flatten=True):
+    def try_place(asset, px, pz, rotation, grow=0.0, flatten=True, scale=1.0):
         w, dd, _ = ASSETS[asset][1]
+        w *= scale
+        dd *= scale
         if not occupancy.free(px, pz, w, dd, rotation, grow=grow):
             return False
         occupancy.mark(px, pz, w, dd, rotation, grow=0.15)
         if flatten:
             stamp_rect(world, full, px, pz, w, dd, rotation, margin=0.3, blend=1.5)
-        placer.add(asset, px, pz, rotation)
+        placer.add(asset, px, pz, rotation, scale)
         return True
 
     # landmarks first
@@ -252,29 +254,35 @@ def build(params=None):
         if road.road_class not in ("alley", "main"):
             continue
         for side in (-1, 1):
-            options = house_at(0, 0)
             station = float(rng.uniform(0.0, 4.0))
             total = road.length()
             while station < total - 3.0:
+                options = house_at(0, 0)
                 asset = options[int(rng.integers(0, len(options)))]
                 w, dd, _ = ASSETS[asset][1]
+                scale = float(rng.uniform(0.9, 1.08))
                 placed = False
-                for px, pz, heading in along_polyline(road.pts, 1e9, side * (road.width / 2 + 0.5 + dd / 2), start=station + w / 2):
+                for px, pz, heading in along_polyline(
+                        road.pts, 1e9, side * (road.width / 2 + 0.5 + dd * scale / 2),
+                        start=station + w * scale / 2):
                     if not (0 <= int((pz + half) / world.spacing) < world.n and 0 <= int((px + half) / world.spacing) < world.n):
                         break
                     if not inside_city[int((pz + half) / world.spacing), int((px + half) / world.spacing)]:
                         break
                     if rng.random() < p["density"]:
-                        placed = try_place(asset, px, pz, heading + (math.pi / 2 if side > 0 else -math.pi / 2))
+                        placed = try_place(asset, px, pz, heading + (math.pi / 2 if side > 0 else -math.pi / 2),
+                                           scale=scale)
                         if placed:
                             count["houses"] += 1
-                station += (w + rng.uniform(0.0, 0.5)) if placed else 3.0
+                station += (w * scale + rng.uniform(0.4, 1.2)) if placed else 3.0
     for _ in range(int(2600 * p["density"])):
         a = rng.uniform(0, math.tau)
         r = math.sqrt(rng.random()) * 0.97
         px, pz = city[0] + math.cos(a) * rx * r, city[1] + math.sin(a) * rz * r
         options = house_at(px, pz)
-        if try_place(options[int(rng.integers(0, len(options)))], px, pz, float(rng.integers(0, 4)) * math.pi / 2 + rng.uniform(-0.2, 0.2)):
+        asset = options[int(rng.integers(0, len(options)))]
+        if try_place(asset, px, pz, float(rng.integers(0, 4)) * math.pi / 2 + rng.uniform(-0.2, 0.2),
+                     scale=float(rng.uniform(0.9, 1.08))):
             count["houses"] += 1
     arches = 0
     for road in roads:

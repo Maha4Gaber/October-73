@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "libraryVersion": "1.0.0",
+  "libraryVersion": "1.1.0",
   "materials": [
     {
       "id": "sand_fine",
@@ -883,6 +883,58 @@
           "path": "hrm.png",
           "bytes": 1887704,
           "sha256": "9f218fee2f02645177d211711ad776b393048329faa49968f6f3e6318fb340c6"
+        }
+      ]
+    },
+    {
+      "id": "mud_dry_varied",
+      "version": "1.0.0",
+      "category": "terrain",
+      "tileMeters": 24.0,
+      "reliefMeters": 0.045,
+      "resolution": 1024,
+      "meanColor": [
+        0.656,
+        0.5702,
+        0.4468
+      ],
+      "meanRoughness": 0.8901,
+      "heightRange": [
+        0.0821,
+        0.861
+      ],
+      "wetDarkening": 0.5,
+      "tintable": false,
+      "channels": {
+        "basecolor.png": "sRGB base colour",
+        "normal.png": "OpenGL tangent normal",
+        "hrm.png": "R height, G roughness, B metallic (opacity for decals)"
+      },
+      "source": "Blender shader nodes (procedural); no external image texture",
+      "license": "project-authored",
+      "generator": {
+        "script": "environment/production/blender/tools/build_materials.py",
+        "recipe": "envlib/material_defs.py",
+        "seed": 86833,
+        "nodeCount": 51,
+        "blenderVersion": "5.3.0",
+        "pipelineVersion": "1.0.0"
+      },
+      "files": [
+        {
+          "path": "basecolor.png",
+          "bytes": 1708528,
+          "sha256": "442446ccce690d3715d14388465933234cee1a204353580b98546c5aaa3710f2"
+        },
+        {
+          "path": "normal.png",
+          "bytes": 2418063,
+          "sha256": "6651de00cde55d6d5fcd64fa1df7dbc3232057f9ecf6703b87b87e960142703c"
+        },
+        {
+          "path": "hrm.png",
+          "bytes": 2014732,
+          "sha256": "5869e0bc9a30c38744959946ef880bd2dbfe1d86d0b762aaab928b191dca8bd6"
         }
       ]
     },
@@ -1979,6 +2031,58 @@
       ]
     },
     {
+      "id": "cobblestone_setts",
+      "version": "1.1.0",
+      "category": "paved",
+      "tileMeters": 4.0,
+      "reliefMeters": 0.035,
+      "resolution": 1024,
+      "meanColor": [
+        0.487,
+        0.4621,
+        0.422
+      ],
+      "meanRoughness": 0.7927,
+      "heightRange": [
+        0.0437,
+        0.8174
+      ],
+      "wetDarkening": 0.22,
+      "tintable": false,
+      "channels": {
+        "basecolor.png": "sRGB base colour",
+        "normal.png": "OpenGL tangent normal",
+        "hrm.png": "R height, G roughness, B metallic (opacity for decals)"
+      },
+      "source": "Blender shader nodes (procedural); no external image texture",
+      "license": "project-authored",
+      "generator": {
+        "script": "environment/production/blender/tools/build_materials.py",
+        "recipe": "envlib/material_defs.py",
+        "seed": 83739,
+        "nodeCount": 37,
+        "blenderVersion": "5.3.0",
+        "pipelineVersion": "1.0.0"
+      },
+      "files": [
+        {
+          "path": "basecolor.png",
+          "bytes": 526792,
+          "sha256": "89caf914bd8d6b0e6cf7329ae0e1757f784a6fe1ee333eda986898de8271f1e2"
+        },
+        {
+          "path": "normal.png",
+          "bytes": 1797430,
+          "sha256": "eecba1343a6ab1381aceb23bc27a8d985da6f28287f3388a83136dd473833f8f"
+        },
+        {
+          "path": "hrm.png",
+          "bytes": 1440186,
+          "sha256": "e6503f9fa3ba2997754172adb8a163663aa155a1e9ac1fbf89682d44e135d179"
+        }
+      ]
+    },
+    {
       "id": "track_dirt",
       "version": "1.0.0",
       "category": "road",
@@ -3015,6 +3119,58 @@
           "path": "hrm.png",
           "bytes": 35389,
           "sha256": "b2017a6d741ae594f72128a45a1eaaf70eb257dc6a16a1f3b5a7dc4605acb440"
+        }
+      ]
+    },
+    {
+      "id": "facade_glass_daylight",
+      "version": "1.0.0",
+      "category": "surface",
+      "tileMeters": 3.0,
+      "reliefMeters": 0.01,
+      "resolution": 512,
+      "meanColor": [
+        0.4105,
+        0.5282,
+        0.5642
+      ],
+      "meanRoughness": 0.1723,
+      "heightRange": [
+        0.4,
+        0.6977
+      ],
+      "wetDarkening": 0.3,
+      "tintable": false,
+      "channels": {
+        "basecolor.png": "sRGB base colour",
+        "normal.png": "OpenGL tangent normal",
+        "hrm.png": "R height, G roughness, B metallic (opacity for decals)"
+      },
+      "source": "Blender shader nodes (procedural); no external image texture",
+      "license": "project-authored",
+      "generator": {
+        "script": "environment/production/blender/tools/build_materials.py",
+        "recipe": "envlib/material_defs.py",
+        "seed": 96690,
+        "nodeCount": 39,
+        "blenderVersion": "5.3.0",
+        "pipelineVersion": "1.0.0"
+      },
+      "files": [
+        {
+          "path": "basecolor.png",
+          "bytes": 79294,
+          "sha256": "9084dadfd693312c43480728675b483d35998992848fc829c3b76f20f62836e5"
+        },
+        {
+          "path": "normal.png",
+          "bytes": 30251,
+          "sha256": "b26f2ecd2f79c06fe406009b1443acc8e192e3b32be589f3202677f303a7a399"
+        },
+        {
+          "path": "hrm.png",
+          "bytes": 29246,
+          "sha256": "d9ec9fcf0717d35a88a99ffb7dfb32c1e791b2abd173f63acd47f588d396913b"
         }
       ]
     },

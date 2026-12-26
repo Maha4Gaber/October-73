@@ -15,7 +15,7 @@ def write_index():
         entries.append({
             "id": manifest["id"],
             "kind": manifest["kind"],
-            "family": manifest["variantOf"] or manifest["id"],
+            "family": manifest.get("family") or manifest["variantOf"] or manifest["id"],
             "version": manifest["version"],
             "title": manifest["title"],
             "extentMeters": manifest["extentMeters"],
