@@ -59,7 +59,7 @@ export function buildPanel(app, root, hud) {
   const populateVariants = (family) => {
     const items = app.datasetsOf(family).map((entry) => ({
       value: entry.id,
-      label: `${entry.kind === 'master' ? 'Master' : 'Variant'} · ${entry.title.ar} (${KM(entry.extentMeters)})`,
+      label: `${entry.kind === 'master' ? 'Master' : 'Variant'} · ${entry.title.ar} (${KM(entry.extentMeters)}) · ${entry.id}`,
     }))
     variants.setOptions(items, items[0] ? items[0].value : '')
   }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "libraryVersion": "1.2.0",
+  "libraryVersion": "1.3.0",
   "materials": [
     {
       "id": "sand_fine",
@@ -467,6 +467,58 @@
           "path": "hrm.png",
           "bytes": 1652688,
           "sha256": "fd9fdae580f87a01ed10fd77ad788c48f5ef240039ff70670af961ba0f55834c"
+        }
+      ]
+    },
+    {
+      "id": "seabed_sand_mottled",
+      "version": "1.3.0",
+      "category": "terrain",
+      "tileMeters": 16.0,
+      "reliefMeters": 0.025,
+      "resolution": 1024,
+      "meanColor": [
+        0.7272,
+        0.6963,
+        0.5922
+      ],
+      "meanRoughness": 0.81,
+      "heightRange": [
+        0.3236,
+        0.6372
+      ],
+      "wetDarkening": 0.1,
+      "tintable": false,
+      "channels": {
+        "basecolor.png": "sRGB base colour",
+        "normal.png": "OpenGL tangent normal",
+        "hrm.png": "R height, G roughness, B metallic (opacity for decals)"
+      },
+      "source": "Blender shader nodes (procedural); no external image texture",
+      "license": "project-authored",
+      "generator": {
+        "script": "environment/production/blender/tools/build_materials.py",
+        "recipe": "envlib/material_defs.py",
+        "seed": 89348,
+        "nodeCount": 44,
+        "blenderVersion": "5.3.0",
+        "pipelineVersion": "1.0.0"
+      },
+      "files": [
+        {
+          "path": "basecolor.png",
+          "bytes": 614846,
+          "sha256": "2a241c2f4c655693f3a71b0221a2269ca2f6e61fdda99515152ad2fc6ff00c2a"
+        },
+        {
+          "path": "normal.png",
+          "bytes": 625255,
+          "sha256": "eb99b2aedd9616541cc67e66e2b843a9a23dd68d47ada5ad0ff62752452093ea"
+        },
+        {
+          "path": "hrm.png",
+          "bytes": 1501841,
+          "sha256": "00350daae647e105e32688df825e7cd7a3e5a92b277d95438f39106b2257c569"
         }
       ]
     },
