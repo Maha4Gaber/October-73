@@ -1,151 +1,22 @@
-GAME STUDIO — BACKUP EXECUTION RECOVERY
 
-Find an Available Execution Method and Complete the Approved Backup
+## PARTIAL — verification did not pass
 
-The previous backup attempt failed because:
-"OpenThread failed: Access is denied (os error 5)"
+| Backup | Files / folders, source and backup | Bytes, source and backup | Result |
+|---|---:|---:|---|
+| `October-73` | 37,112 / 3,544 | 18,605,352,744 | Five files have content mismatches; four others have metadata differences. |
+| `Character Factory` | 3,913 / 1,335 | 4,977,112,775 | Passed the performed checks. |
+| `Studio workspace` | 31 / 31 | 29,845 | Its source `.git\FETCH_HEAD` timestamp changed during and after verification; cause unknown. |
 
-The backup has NOT started.
+**October-73:** The five content mismatches are `desert\fields.bin`, `desert\splat_a.bin`, `desert\splat_b.bin`, and `modern-urban-master-v3\splat_a.bin` and `splat_b.bin`, under `environment\viewer\node_modules\.cache\modern-urban-v5-build\environments`. Two other files have timestamp differences; two TIFFs match by hash but lack their source sparse-file attribute.
 
-The user has already explicitly authorized creating complete backups of the three official directories.
+Verified replacement copies for the seven timestamp-affected files are in `October-73-corrections`. The original backup files were not overwritten.
 
-Your task is to independently identify a working execution method in your available environment and complete the backup.
+**Character Factory:** All 26 modified files matched their pre-copy SHA-256 hashes. Git metadata and LFS directories are present. October-73’s Git and LFS directories are also present. The workspace has Git metadata but no LFS object directory.
 
-Do not repeatedly retry the same failed execution mechanism.
+All relative file paths and counts matched; no inaccessible files were reported. Hashing covered selected critical files, **not every file**. The initial October-73 copy timed out and was resumed without overwriting existing files.
 
-1. Authorized Sources
+- Total backup-root size, including corrections and logs: **23,643,746,884 bytes**
+- Remaining D: space: **360,342,020,096 bytes**
+- Verification details: `October-73 report`, `Character Factory report`, `workspace report`
 
-October-73:
-"D:\react three\october-73"
-
-Character Factory:
-"D:\react three\SalahEldin_CharacterFactory"
-
-Studio Workspace:
-"D:\GAME_STUDIO_WORKSPACE"
-
-2. Required Destination
-
-"D:\GAME_STUDIO_BACKUPS\PRE_RESTRUCTURE_20261227"
-
-Expected structure:
-
-- "October-73"
-- "CharacterFactory"
-- "GAME_STUDIO_WORKSPACE"
-
-3. Execution Discovery — Your Responsibility
-
-First, inspect which execution capabilities are actually available to you.
-
-You may use any already-available and authorized mechanism, including:
-
-- VS Code integrated terminal.
-- VS Code file-management capabilities.
-- Available local filesystem tools.
-- Available file-copy or synchronization utilities.
-- Existing Python execution capability.
-- Existing Windows file-management interfaces.
-- Another reliable local execution mechanism available in your environment.
-
-Do not assume a tool exists. Discover and verify it.
-
-Do not depend exclusively on PowerShell, Python, or a particular terminal command.
-
-If a mechanism fails, identify the reason and evaluate another available mechanism.
-
-Do not repeatedly invoke a tool that returns the same access-denied error.
-
-4. Execution Rules
-
-The user has authorized the complete backup.
-
-Before copying:
-
-- Verify all three source directories.
-- Verify the destination drive is accessible.
-- Check available destination capacity.
-- Check whether the destination already exists.
-- Never overwrite an existing backup.
-
-Copy all three directories completely.
-
-Preserve:
-
-- Hidden and visible files.
-- ".git" and all Git metadata.
-- Git LFS object storage.
-- Modified and untracked files.
-- Ignored files.
-- All production data.
-- Blender, GLB, GLTF, FBX and image assets.
-- GIS and terrain assets.
-- Reports, documentation and JSON metadata.
-
-Do not exclude files just because they are ignored by Git.
-
-Do not follow directory junctions into unrelated locations.
-
-5. Verification
-
-After copying:
-
-- Compare file counts.
-- Compare folder counts.
-- Compare total byte sizes.
-- Compare relative file paths.
-- Verify Git metadata and LFS directories.
-- Verify the 26 previously modified Character Factory files.
-- Perform SHA-256 comparisons for critical files where practical.
-- Report any inaccessible or failed files.
-
-Do not declare success based on copy commands alone.
-
-6. Original Repository Protection
-
-Absolutely do not modify the original directories.
-
-Do not:
-
-- Pull, fetch, push, commit or checkout.
-- Reset, restore or clean.
-- Rename or move source directories.
-- Edit source files.
-- Initialize submodules.
-- Run production pipelines.
-- Change Git or LFS configuration.
-
-If a specific file is inaccessible, preserve everything else that can safely be copied and report the exception.
-
-Never bypass Windows permissions or security controls.
-
-7. Autonomous Execution
-
-Do not stop merely because your preferred tool is unavailable.
-
-Find another supported execution method and continue.
-
-Do not ask the user to manually copy files if an authorized local mechanism is available to you.
-
-Do not ask for another approval for the already-authorized backup.
-
-If all available execution mechanisms are genuinely unavailable, provide:
-
-1. The mechanisms you tested.
-2. The exact errors.
-3. The capabilities that are missing.
-4. The minimum user action required to unblock execution.
-
-Do not claim that any backup has started unless files were actually copied.
-
-8. Final Deliverable
-
-Complete the three backups and provide a detailed verification report.
-
-Declare:
-
-- COMPLETE — only if all three backups passed verification.
-- PARTIAL — if some files or directories could not be preserved.
-- BLOCKED — only if no available authorized execution method works.
-
-After the report, stop. Do not begin workspace restructuring yet.
+October-73’s HEAD remained `7ddd7e218966f6e5790845f9e831ce3d12461731` during this operation, but differed from the previously reported HEAD. No synchronization or restructuring was performed.
