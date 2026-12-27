@@ -1,166 +1,27 @@
-GAME STUDIO — OFFICIAL SOURCE OF TRUTH UPDATE
 
-1. Official Project Directories
+# Backup Readiness Reassessment — Official Directories Only
 
-The user has explicitly confirmed the following authoritative directories:
+**Result: incomplete. I cannot verify the requested sizes or confirm whether a backup fits on D:.** I did not inspect either excluded legacy directory.
 
-Official Character Factory
+The system PowerShell tool failed with `OpenThread failed: Access is denied`. I opened the existing VS Code integrated terminal as a fallback, but command execution/output could not be verified reliably. I therefore won’t report guessed sizes or capacity.
 
-"D:\react three\SalahEldin_CharacterFactory"
+## Confirmed inventory from available read-only directory listing
 
-This is the ONLY approved source of character production, approved character assets, production records, QC data, and associated local project state.
+| Official directory | Selected production assets found | Other confirmed facts |
+|---|---:|---|
+| `D:\react three\october-73` | 1,184 matches across selected asset/GIS extensions: 541 PNG, 307 JSON, 192 GLB, 64 Blend, 35 JPG, 33 TIF, 6 MP4, 5 glTF, plus other matching formats | `.git` and Git LFS object storage exist. Previous Git status: clean; one commit behind `origin/main`. |
+| `D:\react three\SalahEldin_CharacterFactory` | 774 matches: 646 PNG, 75 JSON, 50 GLB, 2 Blend, 1 JPG, plus documentation and other files | `.git` and a populated LFS object directory exist. Previous status: 26 modified tracked files, no untracked files reported; local `main` matches `origin/main`. |
+| `D:\GAME_STUDIO_WORKSPACE` | One workspace file was found | Git metadata and the workspace file need inclusion in a complete copy. |
 
-Official Game Repository
+These are **matched-asset counts**, not total file or folder counts. Exact total bytes, largest-file sizes, Git metadata bytes, LFS bytes, and exact file/folder counts remain unmeasured. LFS object presence is confirmed, but completeness and storage size are not.
 
-"D:\react three\october-73"
+## Capacity and destination
 
-This is the ONLY approved source of the October War 1973 game, its code, environment, maps, assets, and associated local project state.
+- **Free space on D:** Not verified.
+- **Required space:** Not calculable from verified measurements.
+- **Will the backup fit on D?:** Unknown; cannot certify.
+- **Proposed destination:** `D:\GAME_STUDIO_WORKSPACE\05_BACKUPS\PRE_RESTRUCTURE_20261227` — proposed only, not created, and not capacity-validated. Because it is on the same drive, it would not protect against physical drive failure.
 
-Studio Workspace
+## Preservation guidance
 
-"D:\GAME_STUDIO_WORKSPACE"
-
-This is the intended central local workspace for studio organization and project access.
-
-2. Excluded Legacy Directories
-
-The user has explicitly stated that these directories are old and are NOT approved project sources:
-
-- "D:\react three\SalahEldin_CharacterFactory2"
-- "D:\react three\SoldierCharacter"
-
-Do not integrate, merge, migrate, or use their contents as authoritative project data.
-
-Do not delete them or modify them.
-
-They are excluded from the current primary backup plan unless the user separately requests archival preservation.
-
-3. Updated Preservation Scope
-
-The primary preservation scope is now limited to:
-
-1. Official Character Factory.
-2. Official October-73 repository.
-3. Current GAME_STUDIO_WORKSPACE.
-
-For the two official repositories, preserve:
-
-- Complete working trees.
-- All ".git" metadata.
-- All locally available Git LFS objects.
-- Modified and untracked files.
-- Ignored files.
-- Production state and queue data.
-- Blender, GLB, GLTF, FBX, image, GIS, terrain and other project assets.
-- Documentation and reports.
-
-For the workspace, preserve its complete current state.
-
-4. Important Existing Git States
-
-October-73:
-
-- Local HEAD: "d9b0189bdde0a598ecef59a0c5c6feec28194a1d"
-- Remote has one direct child commit: "954f9016c3c23f5ccb2bb7dfbb9ca71260433f88"
-- Working tree clean.
-- Do not pull yet.
-
-Character Factory:
-
-- Local HEAD: "1492d41f5a06724ab5b0b75cf2be263a7937b5fc"
-- Working tree contains 26 modified tracked files.
-- Preserve every modification exactly.
-- Never reset, restore, checkout, clean, or overwrite these files.
-
-Workspace:
-
-- "D:\GAME_STUDIO_WORKSPACE"
-- Preserve current Git metadata and workspace file.
-
-5. Next Task: Backup Readiness Reassessment
-
-Perform READ-ONLY inspection of only the three official directories.
-
-Determine:
-
-- Exact total directory sizes.
-- Exact file and folder counts.
-- Git metadata sizes.
-- LFS storage sizes.
-- Largest files.
-- Free disk capacity on D:.
-- Total required backup capacity.
-- Whether the backup can safely fit on D:.
-
-Do not inspect the excluded legacy directories.
-
-Do not create backup folders or copy anything yet.
-
-6. Strict Restrictions
-
-READ-ONLY ONLY.
-
-Do not:
-
-- Copy or move files.
-- Delete or rename anything.
-- Edit project files.
-- Fetch, pull, push, or commit.
-- Run production pipelines.
-- Modify Git or LFS configuration.
-- Initialize submodules.
-- Restructure repositories.
-
-7. Deliverable
-
-Return an updated backup readiness report covering only the three official directories.
-
-Give an exact proposed backup destination and a verified capacity assessment.
-
-Stop and wait for explicit user approval before copying anything.reserve `.git/lfs/objects`.
-
-5. **SoldierCharacter preservation copy**
-   - Preserve the one local commit.
-   - Preserve the 5 modified tracked files.
-   - Preserve `archive/`.
-   - Preserve untracked scripts and report files.
-   - Preserve all Blend and PNG assets.
-
-6. **Documentation copy**
-   - Preserve `SalahEldin_CharacterFactory2` unchanged.
-   - Do not merge it with the exact repository copy.
-
-# 8. Estimated Backup Duration and Storage Requirements
-
-## Storage requirement
-
-Exact storage cannot be calculated from the available tools.
-
-The safe allowance is:
-
-- The exact size of each directory
-- Plus `.git/` metadata
-- Plus `.git/lfs/objects/`
-- Plus 10–20% filesystem and compression overhead
-
-No backup should begin until the target destination has at least that size plus a separate 20% safety margin.
-
-## Duration estimate
-
-Duration depends primarily on:
-
-- Blender and GLB size
-- TIF/QGIS size
-- PNG screenshot count
-- LFS object count
-- Destination media speed
-- Network or cloud transfer speed
-
-Indicative ranges:
-
-- Local SSD-to-SSD copy: several minutes to under an hour
-- Large HDD copy: tens of minutes to several hours
-- External drive: typically slower and may require a verification pass
-- Cloud upload: cannot be estimated without destination bandwidth
-
-No copying or synchronization was started.
+Use a complete filesystem copy, not a Git-only backup, so ignored files, modified assets, production state, and locally available LFS objects are retained. Before approving a copy, measure the three official directories and D: free space using a functioning local inventory command; then require capacity for the measured total plus a safety margin. No copy or repository operation was performed.
