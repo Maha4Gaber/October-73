@@ -1,112 +1,45 @@
-GAME STUDIO — PHASE 3B
 
-BACKUP EXCEPTION RESOLUTION & SOURCE INTEGRITY AUDIT
 
-The initial backup operation has completed partially.
+## Decision: PARTIAL
 
-Do NOT restart the backup.
+All seven correction copies match their current sources by SHA-256, size and recorded modification time. The designated October-73 backup still contains five content mismatches.
 
-Do NOT delete, overwrite, move, or modify any existing source or backup files.
+### October-73 exceptions
 
-The user wants to preserve the completed work and resolve outstanding verification issues.
+The table paths are relative to the source, `backup` and `corrections` roots, under `environment\viewer\node_modules\.cache\modern-urban-v5-build\environments`.
 
-1. October-73 Backup Exceptions
+| File | Bytes, all copies | SHA-256: source **and correction** | SHA-256: backup |
+|---|---:|---|---|
+| `desert\fields.bin` | 4,202,500 | `642bc0157a82c202a154df44d6ba2c6ac2144cb7bd1fcb8ff10b3280e5460747` | `8b19280399e6676c9c0b6f9ef919edd1c5deaa05461721636146edddf858b8a0` |
+| `desert\instances.bin` | 2,652,384 | `a327a8f19d27c047a8ed32f981dfc68e121bc79645b2fe4971654b9456f91924` | Same |
+| `desert\normal.bin` | 4,202,500 | `f57766d78f80f1c85027dfa5ec4c4420cdea2febbd83e36823d8a5a0010101ae` | Same |
+| `desert\splat_a.bin` | 4,202,500 | `ebd0d201c32f1b9992240ccab6be7b9b878b038e9f4ff79c6da19c80d5393f9d` | `356c92a2f1a5dc7621164773f40edee808d6078d46a6fff12dd0fa83c2210ffc` |
+| `desert\splat_b.bin` | 4,202,500 | `0691e9375c62f56641cce32e8856d790bd4eb492cabba049e37e86eda0c834c8` | `356c92a2f1a5dc7621164773f40edee808d6078d46a6fff12dd0fa83c2210ffc` |
+| `modern-urban-master-v3\splat_a.bin` | 16,793,604 | `e3d2dc326c19fe31af5db92468a59d12eec432464cf752d53d810f6c9381dfe8` | `5109586f707f2e7ab4ce1f8a714b42a699a276f1240c48842949b8592c63c43a` |
+| `modern-urban-master-v3\splat_b.bin` | 16,793,604 | `356f1e5fe4b92fd28c0f1399116c648d867e777ba1016f6ed1f1e1cc8855001e` | `1335e886d287d69c9101e5abfc1f0cc88a0c168098ceb74c2bd4b1e0f6820831` |
 
-Inspect:
+The seven backup timestamps coincide with the interrupted copy. Incomplete writes followed by the no-overwrite resume are the **likely**, not conclusively proven, cause. Five corrections are needed for content; the other two preserve the original timestamps.
 
-"D:\GAME_STUDIO_BACKUPS\PRE_RESTRUCTURE_20261227\October-73"
+There are **four metadata-only exceptions**: those two timestamp differences plus missing sparse attributes on `ArabIsraeli12a-01_modified.tif` and `central_suez_hillshade.tif`. Both TIFF contents match by SHA-256.
 
-And:
+### Character Factory
 
-"D:\GAME_STUDIO_BACKUPS\PRE_RESTRUCTURE_20261227\October-73-corrections"
+All 26 modified files still match their preserved hashes in both source and backup. Git metadata and LFS object directories exist in both. The post-copy metadata comparison found no source changes; it cannot rule out transient changes between checks.
 
-Identify the exact seven affected files and their corresponding source, backup, and correction copies.
+### Git HEAD
 
-For each file:
+Both October-73 copies currently have HEAD `7ddd7e218966f6e5790845f9e831ce3d12461731`, and both object databases contain that commit and `d9b0189bdde0a598ecef59a0c5c6feec28194a1d`.
 
-- Calculate SHA-256 for source, backup and correction.
-- Compare file sizes.
-- Identify whether the correction matches the current source exactly.
-- Explain the five content mismatches.
-- Explain the four metadata differences.
-- Identify the two TIFF files whose content hashes match but sparse-file attributes differ.
-- Determine whether all seven correction files are necessary.
+The reflog records a **fast-forward pull at 11:59:08 on December 27**, before backup began at 12:25:49. Its initiator is not established. All 7,399 Git files matched by path, size, timestamp and attributes; selected critical Git files also matched by hash.
 
-Do not replace any backup files.
+### Workspace `FETCH_HEAD`
 
-Do not assume that node_modules cache files are safe to exclude.
+The source and backup copies are both empty and have the same SHA-256, but their timestamps differ. VS Code’s Git output records a `git fetch` at 12:41:24, close to the source timestamp update. That is evidence of a fetch command, but does not establish its initiator, success, or conclusively identify the repository. No matching workspace reflog entry was found.
 
-2. Critical Git HEAD Discrepancy
+### Remaining actions
 
-Previous inventory recorded October-73 HEAD:
+1. Decide how to integrate the seven verified corrections **without overwriting** the existing backup.
+2. Decide whether the TIFF sparse attributes must be preserved exactly.
+3. Stabilize or explicitly accept the changing workspace Git metadata, then repeat verification.
 
-"d9b0189bdde0a598ecef59a0c5c6feec28194a1d"
-
-The backup report recorded:
-
-"7ddd7e218966f6e5790845f9e831ce3d12461731"
-
-Determine:
-
-- Current source HEAD.
-- Backup copy HEAD.
-- Whether either commit is present in the other repository's object database.
-- Whether the HEAD discrepancy existed before backup or arose during the operation, if evidence is available.
-- Whether source ".git" files and backup ".git" files match where expected.
-
-Do not fetch, pull, push, checkout, reset, or modify Git state.
-
-3. Workspace FETCH_HEAD Investigation
-
-Investigate why:
-
-"D:\GAME_STUDIO_WORKSPACE\.git\FETCH_HEAD"
-
-changed timestamp during or after verification.
-
-Compare source and backup copies.
-
-Inspect available logs and evidence to determine whether any Git fetch operation occurred.
-
-Do not run Git commands that change repository state.
-
-Do not modify FETCH_HEAD or any other Git metadata.
-
-4. Character Factory
-
-Confirm that:
-
-- All 26 previously modified tracked files still match their preserved SHA-256 values.
-- Source and backup Git metadata are present.
-- Source and backup LFS object directories are present.
-- No source modifications occurred during the backup.
-
-No need to recopy files that already passed verification.
-
-5. Final Decision
-
-Provide a concise report with:
-
-1. October-73: exact unresolved exceptions and correction status.
-2. Character Factory: preservation status.
-3. Workspace: preservation status.
-4. Git HEAD discrepancy explanation.
-5. FETCH_HEAD timestamp explanation.
-6. Exact remaining actions needed to close the backup phase.
-
-STRICT RESTRICTIONS
-
-READ-ONLY ONLY.
-
-Do not:
-
-- Copy or replace files.
-- Delete anything.
-- Modify source or backup directories.
-- Run Git synchronization.
-- Change branches.
-- Initialize submodules.
-- Restructure the workspace.
-- Run production pipelines.
-
-Stop after the report and wait for the user's next instruction.
+No files were changed in this audit. Stopping for your instruction.
