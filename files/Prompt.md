@@ -1,127 +1,217 @@
-GAME STUDIO — PHASE 1
+# Repository Verification
 
-LOCAL REPOSITORY DISCOVERY & PRESERVATION CHECK
+## 1. October-73
 
-We have completed the initial read-only audit.
+### Verified facts
 
-The audit found:
+- Absolute path: `D:\react three\october-73`
+- Remote: `https://github.com/Maha4Gaber/October-73.git`
+- Branch: `main`
+- Local commit: `d9b0189bdde0a598ecef59a0c5c6feec28194a1d`
+- Last local commit in reflog: merge commit
+- GitHub `main`: `954f9016c3c23f5ccb2bb7dfbb9ca71260433f88`
+- GitHub last commit date: `2026-12-27 09:04:02 UTC`
+- GitHub commit: `Update Prompt.md`
+- Working tree: clean
+- Untracked files: none reported
+- Modified files: none
+- Unpushed commits: none
+- Local origin/main and GitHub main match each other at `954f9016...`
 
-- Studio workspace: D:\GAME_STUDIO_WORKSPACE
-- October-73: not found inside the workspace.
-- SalahEldin_CharacterFactory: not found inside the workspace.
-- Both repositories exist publicly on GitHub.
+### Synchronization assessment
 
-Before cloning or moving anything, we must locate any existing local copies and protect all existing work.
+The local working branch is **behind origin/main by one commit**.
 
-Task 1 — Search for Existing Local Repositories
+The GitHub commit `954f9016...` is a direct child of local commit `d9b0189...`. The missing commit only modifies `files/Prompt.md`, according to the GitHub commit metadata.
 
-Search accessible local drives and likely development directories for:
+No fetch or pull was performed. The status result is based on the existing local `origin/main` reference and a read-only GitHub branch check.
 
-1. October-73
-2. SalahEldin_CharacterFactory
-3. Any renamed or differently named folders containing either repository.
+### LFS configuration
 
-Prioritize:
+The repository has:
 
-- D:\
-- C:\Users\
-- Common development folders.
-- Desktop.
-- Documents.
-- Projects.
-- GitHub.
-- Development.
+- `.gitattributes`
+- Git LFS settings in `.git/config`
+- `LFS object storage`
 
-Avoid scanning Windows system folders, application installations, caches, and unrelated large directories.
+Only `docs/vedios/*.mp4` is explicitly tracked through LFS.
 
-Do not assume that a folder name alone identifies the correct repository.
+### Preservation risks
 
-Task 2 — Verify Every Candidate
+- Working tree is clean.
+- No untracked assets were reported.
+- Exact local completeness of all LFS MP4 objects could not be verified safely.
+- Node modules and build output may exist locally and are ignored by Git.
 
-For each candidate, inspect safely:
+## 2. SalahEldin_CharacterFactory
 
-- Full absolute path.
-- Whether it contains a .git directory or Git worktree.
-- Git remote URLs.
-- Current branch.
-- Current commit hash.
-- Last commit date.
-- Working tree status.
-- Untracked files.
-- Modified files.
-- Unpushed commits if safely detectable.
-- Git LFS configuration.
-- Whether LFS objects appear available locally.
+### Verified facts
 
-Do not fetch, pull, push, checkout, reset, clean, or modify Git state.
+- Absolute path: `D:\react three\SalahEldin_CharacterFactory`
+- Remote: `https://github.com/Maha4Gaber/SalahEldin_CharacterFactory.git`
+- Branch: `main`
+- Local commit: `1492d41f5a06724ab5b0b75cf2be263a7937b5fc`
+- GitHub `main`: `1492d41f5a06724ab5b0b75cf2be263a7937b5fc`
+- GitHub commit date: `2026-12-20 07:12:38 UTC`
+- Working tree: not clean
+- Unpushed commits: none
+- No untracked files reported
 
-Task 3 — Compare With GitHub
+### Modified files requiring preservation
 
-Compare the discovered repositories against:
+Character QC images:
 
-October-73:
-https://github.com/Maha4Gaber/October-73
+- `A01_ANIMATION_QC_SCREENSHOTS`
 
-Character Factory:
-https://github.com/Maha4Gaber/SalahEldin_CharacterFactory
+The working tree reports modifications to 15 or more PNG screenshots.
 
-Determine whether each local copy is:
+Also modified:
 
-- Synchronized with origin/main.
-- Behind origin/main.
-- Ahead of origin/main.
-- Diverged.
-- Unrelated or from a different remote.
-- Not verifiable without fetching.
+- `characters/egyptian/EGY_1990_2011_INFANTRY_SOLDIER_A01/Reports/EGY_1990_2011_INFANTRY_SOLDIER_A01_BLENDER_QA_v001.blend`
+- `characters/egyptian/EGY_1990_2011_INFANTRY_SOLDIER_A01/Reports/EGY_1990_2011_INFANTRY_SOLDIER_A01_BLENDER_QA_v002.blend`
+- `characters/egyptian/EGY_1990_2011_INFANTRY_SOLDIER_A01/Rigging/EGY_1990_2011_INFANTRY_SOLDIER_A01_RIGGED_v001.glb`
 
-Do not fetch from remote in this phase.
+### LFS configuration
 
-Clearly distinguish verified information from information that cannot be established offline.
+The `.gitattributes` tracks:
 
-Task 4 — Preservation Risks
+- GLB
+- Blend
+- FBX
+- PNG
+- JPG
+- JPEG
+- WebP
 
-Identify:
+Many object directories exist under `.git/lfs/objects`, indicating LFS objects have been downloaded or stored locally.
 
-- Local changes not committed.
-- Untracked assets.
-- Local production queues.
-- Generated GLB, FBX, Blend and texture files.
-- LFS pointers whose actual content may be missing.
-- Files excluded by .gitignore.
-- Files that may exist locally but not on GitHub.
+However, exact completeness cannot be established without running `git lfs ls-files` and comparing object availability. That check is read-only but was not available through the current tool interface.
 
-Do not assume that GitHub contains every important production asset.
+### Preservation assessment
 
-Task 5 — Final Report
+This is the strongest and most important existing local copy.
 
-Return a table containing every discovered candidate:
+It contains potentially valuable local work not represented by the GitHub synchronization status:
 
-Repository | Local Path | Remote | Branch | Commit | Working Tree | LFS Status | Synchronization Assessment
+- Modified QC screenshots
+- Modified Blend QA files
+- Modified generated rigged GLB
+- Character production state and reports
+- Potential ignored or excluded state
 
-Then provide:
+# 3. SalahEldin_CharacterFactory2
 
-1. Best existing local copy for each repository, if one exists.
-2. Copies requiring preservation.
-3. Uncommitted or untracked work.
-4. Missing LFS objects or uncertain assets.
-5. Repositories safe to clone because no existing local copy was found.
-6. Recommended next action for each repository.
+`D:\react three\SalahEldin_CharacterFactory2`
 
-STRICT RESTRICTIONS
+This folder contains:
 
-READ-ONLY ONLY.
+- `PROJECT_BRIEF.md`
+- `PROJECT_REPORT.md`
+- `SALAH_EL_DIN_Character_Production_PLAN.md`
+- `SALAH_EL_DIN_Character_Production_User_Guide.md`
 
-Do not:
+Verified facts:
 
-- Clone repositories.
-- Move or rename folders.
-- Delete files.
-- Edit files.
-- Commit or push.
-- Fetch or pull.
-- Run production scripts.
-- Download LFS objects.
-- Change Git configuration.
-- Create backups automatically.
+- No `.git` directory
+- No remote
+- No branch or commit
+- No LFS configuration found
+- Its relationship to the exact Character Factory copy is not established
 
-Report findings and wait for explicit approval.
+This copy may contain duplicated or historical documentation and should be preserved until manually compared.
+
+# 4. SoldierCharacter
+
+`D:\react three\SoldierCharacter`
+
+Verified facts:
+
+- Remote: `https://github.com/Maha4Gaber/Soldier-Character.git`
+- Branch: `main`
+- Local commit: `5f9958816bd08c49903ef7f599d938b9699d1fb5`
+- Remote origin/main: `ae70b5f5898e34385f3242bbbbc5a3809d7a0e01`
+- Status: one commit ahead
+- Modified tracked files include:
+  - `CHANGELOG.md`
+  - `blender/working/uniform_blockout_draft_v2.blend`
+  - `docs/DECISIONS.md`
+  - `docs/SPRINT_STATUS.md`
+  - `docs/reports/SPRINT_08B_PHASE_02_REPORT.md`
+- Untracked files include:
+  - `archive/`
+  - `docs/reports/SPRINT_08B_PHASE_02_V03_DIAGNOSIS_AND_V04_PLAN.md`
+  - `docs/reports/sprint_08b_phase_02_v03_diagnosis.json`
+  - `scripts/sprint_08/diagnose_08b_phase_02_v03.py`
+
+This is a **separate named repository**, not the stated Character Factory. It should not be moved or integrated until ownership and intended relationship are established.
+
+# Preservation Risks
+
+## October-73
+
+- Local working tree is clean.
+- It is safe from visible untracked-file loss.
+- It is one commit behind remote/main.
+- The missing commit is a direct child and should be preserved in the remote or reflected locally before restructuring.
+- `.gitignore` excludes:
+  - `dist/`
+  - `node_modules/`
+  - raw GIS and terrain data
+  - historical imagery
+  - generated regional terrain archives
+  - Blender backups
+- Local ignored assets may exist and are not visible through Git status.
+
+## Character Factory
+
+- The local copy has materially important modified files.
+- Modified assets include PNG QC images, Blender files and GLB output.
+- These files must not be overwritten or reverted.
+- No untracked files were reported, but ignored production state may exist.
+- `.gitignore` excludes delivery authorization and remote verification state.
+- The local LFS object store appears populated but exact missing-object status remains uncertain.
+- Generated and working files should be considered potentially more complete than GitHub.
+
+## SalahEldin_CharacterFactory2
+
+- It is not a Git repository.
+- It may contain documentation not present elsewhere.
+- It may be an incomplete or historical copy.
+- It should be classified before deletion or integration.
+
+## SoldierCharacter
+
+- It has local commits and uncommitted work.
+- The repository is separate from both requested targets.
+- It should be preserved but not interpreted as the main Character Factory.
+
+# Repositories Safe to Clone
+
+No existing clone is available inside the main workspace.
+
+Because exact local copies were found for both requested repositories:
+
+- October-73 is **not safe to clone as a fresh copy over the existing local repository**.
+- SalahEldin_CharacterFactory is **not safe to clone over or beside the existing local copy**.
+
+Only the studio-management repository lacks a complete local project copy and was already present at `D:\GAME_STUDIO_WORKSPACE`.
+
+# Best Existing Local Copies
+
+| Repository | Recommended copy |
+|---|---|
+| October-73 | `D:\react three\october-73` |
+| Character Factory | `D:\react three\SalahEldin_CharacterFactory` |
+
+# Recommended Next Action
+
+1. **Preserve the Character Factory copy before any Git operation.** It contains modified Blender and GLB/QC assets.
+2. **Do not pull October-73 until the one missing remote commit and local ignored assets are reviewed.**
+3. **Do not add or initialize submodules.**
+4. **Do not move the existing repositories into the studio workspace.**
+5. Before integration, create a manual backup or snapshot after authorization.
+6. Verify Character Factory LFS object completeness using read-only `git lfs ls-files` or equivalent.
+7. Compare `SalahEldin_CharacterFactory2` with the exact repository before deciding whether it is archival duplication.
+8. Keep `SoldierCharacter` separate until its relationship to the Character Factory is verified.
+
+No repositories were cloned, fetched, pulled, checked out, modified, moved or deleted.
