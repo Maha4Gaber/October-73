@@ -1,320 +1,220 @@
-OCTOBER-73 — FINAL MODERN URBAN ENVIRONMENT REFINEMENT
+GAME STUDIO — INITIAL WORKSPACE AUDIT
 
-إصلاح المدينة الحديثة فقط — المهمة الأخيرة قبل تجميد Environment Library
+Phase 0: Discovery and Assessment — READ ONLY
 
-أنت تستأنف العمل داخل مشروع October-73. المطلوب تنفيذ مهمة إصلاح نهائية ومحدودة للمدينة الحديثة فقط داخل "environment/".
+You are acting as the Senior Technical Architect and Production Pipeline Auditor for a new Game Development Studio.
 
-هذه ليست بداية مشروع جديد، وليست إعادة بناء للمكتبة، وليست دعوة لاستكمال جميع البيئات.
+We are restructuring our development environment to establish a scalable, multi-project Game Studio.
 
-الهدف: تحسين الشكل البصري للمدينة الحديثة، خصوصًا ألوان وخامات المباني والواجهات والزجاج، وإزالة التكرار الواضح في تخطيط المباني والكتل والشوارع، ومعالجة العيوب الأخرى المؤكدة في سجل التقدم.
+This is the initial discovery phase only.
 
-بعد إتمام هذه المهمة والتحقق منها، أوقف التطوير المستمر للمكتبة. لا تبدأ أي أعمال تحسين أخرى.
+1. Studio Vision
 
----
+The studio will operate through:
 
-1. ابدأ من أحدث حالة فعلية
+- Internal game development and publishing.
+- Reusable production factories.
+- Digital asset production and commercialization.
+- Production services for external clients.
+- Reusable production tools and systems.
 
-اقرأ أولًا:
+The production architecture will be centrally managed, while individual factories and game projects will retain independent repositories and execution pipelines.
 
-- "environment/IMPLEMENTATION_PROGRESS.md"
-- ملفات مولد المدينة الحديثة داخل "environment/production/blender/tools/envlib/"
-- ملفات المواد والخامات المرتبطة بالمباني والواجهات.
-- ملفات نشر ومعاينة "modern-urban-master-v2" و"modern-urban-master-v3".
-- ملفات Viewer المسؤولة عن عرض خامات ومباني المدينة.
+2. Existing Projects
 
-اعتمد أحدث Checkpoint فعلي، ولا تعتمد على أقسام تاريخية قديمة باعتبارها الحالة الحالية.
+The following GitHub repositories are part of the existing environment:
 
-المعلومات المعروفة التي يجب أخذها في الاعتبار:
+Game Project
 
-- "modern-urban-master-v2" منشور سابقًا ويجب الحفاظ عليه.
-- "modern-urban-master-v3" يحتوي على 4,345 مبنى و306 طرق و879 تقاطعًا و33,142 عنصرًا.
-- تم تعديل "urban.py" سابقًا لتغيير تقسيم الشوارع المحلية واختيار الدوارات، لكن ذلك لم ينجح في إزالة التكرار البصري.
-- المعاينة من أعلى ما زالت تُظهر شبكة منتظمة من المباني والطرق.
-- المعاينة القريبة أظهرت واجهات وزجاجًا شديدي القتامة، مع استمرار التكرار في كتل المباني.
-- توجد خامة باسم "facade_glass_daylight" في تاريخ مكتبة الخامات؛ افحص تعريفها واستخدامها الفعلي قبل اتخاذ قرار بإعادة استخدامها أو تطوير بديل لها.
+https://github.com/Maha4Gaber/October-73
 
-لا تفترض أن أي إصلاح سابق نجح لمجرد أن الكود أو البناء انتهى بنجاح.
+This repository contains:
 
----
+- The October War game project.
+- Existing environment production work and related assets.
+- Existing documentation, research, scripts, and project resources.
 
-2. إصلاح ألوان وخامات المباني — أولوية قصوى
+Character Factory
 
-المظهر الحالي للمباني غير مناسب للاعتماد؛ الألوان قديمة وغير متناسقة، وبعض الواجهات والزجاج داكنة بصورة مبالغ فيها.
+https://github.com/Maha4Gaber/SalahEldin_CharacterFactory
 
-أريد معالجة حقيقية لنظام ألوان ومواد المباني، وليس مجرد رفع قيمة الإضاءة أو تغيير لون عام لكل المباني.
+This is an independent character production repository.
 
-المطلوب
+Important architectural direction
 
-أولًا: افحص سبب الألوان غير الصحيحة:
+The intended architecture is:
 
-- ألوان Base Color.
-- قيم Roughness وMetallic.
-- Normal وBump عند وجودهما.
-- Shader Nodes وتوصيلاتها.
-- طريقة توزيع المواد على واجهات المباني.
-- خامات الزجاج ودرجة الشفافية والانعكاس.
-- الإضاءة وColor Management وتأثيرهما على المظهر النهائي.
-- أي إعدادات في Viewer تتسبب في تعتيم المواد أو فقدان تفاصيلها.
+- Multi-repository.
+- Centralized studio management.
+- Independent production factories.
+- Character Factory integrated through Git Submodule.
+- Environment Factory potentially extracted from October-73 after technical assessment.
+- Game projects remain independently maintainable.
+- A unified local VS Code workspace manages the repositories.
 
-ثانيًا: أنشئ نظام ألوان حديثًا ومتناسقًا للمدينة، مع اختلافات طبيعية ومدروسة، وليس لونًا واحدًا مكررًا.
+These are architectural intentions, not authorization to modify or migrate anything.
 
-يجب أن تشمل لوحة الخامات، حسب نوع المبنى:
+3. Current Task — Full Audit
 
-- خرسانة حديثة بدرجات طبيعية ومتنوعة.
-- دهانات واجهات معمارية حديثة.
-- حجر وكسوة حجرية.
-- جص ومواد واجهات مطلية.
-- زجاج معماري واضح، مع انعكاسات واقعية دون أن يتحول إلى أسطح سوداء.
-- إطارات ونوافذ وأبواب معدنية.
-- تفاصيل خرسانية ومعدنية.
-- أسطح المباني وتفاصيل الحواف.
+Inspect the currently accessible workspace and repositories.
 
-النتيجة البصرية المطلوبة
+First identify:
 
-- المباني تظهر واضحة ومقروءة في النهار.
-- الواجهات تحتفظ بتفاصيلها حتى في الظلال.
-- الزجاج لا يبدو أسود أو معتمًا دون سبب.
-- لا توجد مبانٍ متطابقة اللون بالكامل.
-- لا توجد ألوان مشبعة أو كرتونية أو مبالغ فيها.
-- توجد فروق واضحة بين الخرسانة والدهان والحجر والزجاج والمعدن.
-- التباين بين المباني متوازن، وليس عشوائيًا.
+- The actual workspace root.
+- All accessible Git repositories.
+- Their local paths.
+- Their Git remotes.
+- Their current branches.
+- Their working-tree status.
+- Whether the local repositories match their GitHub remotes.
 
-استخدم خامات Procedural وShader Nodes داخل Blender، مع إنتاج الخرائط اللازمة من المصدر الإجرائي.
+Do not assume repository paths.
 
-لا تستخدم صورًا فوتوغرافية أو Texture Packs جاهزة من الإنترنت أو من مشاريع أخرى باعتبارها خامات نهائية.
+If a repository is not locally available, report that clearly. Do not clone or download anything without authorization.
 
-لا تغيّر ألوان المدينة إلى لوحة موحدة مصطنعة؛ المطلوب مدينة حديثة واقعية ومتنوعة.
+4. Repository Audit
 
----
+For each accessible repository, inspect:
 
-3. إصلاح التكرار في المباني والكتل العمرانية
+- Complete directory structure.
+- README and documentation.
+- Source code organization.
+- Configuration files.
+- Dependencies and package managers.
+- Build and execution scripts.
+- Tests and validation tools.
+- Asset directories.
+- Git LFS configuration.
+- Large files and binary assets.
+- Generated files and caches.
+- Existing production workflows.
+- External tools and integrations.
+- Cross-folder and cross-project dependencies.
 
-هذه نقطة أساسية وليست تحسينًا اختياريًا.
+Identify any existing systems that should be preserved.
 
-المحاولة السابقة غيّرت تقسيم الشوارع والدوارات، لكن النتيجة ما زالت منتظمة. لذلك لا تكرر نفس الحل بتغيير عدد الفواصل فقط.
+5. October-73 Environment Audit
 
-افحص طريقة تكوين وتوزيع المباني والكتل العمرانية، ثم عالج أسباب التكرار نفسها.
+This is a priority.
 
-المطلوب
+Inspect the environment-related components inside October-73.
 
-- تنويع أحجام وأشكال قطع الأراضي.
-- تنويع أبعاد المباني وواجهاتها.
-- اختلاف ارتفاعات المباني بصورة منطقية.
-- إدخال مبانٍ منخفضة ومتوسطة وعالية حيث يناسب التكوين العمراني.
-- تنويع عرض المباني وعمقها.
-- اختلاف الارتدادات عن الشوارع.
-- تنويع الكتل داخل كل Block.
-- اختلافات في الأسطح والشرفات والفتحات والواجهات.
-- عدم تكرار نفس النموذج أو نفس التكوين بصورة متتابعة وواضحة.
-- كسر انتظام الشبكة العمرانية دون تحويل المدينة إلى تخطيط عشوائي غير منطقي.
+Determine:
 
-اجعل التخطيط متنوعًا، لكن حافظ على قابلية الحركة والاتصال بين الطرق والأحياء.
+- Which directories and files belong to environment production.
+- Which components are directly required by the game.
+- Which assets are reusable across multiple projects.
+- Which scripts and tools are environment-production tools.
+- Which systems are game-specific.
+- Whether environment production can become an independent Environment Factory.
+- What dependencies and migration risks would result from extraction.
 
-تنوع الطابع العمراني
+Do not move or separate any files.
 
-أريد مدينة حديثة بها مناطق ذات طابع مختلف، مثل:
+6. Character Factory Audit
 
-- مناطق سكنية منخفضة ومتوسطة الارتفاع.
-- مناطق عمارات سكنية أكثر كثافة.
-- مناطق تجارية وإدارية.
-- مناطق مبانٍ حديثة أعلى ارتفاعًا.
-- مناطق انتقالية بين الكتل العمرانية.
-- شوارع رئيسية وفرعية تختلف في العرض والتكوين.
+Inspect the existing Character Factory repository.
 
-لا تجعل كل المدينة عبارة عن أبراج، ولا تجعلها كلها عمارات متطابقة.
+Determine:
 
-لا تفترض أن كل المدينة يجب أن تتبع نمطًا معماريًا واحدًا.
+- Its current architecture.
+- Production pipeline stages.
+- Input and output formats.
+- Asset organization.
+- External dependencies.
+- Scripts and automation.
+- Quality-control procedures.
+- Existing documentation.
+- Whether it is suitable for integration as a Git Submodule.
+- Any changes required before integration.
 
----
+Do not change the repository.
 
-4. مراجعة الشوارع والتكوين الحضري
+7. Workspace Audit
 
-افحص الطرق والتقاطعات والكتل العمرانية معًا.
+Inspect the current local workspace and determine:
 
-المطلوب:
+- What is already organized.
+- What is duplicated.
+- What is missing.
+- Which folders are project-specific.
+- Which resources are shared.
+- Whether the existing workspace can be reorganized safely.
 
-- تقليل المظهر الشبكي المتكرر بصورة واضحة.
-- اختلاف تكوين الشوارع المحلية بين الأحياء.
-- الحفاظ على الاتصال الصحيح بين الشوارع الرئيسية والفرعية.
-- التأكد من عدم وجود تقاطعات أو طرق غير منطقية.
-- الحفاظ على عرض الطرق وتسلسلها الوظيفي.
-- عدم وضع المباني داخل الطرق أو فوق الأرصفة.
-- تحسين العلاقة بين ارتفاع المباني وعرض الشارع.
-- الحفاظ على ممرات واضحة للمركبات والمشاة.
+Do not create or rename folders.
 
-لا تضف تفاصيل كثيرة بلا داعٍ إذا كانت ستؤثر على الأداء دون تحسين بصري ملموس.
+8. Deliverables
 
----
+Create a detailed audit report in your response, organized into these sections:
 
-5. مراجعة تفاصيل المباني عن قرب
+1. Executive Summary.
+2. Current Workspace Structure.
+3. Repository Inventory.
+4. October-73 Technical Audit.
+5. Environment Production Audit.
+6. Character Factory Technical Audit.
+7. Dependencies and Integrations.
+8. Git and Version-Control Status.
+9. Existing Documentation and Production Systems.
+10. Risks and Technical Debt.
+11. Recommended Target Repository Architecture.
+12. Recommended Workspace Structure.
+13. Environment Factory Extraction Recommendation.
+14. Character Factory Submodule Integration Recommendation.
+15. Migration Plan — Ordered Steps.
+16. Questions and Decisions Requiring Approval.
 
-اختبر المدينة من مستوى الشارع، وليس من أعلى فقط.
+For every recommendation, distinguish between:
 
-راجع:
+- Verified facts.
+- Technical observations.
+- Architectural recommendations.
+- Unverified assumptions.
 
-- الواجهات.
-- النوافذ والزجاج.
-- الأبواب.
-- الشرفات.
-- الحواف والفواصل المعمارية.
-- اختلاف الأدوار.
-- تفاصيل الأسطح.
-- المواد المستخدمة في الأجزاء المختلفة من المبنى.
+Include exact file paths and directory names whenever possible.
 
-تأكد أن المباني لا تظهر كصناديق متكررة بلا تفاصيل.
+9. Strict Execution Restrictions
 
-التفاصيل يجب أن تكون مناسبة لمسافة المشاهدة، مع استخدام LOD عند الحاجة، وعدم تحميل كل التفاصيل الدقيقة على المسافات البعيدة.
+THIS IS A READ-ONLY AUDIT.
 
----
+You are NOT authorized to:
 
-6. حافظ على الخامات الإجرائية ونظام المكتبة
+- Create files.
+- Edit files.
+- Delete files.
+- Rename folders.
+- Move assets.
+- Clone repositories.
+- Change branches.
+- Commit or push.
+- Change Git remotes.
+- Initialize or add Git Submodules.
+- Install packages.
+- Run destructive scripts.
+- Modify project configurations.
+- Modify production pipelines.
 
-كل خامات الأسطح النهائية يجب أن تكون مصنوعة من الصفر داخل Blender باستخدام Procedural Materials وShader Nodes.
+You may inspect files and run safe, non-mutating inspection commands.
 
-لا تستورد صورًا جاهزة لتغطية عيوب الخامات.
+If a command may modify files, execute scripts, trigger production, or change remote state, do not run it.
 
-لا تعد بناء مكتبة الخامات كلها.
+Do not begin restructuring.
 
-افحص المواد الموجودة، وأعد استخدام ما هو جيد، وأنشئ أو حسّن فقط المواد المطلوبة للمدينة الحديثة.
+10. Final Instruction
 
-لا تغيّر خامات البيئات الأخرى أو تعريفاتها.
+Complete the audit first.
 
----
+Do not proceed to implementation.
 
-7. طريقة التنفيذ وحماية الإصدارات
+At the end, provide:
 
-كل العمل داخل:
+- A clear assessment of the current state.
+- The recommended target architecture.
+- The exact implementation sequence.
+- All blockers and missing information.
+- Any decisions requiring my approval.
 
-"environment/"
-
-ممنوع تعديل:
-
-- "maps/"
-- Fayid أو مشاهدها أو أصولها.
-- أنظمة اللعبة الحالية.
-- Player Controller.
-- App أو Router.
-- ملفات الجذر أو إعدادات المشروع العامة.
-- أي ملفات خارج نطاق المكتبة.
-
-ممنوع حذف أي منشور سابق أو استبداله.
-
-احتفظ بـ"modern-urban-master-v2" و"modern-urban-master-v3" كما هما قبل الإصلاح.
-
-أنشئ إصدارًا جديدًا بمعرّف مستقل للنتيجة المحسّنة، ولا تستبدل أي Manifest أو ملفات نشر سابقة.
-
-إذا احتجت تعديل مولد المدينة أو الخامات، احتفظ بإمكانية الرجوع إلى النسخة السابقة ولا تنفذ تغييرات مدمرة.
-
-ممنوع استخدام Git أو GitHub أثناء التنفيذ. لا تفتح GitHub ولا تشغّل أوامر Git ولا تفحص الفروع أو السجلات أو حالة المستودع. إدارة Git/GitHub مسؤولية المستخدم.
-
----
-
-8. المعاينة والفحص البصري — شرط أساسي
-
-لا تعتبر نجاح بناء البيانات أو الاختبارات دليلًا على نجاح الشكل البصري.
-
-أنشئ معاينات جديدة للإصدار المحسن، وافحص المدينة فعليًا في Environment Viewer.
-
-العنوان المستهدف:
-
-"http://127.0.0.1:5183/environment-lab/"
-
-اختبر على الأقل:
-
-1. منظور علوي بعيد للمدينة بالكامل.
-2. منظور متوسط يوضح توزيع الأحياء والكتل.
-3. منظور قريب من مستوى الشارع.
-4. واجهات المباني عن قرب.
-5. الزجاج والمواد في ضوء النهار.
-6. مبانٍ مختلفة الارتفاعات والتكوينات.
-7. الشوارع والتقاطعات.
-8. الانتقال بين مناطق مختلفة من المدينة.
-
-افحص الإضاءة في وضع نهاري محايد حتى لا تخفي الإضاءة الجيدة عيوب الخامات.
-
-إذا كانت هناك مشكلة في الألوان، أصلح مصدرها بدل تعويضها بإضاءة غير واقعية.
-
-لا تعتمد المدينة إلا بعد اختفاء التكرار الواضح وتحسن ألوان المباني والواجهات بصورة يمكن رؤيتها في المعاينة.
-
----
-
-9. الأداء والتحقق الفني
-
-سجل زمن إنشاء بيانات المدينة وزمن إنشاء مشهد Blender.
-
-توجد ملاحظة سابقة عن بطء حفظ مشهد المدينة الحديثة؛ سجل Blender أظهر نحو 923 ثانية لعملية الحفظ في إحدى الجولات.
-
-شخّص سبب البطء، وحسّن ما يمكن تحسينه دون التضحية بالجودة أو حذف التفاصيل الضرورية.
-
-بعد اكتمال الإصدار الجديد:
-
-- تحقق من سلامة Manifest والملفات المنشورة.
-- تحقق من عدد المباني والطرق والعناصر.
-- تحقق من عدم وجود مراجع مفقودة.
-- شغّل اختبارات البيانات ذات الصلة.
-- شغّل Lint وBuild عند الحاجة.
-- أنشئ مشهد Blender للإصدار النهائي إذا كان مسار البناء يسمح بذلك.
-- أعد فتح ملف ".blend" في عملية Blender مستقلة.
-- شغّل "verify_environment_scene.py" إذا كان مناسبًا لهذا الإصدار.
-- تحقق من عدم وجود أخطاء في الخامات أو الوحدات أو العناصر.
-- اختبر Viewer بعد آخر Build.
-
-إذا تعذر فحص شيء، اكتب "NOT TESTED" بوضوح ولا تدّعِ نجاحه.
-
----
-
-10. شروط اعتبار المهمة مكتملة
-
-لا تنهِ المهمة لمجرد انتهاء تعديل الكود.
-
-يجب تحقيق الآتي:
-
-- ألوان المباني أصبحت حديثة ومتناسقة وواضحة.
-- الزجاج والواجهات لم تعد شديدة القتامة.
-- خامات الخرسانة والحجر والدهانات والزجاج والمعدن متميزة بصريًا.
-- تكرار كتل المباني أصبح أقل بوضوح.
-- تخطيط المدينة لم يعد يبدو كشبكة متطابقة من أعلى.
-- المباني متنوعة في الحجم والارتفاع والتكوين.
-- الشوارع والتقاطعات ما زالت منطقية وقابلة للاستخدام.
-- المعاينة القريبة والمتوسطة والبعيدة تم فحصها.
-- الإصدار الجديد مستقل ويحافظ على المنشورات القديمة.
-- الاختبارات الفنية المتاحة نجحت أو وُثقت نتائجها بدقة.
-
-إذا لم يتحقق شرط بصري، استمر في الإصلاح حتى تصل إلى أفضل نتيجة عملية ممكنة ضمن نطاق المدينة الحديثة.
-
----
-
-11. بعد الانتهاء — أوقف التطوير
-
-هذه هي المهمة الأخيرة المصرح بها حاليًا في Environment Library.
-
-بعد نجاح الإصلاح والتحقق:
-
-1. حدّث "environment/IMPLEMENTATION_PROGRESS.md".
-2. وثّق الإصدار النهائي ومعرّفه ومواقع الملفات.
-3. وثّق التعديلات التي أجريتها.
-4. وثّق نتائج الاختبارات والبناء.
-5. أرفق مسارات صور المعاينات الجديدة.
-6. اكتب العيوب المتبقية إن وجدت، مع توضيح هل تؤثر على الاستخدام الحالي أم لا.
-7. سجّل حالة المكتبة على أنها:
-   "ENVIRONMENT LIBRARY — WORKING BASELINE / MODERN CITY REFINED"
-8. اكتب بوضوح أن باقي البيئات لم يتم تعديلها في هذه المهمة.
-
-ثم توقف.
-
-ممنوع بعد ذلك:
-
-- بدء تحسين الصحراء.
-- تحسين الزراعة.
-- تحسين الساحل أو البحر.
-- تحسين المدينة التاريخية.
-- إعادة بناء المكتبة.
-- بدء Sprint جديد.
-- إجراء تحسينات جانبية غير مطلوبة.
-
-لا تنتظر موافقة المستخدم للانتقال بين خطوات إصلاح المدينة الحديثة. نفّذ دورة العمل كاملة بنفسك:
-
-Inspect → Diagnose → Implement → Build → Test → Visual Inspect → Fix → Retest → Document → Stop.
+Wait for explicit authorization before making any changes.Test → Visual Inspect → Fix → Retest → Document → Stop.
 
 إذا تعطلت أداة معينة، جرّب وسيلة محلية بديلة متاحة مثل CMD أو Python أو Node أو Blender Python API، دون تجاوز الصلاحيات أو تغيير إعدادات أمان النظام.
 
