@@ -1,27 +1,103 @@
 
-# Backup Readiness Reassessment — Official Directories Only
+$roots = @(
+    "D:\react three\october-73",
+    "D:\react three\SalahEldin_CharacterFactory",
+    "D:\GAME_STUDIO_WORKSPACE"
+)
 
-**Result: incomplete. I cannot verify the requested sizes or confirm whether a backup fits on D:.** I did not inspect either excluded legacy directory.
+foreach ($root in $roots) {
+    Write-Host "`n========================================"
+    Write-Host "DIRECTORY: $root"
+    Write-Host "========================================"
 
-The system PowerShell tool failed with `OpenThread failed: Access is denied`. I opened the existing VS Code integrated terminal as a fallback, but command execution/output could not be verified reliably. I therefore won’t report guessed sizes or capacity.
+    if (!(Test-Path -LiteralPath $root)) {
+        Write-Host "NOT FOUND"
+        continue
+    }
 
-## Confirmed inventory from available read-only directory listing
+    $stack = [System.Collections.Generic.Stack[string]]::new()
+    $stack.Push($root)
 
-| Official directory | Selected production assets found | Other confirmed facts |
-|---|---:|---|
-| `D:\react three\october-73` | 1,184 matches across selected asset/GIS extensions: 541 PNG, 307 JSON, 192 GLB, 64 Blend, 35 JPG, 33 TIF, 6 MP4, 5 glTF, plus other matching formats | `.git` and Git LFS object storage exist. Previous Git status: clean; one commit behind `origin/main`. |
-| `D:\react three\SalahEldin_CharacterFactory` | 774 matches: 646 PNG, 75 JSON, 50 GLB, 2 Blend, 1 JPG, plus documentation and other files | `.git` and a populated LFS object directory exist. Previous status: 26 modified tracked files, no untracked files reported; local `main` matches `origin/main`. |
-| `D:\GAME_STUDIO_WORKSPACE` | One workspace file was found | Git metadata and the workspace file need inclusion in a complete copy. |
+    $files = [System.Collections.Generic.List[object]]::new()
+    $errors = 0
+    $folders = 0
 
-These are **matched-asset counts**, not total file or folder counts. Exact total bytes, largest-file sizes, Git metadata bytes, LFS bytes, and exact file/folder counts remain unmeasured. LFS object presence is confirmed, but completeness and storage size are not.
+    while ($stack.Count -gt 0) {
+        $current = $stack.Pop()
 
-## Capacity and destination
+        try {
+            foreach ($item in (Get-ChildItem -LiteralPath $current -Force -ErrorAction Stop)) {
+                if ($item.PSIsContainer) {
+                    if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0) {
+                        $folders++
+                        $stack.Push($item.FullName)
+                    }
+                }
+                else {
+                    $files.Add($item)
+                }
+            }
+        }
+        catch {
+            $errors++
+            Write-Warning "Cannot inspect: $current"
+        }
+    }
 
-- **Free space on D:** Not verified.
-- **Required space:** Not calculable from verified measurements.
-- **Will the backup fit on D?:** Unknown; cannot certify.
-- **Proposed destination:** `D:\GAME_STUDIO_WORKSPACE\05_BACKUPS\PRE_RESTRUCTURE_20261227` — proposed only, not created, and not capacity-validated. Because it is on the same drive, it would not protect against physical drive failure.
+    $totalBytes = ($files | Measure-Object -Property Length -Sum).Sum
+    if ($null -eq $totalBytes) { $totalBytes = 0 }
 
-## Preservation guidance
+    [PSCustomObject]@{
+        Directory = $root
+        Files = $files.Count
+        Folders = $folders
+        TotalGB = [math]::Round($totalBytes / 1GB, 3)
+        TotalMB = [math]::Round($totalBytes / 1MB, 2)
+        UnreadableLocations = $errors
+    } | Format-List
 
-Use a complete filesystem copy, not a Git-only backup, so ignored files, modified assets, production state, and locally available LFS objects are retained. Before approving a copy, measure the three official directories and D: free space using a functioning local inventory command; then require capacity for the measured total plus a safety margin. No copy or repository operation was performed.
+    Write-Host "GIT AND LFS:"
+    foreach ($sub in @(".git", ".git\lfs", ".git\lfs\objects")) {
+        $path = Join-Path $root $sub
+        if (Test-Path -LiteralPath $path) {
+            $sum = (Get-ChildItem -LiteralPath $path -File -Force -Recurse -ErrorAction SilentlyContinue |
+                Measure-Object -Property Length -Sum).Sum
+            [PSCustomObject]@{
+                Path = $sub
+                SizeGB = [math]::Round(($sum / 1GB), 3)
+            }
+        }
+    } | Format-Table -AutoSize
+
+    Write-Host "TOP 15 LARGEST FILES:"
+    $files |
+        Sort-Object Length -Descending |
+        Select-Object -First 15 @{
+            Name="SizeMB"; Expression={[math]::Round($_.Length / 1MB, 2)}
+        }, FullName |
+        Format-Table -AutoSize
+
+    Write-Host "EXTENSION TOTALS:"
+    $files |
+        Group-Object Extension |
+        ForEach-Object {
+            [PSCustomObject]@{
+                Extension = if ($_.Name) { $_.Name } else { "(no extension)" }
+                Files = $_.Count
+                SizeGB = [math]::Round(
+                    (($_.Group | Measure-Object Length -Sum).Sum / 1GB), 3
+                )
+            }
+        } |
+        Sort-Object SizeGB -Descending |
+        Format-Table -AutoSize
+}
+
+Write-Host "`n========================================"
+Write-Host "DRIVE D CAPACITY"
+Write-Host "========================================"
+
+Get-PSDrive D | Select-Object Name,
+    @{Name="UsedGB";Expression={[math]::Round($_.Used / 1GB, 2)}},
+    @{Name="FreeGB";Expression={[math]::Round($_.Free / 1GB, 2)}} |
+    Format-List
