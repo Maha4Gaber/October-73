@@ -59,7 +59,7 @@ DEFAULTS = {
     "title": {"en": "Modern Urban Master Environment", "ar": "البيئة الحضرية الحديثة الرئيسية"},
     "extent": 4096.0, "spacing": 2.0, "macro_spacing": 8.0, "splat": 2049, "seed": 2006,
     "rotation_deg": 12.0, "arterial": 512.0, "block": 128.0, "towers": 1.0, "density": 1.0, "parks": 0.07,
-    "lanes": 0.3, "port": False, "industrial": True,
+    "lanes": 0.3, "port": False, "industrial": True, "refined_urban": False, "district_warp": False,
 }
 
 ZONES = {
@@ -76,6 +76,41 @@ ROAD_CLASSES = {
     "street": ("asphalt_old", 8.0, 2.4, True, True),
     "lane": ("asphalt_old", 4.6, 1.0, False, False),
 }
+
+
+def local_street_intervals(lines, rng):
+    """Keep local street sections between arterial corridors, ending at through streets."""
+    arterials = [position for position, kind in lines if kind == "arterial"]
+    intervals = [(a - 18.0, b + 18.0) for a, b in zip(arterials, arterials[1:])]
+    if not intervals:
+        return []
+    selected = [interval for interval in intervals if rng.random() < 0.58]
+    if not selected:
+        selected = [intervals[int(rng.integers(len(intervals)))]]
+    merged = []
+    for start, end in selected:
+        if merged and start <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], end)
+        else:
+            merged.append((start, end))
+    return merged
+
+
+def district_coordinates(u, v):
+    """Smooth, shared deformation for streets and their surrounding lots."""
+    return (
+        u + 70.0 * math.sin(v / 430.0) + 25.0 * math.sin((u + v) / 700.0),
+        v + 65.0 * math.sin(u / 500.0) + 25.0 * math.sin((u - v) / 750.0),
+    )
+
+
+def _place_clearance_asset(occupancy, asset, x, z, rotation=0.0, max_distance=128.0):
+    width, depth, _ = ASSETS[asset][1]
+    position = occupancy.find_free(x, z, width, depth, rotation, max_distance=max_distance, step=4.0, grow=1.0)
+    if position is None:
+        raise RuntimeError(f"No road-clear placement found for {asset}")
+    occupancy.mark(position[0], position[1], width, depth, rotation, grow=1.5)
+    return position
 
 
 def build(params=None):
@@ -108,6 +143,8 @@ def build(params=None):
     cos_t, sin_t = math.cos(theta), math.sin(theta)
 
     def to_world(u, v):
+        if p["district_warp"]:
+            u, v = district_coordinates(u, v)
         return u * cos_t - v * sin_t, u * sin_t + v * cos_t
 
     limit = half - 14.0
@@ -180,9 +217,17 @@ def build(params=None):
             road_specs.append((road, kind))
 
     samples = np.arange(-reach, reach + step, step)
+    u_sections = {}
     for index, (position, kind) in enumerate(u_lines):
-        add_road(f"{kind}-ns-{index}", kind, [to_world(u_line_point(index, v), v) for v in samples],
-                 f"{'Avenue' if kind == 'arterial' else 'Street'} NS {index}")
+        if p["refined_urban"] and kind == "street":
+            u_sections[index] = local_street_intervals(v_lines, rng)
+            for section, (start, end) in enumerate(u_sections[index]):
+                segment = np.linspace(start, end, max(2, int(math.ceil((end - start) / step)) + 1))
+                add_road(f"{kind}-ns-{index}-section-{section}", kind,
+                         [to_world(u_line_point(index, v), v) for v in segment], f"Street NS {index}")
+        else:
+            add_road(f"{kind}-ns-{index}", kind, [to_world(u_line_point(index, v), v) for v in samples],
+                     f"{'Avenue' if kind == 'arterial' else 'Street'} NS {index}")
     for index, (position, kind) in enumerate(v_lines):
         add_road(f"{kind}-ew-{index}", kind, [to_world(u, v_line_point(index, u)) for u in samples],
                  f"{'Avenue' if kind == 'arterial' else 'Street'} EW {index}")
@@ -199,7 +244,12 @@ def build(params=None):
             cx, cz = to_world(cu, cv)
             if not inside(cx, cz) or rng.random() > p["lanes"] or math.hypot(cx, cz) < 500:
                 continue
-            if rng.random() < 0.5:
+            if p["district_warp"]:
+                start = v_line_point(j, cu)
+                end = v_line_point(j + 1, cu)
+                samples_lane = np.linspace(start, end, max(2, int(math.ceil((end - start) / step)) + 1))
+                pts = [to_world(cu, v) for v in samples_lane]
+            elif rng.random() < 0.5:
                 pts = [to_world(cu, v) for v in np.arange(v_lines[j][0] + 5, v_lines[j + 1][0] - 5, step)]
             else:
                 pts = [to_world(u, cv) for u in np.arange(u_lines[i][0] + 5, u_lines[i + 1][0] - 5, step)]
@@ -217,6 +267,8 @@ def build(params=None):
             for _ in range(3):
                 u = u_line_point(i, v)
                 v = v_line_point(j, u)
+            if i in u_sections and not any(start <= v <= end for start, end in u_sections[i]):
+                continue
             x, z = to_world(u, v)
             if not inside(x, z):
                 continue
@@ -269,6 +321,14 @@ def build(params=None):
     for road in kit_roads:
         road.extra = {"sidewalk": False, "curbHeight": 0.0}
     all_roads = roads + kit_roads
+    road_safe_placements = bool(p.get("road_safe_placements", False))
+    kit_placement_occupancy = None
+    if road_safe_placements:
+        for road in kit_roads:
+            occupancy.mark_road(road)
+        kit_placement_occupancy = Occupancy(extent, 2.0)
+        for road in all_roads:
+            kit_placement_occupancy.mark_road(road)
     log(f"{ds.id}: carving {len(all_roads)} streets, {sum(r.length() for r in all_roads) / 1000.0:.1f} km")
     full, road_dist = carve(world, full, all_roads, max_blend=7.0, min_blend=2.5, blend_per_metre=3.0)
     ds.roads = all_roads
@@ -346,18 +406,23 @@ def build(params=None):
                      ((u1, v1), (-1, 0), (0, 1), width_b), ((u0, v1), (0, -1), (-1, 0), depth_b)]
             for (eu, ev), (du, dv), (nu, nv), length in edges:
                 cursor = rng.uniform(1.0, 5.0)
+                previous_asset = None
                 while cursor < length - 8.0:
                     options = ZONES[zone]
+                    if p["refined_urban"] and previous_asset is not None:
+                        options = [option for option in options if option != previous_asset]
                     asset = options[int(rng.integers(0, len(options)))]
                     if zone == "cbd" and rng.random() > p["towers"]:
                         asset = "bld_com_mid_a"
                     if rng.random() > p["density"]:
                         cursor += 18.0
                         continue
-                    w, d, _ = ASSETS[asset][1]
+                    scale = rng.uniform(0.88, 1.12) if p["refined_urban"] else 1.0
+                    base_w, base_d, _ = ASSETS[asset][1]
+                    w, d = base_w * scale, base_d * scale
                     if cursor + w > length - 1.0:
                         break
-                    setback = rng.uniform(1.5, 4.0)
+                    setback = rng.uniform(2.0, 9.0) if p["refined_urban"] else rng.uniform(1.5, 4.0)
                     lu = eu + du * (cursor + w / 2) - nu * (d / 2 + setback)
                     lv = ev + dv * (cursor + w / 2) - nv * (d / 2 + setback)
                     bx, bz = to_world(lu, lv)
@@ -366,8 +431,9 @@ def build(params=None):
                     if occupancy.free(bx, bz, w, d, rotation, grow=1.0):
                         occupancy.mark(bx, bz, w, d, rotation, grow=1.5)
                         stamp_rect(world, full, bx, bz, w, d, rotation, margin=1.0, blend=3.0)
-                        placer.add(asset, bx, bz, rotation)
+                        placer.add(asset, bx, bz, rotation, scale)
                         building_count += 1
+                        previous_asset = asset
                     cursor += w + rng.uniform(2.0, 7.0)
             if zone == "cbd" and rng.random() < 0.3:
                 placer.add("prop_kiosk_a", *to_world(u0 + 3.0, v0 + 3.0), theta)
@@ -456,9 +522,12 @@ def build(params=None):
         px = -half + extent * t
         if abs(px) < limit:
             placer.add("inf_pylon_a", px, min(half - 12.0, highway_z + 62.0), 0.0)
-    placer.add("inf_water_tower_a", -0.36 * extent, 0.33 * extent, 0.0)
+    tower_x, tower_z = -0.36 * extent, 0.33 * extent
+    if road_safe_placements:
+        tower_x, tower_z = _place_clearance_asset(occupancy, "inf_water_tower_a", tower_x, tower_z)
+    placer.add("inf_water_tower_a", tower_x, tower_z, 0.0)
     placer.flush()
-    kits.populate(ds, full, sites)
+    kits.populate(ds, full, sites, placement_occupancy=kit_placement_occupancy)
     # Lots were levelled after the first carve; restore the exact street platforms.
     full, road_dist = carve(world, full, all_roads, max_blend=7.0, min_blend=2.5, blend_per_metre=3.0)
     ds.height = full.astype(np.float32)

@@ -226,7 +226,31 @@ def site_roads(dataset, height, sites, step=None):
     return result
 
 
-def populate(dataset, height, sites):
+def _safe_module_position(site, asset, lx, lz, rotation, occupancy, max_distance=128.0):
+    width, depth, _ = ASSETS[asset][1]
+    global_rotation = rotation + site.rotation
+    pad_width, pad_depth = site.layout["pad"]
+    offset_x, offset_z = site.layout.get("pad_offset", (0.0, 0.0))
+    limit_x = pad_width / 2.0 - width / 2.0 - 2.0
+    limit_z = pad_depth / 2.0 - depth / 2.0 - 2.0
+
+    def inside_pad(x, z):
+        dx, dz = x - site.x, z - site.z
+        c, s = math.cos(site.rotation), math.sin(site.rotation)
+        local_x = dx * c - dz * s
+        local_z = dx * s + dz * c
+        return abs(local_x - offset_x) <= limit_x and abs(local_z - offset_z) <= limit_z
+
+    x, z = site.to_world(lx, lz)
+    position = occupancy.find_free(x, z, width, depth, global_rotation, max_distance=max_distance, step=4.0,
+                                   grow=1.0, predicate=inside_pad)
+    if position is None:
+        raise RuntimeError(f"No road-clear placement found for {asset} at site {site.name}")
+    occupancy.mark(position[0], position[1], width, depth, global_rotation, grow=1.5)
+    return position
+
+
+def populate(dataset, height, sites, placement_occupancy=None):
     """Add kit modules and site metadata to the dataset."""
     type_index = {entry["asset"]: entry["index"] for entry in dataset.instance_types}
 
@@ -240,8 +264,12 @@ def populate(dataset, height, sites):
         groups = {}
         explicit = {}
         for asset, lx, lz, rot in site.layout["modules"]:
-            x, z = site.to_world(lx, lz)
-            groups.setdefault(asset, []).append((x, z, rot + site.rotation, 1.0))
+            rotation = rot + site.rotation
+            if placement_occupancy is not None and ASSETS[asset][0] == "building":
+                x, z = _safe_module_position(site, asset, lx, lz, rot, placement_occupancy)
+            else:
+                x, z = site.to_world(lx, lz)
+            groups.setdefault(asset, []).append((x, z, rotation, 1.0))
         for asset, lx, lz, rot in site.layout.get("floating", []):
             x, z = site.to_world(lx, lz)
             explicit.setdefault((asset, "sea"), []).append((x, z, rot + site.rotation, 1.0))

@@ -66,9 +66,26 @@ export function validateManifest(manifest) {
 
 export async function loadEnvironmentIndex(options) {
   const url = resolveLibraryUrl(options.base, options.origin, 'environments/index.json')
-  const index = await fetchJson(url, options)
+  const supplementalUrls = ['v4', 'v5'].map((version) =>
+    resolveLibraryUrl(options.base, options.origin, `environments/index-modern-urban-${version}.json`))
+  const [index, ...supplemental] = await Promise.all([
+    fetchJson(url, options),
+    ...supplementalUrls.map((item) => fetchJson(item, options).catch((error) => {
+      console.warn(`Supplemental environment index unavailable: ${item}`, error)
+      return null
+    })),
+  ])
   if (index.schemaVersion !== 1 || !Array.isArray(index.environments)) throw new Error('فهرس البيئات غير صالح.')
-  return index.environments
+  const modern = supplemental.map((extra, i) => {
+    if (!extra) return null
+    if (extra.schemaVersion !== 1 || !Array.isArray(extra.environments)) {
+      throw new Error('فهرس المدينة الحديثة غير صالح.')
+    }
+    const entry = extra.environments.find((item) => item.id === `modern-urban-master-v${i + 4}`)
+    if (!entry) throw new Error('المدينة الحديثة التجريبية غير موجودة في فهرسها.')
+    return entry
+  }).filter(Boolean)
+  return [...index.environments.filter((entry) => !modern.some((item) => item.id === entry.id)), ...modern]
 }
 
 export async function openDataset(id, options) {

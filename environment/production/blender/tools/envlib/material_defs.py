@@ -661,14 +661,14 @@ mat("facade_glass_daylight", 3.0, 0.01, "surface", glass_daylight, size=512)
 
 
 def bay(wall, frame_color, glass_low, glass_high, width=0.5, height_frac=0.5, centre_v=0.55, arch=False,
-        shutter=None, sill=True):
+        shutter=None, sill=True, stain=0.4):
     """One facade bay (window in a wall) used by the box LOD of buildings."""
     def recipe(g):
         macro = g.noise(3.0, 3.0, 0.6)
         fine = g.noise(160.0, 2.0, 0.55)
         color = ramp3(g, g.add(g.mul(macro, 0.7), g.mul(fine, 0.3)), wall)
         streak = g.step(g.noise(8.0, 3.0, 0.6, su=1.0, sv=0.1), 0.55, 0.74)
-        color = g.mixc(color, wall[0], g.mul(streak, 0.4), "MULTIPLY")
+        color = g.mixc(color, wall[0], g.mul(streak, stain), "MULTIPLY")
         opening = g.mul(g.band(g.u, 0.5, width, 0.06), g.band(g.v, centre_v, height_frac, 0.06))
         outer = g.mul(g.band(g.u, 0.5, width + 0.07, 0.05), g.band(g.v, centre_v, height_frac + 0.07, 0.05))
         if arch:
@@ -706,6 +706,34 @@ mat("facade_concrete_bay", 3.2, 0.06, "facade",
 mat("facade_stone_bay", 3.2, 0.06, "facade",
     bay((C(190, 178, 152), C(210, 198, 172), C(224, 214, 190)), C(84, 74, 62), GLASS_LOW, GLASS_HIGH, width=0.46,
         height_frac=0.56), size=512)
+
+
+def modern_window_daylight(g):
+    tint = g.noise(2.0, 2.0, 0.5)
+    color = ramp3(g, tint, (C(96, 130, 142), C(130, 163, 174), C(169, 195, 202)))
+    return g.finish(color, 0.2, g.rgb((0.5, 0.5, 0.5, 1.0)))
+
+
+mat("modern_window_daylight_v4", 2.0, 0.0, "surface", modern_window_daylight, size=256, samples=1)
+MODERN_GLASS_LOW, MODERN_GLASS_HIGH = C(92, 123, 134), C(157, 184, 192)
+mat("modern_plaster_bay_v4", 3.2, 0.06, "facade",
+    bay((C(202, 193, 176), C(221, 213, 197), C(236, 230, 216)), C(128, 132, 130),
+        MODERN_GLASS_LOW, MODERN_GLASS_HIGH, stain=0.1), size=512)
+mat("modern_concrete_bay_v4", 3.2, 0.06, "facade",
+    bay((C(155, 155, 150), C(179, 179, 173), C(200, 200, 192)), C(112, 121, 124),
+        MODERN_GLASS_LOW, MODERN_GLASS_HIGH, width=0.62, stain=0.1), size=512)
+mat("modern_stone_bay_v4", 3.2, 0.06, "facade",
+    bay((C(193, 183, 162), C(215, 205, 184), C(231, 222, 203)), C(135, 125, 111),
+        MODERN_GLASS_LOW, MODERN_GLASS_HIGH, width=0.46, height_frac=0.56, stain=0.1), size=512)
+mat("modern_plaster_wall_v5", 3.0, 0.004, "surface",
+    plaster((C(205, 198, 185), C(225, 219, 205), C(238, 233, 222)),
+            crack=0.08, stain=0.08), size=512, wet=0.25)
+mat("modern_concrete_wall_v5", 3.0, 0.005, "surface",
+    concrete((C(169, 169, 164), C(190, 190, 183), C(210, 209, 201)),
+             formwork=3), size=512, wet=0.25)
+mat("modern_stone_wall_v5", 3.0, 0.005, "surface",
+    masonry(3, 6, (C(202, 193, 177), C(220, 212, 195), C(234, 227, 213)),
+            C(178, 169, 153), mortar=0.02, bulge=0.0), size=512, wet=0.25)
 mat("hst_stone_bay", 3.0, 0.08, "facade",
     bay((C(142, 126, 100), C(166, 150, 122), C(188, 172, 144)), C(92, 70, 48), C(22, 24, 26), C(50, 56, 60),
         width=0.3, height_frac=0.46, arch=True, shutter=C(84, 104, 96)), size=512)

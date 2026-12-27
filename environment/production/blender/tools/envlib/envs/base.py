@@ -93,10 +93,37 @@ class Occupancy:
         slices, inside = self._window(cx, cz, width, depth, rotation, grow)
         return slices is not None and not (self.grid[slices] & inside).any()
 
+    def find_free(self, cx, cz, width, depth, rotation, max_distance=0.0, step=None, grow=0.0,
+                  predicate=None):
+        if self.free(cx, cz, width, depth, rotation, grow) and (predicate is None or predicate(cx, cz)):
+            return float(cx), float(cz)
+        step = float(step or self.cell)
+        steps = int(math.floor(max_distance / step))
+        candidates = []
+        for iz in range(-steps, steps + 1):
+            for ix in range(-steps, steps + 1):
+                dx, dz = ix * step, iz * step
+                distance_sq = dx * dx + dz * dz
+                if distance_sq <= max_distance * max_distance:
+                    candidates.append((distance_sq, dz, dx))
+        candidates.sort()
+        for _, dz, dx in candidates:
+            x, z = cx + dx, cz + dz
+            if predicate is not None and not predicate(x, z):
+                continue
+            if self.free(x, z, width, depth, rotation, grow):
+                return float(x), float(z)
+        return None
+
     def mark(self, cx, cz, width, depth, rotation, grow=0.0):
         slices, inside = self._window(cx, cz, width, depth, rotation, grow)
         if slices is not None:
             self.grid[slices] |= inside
+
+    def mark_road(self, road, margin=1.0):
+        reach = road.width / 2.0 + road.shoulder + margin
+        for x, z in road.pts[::2]:
+            self.mark(float(x), float(z), reach * 2.0, reach * 2.0, 0.0)
 
     def mark_polyline(self, points, half_width):
         for x, z in points:

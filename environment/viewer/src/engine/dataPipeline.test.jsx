@@ -1,12 +1,28 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { listPublishedIds, openDiskCollision, openDiskDataset, readPublicJson } from './diskDataset.jsx'
 import { NODE_CELLS, nodeSize, nodeTile, rootLevel, selectNodes } from './quadtree.jsx'
-import { resolveLibraryUrl, validateManifest } from './dataset.jsx'
+import { loadEnvironmentIndex, resolveLibraryUrl, validateManifest } from './dataset.jsx'
 import { clipRoad } from './roadGeometry.jsx'
 
 const SAMPLE = 'desert-mixed'
 
 describe('dataset contract', () => {
+  it('keeps existing environments available if a supplemental city index is unavailable', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      const fetchImpl = async (url) => {
+        if (url.endsWith('index-modern-urban-v5.json')) return { ok: false, status: 404 }
+        const id = url.endsWith('index-modern-urban-v4.json') ? 'modern-urban-master-v4' : 'desert'
+        return { ok: true, json: async () => ({ schemaVersion: 1, environments: [{ id }] }) }
+      }
+      const entries = await loadEnvironmentIndex({ base: '/environment-lab/', origin: 'http://localhost', fetchImpl })
+      expect(entries.map((entry) => entry.id)).toEqual(['desert', 'modern-urban-master-v4'])
+      expect(warn).toHaveBeenCalledOnce()
+    } finally {
+      warn.mockRestore()
+    }
+  })
+
   it.each(listPublishedIds())('verifies every published file of %s, including JSON metadata', async (id) => {
     const dataset = await openDiskDataset(id, { verify: true })
     try {

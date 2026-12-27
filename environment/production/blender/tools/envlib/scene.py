@@ -11,6 +11,19 @@ from .matlib import create_blended_terrain_material
 from .material_defs import DEFINITIONS
 from .published import Published
 
+MODERN_V4_MATERIALS = {
+    "glass_window": "modern_window_daylight_v4",
+    "facade_plaster_bay": "modern_plaster_bay_v4",
+    "facade_concrete_bay": "modern_concrete_bay_v4",
+    "facade_stone_bay": "modern_stone_bay_v4",
+}
+MODERN_V5_MATERIALS = {
+    **MODERN_V4_MATERIALS,
+    "facade_plaster": "modern_plaster_wall_v5",
+    "facade_concrete": "modern_concrete_wall_v5",
+    "facade_stone": "modern_stone_wall_v5",
+}
+
 
 def _append(folder, manifest_name, kind, names):
     record = read_json(folder / manifest_name)["blend"]
@@ -139,6 +152,12 @@ def _instances(data, collection, prototypes):
 
 
 def author_master(env_id, max_nodes=1025):
+    started = time.perf_counter()
+
+    def stage(message):
+        if env_id in ("modern-urban-master-v4", "modern-urban-master-v5"):
+            log(f"{env_id}: {message} at {time.perf_counter() - started:.1f}s")
+
     data = Published(env_id)
     errors = data.verify_files()
     if errors:
@@ -164,9 +183,15 @@ def author_master(env_id, max_nodes=1025):
     needed = {road["material"] for road in data.roads["roads"]}
     if has_office:
         needed.add("facade_glass_daylight")
+    replacements = (MODERN_V5_MATERIALS if env_id == "modern-urban-master-v5" else
+                    MODERN_V4_MATERIALS if env_id == "modern-urban-master-v4" else {})
+    needed.update(replacements.values())
     material_source = None
     missing_by_source = {}
-    for version in ("v5", "v4", "v3", "v2", "v1"):
+    versions = (("v7", "v6", "v5", "v4", "v3", "v2", "v1") if env_id == "modern-urban-master-v5" else
+                ("v6", "v5", "v4", "v3", "v2", "v1") if env_id == "modern-urban-master-v4" else
+                ("v5", "v4", "v3", "v2", "v1"))
+    for version in versions:
         candidate = base / "materials" / f"library-{version}"
         manifest_path = candidate / "library_manifest.json"
         if not manifest_path.is_file():
@@ -186,6 +211,7 @@ def author_master(env_id, max_nodes=1025):
     mats = _append(material_source, "library_manifest.json", "materials",
                    [f"ENV_MAT_{name}" for name in sorted(needed)])
     materials = {name.removeprefix("ENV_MAT_"): mat for name, mat in mats.items()}
+    stage("materials appended")
     definitions = {definition["id"]: definition for definition in DEFINITIONS}
     terrain_definitions = []
     for index, layer in enumerate(data.manifest["layers"]):
@@ -200,8 +226,10 @@ def author_master(env_id, max_nodes=1025):
     terrain_material = create_blended_terrain_material(
         terrain_definitions, int(data.manifest["generator"]["seed"]))
     _terrain(data, layers["Terrain"], level, terrain_material)
+    stage("terrain created")
     for road in data.roads["roads"]:
         _strip(layers["Roads"], road, materials[road["material"]], tiles[road["material"]])
+    stage("roads created")
     prototypes = _append(base / "assets", "assets_manifest.json", "objects",
                          [f"{t['asset']}_LOD1" for t in instance_types])
     if has_office:
@@ -212,7 +240,17 @@ def author_master(env_id, max_nodes=1025):
             for index, material in enumerate(prototype.data.materials):
                 if material and material.name.removeprefix("ENV_MAT_") == "facade_glass":
                     prototype.data.materials[index] = daylight
+    if replacements:
+        for name, prototype in prototypes.items():
+            if not name.startswith(("bld_", "res_villa_")):
+                continue
+            for index, material in enumerate(prototype.data.materials):
+                if material:
+                    replacement = replacements.get(material.name.removeprefix("ENV_MAT_"))
+                    if replacement:
+                        prototype.data.materials[index] = materials[replacement]
     _instances(data, layers["Instances"], prototypes)
+    stage("instances created")
     sea = data.manifest["seaLevel"]
     if sea is not None or data.features["water"]:
         water = bpy.data.materials.new("Water")
@@ -238,7 +276,9 @@ def author_master(env_id, max_nodes=1025):
     folder = ensure_dir(base / "working" / env_id) / str(time.time_ns())
     folder.mkdir()
     path = folder / f"{env_id}.blend"
+    stage("starting compressed save")
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
+    stage("compressed save completed")
     write_json(folder / "source.json", {"dataset": env_id, "manifestSHA256": scene["manifestSHA256"],
                "level": level, "blend": file_record(folder, path), "blender": bpy.app.version_string})
     log(f"Saved {path}")

@@ -43,6 +43,26 @@ export class MaterialLibrary {
     return this
   }
 
+  async loadModernUrbanMaterials(version = 'v4') {
+    if (version === 'v5') await this.loadModernUrbanMaterials('v4')
+    if (!['v4', 'v5'].includes(version)) throw new Error('إصدار خامات المدينة غير معروف.')
+    if (!this.modernUrbanMaterials) this.modernUrbanMaterials = new Map()
+    if (!this.modernUrbanMaterials.has(version)) {
+      const url = resolveLibraryUrl(this.options.base, this.options.origin, `materials/index-modern-urban-${version}.json`)
+      const promise = fetchJson(url, this.options).then((index) => {
+        if (index.schemaVersion !== 1 || !Array.isArray(index.materials)) {
+          throw new Error('فهرس خامات المدينة الحديثة غير صالح.')
+        }
+        for (const entry of index.materials) {
+          if (entry.id.startsWith('modern_') && entry.id.endsWith(`_${version}`)) this.entries.set(entry.id, entry)
+        }
+      })
+      this.modernUrbanMaterials.set(version, promise)
+      promise.catch(() => this.modernUrbanMaterials.delete(version))
+    }
+    return this.modernUrbanMaterials.get(version)
+  }
+
   entry(id) {
     const entry = this.entries.get(id)
     if (!entry) throw new Error(`الخامة ${id} غير موجودة في مكتبة الخامات.`)

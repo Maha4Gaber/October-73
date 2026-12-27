@@ -1,0 +1,1256 @@
+{
+  "schemaVersion": 1,
+  "id": "modern-urban-master-v5",
+  "version": "5.0.0",
+  "kind": "master",
+  "family": "modern-city",
+  "variantOf": null,
+  "title": {
+    "en": "Modern Urban Master Environment",
+    "ar": "\u0627\u0644\u0628\u064a\u0626\u0629 \u0627\u0644\u062d\u0636\u0631\u064a\u0629 \u0627\u0644\u062d\u062f\u064a\u062b\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629"
+  },
+  "releaseStatus": "CANDIDATE",
+  "evidence": "INTERPRETED",
+  "coordinateNote": "Fictional local grid in metres; not survey or GIS data.",
+  "units": "metre",
+  "axes": {
+    "x": "east",
+    "y": "up",
+    "z": "south",
+    "blender": "X east, Y north (= -z), Z up"
+  },
+  "extentMeters": 4096.0,
+  "spacingMeters": 2.0,
+  "tileCells": 256,
+  "levels": 4,
+  "height": {
+    "min": 9.0,
+    "max": 32.0,
+    "encoding": "uint16-le",
+    "metersPerUnit": 0.0003509575036240177
+  },
+  "rasters": {
+    "size": 2049,
+    "splatA": "splat_a.bin",
+    "splatB": "splat_b.bin",
+    "normal": "normal.bin",
+    "fields": "fields.bin",
+    "fieldChannels": [
+      "moisture",
+      "waterDepthCode",
+      "cavity",
+      "vegetation"
+    ],
+    "maxDepthMeters": 64.0
+  },
+  "layers": [
+    {
+      "index": 0,
+      "material": "asphalt_road",
+      "tileMeters": 6.0,
+      "role": "road base, yards and parking"
+    },
+    {
+      "index": 1,
+      "material": "concrete_slab",
+      "tileMeters": 6.0,
+      "role": "plazas and hardstanding"
+    },
+    {
+      "index": 2,
+      "material": "pavement_tiles",
+      "tileMeters": 4.0,
+      "role": "sidewalks and paved lots"
+    },
+    {
+      "index": 3,
+      "material": "urban_soil",
+      "tileMeters": 4.0,
+      "role": "bare urban soil and vacant lots"
+    },
+    {
+      "index": 4,
+      "material": "grass_lawn",
+      "tileMeters": 3.0,
+      "role": "parks, medians and verges"
+    },
+    {
+      "index": 5,
+      "material": "gravel_urban",
+      "tileMeters": 3.0,
+      "role": "gravel yards"
+    },
+    {
+      "index": 6,
+      "material": "asphalt_patched",
+      "tileMeters": 6.0,
+      "role": "old patched asphalt"
+    },
+    {
+      "index": 7,
+      "material": "concrete_weathered",
+      "tileMeters": 5.0,
+      "role": "weathered industrial concrete"
+    }
+  ],
+  "seaLevel": null,
+  "instances": {
+    "file": "instances.bin",
+    "count": 32518,
+    "stride": 6,
+    "fields": [
+      "x",
+      "y",
+      "z",
+      "rotY",
+      "scale",
+      "type"
+    ],
+    "cellMeters": 512.0,
+    "cellsPerSide": 8,
+    "cells": [
+      [
+        0,
+        504
+      ],
+      [
+        504,
+        526
+      ],
+      [
+        1030,
+        562
+      ],
+      [
+        1592,
+        470
+      ],
+      [
+        2062,
+        629
+      ],
+      [
+        2691,
+        490
+      ],
+      [
+        3181,
+        525
+      ],
+      [
+        3706,
+        529
+      ],
+      [
+        4235,
+        589
+      ],
+      [
+        4824,
+        540
+      ],
+      [
+        5364,
+        548
+      ],
+      [
+        5912,
+        603
+      ],
+      [
+        6515,
+        551
+      ],
+      [
+        7066,
+        470
+      ],
+      [
+        7536,
+        570
+      ],
+      [
+        8106,
+        560
+      ],
+      [
+        8666,
+        511
+      ],
+      [
+        9177,
+        565
+      ],
+      [
+        9742,
+        473
+      ],
+      [
+        10215,
+        463
+      ],
+      [
+        10678,
+        409
+      ],
+      [
+        11087,
+        476
+      ],
+      [
+        11563,
+        523
+      ],
+      [
+        12086,
+        464
+      ],
+      [
+        12550,
+        513
+      ],
+      [
+        13063,
+        435
+      ],
+      [
+        13498,
+        613
+      ],
+      [
+        14111,
+        607
+      ],
+      [
+        14718,
+        418
+      ],
+      [
+        15136,
+        413
+      ],
+      [
+        15549,
+        483
+      ],
+      [
+        16032,
+        458
+      ],
+      [
+        16490,
+        452
+      ],
+      [
+        16942,
+        467
+      ],
+      [
+        17409,
+        473
+      ],
+      [
+        17882,
+        410
+      ],
+      [
+        18292,
+        553
+      ],
+      [
+        18845,
+        575
+      ],
+      [
+        19420,
+        523
+      ],
+      [
+        19943,
+        585
+      ],
+      [
+        20528,
+        446
+      ],
+      [
+        20974,
+        493
+      ],
+      [
+        21467,
+        442
+      ],
+      [
+        21909,
+        460
+      ],
+      [
+        22369,
+        493
+      ],
+      [
+        22862,
+        459
+      ],
+      [
+        23321,
+        634
+      ],
+      [
+        23955,
+        485
+      ],
+      [
+        24440,
+        549
+      ],
+      [
+        24989,
+        566
+      ],
+      [
+        25555,
+        559
+      ],
+      [
+        26114,
+        524
+      ],
+      [
+        26638,
+        509
+      ],
+      [
+        27147,
+        478
+      ],
+      [
+        27625,
+        487
+      ],
+      [
+        28112,
+        509
+      ],
+      [
+        28621,
+        484
+      ],
+      [
+        29105,
+        433
+      ],
+      [
+        29538,
+        492
+      ],
+      [
+        30030,
+        498
+      ],
+      [
+        30528,
+        543
+      ],
+      [
+        31071,
+        523
+      ],
+      [
+        31594,
+        458
+      ],
+      [
+        32052,
+        466
+      ]
+    ],
+    "types": [
+      {
+        "index": 0,
+        "asset": "bld_res_low_b",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 1,
+        "asset": "bld_res_low_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 2,
+        "asset": "bld_com_low_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 3,
+        "asset": "res_villa_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 4,
+        "asset": "tree_broadleaf_a",
+        "category": "tree",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 5,
+        "asset": "tree_street_a",
+        "category": "tree",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 6,
+        "asset": "prop_bench_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 7,
+        "asset": "prop_bin_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 8,
+        "asset": "bld_res_mid_b",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 9,
+        "asset": "bld_com_mid_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 10,
+        "asset": "bld_res_high_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 11,
+        "asset": "bld_res_mid_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 12,
+        "asset": "bld_admin_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 13,
+        "asset": "bld_parking_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 14,
+        "asset": "bld_office_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 15,
+        "asset": "prop_kiosk_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 16,
+        "asset": "bld_office_b",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 17,
+        "asset": "prop_streetlight_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 18,
+        "asset": "prop_manhole_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 19,
+        "asset": "prop_drain_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 20,
+        "asset": "prop_speed_bump_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": null,
+        "lodBias": 1.0
+      },
+      {
+        "index": 21,
+        "asset": "prop_bus_shelter_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 22,
+        "asset": "prop_hydrant_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 23,
+        "asset": "prop_utility_pole_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 24,
+        "asset": "prop_traffic_light_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 25,
+        "asset": "tree_palm_date_a",
+        "category": "tree",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 26,
+        "asset": "prop_planter_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 27,
+        "asset": "prop_sign_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 28,
+        "asset": "inf_pylon_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 29,
+        "asset": "inf_water_tower_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 30,
+        "asset": "mil_fence_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 31,
+        "asset": "ind_shed_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 32,
+        "asset": "ind_workshop_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 33,
+        "asset": "ind_chimney_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 34,
+        "asset": "inf_transformer_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      },
+      {
+        "index": 35,
+        "asset": "ind_tank_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 36,
+        "asset": "ind_silo_a",
+        "category": "building",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "cylinder",
+        "lodBias": 1.0
+      },
+      {
+        "index": 37,
+        "asset": "ind_piperack_a",
+        "category": "prop",
+        "sink": 0.0,
+        "alignToSlope": false,
+        "collide": "box",
+        "lodBias": 1.0
+      }
+    ],
+    "countsByAsset": {
+      "bld_res_low_b": 1137,
+      "bld_res_low_a": 1444,
+      "bld_com_low_a": 706,
+      "res_villa_a": 902,
+      "tree_broadleaf_a": 552,
+      "tree_street_a": 9515,
+      "prop_bench_a": 499,
+      "prop_bin_a": 499,
+      "bld_res_mid_b": 201,
+      "bld_com_mid_a": 259,
+      "bld_res_high_a": 235,
+      "bld_res_mid_a": 253,
+      "bld_admin_a": 66,
+      "bld_parking_a": 35,
+      "bld_office_a": 40,
+      "prop_kiosk_a": 16,
+      "bld_office_b": 26,
+      "prop_streetlight_a": 6024,
+      "prop_manhole_a": 2979,
+      "prop_drain_a": 4461,
+      "prop_speed_bump_a": 310,
+      "prop_bus_shelter_a": 265,
+      "prop_hydrant_a": 776,
+      "prop_utility_pole_a": 846,
+      "prop_traffic_light_a": 240,
+      "tree_palm_date_a": 30,
+      "prop_planter_a": 5,
+      "prop_sign_a": 40,
+      "inf_pylon_a": 13,
+      "inf_water_tower_a": 2,
+      "mil_fence_a": 122,
+      "ind_shed_a": 3,
+      "ind_workshop_a": 2,
+      "ind_chimney_a": 2,
+      "inf_transformer_a": 1,
+      "ind_tank_a": 4,
+      "ind_silo_a": 3,
+      "ind_piperack_a": 5
+    }
+  },
+  "roads": {
+    "file": "roads.json",
+    "count": 358,
+    "totalLengthMeters": 252588.2
+  },
+  "features": "features.json",
+  "generator": {
+    "pipelineVersion": "1.0.0",
+    "seed": 2006,
+    "params": {
+      "id": "modern-urban-master-v5",
+      "version": "5.0.0",
+      "kind": "master",
+      "extent": 4096.0,
+      "spacing": 2.0,
+      "macro_spacing": 8.0,
+      "splat": 2049,
+      "seed": 2006,
+      "rotation_deg": 12.0,
+      "arterial": 512.0,
+      "block": 128.0,
+      "towers": 1.0,
+      "density": 1.0,
+      "parks": 0.07,
+      "lanes": 0.3,
+      "port": false,
+      "industrial": true,
+      "refined_urban": true,
+      "district_warp": true,
+      "family": "modern-city"
+    },
+    "generatedAt": "2026-12-26T21:58:41+02:00",
+    "blenderVersion": null,
+    "interpreter": "blender-bundled-python",
+    "script": "environment/production/blender/tools/build_environment.py"
+  },
+  "notes": [
+    "Synthetic INTERPRETED city plan; not a real city.",
+    "Building ids are generic archetypes."
+  ],
+  "files": [
+    {
+      "path": "tiles/L0/0_0.bin",
+      "bytes": 132098,
+      "sha256": "2671815e94ac216239bd535806af274a96c9b120001802731d2710099fe8fc08"
+    },
+    {
+      "path": "tiles/L0/1_0.bin",
+      "bytes": 132098,
+      "sha256": "f4699f51c8f983fec45fdb5092060563484f09a5d22c3735f328851876769e7f"
+    },
+    {
+      "path": "tiles/L0/2_0.bin",
+      "bytes": 132098,
+      "sha256": "eee53e2d9f47f7f06794aa74989c01c303c569c521759482893be74d8ad996aa"
+    },
+    {
+      "path": "tiles/L0/3_0.bin",
+      "bytes": 132098,
+      "sha256": "7fdc6c6d0806e91aec7a5404d619e316cd495dcb717e9688f16cb25d748b6cb5"
+    },
+    {
+      "path": "tiles/L0/4_0.bin",
+      "bytes": 132098,
+      "sha256": "f6d4738757bf8089b29d8f0701c2668ec527246372e56f584cefd836eae47855"
+    },
+    {
+      "path": "tiles/L0/5_0.bin",
+      "bytes": 132098,
+      "sha256": "db9692238a1450e4bb9bf0aac14b97d2271ea9b333bf0d419b86a42f468e8c47"
+    },
+    {
+      "path": "tiles/L0/6_0.bin",
+      "bytes": 132098,
+      "sha256": "ec1dc04f26f2a007d76a5f71817505301254003f14f2d87c9a7418b468d9330d"
+    },
+    {
+      "path": "tiles/L0/7_0.bin",
+      "bytes": 132098,
+      "sha256": "677cd444167de0230895b5f436c905ab4c5fc734e8945d37035bfade368ba1da"
+    },
+    {
+      "path": "tiles/L0/0_1.bin",
+      "bytes": 132098,
+      "sha256": "c735221b1952ac51d8c74a7c884d661cf6b9f1ce8eabbb4e33c6063c6715f530"
+    },
+    {
+      "path": "tiles/L0/1_1.bin",
+      "bytes": 132098,
+      "sha256": "641f541cf62764f115ad44c266bec1dc00060fff69381b2dbb76583c59c9d43e"
+    },
+    {
+      "path": "tiles/L0/2_1.bin",
+      "bytes": 132098,
+      "sha256": "6a335a8a3e91bfccfffe3f131a0f3f9451230ab883bc35d7fa87764f14e585b4"
+    },
+    {
+      "path": "tiles/L0/3_1.bin",
+      "bytes": 132098,
+      "sha256": "4f77b60c2898ea93432b7e2e92891b61d417dd3a00bac6cd5f7ab0dd519fa3fd"
+    },
+    {
+      "path": "tiles/L0/4_1.bin",
+      "bytes": 132098,
+      "sha256": "842316ee27ff72f06b81c4e05cba9335cd0afb3933dfde331ce266d8ffbb4875"
+    },
+    {
+      "path": "tiles/L0/5_1.bin",
+      "bytes": 132098,
+      "sha256": "11153ddfa3b4b8bc9e41085b0af69775bd33d8233879f00354fa11d9a01515d7"
+    },
+    {
+      "path": "tiles/L0/6_1.bin",
+      "bytes": 132098,
+      "sha256": "19dba42da29499e5c52d0b4daa8277f0bfeeba871662fdd829026b5f226ac1f5"
+    },
+    {
+      "path": "tiles/L0/7_1.bin",
+      "bytes": 132098,
+      "sha256": "8bdbc5e527fcb6e988385997c8debb73764af236a505294a3a42ac6b1bf061ab"
+    },
+    {
+      "path": "tiles/L0/0_2.bin",
+      "bytes": 132098,
+      "sha256": "fd4a506ab8c31d9e3d8fe1a81630b75d2552ff2b89e6c562e0ef0f9d3b39f087"
+    },
+    {
+      "path": "tiles/L0/1_2.bin",
+      "bytes": 132098,
+      "sha256": "b044b247b7d16ecbdbdc08db1c6c2914375ca00b1c99e86a3c8a287410bc89c8"
+    },
+    {
+      "path": "tiles/L0/2_2.bin",
+      "bytes": 132098,
+      "sha256": "1c0bb57983828451b6c8c11ba165e6e99714cf23274d4e99eb06d5f44b52ce0d"
+    },
+    {
+      "path": "tiles/L0/3_2.bin",
+      "bytes": 132098,
+      "sha256": "a3e55500477c5c5d98fca0b31ca1ac194009727dd6a882c174848cf9a21b0b32"
+    },
+    {
+      "path": "tiles/L0/4_2.bin",
+      "bytes": 132098,
+      "sha256": "9713bc732862da4163bd553016e50450f2da1f511c7422f00d9b99435f65f274"
+    },
+    {
+      "path": "tiles/L0/5_2.bin",
+      "bytes": 132098,
+      "sha256": "28a0a22353362cc6311ee234c5889db6277dc26f3b9554d935670bc40e7cffef"
+    },
+    {
+      "path": "tiles/L0/6_2.bin",
+      "bytes": 132098,
+      "sha256": "29ab28a478211a2324260f0847433aeb5b425b2a520605f659fe58bf6d3cddfe"
+    },
+    {
+      "path": "tiles/L0/7_2.bin",
+      "bytes": 132098,
+      "sha256": "86b79f2784fa2f0058cf080b1ae663ca7123ebbcd25ac643f905188dd3524c25"
+    },
+    {
+      "path": "tiles/L0/0_3.bin",
+      "bytes": 132098,
+      "sha256": "e664f63749ecd368055ec1c7d2512e8a1ecfd25311d70904ac558f02345aeed4"
+    },
+    {
+      "path": "tiles/L0/1_3.bin",
+      "bytes": 132098,
+      "sha256": "78c922f063e17978e36c5ae0db492639bbb6ce42f1074ba908a9e622f56f783c"
+    },
+    {
+      "path": "tiles/L0/2_3.bin",
+      "bytes": 132098,
+      "sha256": "b620eba3c390ffab47aa2dd45531f4714de43d9a0662b31552c47883f2bf0d19"
+    },
+    {
+      "path": "tiles/L0/3_3.bin",
+      "bytes": 132098,
+      "sha256": "6cfa5b28631e147964f403d8f9f24911cfdb0f793b6598dcc43dc5c9ac3e4ffb"
+    },
+    {
+      "path": "tiles/L0/4_3.bin",
+      "bytes": 132098,
+      "sha256": "3652ecba226af5adc2dac905523a0dc71b526334bff5efaa5bec01fbd065c429"
+    },
+    {
+      "path": "tiles/L0/5_3.bin",
+      "bytes": 132098,
+      "sha256": "6e5542de938875c3fac299d2b61863eb2f09db4ea1c22a5da1655d60851fce43"
+    },
+    {
+      "path": "tiles/L0/6_3.bin",
+      "bytes": 132098,
+      "sha256": "0200d1fb39f88f2a0ef2f5c13a60cd9d91134c5c14bf3525b476d5cc3a9754a4"
+    },
+    {
+      "path": "tiles/L0/7_3.bin",
+      "bytes": 132098,
+      "sha256": "1a743c89826b57eca5c98a430faf8f3e2db0605908156ef0428ed694cff513c7"
+    },
+    {
+      "path": "tiles/L0/0_4.bin",
+      "bytes": 132098,
+      "sha256": "3897bff794b0814e7d9dd8e8f9bb3412c742057bc7cb3c739db37c17144bd1b0"
+    },
+    {
+      "path": "tiles/L0/1_4.bin",
+      "bytes": 132098,
+      "sha256": "cdc01a84bb84f8bd9ba2ee567d429cb44ef389fec8a6ec25497c34af5c2da472"
+    },
+    {
+      "path": "tiles/L0/2_4.bin",
+      "bytes": 132098,
+      "sha256": "cbf59cf44b8828237c7fe37754f87077f1d68d61b509c4667db3040150ca42ca"
+    },
+    {
+      "path": "tiles/L0/3_4.bin",
+      "bytes": 132098,
+      "sha256": "9cf287d5a215be5ee54a21365b1d69a0bea2350083d22a240cea91236e139aba"
+    },
+    {
+      "path": "tiles/L0/4_4.bin",
+      "bytes": 132098,
+      "sha256": "fa560537a1624ad04682cc5b08483ac434ea61e8676a14766c75222cc7c62a24"
+    },
+    {
+      "path": "tiles/L0/5_4.bin",
+      "bytes": 132098,
+      "sha256": "c64e64879f25da3162327a41f4b007190e9e188e3f1620b634d75e785b2db718"
+    },
+    {
+      "path": "tiles/L0/6_4.bin",
+      "bytes": 132098,
+      "sha256": "8368b5b942ff98f88f85430527d84ab4ba4919b40af912f1dcaa444cf6f80a0f"
+    },
+    {
+      "path": "tiles/L0/7_4.bin",
+      "bytes": 132098,
+      "sha256": "e70a3b78f048c57a593dd411312995c9706b55fd02c4d06717ac733cb7cf0d1b"
+    },
+    {
+      "path": "tiles/L0/0_5.bin",
+      "bytes": 132098,
+      "sha256": "8f354d65a037205e5213e5507354c2cc07590df01e70159b09ae074b7556604e"
+    },
+    {
+      "path": "tiles/L0/1_5.bin",
+      "bytes": 132098,
+      "sha256": "2b4274b8d83a9ecb136bb61b5a454102e4d8d67e76fa197cbff31f33088f209b"
+    },
+    {
+      "path": "tiles/L0/2_5.bin",
+      "bytes": 132098,
+      "sha256": "82bfb526d74b63473b7e4678a697564886da80cc60669417f28d7f9105293e30"
+    },
+    {
+      "path": "tiles/L0/3_5.bin",
+      "bytes": 132098,
+      "sha256": "abaf5e92c6741456eec971cd5044a089ac95c9a0b9875be83d856b632ab04a09"
+    },
+    {
+      "path": "tiles/L0/4_5.bin",
+      "bytes": 132098,
+      "sha256": "34a44beb87bb00f196b0aeb2356fb34b62d273feb3560be5523707d3a99d99b6"
+    },
+    {
+      "path": "tiles/L0/5_5.bin",
+      "bytes": 132098,
+      "sha256": "4da7bb6d4b76767f1e97a312197567017321b600a77f6d6d8d95dbfa9990449a"
+    },
+    {
+      "path": "tiles/L0/6_5.bin",
+      "bytes": 132098,
+      "sha256": "066af3495352c9f65b0e576095c89198556db593235e05a243dff15de960a92d"
+    },
+    {
+      "path": "tiles/L0/7_5.bin",
+      "bytes": 132098,
+      "sha256": "29fafe128c5ca549483ec93f21e71253cebb5f6ab1a98fbe0b6ac12f819f9447"
+    },
+    {
+      "path": "tiles/L0/0_6.bin",
+      "bytes": 132098,
+      "sha256": "22749cde2427af9f69cb2a0c0422c58f58276a9e73cbb0547be012d858ac56fe"
+    },
+    {
+      "path": "tiles/L0/1_6.bin",
+      "bytes": 132098,
+      "sha256": "5018e89e49b1a845c424585dce508d61b3ef0371b2e76469281b05fc5c2dd9d6"
+    },
+    {
+      "path": "tiles/L0/2_6.bin",
+      "bytes": 132098,
+      "sha256": "cbe3eb86859af447891f5306df7502d6debdfe655b08ec34f41952422ab0c3d0"
+    },
+    {
+      "path": "tiles/L0/3_6.bin",
+      "bytes": 132098,
+      "sha256": "12ded2c73d7d4337454e928794b009434bbe3c7a03173abfe1f37c011a522a61"
+    },
+    {
+      "path": "tiles/L0/4_6.bin",
+      "bytes": 132098,
+      "sha256": "a079ec5e7e9e4cd4990116dae80d673d10b344e19f17dd477fb40a3a4890215a"
+    },
+    {
+      "path": "tiles/L0/5_6.bin",
+      "bytes": 132098,
+      "sha256": "fcea3423059d09c8a62302e97b0775d419dd168435befccb32a152ef759d6905"
+    },
+    {
+      "path": "tiles/L0/6_6.bin",
+      "bytes": 132098,
+      "sha256": "57fe27abd7941167ce20e3f8e8611675220b48c3abb53488e6623ebe8f897086"
+    },
+    {
+      "path": "tiles/L0/7_6.bin",
+      "bytes": 132098,
+      "sha256": "118fbe6992fb3aac874bb44a14f3cdeaed3856b604a6551ee10eca053fa1fabb"
+    },
+    {
+      "path": "tiles/L0/0_7.bin",
+      "bytes": 132098,
+      "sha256": "0f9cd768bb6fed0370410fd699113c0d2333cb1c86fcc216b8a4d9735d6d991d"
+    },
+    {
+      "path": "tiles/L0/1_7.bin",
+      "bytes": 132098,
+      "sha256": "c97966f12fad2435ae67ab1245cb59df3047df0751ff8d14ab928bda58454f29"
+    },
+    {
+      "path": "tiles/L0/2_7.bin",
+      "bytes": 132098,
+      "sha256": "a29a417c9a9cf23c525d30f3fc105eea015085d767cac4467a3e35e950ab1b83"
+    },
+    {
+      "path": "tiles/L0/3_7.bin",
+      "bytes": 132098,
+      "sha256": "42e0fb313f8902b74030b0c6eafc6c2474bfd6c7280cea91fdfe7a39b69e644d"
+    },
+    {
+      "path": "tiles/L0/4_7.bin",
+      "bytes": 132098,
+      "sha256": "2c48f0ab23f5696b8fbfade6ad2d5a43a0b1956247b09b596cddeefe2da5641e"
+    },
+    {
+      "path": "tiles/L0/5_7.bin",
+      "bytes": 132098,
+      "sha256": "e36a136dea5c2b67dc71e5a5601e4e1f46b2b25b5a4192feeff731967f703ef8"
+    },
+    {
+      "path": "tiles/L0/6_7.bin",
+      "bytes": 132098,
+      "sha256": "65c9ee2fcdd1933682580d9e56a6597e749b8e1396a5e7c49a4cb5064d360614"
+    },
+    {
+      "path": "tiles/L0/7_7.bin",
+      "bytes": 132098,
+      "sha256": "dcfbd85593b765aba50dc7613390fcf3ce45bf844c8beaf7b40f9519a11459ce"
+    },
+    {
+      "path": "tiles/L1/0_0.bin",
+      "bytes": 132098,
+      "sha256": "c913b8dcfc4f4d4789fc91283466ee3aef8298ea169f7d324fa16650daf87bc9"
+    },
+    {
+      "path": "tiles/L1/1_0.bin",
+      "bytes": 132098,
+      "sha256": "6a9f6c34f8495f45fab58d02f3cc83a2ca00bb2f2a1948d78bfa7366e796f26e"
+    },
+    {
+      "path": "tiles/L1/2_0.bin",
+      "bytes": 132098,
+      "sha256": "87b41421106156350124734ca79111412b08bb01896d66d8d2116bc06c3e1f5d"
+    },
+    {
+      "path": "tiles/L1/3_0.bin",
+      "bytes": 132098,
+      "sha256": "c1cd8bf2107ee563247fb2d57c842461493c01b8c65c0905f22f6f6f6f57bab9"
+    },
+    {
+      "path": "tiles/L1/0_1.bin",
+      "bytes": 132098,
+      "sha256": "efb34bfe40e4ad468bb0585036c0089b884bc313c8d01117cdcc8dde7a00e204"
+    },
+    {
+      "path": "tiles/L1/1_1.bin",
+      "bytes": 132098,
+      "sha256": "c4346e84f6e6df0d73c194468cef9e077ca5a2146c00e45dda7ee661b58af81f"
+    },
+    {
+      "path": "tiles/L1/2_1.bin",
+      "bytes": 132098,
+      "sha256": "3bcfc2cc19b597e371b2d5fd7c00afb8e7734f7350ee5b5ee3430c376351add7"
+    },
+    {
+      "path": "tiles/L1/3_1.bin",
+      "bytes": 132098,
+      "sha256": "a6cdc371e250c8e471056f133348beb00ab7cf0f5cef4aee7808e52f7e659f49"
+    },
+    {
+      "path": "tiles/L1/0_2.bin",
+      "bytes": 132098,
+      "sha256": "ecfa5f1096ed409e3c2dfd13694959a56ceebd313cb3281e309ebb61042d97fb"
+    },
+    {
+      "path": "tiles/L1/1_2.bin",
+      "bytes": 132098,
+      "sha256": "991b76ec503d14ceb6a5a89750a497e41d37ad771ab8eea02f5cd5c4103144ec"
+    },
+    {
+      "path": "tiles/L1/2_2.bin",
+      "bytes": 132098,
+      "sha256": "4cdc18f96656443e51e024c56b78e53247bf40b5942bd31b160a658391f235ad"
+    },
+    {
+      "path": "tiles/L1/3_2.bin",
+      "bytes": 132098,
+      "sha256": "77455c9a3309fe8e761bb8f4f4b64dc9cd00a8b5f703e4763423d0c238d4cf2c"
+    },
+    {
+      "path": "tiles/L1/0_3.bin",
+      "bytes": 132098,
+      "sha256": "d1b037a9096b3984e9d4c3241feba112330f2b90c28f67692dbad71329824584"
+    },
+    {
+      "path": "tiles/L1/1_3.bin",
+      "bytes": 132098,
+      "sha256": "c319f8418145184de485fe6b638734a6fdb1cf9aaf239f09cb0be035d7068c46"
+    },
+    {
+      "path": "tiles/L1/2_3.bin",
+      "bytes": 132098,
+      "sha256": "28cfd07f2fef3f07ba0e150ddb4d679196e4e8f68dd3f76c8306c4783b8f8b23"
+    },
+    {
+      "path": "tiles/L1/3_3.bin",
+      "bytes": 132098,
+      "sha256": "d5527a62f3c821b0b49df9bfe8c4f8a64ad56b44e1c342a6fc21b0c6a9095de8"
+    },
+    {
+      "path": "tiles/L2/0_0.bin",
+      "bytes": 132098,
+      "sha256": "f1e2f539b0a4007a86f2000a8ff551c0fdb75c31c6198990fcff27be288fec16"
+    },
+    {
+      "path": "tiles/L2/1_0.bin",
+      "bytes": 132098,
+      "sha256": "a889337c3c4545fb0ef1ce520f85c06c22ea09db7256097fe60034fe5a125b9f"
+    },
+    {
+      "path": "tiles/L2/0_1.bin",
+      "bytes": 132098,
+      "sha256": "a2cbb1e0f92a8e22422016a36db6d10d3d0db816b805010bd0a3073fa58f6e54"
+    },
+    {
+      "path": "tiles/L2/1_1.bin",
+      "bytes": 132098,
+      "sha256": "62e7623d87c847ee29da9a1d477097ad2a11ddac5d17c00d303bdf4a61e59481"
+    },
+    {
+      "path": "tiles/L3/0_0.bin",
+      "bytes": 132098,
+      "sha256": "8bab1b452d1871cf2b0e46747ce0d11ebfa1efcb2b1ceaf0129d239e50aeffd8"
+    },
+    {
+      "path": "splat_a.bin",
+      "bytes": 16793604,
+      "sha256": "b0ca79c2099c20c493eb3d6dcb7059b4358485f07d4c4ef3042acb6cc2af7169"
+    },
+    {
+      "path": "splat_b.bin",
+      "bytes": 16793604,
+      "sha256": "5c42174025d53e949b39b87690585c5e77ef4b1e38088b1933bc648e70a3cfcb"
+    },
+    {
+      "path": "normal.bin",
+      "bytes": 16793604,
+      "sha256": "5d9e5ef07a93b9c32b189a36cfeb15167b6000698e0441d128412a61594b64c8"
+    },
+    {
+      "path": "fields.bin",
+      "bytes": 16793604,
+      "sha256": "e748c4c415a3e61323813ffb2576f66889b47d978d759e109ad4f37e297e7b95"
+    },
+    {
+      "path": "instances.bin",
+      "bytes": 780432,
+      "sha256": "8c25033be53b6bd172426180085d3e05b8ea76c5831a82ad659bfd1d2987116f"
+    },
+    {
+      "path": "roads.json",
+      "bytes": 1823915,
+      "sha256": "0ee668594cdc2b7ab69cec6e40fa401a46d5ec6c842b518ba4c9aa418b846d61"
+    },
+    {
+      "path": "features.json",
+      "bytes": 57631,
+      "sha256": "eb9cab00e2809f037a8ecf34fca8c738b874c237bfeaa208125117c3ac509767"
+    }
+  ]
+}

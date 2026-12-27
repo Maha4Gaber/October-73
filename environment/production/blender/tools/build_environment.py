@@ -57,6 +57,13 @@ def all_ids(include_variants=True):
     return result
 
 
+def _validate_road_safe_placements(args, targets, parser):
+    if args.road_safe_placements and (
+        not args.new_id or targets != ["modern-city"] or not args.refined_urban
+    ):
+        parser.error("--road-safe-placements requires --new-id, --env modern-city and --refined-urban")
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     parser = argparse.ArgumentParser()
@@ -67,6 +74,14 @@ def main():
     parser.add_argument("--new-version", default="2.0.0", help="version for a dataset created with --new-id")
     parser.add_argument("--warped-parcels", action="store_true",
                         help="use gently curved parcels for a new agricultural master")
+    parser.add_argument("--refined-urban", action="store_true",
+                        help="use varied local streets and building lots for a new modern-city master")
+    parser.add_argument("--urban-district-warp", action="store_true",
+                        help="use smoothly curved districts for a new refined modern-city master")
+    parser.add_argument("--road-safe-placements", action="store_true",
+                        help="avoid road/building overlaps in a new refined modern-city master")
+    parser.add_argument("--index-name", default="index.json",
+                        help="write a separate new index rather than replacing the standard index")
     args = parser.parse_args(argv)
     if args.env == "all":
         targets = all_ids()
@@ -90,6 +105,15 @@ def main():
         parser.error("--new-id requires exactly one master environment")
     if args.warped_parcels and (not args.new_id or targets != ["agricultural"]):
         parser.error("--warped-parcels requires --new-id and --env agricultural")
+    if args.refined_urban and (not args.new_id or targets != ["modern-city"]):
+        parser.error("--refined-urban requires --new-id and --env modern-city")
+    if args.urban_district_warp and not args.refined_urban:
+        parser.error("--urban-district-warp requires --refined-urban")
+    _validate_road_safe_placements(args, targets, parser)
+    if Path(args.index_name).name != args.index_name or not args.index_name.endswith(".json"):
+        parser.error("--index-name must be a JSON filename")
+    if args.index_name != "index.json" and (not args.new_id or (PUBLISHED / args.index_name).exists()):
+        parser.error("--index-name requires --new-id and a filename that does not exist")
     for env_id in targets:
         started = time.time()
         module, params = resolve(env_id)
@@ -101,6 +125,12 @@ def main():
             params.update({"id": target_id, "version": args.new_version, "family": env_id})
             if args.warped_parcels:
                 params["parcel_warp_meters"] = 24.0
+            if args.refined_urban:
+                params["refined_urban"] = True
+            if args.urban_district_warp:
+                params["district_warp"] = True
+            if args.road_safe_placements:
+                params["road_safe_placements"] = True
         target_folder = PUBLISHED / target_id
         manifest_path = target_folder / "manifest.json"
         if manifest_path.is_file():
@@ -114,7 +144,7 @@ def main():
             dataset = module.build(params)
             manifest = dataset.publish(generator=generator)
             log(f"{target_id}: preview {preview.overview(dataset)}")
-            registry.write_index()
+            registry.write_index(args.index_name)
             log(f"{target_id}: dataset done in {time.time() - started:.1f}s "
                 f"({manifest['instances']['count']} instances, {manifest['roads']['count']} roads)")
             del dataset

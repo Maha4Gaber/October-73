@@ -13,6 +13,27 @@ export function instanceGroup(type) {
 
 const GROUP_RADIUS = { rocks: 1100, vegetation: 520, trees: 1700, buildings: 5200, kits: 7000 }
 
+const MODERN_MATERIALS = {
+  glass_window: 'modern_window_daylight_v4',
+  facade_plaster_bay: 'modern_plaster_bay_v4',
+  facade_concrete_bay: 'modern_concrete_bay_v4',
+  facade_stone_bay: 'modern_stone_bay_v4',
+}
+
+export function modernMaterialId(datasetId, assetId, materialId) {
+  if (!['modern-urban-master-v4', 'modern-urban-master-v5'].includes(datasetId) ||
+      !/^(bld_|res_villa_)/.test(assetId)) return materialId
+  if (datasetId === 'modern-urban-master-v5') {
+    const walls = {
+      facade_plaster: 'modern_plaster_wall_v5',
+      facade_concrete: 'modern_concrete_wall_v5',
+      facade_stone: 'modern_stone_wall_v5',
+    }
+    if (walls[materialId]) return walls[materialId]
+  }
+  return MODERN_MATERIALS[materialId] ?? materialId
+}
+
 export function lodDistances(size, bias = 1) {
   const reach = Math.max(size[0], size[1], size[2])
   const near = Math.max(28, reach * 9) * bias
@@ -72,6 +93,9 @@ export class InstanceSystem {
 
   async prepare(onProgress) {
     let done = 0
+    if (['modern-urban-master-v4', 'modern-urban-master-v5'].includes(this.manifest.id)) {
+      await this.assets.materials.loadModernUrbanMaterials(this.manifest.id.endsWith('-v5') ? 'v5' : 'v4')
+    }
     await Promise.all(this.info.types.map(async (type) => {
       const record = { type, group: instanceGroup(type), asset: null, buckets: [] }
       this.types[type.index] = record
@@ -79,6 +103,17 @@ export class InstanceSystem {
         this.missing.push(type.asset)
       } else {
         record.asset = await this.assets.load(type.asset)
+        if (['modern-urban-master-v4', 'modern-urban-master-v5'].includes(this.manifest.id) &&
+            /^(bld_|res_villa_)/.test(type.asset)) {
+          const asset = record.asset
+          const lods = await Promise.all(asset.lods.map((parts) => Promise.all(parts.map(async (part) => {
+            const materialId = modernMaterialId(this.manifest.id, type.asset, part.materialId)
+            return materialId === part.materialId
+              ? part
+              : { ...part, material: await this.assets.material(materialId, asset.entry) }
+          }))))
+          record.asset = { ...asset, lods }
+        }
         record.distances = lodDistances(record.asset.entry.size, type.lodBias ?? 1)
         record.radius = GROUP_RADIUS[record.group] * (record.asset.entry.size[2] > 12 ? 1.6 : 1)
       }

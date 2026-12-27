@@ -72,12 +72,15 @@ def main():
     parser.add_argument("--library-version", default=LIBRARY_VERSION)
     parser.add_argument("--source-library-version", default="v1")
     parser.add_argument("--contact-sheet-name", default="contact_sheet.png")
+    parser.add_argument("--index-name", default="index.json")
     parser.add_argument("--save-source", action="store_true")
     args = parser.parse_args(argv)
     if not args.source_library_version.replace("-", "").replace("_", "").isalnum():
         parser.error("--source-library-version must contain only letters, numbers, hyphens, or underscores")
     if Path(args.contact_sheet_name).name != args.contact_sheet_name or not args.contact_sheet_name.endswith(".png"):
         parser.error("--contact-sheet-name must be a PNG filename")
+    if Path(args.index_name).name != args.index_name or not args.index_name.endswith(".json"):
+        parser.error("--index-name must be a JSON filename")
     source_path = PRODUCTION / "blender" / "materials" / f"library-{args.source_library_version}"
     if args.save_source and (source_path / "environment_materials.blend").exists():
         raise FileExistsError(f"Refusing to overwrite material source: {source_path / 'environment_materials.blend'}")
@@ -88,11 +91,18 @@ def main():
     unknown = only - {definition["id"] for definition in DEFINITIONS}
     if unknown:
         raise SystemExit(f"Unknown material ids: {sorted(unknown)}")
+    if args.index_name != "index.json":
+        if not only or (MATERIALS_PUBLIC / args.index_name).exists():
+            parser.error("--index-name requires --only and a filename that does not exist")
+        existing = [item for item in only if (MATERIALS_PUBLIC / item).exists()]
+        if existing:
+            raise FileExistsError(f"Refusing to overwrite material folders: {sorted(existing)}")
 
     plane = matlib.setup_bake_scene()
     ensure_dir(MATERIALS_PUBLIC)
-    index_path = MATERIALS_PUBLIC / "index.json"
-    previous = {item["id"]: item for item in read_json(index_path)["materials"]} if index_path.is_file() else {}
+    index_path = MATERIALS_PUBLIC / args.index_name
+    base_index_path = MATERIALS_PUBLIC / "index.json"
+    previous = {item["id"]: item for item in read_json(base_index_path)["materials"]} if base_index_path.is_file() else {}
     entries = {}
     started = time.time()
     for number, definition in enumerate(DEFINITIONS):
