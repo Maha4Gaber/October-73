@@ -1,45 +1,131 @@
+GAME STUDIO — PHASE 3C
 
+FINAL PRESERVATION SNAPSHOT
 
-## Decision: PARTIAL
+The previous backup and audit operations are complete.
 
-All seven correction copies match their current sources by SHA-256, size and recorded modification time. The designated October-73 backup still contains five content mismatches.
+The user authorizes resolving the outstanding backup exceptions, while preserving every existing backup.
 
-### October-73 exceptions
+1. Immutable Existing Backups
 
-The table paths are relative to the source, `backup` and `corrections` roots, under `environment\viewer\node_modules\.cache\modern-urban-v5-build\environments`.
+Never modify or delete:
 
-| File | Bytes, all copies | SHA-256: source **and correction** | SHA-256: backup |
-|---|---:|---|---|
-| `desert\fields.bin` | 4,202,500 | `642bc0157a82c202a154df44d6ba2c6ac2144cb7bd1fcb8ff10b3280e5460747` | `8b19280399e6676c9c0b6f9ef919edd1c5deaa05461721636146edddf858b8a0` |
-| `desert\instances.bin` | 2,652,384 | `a327a8f19d27c047a8ed32f981dfc68e121bc79645b2fe4971654b9456f91924` | Same |
-| `desert\normal.bin` | 4,202,500 | `f57766d78f80f1c85027dfa5ec4c4420cdea2febbd83e36823d8a5a0010101ae` | Same |
-| `desert\splat_a.bin` | 4,202,500 | `ebd0d201c32f1b9992240ccab6be7b9b878b038e9f4ff79c6da19c80d5393f9d` | `356c92a2f1a5dc7621164773f40edee808d6078d46a6fff12dd0fa83c2210ffc` |
-| `desert\splat_b.bin` | 4,202,500 | `0691e9375c62f56641cce32e8856d790bd4eb492cabba049e37e86eda0c834c8` | `356c92a2f1a5dc7621164773f40edee808d6078d46a6fff12dd0fa83c2210ffc` |
-| `modern-urban-master-v3\splat_a.bin` | 16,793,604 | `e3d2dc326c19fe31af5db92468a59d12eec432464cf752d53d810f6c9381dfe8` | `5109586f707f2e7ab4ce1f8a714b42a699a276f1240c48842949b8592c63c43a` |
-| `modern-urban-master-v3\splat_b.bin` | 16,793,604 | `356f1e5fe4b92fd28c0f1399116c648d867e777ba1016f6ed1f1e1cc8855001e` | `1335e886d287d69c9101e5abfc1f0cc88a0c168098ceb74c2bd4b1e0f6820831` |
+"D:\GAME_STUDIO_BACKUPS\PRE_RESTRUCTURE_20261227"
 
-The seven backup timestamps coincide with the interrupted copy. Incomplete writes followed by the no-overwrite resume are the **likely**, not conclusively proven, cause. Five corrections are needed for content; the other two preserve the original timestamps.
+Never modify or delete:
 
-There are **four metadata-only exceptions**: those two timestamp differences plus missing sparse attributes on `ArabIsraeli12a-01_modified.tif` and `central_suez_hillshade.tif`. Both TIFF contents match by SHA-256.
+"D:\GAME_STUDIO_BACKUPS\PRE_RESTRUCTURE_20261227\October-73-corrections"
 
-### Character Factory
+These are historical preservation records.
 
-All 26 modified files still match their preserved hashes in both source and backup. Git metadata and LFS object directories exist in both. The post-copy metadata comparison found no source changes; it cannot rule out transient changes between checks.
+2. Create a Separate Final Snapshot
 
-### Git HEAD
+Create a NEW destination:
 
-Both October-73 copies currently have HEAD `7ddd7e218966f6e5790845f9e831ce3d12461731`, and both object databases contain that commit and `d9b0189bdde0a598ecef59a0c5c6feec28194a1d`.
+"D:\GAME_STUDIO_BACKUPS\FINAL_VERIFIED_20261227"
 
-The reflog records a **fast-forward pull at 11:59:08 on December 27**, before backup began at 12:25:49. Its initiator is not established. All 7,399 Git files matched by path, size, timestamp and attributes; selected critical Git files also matched by hash.
+Expected structure:
 
-### Workspace `FETCH_HEAD`
+- October-73
+- CharacterFactory
+- GAME_STUDIO_WORKSPACE
+- VERIFICATION_REPORTS
 
-The source and backup copies are both empty and have the same SHA-256, but their timestamps differ. VS Code’s Git output records a `git fetch` at 12:41:24, close to the source timestamp update. That is evidence of a fetch command, but does not establish its initiator, success, or conclusively identify the repository. No matching workspace reflog entry was found.
+Do not overwrite any existing destination.
 
-### Remaining actions
+Preserve the existing partial backup and correction directories unchanged.
 
-1. Decide how to integrate the seven verified corrections **without overwriting** the existing backup.
-2. Decide whether the TIFF sparse attributes must be preserved exactly.
-3. Stabilize or explicitly accept the changing workspace Git metadata, then repeat verification.
+3. October-73
 
-No files were changed in this audit. Stopping for your instruction.
+Use the existing verified October-73 backup as the starting point.
+
+Create a separate final copy.
+
+Integrate all seven correction files into this NEW copy only.
+
+For each corrected file:
+
+- Verify SHA-256 against the current source.
+- Verify file size.
+- Preserve modification timestamps.
+- Preserve available file attributes.
+- Record the source, original backup and corrected final hashes.
+
+Do not assume all seven files are content mismatches. Distinguish the five content corrections from the two timestamp corrections.
+
+Verify the two TIFF sparse attributes.
+
+Preserve sparse attributes if supported by the available copy mechanism.
+
+If exact preservation is impossible, report the limitation.
+
+Do not exclude node_modules cache files.
+
+4. Character Factory
+
+Create the final copy from the previously verified CharacterFactory backup.
+
+Verify the 26 previously modified files against the source hashes.
+
+Verify Git and LFS directories.
+
+Do not change any source files.
+
+5. Studio Workspace
+
+Create the final copy from the existing workspace backup.
+
+Before verification:
+
+- Avoid triggering Git fetch or synchronization.
+- Identify and stop background Git activity through supported application controls if necessary.
+- Do not modify Git metadata to force matching timestamps.
+- Compare source and destination file contents and metadata.
+- Confirm the empty FETCH_HEAD content matches.
+- Record timestamp differences separately.
+
+Do not delete or rewrite FETCH_HEAD.
+
+6. Source Integrity
+
+Verify:
+
+- October-73 source HEAD remains unchanged during this phase.
+- Character Factory source remains unchanged.
+- Workspace source files remain unchanged.
+- No Git fetch, pull, push, checkout, reset or commit is executed.
+
+The previous October-73 fast-forward pull is historical and must not be repeated.
+
+7. Final Verification
+
+For all three final copies:
+
+- Compare total file counts.
+- Compare folder counts.
+- Compare total bytes.
+- Compare relative paths.
+- Compare SHA-256 for all files if practical.
+- At minimum, verify every critical production asset, all 26 modified Character Factory files, all seven corrected October-73 files, and Git/LFS metadata.
+- Report every discrepancy.
+
+8. Final Deliverable
+
+Provide:
+
+1. Final backup paths.
+2. Source and destination counts and sizes.
+3. Verification coverage.
+4. October-73 correction results.
+5. TIFF sparse attribute results.
+6. Character Factory results.
+7. Workspace Git metadata results.
+8. Source integrity results.
+9. Remaining warnings.
+10. Final free disk space.
+
+Declare COMPLETE only when all required checks pass or remaining metadata-only exceptions are explicitly documented and accepted.
+
+Do not begin workspace restructuring.
+
+Stop after the final report.
