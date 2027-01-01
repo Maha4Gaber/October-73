@@ -1,127 +1,226 @@
+SAFE REPOSITORY STATE DISCOVERY
 
+Phase 1A — Read-Only Storage & Git Investigation
 
-# 1. Executive Summary
+We have completed the initial Studio Assessment.
 
-**The workspace is a suitable starting scaffold, but not yet an operational Studio management system.** The three repositories are independent local Git repositories. The Studio workspace currently tracks only its VS Code workspace file and does not yet contain a registry, setup workflow, sync planner, or control center.
+The assessment was partial because Windows reported Recall-on-Access / Offline / Reparse attributes on some tracked files in the two project repositories.
 
-This assessment is **partial**: recall-on-access files were not opened, project working-tree status could not be safely checked in full, and no builds or pipelines were run.
+The user clarified that:
 
-# 2. Workspace Inventory
+- Both projects are on the same computer.
+- They are stored on a different drive from the Windows operating-system drive.
+- This is not understood to be an external USB drive.
+- The exact storage and filesystem configuration must be verified.
 
-`GAME_STUDIO_WORKSPACE` contains:
+Your task is to investigate the storage and Git metadata safely, without modifying or hydrating project files.
 
-- `Studio management`: strategy, architecture, standards, factory and asset management, business, and roadmap folders.
-- `Project repositories`, `local resources`, `shared assets`, `documentation`, `backups`, and `temporary files`.
+---
 
-These inspected folders were empty. `GAME_STUDIO.code-workspace` opens only the workspace root; it does not register either project. The local `.vscode settings` are untracked.
+1. Official Scope
 
-# 3. Repository Assessment
+Inspect only:
 
-| Repository | Branch and local HEAD | Local remote-tracking evidence | Working tree |
-|---|---|---|---|
-| `Workspace` | `main`, `7dd0cf961f071373109728faa533f68f60347635` | Upstream configured as `origin/main`, but its **local tracking ref is absent** | One tracked file; untracked `.vscode/` |
-| `October-73` | `main`, `7ddd7e218966f6e5790845f9e831ce3d12461731` | Local `origin/main` equals HEAD | **Not verified**: 882 tracked files have recall/offline/reparse attributes |
-| `Character Factory` | `main`, `1492d41f5a06724ab5b0b75cf2be263a7937b5fc` | Local `origin/main` equals HEAD | **Not verified**: 200 tracked files have recall/offline/reparse attributes |
+- "D:\GAME_STUDIO_WORKSPACE"
+- "D:\react three\october-73"
+- "D:\react three\SalahEldin_CharacterFactory"
 
-Each configured `origin` points to the GitHub repository named in the brief. **No network check was made**: matching local tracking refs do not prove current GitHub state. The workspace’s `[gone]` status likewise does not prove the remote branch was deleted.
+Do not access or inspect:
 
-Neither project working-tree status was run because it could recall files. The earlier record of 26 modified Character Factory files is preservation evidence, **not a current status result**.
+- "D:\react three\SalahEldin_CharacterFactory2"
+- "D:\react three\SoldierCharacter"
 
-### October-73
+Do not inspect, modify, or use backup folders as working directories.
 
-- `README` documents a browser game, Node.js ≥22.12, npm, Git, and later QGIS/Blender workflows.
-- `Architecture documentation` describes React, TypeScript, Vite, Three.js and a GIS → Blender → game-asset pipeline.
-- `Environment library` includes a viewer, contracts, catalogs, data, production areas and tests. Its `README` says production approval and isolation testing remain incomplete.
-- The root and viewer package manifests were recall-on-access and were not read. No build or test was executed.
-- `.gitattributes` applies LFS to documented video paths; most listed binary types are marked binary, not automatically LFS. Local LFS objects exist.
+---
 
-### Character Factory
+2. Absolute Safety Rules
 
-- `Project brief` documents research, reference, Meshy, Blender, GLB and quality-review stages.
-- `Production scripts` include A01 and batch controllers and test files. Source inspection confirms controller logic exists; execution was not verified.
-- `QC documentation` distinguishes automated checks from required visual review.
-- `.gitattributes` assigns common model and image formats to LFS; local LFS objects exist. Current LFS completeness and remote availability are unverified.
-- The package manifest and several production configurations were recall-on-access and were not read. Production-status documents describe different historical points; current readiness requires a separate authorized review.
+This is a strictly read-only investigation.
 
-# 4. Existing Capabilities
+Do not:
 
-**Verified as present, not executed:** separate Git repositories; game source and tests; an environment viewer and tests; character production controllers, queues, QC scripts and documentation; project-specific LFS rules.
+- Read or open the contents of the affected project files.
+- Force Windows to hydrate, recall, or download files.
+- Change file attributes.
+- Change permissions.
+- Rename, move, delete, copy, or write files.
+- Create temporary files in the repositories.
+- Run repair or synchronization operations.
+- Run builds, tests, or production pipelines.
+- Change Git configuration.
+- Modify Git refs, branches, commits, index, or working tree.
+- Run "git add", "git checkout", "git reset", "git clean", "git stash", "git pull", "git push", "git fetch", or Git LFS fetch/pull.
+- Install or update software.
 
-**Documentation evidence only:** prior test outcomes, paid-production history, viewer operation and build status. In particular, the `character integration report` records historical build errors; whether they remain is unknown.
+Do not use commands that may implicitly read all file contents.
 
-No operational Studio registry, guided setup, sync planner, or control center was found in the inspected workspace.
+If a command's safety is uncertain, do not execute it. Explain the concern and report the check as not performed.
 
-# 5. Architecture Gap Analysis
+---
 
-| Approved area | Classification | Assessment |
-|---|---|---|
-| Business vision | **FUTURE IMPLEMENTATION** | Workspace has business folders, not an operating business system. |
-| Independent repositories | **PARTIALLY IMPLEMENTED** | Separate Git histories exist; independent execution was not tested. No Git submodules were found. |
-| Hybrid setup and on-demand assets | **MISSING** | No Studio-wide setup or asset acquisition workflow was found. |
-| GitHub, LFS and local storage | **PARTIALLY IMPLEMENTED** | Project LFS rules and local storage exist; availability and completeness are unverified. Paid cloud storage is **NOT REQUIRED IN CURRENT PHASE**. |
-| Guided sync | **MISSING** | No Studio status/check/plan mechanism was found. Remote state remains unverified. |
-| Studio registry | **MISSING** | No central project, factory or asset registry was found. |
-| Guided setup | **MISSING** | No tool-detection or repository-readiness workflow was found. |
-| Shared versus local configuration | **PARTIALLY IMPLEMENTED** | Local VS Code settings exist; a Studio configuration convention and templates were not found. |
-| Recurring backup automation | **FUTURE IMPLEMENTATION** | Explicitly deferred; existing snapshots remain preservation records. |
-| Studio control center | **FUTURE IMPLEMENTATION** | No implementation found. |
-| Guided execution permissions | **NEEDS VERIFICATION / DECISION** | The permission model is not approved; no policy should be inferred. |
+3. Storage Investigation
 
-# 6. Independence and Integration
+Identify the actual volume containing the three official directories.
 
-- **Runtime:** October’s `character registry` references GLBs under its own `assets/models/Characters/` path. Its internal `CharacterFactory` component is **not evidence of a dependency on the separate repository**.
-- **Build-time:** No direct cross-repository build dependency was established in the inspected material. Offline files and unexecuted builds limit that conclusion.
-- **Asset relationship:** Game-local GLBs and Character Factory exports may support an asset handoff, but provenance and versioned publication were not verified.
-- **Documentation-only:** The `environment isolation specification` describes intended boundaries; the environment library itself says isolation testing is incomplete.
-- **Submodules:** No `.gitmodules` or Git links were found in the three repositories. Submodules remain an optional future decision.
+Report:
 
-# 7. Risks and Issues
+1. Drive letter.
+2. Volume label.
+3. Filesystem type.
+4. Volume type and available storage information.
+5. Whether the project drive and Windows system drive are partitions on the same physical disk, if this can be established safely.
+6. Whether the volume has any known cloud, remote, virtual, or tiered storage provider associated with it.
+7. Any relevant filesystem or storage configuration that could explain the reported attributes.
 
-| Severity | Evidence and impact | Recommended resolution |
-|---|---|---|
-| **High** | Recall-on-access files in both projects prevented safe current status and manifest inspection. Unsaved work or dependencies could be missed. | Agree on a non-destructive inspection approach before repository changes. |
-| **High** | `Workspace` has only one tracked file; empty management directories are not a durable registry or setup. | Design a minimal versioned registry and local configuration contract. |
-| **Medium** | Workspace local `origin/main` tracking ref is absent. Current GitHub state is unknown. | Diagnose with a separately approved read-only network check before sync planning. |
-| **Medium** | `Environment library` remains inside the game repository and its isolation is incomplete. | Assess dependencies and asset contracts before deciding whether to extract. |
-| **Medium** | `Viewer instructions` contain a machine-specific absolute path. | Later replace operational assumptions with approved local configuration or relative instructions. |
-| **Medium** | Project LFS rules differ; actual remote and local object completeness were not checked. | Define per-asset storage and availability policy before migration or setup automation. |
-| **Medium** | Prior backup verification left **4,139 hashes unverified**; these are limitations, not confirmed mismatches. | Retain snapshots and resolve verification only under a separately approved safe procedure. |
-| **Low** | Character production reports describe different historical stages. | Establish a dated, evidence-backed current-status view without overwriting records. |
+Do not assume that a separate drive letter means a separate physical disk.
 
-# 8. Recommended Implementation Roadmap
+Use read-only system metadata queries only.
 
-**Foundation**
-1. Resolve the safe-inspection approach and record current repository state.
-2. Define a minimal registry schema and machine-local configuration boundary.
-3. Register repositories as independent entries; do not make one project’s availability block another.
+---
 
-**Important next steps**
-4. Add read-only readiness and sync-plan views. These depend on registry entries, but not on running factories.
-5. Define approved, versioned asset handoff and missing-asset reporting.
-6. Assess Environment Factory extraction against actual imports, data and tests before deciding.
+4. File Attribute Investigation
 
-**Optional improvements**
-7. Evaluate selective submodules and a multi-root VS Code workspace per project.
+Investigate the previously reported affected-file counts:
 
-**Deferred**
-8. Control-center execution, recurring backup automation and future cloud integration, after their permissions and interfaces are approved.
+- October-73: 882 files.
+- Character Factory: 200 files.
 
-# 9. Decisions Requiring Approval
+Determine, as far as safely possible:
 
-- How should recall-on-access files be inspected without unwanted hydration?
-- Where should registry metadata and per-machine paths live?
-- What constitutes an approved asset version and optional project dependency?
-- Should any specific repository use a submodule?
-- What actions may the future control center execute, and what approvals are required?
-- What evidence and timing would justify an Environment Factory extraction?
+- Which Windows attributes are present.
+- Whether files have "Offline", "RecallOnDataAccess", "RecallOnOpen", "Pinned", "Unpinned", "ReparsePoint", or related flags.
+- Whether these flags are present on directories, files, or both.
+- Whether a Cloud Files API provider or filter is registered.
+- Whether the attributes indicate actual cloud placeholders, another filesystem feature, or an inconclusive state.
 
-# 10. Final Assessment
+Important:
 
-- **Suitable foundation?** Yes, as a scaffold—not yet as an operational Studio system.
-- **Preserve:** both independent repositories, production records, QC evidence, LFS data and all existing snapshots.
-- **Restructuring:** none is yet proven safe or required; environment extraction remains an assessment decision.
-- **Implement first:** after approval, establish the registry and shared/local configuration contract.
-- **Blockers:** project working-tree state, recall-on-access behavior and current remote/LFS availability must be understood before repository restructuring or synchronization. They do not block non-destructive planning.
+Do not open file content to test availability.
+
+Do not call hydration or recall APIs.
+
+Do not attempt to resolve reparse points by opening their targets.
+
+If the original assessment's affected-file counts cannot be reproduced without accessing file contents, state that clearly.
+
+---
+
+5. Git Metadata Investigation
+
+For all three repositories, inspect only metadata that can be obtained without reading affected working-tree file contents.
+
+You may inspect Git metadata such as:
+
+- ".git" directory or gitfile information.
+- Current branch and HEAD.
+- Existing local refs.
+- Existing upstream configuration.
+- Existing local remote-tracking refs.
+- Index metadata, where safe.
+- Git configuration in read-only mode.
+
+Do not run a full "git status" on a repository if it may read or hydrate affected files.
+
+For October-73 and Character Factory, determine whether Git can safely provide a limited assessment of:
+
+- Index versus HEAD metadata.
+- Existing staged-change evidence.
+- Existing unstaged-change evidence, only if available without reading affected content.
+- Untracked-file evidence, only if available without scanning or opening affected content.
+
+Clearly distinguish unavailable information from a clean working tree.
+
+Do not claim a repository is clean unless that has actually been verified.
+
+Do not contact GitHub or run network synchronization commands.
+
+---
+
+6. Git LFS Investigation
+
+Inspect Git LFS configuration and metadata without downloading objects.
+
+Determine:
+
+- Whether Git LFS is installed and configured.
+- Whether local LFS object storage exists.
+- Whether relevant tracking rules are configured.
+- Whether LFS pointer metadata can be inspected safely.
+- Whether completeness of local LFS objects can be established without reading project content.
+
+Do not run "git lfs pull", "git lfs fetch", or any operation that downloads or modifies objects.
+
+Do not claim remote LFS availability because no network checks are authorized.
+
+---
+
+7. Required Report
+
+Return a report with these sections:
+
+A. Storage Topology
+
+Verified drive, filesystem, volume, and physical-disk findings.
+
+B. Attribute Findings
+
+What the reported file attributes actually mean, with evidence.
+
+C. Cloud/Recall Provider Findings
+
+Whether a provider or filter is detected and how conclusive the result is.
+
+D. Repository Metadata
+
+Separate results for Workspace, October-73, and Character Factory.
+
+E. Git LFS
+
+Configuration, local metadata, and verification limitations.
+
+F. Safety Assessment
+
+Classify each proposed next inspection as:
+
+- SAFE WITHOUT HYDRATION
+- MAY TRIGGER HYDRATION
+- REQUIRES USER APPROVAL
+- NOT SAFE / DO NOT RUN
+
+G. Recommended Next Step
+
+Recommend the safest way to complete the initial repository assessment.
+
+H. Final Status
+
+Explicitly state:
+
+- What was verified.
+- What remains unknown.
+- Whether any file content was accessed.
+- Whether any hydration or download was triggered.
+- Whether any repository state changed.
+
+---
+
+8. Completion Rules
+
+Do not continue into Studio Registry implementation or any other Studio setup task.
+
+Do not implement recommendations.
+
+Return the report directly in your response.
+
+Final declaration:
+
+STATUS: COMPLETE / PARTIAL / BLOCKED
+
+INTENTIONAL MODIFICATIONS: NONE
+
+HYDRATION OR DOWNLOAD: NONE INTENTIONALLY TRIGGERED
+
+Wait for user review and authorization before proceeding.* project working-tree state, recall-on-access behavior and current remote/LFS availability must be understood before repository restructuring or synchronization. They do not block non-destructive planning.
 
 **ASSESSMENT STATUS: PARTIAL**
 
